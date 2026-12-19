@@ -1,0 +1,297 @@
+﻿.k-window.k-widget, .k-window.widgetEvent {
+    left: 10%;
+    width: 86%;
+}
+ul.k-reset.k-scheduler-navigation + a.k-link.k-scheduler-refresh {
+    margin-top: 15px;
+}
+.TabEventInformation .form-control {
+    height: 35px;
+    box-sizing: border-box;
+}
+.TabEventInformation .selectField {
+    width: 100% !important;
+}
+.tesColro {
+    color: black !important;
+}
+.form-control.k-widget {
+    padding: 0;
+    width: 100%;
+}
+.this.pro-info-field .k-webkit .k-combobox .k-dropdown-wrap:before,
+.this.pro-info-field .k-webkit .k-picker-wrap:before,
+.this.pro-info-field .k-webkit .k-numeric-wrap:before {
+    content: "\a0";
+    display: inline-block;
+    width: 0;
+    height: 2.114em !important;
+    padding-bottom: .4em;
+}
+.txt-blue {
+    color: #1072A3;
+}
+.addFilterWrapper {
+    max-width: 18%;
+}
+.addFilterOptions {
+    border: 1px solid #ccc;
+    display: none;
+}
+.addFilterOptions.open {
+    display: block !important;
+    position: absolute;
+    z-index: 99999;
+    background-color: #fff;
+    right: 14px;
+    top: 48px;
+}
+.scheduler-header-wrapper {
+    border: 1px solid #ccc;
+    padding: 0 0 0 15px;
+}
+.addFilters {
+    font-size: 14px;
+    text-decoration: none;
+    padding: 14px 10px;
+    display: inline-block;
+    border-left: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    margin-bottom:-2px;
+}
+.TryOutnewEvent {
+    margin-top: 10px;
+}
+.selected-filters {
+    float: right;
+    width: 83%;
+}
+.scheduler-title-sec {
+    line-height:25px;
+    margin: -10px 0 5px;
+}
+.selected-filters > div {
+    display: inline-block;
+    margin-left: 0px;
+    float: right;
+}
+#scheduler .k-floatwrap.k-header {
+    padding: 0px 0px;
+    padding-right: 5px;
+}
+.k-scheduler-table ~ div[role = 'gridcell'] {
+    /* line-height: 25px; */
+}
+.k-scheduler-table ~ div[role = 'gridcell'] span.k-event-actions {
+/* position: absolute !important; */
+/* margin-top: 2px; */
+/* right: 8px; */
+}
+.k-scheduler-table ~ div[role = 'gridcell'] span.custom-event {
+    margin-left: 5px !important;
+    margin-right: 35px !important;
+}
+.k-scheduler-table ~ div[role = 'gridcell'] span.custom-event span {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.k-scheduler-table ~ div[role = 'gridcell'] span.k-event-actions a.k-event-delete {
+    /* position: relative; */
+    /* top: -4px; */
+    /* right: 0; */
+}
+.k-i-arrow-e:not(#survey .k-i-arrow-e), .k-i-arrow-w:not(#survey .k-i-arrow-w) {
+    margin-top: -8px !important;
+}
+.k-si-close {
+    position: relative;
+    right: 16px;
+    top: -2px;
+}
+.k-scheduler-table ~ div[role = 'gridcell'] span.k-event-actions .k-i-refresh {
+    position: relative;
+    right: -2px;
+}
+.k-scheduler-table ~ div[role = 'gridcell'] .k-scheduler-weekview .k-event-actions:first-child {
+    margin-right: 0px !important;
+}
+.labelTagEI {
+    /*    width: 100px !important; */
+}
+.labelTagPC + span {
+    float: right;
+}
+.custom-event1 {
+    display: block;
+    padding-left: 3px;
+    min-height: 25px;
+    height: 100%;
+    line-height: 25px;
+    color: #fff;
+    font-size: 12px !important;
+}
+.k-event, .k-task-complete {
+    border-color: #fff;
+}
+#btnAttendinglist.btnAttendinglistforcoach .btn-success {
+    float: left !important;
+    left: initial !important;
+}
+#btnAttendinglist {
+    position: fixed;
+    top: 5px;
+}
+#btnAttendinglist .btn-success {
+    position: relative;
+    bottom: initial;
+    left: 13px;
+    padding: 5px !important;
+    z-index: 999;
+    font-size: 12px;
+    background-color: transparent;
+    color: rgba(62, 148, 201, 0.75);
+    border: medium none;
+    font-weight: 400 !important;
+    text-decoration: underline;
+    margin-right: 15px;
+}
+.second-popup-wrap {
+    /*z-index: 999994 !important;*/
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.second-popup {
+    /*z-index: 999995 !important;*/
+}
+.popupwrap + input[type='button'] {
+    margin-top: 15px;
+    font-size: 15px;
+}
+.k-scheduler-table ~ div[role = 'gridcell'] span.k-event-actions a.k-event-delete span {
+    background-color: rgb(255, 17, 34);
+    color: red;
+    z-index: 99999;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 0;
+}
+.custom-event1 > span {
+    width: 75%;
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.k-widget.k-dropdown:not([class *='k-recur-']) {
+    width: 100%;
+}
+.seperation {
+    padding: 9px 0px 5px;
+    /*border: 1px solid rgba(204, 204, 204, 0.3);*/
+    margin-bottom: 15px;
+    border-left: none !important;
+}
+.k-edit-buttons.k-state-default .k-scheduler-cancel {
+    float: right;
+    background-color: #E6E7E8 !important;
+}
+.k-scheduler .k-si-close, .k-scheduler .k-link:not(.k-state-disabled):hover > .k-si-close {
+    background-position: -177px -81px;
+    position: relative;
+    right: 0px;
+    top: 1px;
+}
+.k-scheduler-table .k-task .k-icon.k-i-refresh, .k-scheduler-table .k-task .k-icon.k-i-exception {
+    float: right;
+    position: absolute;
+    right: 3px;
+    top: 5px;
+}
+.k-scheduler-agendaview .k-task > .k-link {
+    top: 5px;
+    right: 0;
+    background-color: rgb(255, 17, 34);
+    color: red;
+    z-index: 99999;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 0;
+    right: 2px;
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    line-height: 12px;
+}
+.k-scheduler-content .k-event span.k-icon.k-i-arrow-e {
+    /* position: relative; */
+    /* right: -11px; */
+    /* top: -3px; */
+}
+.my-agenda .k-scheduler-layout.k-scheduler-agendaview.k-scheduler-agenda {
+    border: 1px solid #ccc !important;
+    border-bottom: none !important;
+}
+.my-agenda .k-scheduler-content {
+    height: 210px;
+    overflow-y: scroll;
+}
+.main-content .k-content {
+    overflow: visible !important;
+}
+.k-widget.k-window[data-role = draggable] {
+    visibility: hidden;
+}
+#TestSchedularSliderBody {
+    min-height: 500px;
+}
+.event-image-section {
+    padding: 15px;
+    background: #f2f3f3;
+    border-radius: 4px;
+}
+@media screen and (max-width:991px) {
+    .repeatField > .selectField > span.k-widget.k-dropdown.k-header {
+        width: 100% !important;
+    }
+    .xs-label-control {
+        padding: 0px;
+    }
+    .xs-label-control label {
+        width: 155px !important;
+    }
+    .make-float-right, .switch-btn-set {
+        float: right;
+    }
+}
+@media screen and (max-width:767px) {
+    .make-float-right, .switch-btn-set {
+        float: none;
+    }
+}
+/*scheduler edit view for mobile devices less than 500px*/
+@media screen and (max-width: 500px) {
+    .tryoutPopupWrap {
+         display: block;
+    }
+    .shcedulerHeaderNewOrient {
+        min-width: 100% !important;
+    }
+    .schedulerBodyNewOrient {
+        width: 100% !important;
+    }
+    .tryoutHeader > div {
+        /*float: left;*/
+    }
+    .shcedulerHeaderNewOrient >div.top-btn-set {
+        min-height: auto !important;
+    }
+}
+@media screen and (max-width: 480px){
+   .k-webkit .k-scheduler-toolbar li.k-nav-current .k-sm-date-format {
+        display:inline-block !important;
+    }
+}
+@media screen and (max-width: 320px){
+    .k-webkit .k-scheduler-toolbar li.k-nav-current .k-sm-date-format-width {
+        display:none !important;
+    }
+}

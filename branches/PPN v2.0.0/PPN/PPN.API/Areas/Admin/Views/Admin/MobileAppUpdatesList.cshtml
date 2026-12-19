@@ -1,0 +1,54 @@
+﻿@model IEnumerable<PPN.Entities.Models.Partner.MobileAppUpdatesModel>
+
+@{
+    ViewBag.Title = "MessageTemplate List";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>App Updates List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddMobileAppUpdates")
+</p>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.VersionNumber)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PublishedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatesDetails)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdateStatus)
+        </th>
+      
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.VersionNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PublishedDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpdatesDetails)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpdateStatus)
+            </td>
+          
+            <td>
+                @Html.ActionLink("Edit", "EditMobileAppUpdates", new { id = item.Id }) |
+                @Html.ActionLink("Delete", "DeleteMobileAppUpdates", new { id = item.Id }, new { onclick = "return confirm('Are you sure you wish to delete?');" })
+            </td>
+        </tr>
+    }
+</table>

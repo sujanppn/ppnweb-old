@@ -1,0 +1,996 @@
+﻿@model PPN.Web.Models.OrganizationInfoModel
+
+@{
+    Layout = "~/Views/Shared/_LayoutAccountSPA.cshtml";
+    ViewBag.Title = Model.OrganizationName;
+    ViewBag.metaDescription = Model.OrgIntroduction;
+    ViewBag.metaKeywords = Model.OrgIntroduction;
+
+    //Organization Banner Image Style
+    var bannerStyle = "";
+    if (!string.IsNullOrEmpty(Model.BrandImage))
+    {
+        bannerStyle = "background-image: url(" + Model.BrandImage + "); background-position: center; background-repeat: no-repeat; background-size: cover; height: 250px; position:relative;";
+    }
+    else
+    {
+        bannerStyle = "width: 100%; height: 250px; background-color:" + Model.PrimaryColor + ";";
+    }
+}
+
+@*new markup*@
+<style>
+
+
+.loader {
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  width: 50px;
+  height: 50px;
+  -webkit-animation: spin 2s linear infinite; /* Safari */
+  animation: spin 2s linear infinite;
+}
+
+/* Safari */
+@@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+
+    /*for all input fields*/
+    input.form-control, select.form-control, textarea.form-control, .multiselct .multiSelect .button, .k-textbox > input, .k-autocomplete .k-input, .k-picker-wrap .k-input, .k-numeric-wrap .k-input, .k-dropdown-wrap .k-input, .k-selectbox .k-input, .k-picker-wrap.k-state-default > .k-select, .k-numerictextbox .k-select, .added-invities-wrapper, .addByEmails tags-input > div.host > .tags, tags-input .tags .input, .k-widget.k-multiselect.k-header, .k-multiselect-wrap {
+        background-color: #f2f3f3 !important;
+        border: 1px solid rgb(242, 243, 243) !important;
+        background-image: none !important;
+        border-radius: 0;
+    }
+
+        input.form-control:focus, select.form-control:focus, textarea.form-control:focus, input.form-control:hover, select.form-control:hover, textarea.form-control:hover {
+            box-shadow: none !important;
+            background-color: #eaeaea !important;
+        }
+
+    .organization-profile-date-filters input.form-control:focus, .organization-profile-date-filters select.form-control:focus, .organization-profile-date-filters textarea.form-control:focus, .organization-profile-date-filters input.form-control:hover, .organization-profile-date-filters select.form-control:hover, .organization-profile-date-filters textarea.form-control:hover {
+        background-color: transparent !important;
+    }
+
+    .k-autocomplete.k-state-focused > input, .k-picker-wrap.k-state-focused > input, .k-numeric-wrap.k-state-focused > input, .k-dropdown-wrap.k-state-focused > input, .k-autocomplete.k-state-hover > input, .k-picker-wrap.k-state-hover > input, .k-numeric-wrap.k-state-hover > input, .k-dropdown-wrap.k-state-hover > input, .k-dropdown-wrap.k-state-focused > span.k-input, .k-dropdown-wrap.k-state-hover > span.k-input, div.ors-check span span.k-numeric-wrap.k-state-default.k-state-hover .k-input, div.ors-check span span.k-numeric-wrap.k-state-default.k-state-focused .k-input, tags-input .tags.focused {
+        background-color: #fff !important;
+    }
+
+    .thisTab .modifiedNB .k-numeric-wrap.k-state-default input.k-input {
+        background-color: #fff !important;
+    }
+
+    span.multiSelect.inlineBlock .caret {
+        right: 5px !important;
+        position: absolute;
+        top: 6px;
+    }
+
+    .multiSelect .caret {
+        border-top: 6px solid #4a4a4a;
+        border-right: 3px solid transparent;
+        border-left: 3px solid transparent;
+    }
+
+    select.form-control {
+        cursor: pointer;
+    }
+
+    .k-textbox, .k-autocomplete, .k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap, input.form-control {
+        background-color: #f2f3f3 !important;
+        border: none !important;
+    }
+
+    .organization-profile-date-filters .k-textbox, .organization-profile-date-filters .k-autocomplete, .organization-profile-date-filters .k-dropdown-wrap, .organization-profile-date-filters .k-picker-wrap, .organization-profile-date-filters .k-numeric-wrap, .organization-profile-date-filters input.form-control {
+        background-color: transparent !important;
+        cursor: pointer;
+    }
+
+    .k-picker-wrap .k-select, .k-numeric-wrap .k-select, .k-dropdown-wrap .k-select, .k-picker-wrap.k-state-default > .k-select {
+        border-color: #BEBEBE;
+        line-height: 2.164em;
+    }
+
+    .input-group-btn.date-picker > .btn {
+        position: relative;
+        /*z-index: 9;*/
+        /*background: #f2f3f3;*/
+        background: transparent;
+        border: none !important;
+    }
+    /*input field end*/
+
+    .flex-container {
+        display: flex;
+        flex-flow: row wrap;
+    }
+
+    .pull-left.station-capsule__img {
+        width: 43px;
+        /*height: 40px;*/
+        margin-right: 5px;
+        line-height: 61px;
+        width: 17%;
+    }
+
+        .pull-left.station-capsule__img > img {
+            width: 100%;
+            /*height: 100%;*/
+            padding: 1px;
+            margin-bottom: 0;
+        }
+
+    .station-capsule__detail {
+        /*padding: 5px 0;*/
+        width: 80%
+    }
+
+        .station-capsule__detail > div.nTitle {
+            line-height: 15px;
+            max-height: 30px;
+            overflow: hidden;
+            margin-bottom: 3px;
+        }
+
+    .station-capsule {
+        box-shadow: 0px 0px 4px #d2d4d6;
+    }
+
+    .station-capsule__body {
+        width: 75%;
+        padding: 5px;
+    }
+
+    .station-capsule__price {
+        width: 25%;
+        line-height: 64px;
+        border-left: 1px solid #eeeeef;
+        text-align: center;
+        font-size: 12px;
+        background: rgb(14, 122, 199);
+        color: #fff;
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+    .station-capsule__detail-text--gray {
+        color: #908c8c;
+    }
+
+    .station-capsule__detail-text-ellipsis {
+        overflow: hidden;
+        margin-bottom: 0px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .station-capsule-wrapper {
+        /*float:left;
+        width:100%;
+        max-width:370px;*/
+        background: #f2f3f3;
+    }
+
+        .station-capsule-wrapper:hover {
+            background-color: transparent;
+            cursor: pointer;
+        }
+
+    .station-title-header {
+        margin-top: -15px;
+        margin-left: -15px;
+        margin-right: -15px;
+        padding: 15px;
+        background: #f5f5f5;
+        height: 66px;
+        line-height: 37px;
+        margin-bottom: 15px;
+    }
+
+    pre {
+        overflow: visible !important;
+    }
+
+    @@media screen and (max-width:1190px) {
+        .manage-padding-top {
+            padding-top: 0px !important;
+        }
+    }
+
+    /*Organization Profile New Design Style CSS*/
+    .org-profile-header {
+        background: none;
+        padding-top: 10px;
+        height: 80px;
+        line-height: 20px !important;
+        border-top: none;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 16;
+    }
+
+    header.header-fixed-top {
+        background: #fff;
+        height: 70px;
+        border-bottom: 1px solid #eee;
+        transition: .6s all;
+        -webkit-transition: .6s all;
+        -moz-transition: .6s all;
+    }
+
+    .org-profile-wrap {
+        background: #eee;
+    }
+
+    .org-profile-header .org-profile-logo a {
+        display: none;
+    }
+
+        .org-profile-header .org-profile-logo a img {
+            float: left;
+            width: 50px;
+        }
+
+    .header-fixed-top img.org-logo {
+        border-radius: 0;
+    }
+
+    .header-fixed-top .org-profile-logo a {
+        display: inline-block;
+        width: 100%;
+        border-radius: 0;
+        transition: .6s all;
+        -webkit-transition: .6s all;
+        -moz-transition: .6s all;
+    }
+
+    .org-profile-logo h1 {
+        float: left;
+        margin: 15px 0 0 10px;
+        font-size: 20px;
+        text-transform: uppercase;
+        color: #333;
+    }
+
+    img.org-logo {
+        border-radius: 60px;
+        background: #fff;
+        height: auto;
+        border: 3px solid #fff;
+    }
+
+    .org-profile-right-menu ul.pull-right {
+        margin: 15px 0 0 0;
+        padding: 0;
+    }
+
+    .org-profile-right-menu li a, .org-profile-right-menu li a i, .org-profile-right-menu li:hover a, .org-profile-right-menu li:hover a i {
+        color: #fff;
+    }
+
+    .header-fixed-top .org-profile-right-menu li a, .header-fixed-top .org-profile-right-menu li a i {
+        color: #333;
+    }
+
+    .org-profile-main-content {
+        /*padding-top: 30px;
+        background: #eee;*/
+    }
+
+    .org-banner-wrap {
+        position: relative;
+    }
+    /*.org-banner img {
+        width: 100%;
+    }
+    .org-banner img.org-logo {
+        width:100px;
+    }*/
+    .overlay {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        background: rgba(0,0,0,.62);
+        z-index: 1;
+    }
+
+    .org-banner-text {
+        position: absolute;
+        top: 18%;
+        max-width: 800px;
+        width: 100%;
+        left: 0px;
+        right: 0px;
+        margin: auto;
+        text-align: center;
+        z-index: 2;
+    }
+
+        .org-banner-text h1 {
+            color: #fff;
+            font-size: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .org-banner-text p {
+            color: #fff;
+            font-weight: 200;
+            font-size: 22px;
+        }
+
+    .org-banner .arrow-down {
+        position: absolute;
+        z-index: 1;
+        bottom: 30px;
+        width: 30px;
+        left: 50%;
+        margin-left: -15px;
+    }
+
+    .arrow-down i.fa {
+        color: #fff;
+        font-size: 50px;
+    }
+
+    .bounce {
+        @@include animation(bounce 2s infinite);
+    }
+    /* Icon Wobble Horizontal */
+    .hvr-icon-wobble-horizontal {
+        display: inline-block;
+        vertical-align: middle;
+        transform: perspective(1px) translateZ(0);
+        -webkit-transform: perspective(1px) translateZ(0);
+        box-shadow: 0 0 1px transparent;
+        position: relative;
+        -webkit-transition-duration: 0.3s;
+        transition-duration: 0.3s;
+    }
+
+        .hvr-icon-wobble-horizontal:hover i.fa-sign-in, .hvr-icon-wobble-horizontal:focus i.fa-sign-in, .hvr-icon-wobble-horizontal:active i.fa-sign-in {
+            -webkit-animation-name: hvr-icon-wobble-horizontal;
+            animation-name: hvr-icon-wobble-horizontal;
+            -webkit-animation-duration: 1s;
+            animation-duration: 1s;
+            -webkit-animation-timing-function: ease-in-out;
+            animation-timing-function: ease-in-out;
+            -webkit-animation-iteration-count: 1;
+            animation-iteration-count: 1;
+        }
+
+    @@-webkit-keyframes hvr-icon-wobble-horizontal {
+        16.65% {
+            -webkit-transform: translateX(6px);
+            transform: translateX(6px);
+        }
+
+        33.3% {
+            -webkit-transform: translateX(-5px);
+            transform: translateX(-5px);
+        }
+
+        49.95% {
+            -webkit-transform: translateX(4px);
+            transform: translateX(4px);
+        }
+
+        66.6% {
+            -webkit-transform: translateX(-2px);
+            transform: translateX(-2px);
+        }
+
+        83.25% {
+            -webkit-transform: translateX(1px);
+            transform: translateX(1px);
+        }
+
+        100% {
+            -webkit-transform: translateX(0);
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes hvr-icon-wobble-horizontal {
+        16.65% {
+            -webkit-transform: translateX(6px);
+            transform: translateX(6px);
+        }
+
+        33.3% {
+            -webkit-transform: translateX(-5px);
+            transform: translateX(-5px);
+        }
+
+        49.95% {
+            -webkit-transform: translateX(4px);
+            transform: translateX(4px);
+        }
+
+        66.6% {
+            -webkit-transform: translateX(-2px);
+            transform: translateX(-2px);
+        }
+
+        83.25% {
+            -webkit-transform: translateX(1px);
+            transform: translateX(1px);
+        }
+
+        100% {
+            -webkit-transform: translateX(0);
+            transform: translateX(0);
+        }
+    }
+
+    .org-profile-main-content .container {
+        /*background: #fff;*/
+    }
+
+    section.org-profile-desc-wrap {
+        background: #fff;
+    }
+
+    .org-profile-desc {
+        padding: 50px 0;
+        background: #fff;
+    }
+
+    .facility-rental {
+        /*display: inline-block;
+        background: #444;
+        padding: 15px;
+        color: #fff;*/
+    }
+
+        .facility-rental .facility-rental-list {
+            height: 210px;
+            overflow-y: auto;
+        }
+
+    .publiStationList-wrap {
+        background: #fff;
+        padding: 30px 0;
+    }
+
+    .org-profile-desc pre {
+        /*font-size: 17px;*/
+        text-align: left;
+    }
+
+    .station-capsule-wrapper:hover {
+        /*background-color: transparent;*/
+    }
+
+    h3.nTitle {
+        margin: 10px 0 25px 0;
+        text-transform: uppercase;
+        /*color: #fff;*/
+    }
+
+    .station-capsule {
+        box-shadow: none;
+        border: 1px solid #eaeaea;
+    }
+
+    .station-capsule-wrapper:hover .station-capsule {
+        border-color: #eaeaea;
+    }
+
+    .events-div-wrapper {
+        padding-top: 30px;
+        /*border-top: 1px solid #d6d6d6;*/
+        background: #f5f5f5;
+    }
+
+    .organization-profile-filters {
+        background: #fff;
+        padding: 15px;
+        display: inline-block;
+    }
+
+    .station-capsule__price {
+        border-left: none;
+    }
+
+    .station-capsule__detail-text-ellipsis {
+        /*color: #fff;*/
+    }
+
+    .org-events-div {
+        background: #fff;
+        box-shadow: none;
+        height: 380px;
+        //position:relative;
+    }
+
+    .org-events-footer {
+        /*position: static;
+        margin-bottom: 20px;*/
+    }
+
+    .org-events-div:hover {
+        border-color: #cccccc;
+    }
+
+    .searchBtnWrapper .SearchBtn i.fa.fa-search {
+        margin-right: 5px;
+    }
+
+    .searchBtnWrapper .SearchBtn, .searchBtnWrapper .SearchBtn:hover {
+        box-shadow: none;
+    }
+
+    .organization-profile-date-filters .input-group {
+        display: inline-block;
+        width: 100%;
+        background-color: #f3f3f3;
+    }
+
+    .organization-profile-date-filters .form-group {
+        display: inline-block;
+        width: 100%;
+    }
+
+    .organization-profile-filters .form-group.searchBtnWrapper {
+        margin-bottom: 0;
+        margin-top: 10px;
+    }
+
+    .org-events-div .org-event-title {
+        /*height: auto;*/
+    }
+
+    .eventSearchNoData {
+        padding-top: 15px !important;
+        font-weight: 300;
+        font-size: 16px;
+    }
+
+    .searchEventList-wrap .nTitle.searchEventListTilte {
+        padding: 10px 15px !important;
+        background: #fff;
+        margin-bottom: 10px;
+    }
+
+    .searchEventList-wrap .org-events-footer span.info {
+        padding: 7px 15px;
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 300;
+        box-shadow: none;
+    }
+
+    .eventSearchNoData {
+        background: #fff;
+    }
+
+    .org-profile-wrap .events-footer {
+        background: #dedede;
+    }
+
+        .org-profile-wrap .events-footer pre {
+            float: none;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+    .scheduler-event-info .sltw-title h3 {
+        font-size: 20px;
+        font-weight: normal;
+        margin: 10px 0 !important;
+        line-height: 23px;
+    }
+
+    @@media screen and (max-width: 992px) {
+        .events-div;
+
+    {
+        margin-top: 40px;
+    }
+
+    .organization-profile-date-filters .form-group {
+        width: auto;
+    }
+
+    .organization-profile-filters .form-group.searchBtnWrapper {
+        margin-top: 0;
+    }
+
+    .organization-profile-date-filters .input-group {
+        margin-left: 10px;
+    }
+
+    .eventSearchNoData {
+        background: #fff;
+        margin: 0 -15px;
+        padding-left: 15px;
+    }
+
+    .events-div-wrapper .searchEventList-wrap {
+        padding: 0 15px;
+        margin-top: 20px;
+    }
+
+    .station-capsule-wrapper {
+        max-width: 350px;
+    }
+
+    .org-profile-desc {
+        padding-bottom: 10px;
+    }
+
+    .station-capsule-wrapper {
+        max-width: 330px;
+        display: inline-block;
+        width: 100%;
+    }
+
+    }
+
+    @@media screen and (max-width: 768px) {
+        .org-profile-desc {
+            padding: 30px 10px;
+        }
+    }
+
+    @@media screen and (max-width:480px) {
+        .org-banner-text h1 {
+            font-size: 30px;
+        }
+
+        .org-profile-logo h1 {
+            margin: 22px 0 0 10px;
+            font-size: 12px;
+        }
+
+        .org-profile-right-menu a.hvr-icon-wobble-horizontal {
+            font-size: 13px;
+        }
+    }
+
+    @@Media screen and (max-width:320px) {
+        .org-profile-header .org-profile-logo a img {
+            width: 44px;
+            margin-top: 4px;
+        }
+    }
+
+    div#hideTillLoad {
+        position: relative;
+        min-height: 450px;
+    }
+
+    .loader {
+        border: 5px solid #f3f3f3;
+        border-radius: 50%;
+        border-top: 5px solid #3498db;
+        width: 50px;
+        height: 50px;
+        -webkit-animation: spin 2s linear infinite; /* Safari */
+        animation: spin 2s linear infinite;
+        background-color: white;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin-left: -25px;
+        z-index: 0;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+</style>
+<div class="loader"></div>
+<div class="org-profile-wrap" ng-app="OrganizationProfileApp" ng-controller="OrganizationProfileCtrl" id="tryoutContent" ng-cloak block-ui="commonBlockUI" style="display:none;">
+       
+    <header class="org-profile-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xs-8 col-sm-6 org-profile-logo">
+                    <a href="" ng-click="goToWebSite()">
+                        <img class="org-logo" ng-src="{{orgLogo}}" alt="@Model.OrganizationName" />
+                        <h1>@Model.OrganizationName</h1>
+                    </a>
+                </div>
+                <div class="col-xs-4 col-sm-6 org-profile-right-menu">
+                    <div class="row">
+                        <ul class="pull-right clearfix">
+                            <li class="pull-left" ng-click="goToLoginPage()">
+                                <a href="" target="_blank" class="hvr-icon-wobble-horizontal"><i class="fa fa-fw fa-sign-in" aria-hidden="true"></i> <span>Login</span></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="row" ng-if="_orgInfo.IsLeagueEnabled">
+                        <ul class="pull-right clearfix">
+                            <li class="pull-left" ng-click="goToLeagueStandingPage('@Model.PPNDomain')">
+                                <a href="" target="_blank" class="hvr-icon-wobble-horizontal"><i class="fa fa-fw fa-bar-chart" aria-hidden="true"></i> <span>League Info</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="org-banner" class="org-banner-wrap" style="@bannerStyle">
+        <div class="overlay"></div>
+        <div class="org-banner-text">
+            <a href="" ng-click="goToWebSite()">
+                <img class="org-logo" ng-src="{{orgLogo}}" alt="@Model.OrganizationName" />
+            </a>
+            <h1>@Model.OrganizationName</h1>
+        </div>
+    </section>
+    <div class="org-profile-main-content">
+        <section class="org-profile-desc-wrap">
+            <div class="container">
+                <div class="row">
+                    <div class="" ng-class="_orgInfo.ShowFacilityInPulbicProfile==true ? 'col-md-8' : 'col-md-12'" >
+                        <div class="org-profile-desc">
+                            <div class="textToLinkRpl">
+                                <pre>@Model.OrgIntroduction   </pre>
+                                <div class="clearfix"></div>
+                                <a href="" class="pull-left info hover-link" style=" line-height: 45px;" ng-click="goToWebSite()" ng-show="_orgInfo.Website"><i class="fa fa-share-square-o" aria-hidden="true"></i> more about : : <span>@Model.OrganizationName</span> </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" ng-if="_orgInfo.ShowFacilityInPulbicProfile==true">
+                        <section class="publiStationList-wrap">
+                            <div class="padding-top-15">
+                                <!-- station section -->
+                                <div class="facility-rental">
+                                    @*<div class="clearfix">
+                            <div class="form-group pull-right" style="width:90%">
+                                <input class="form-control" type="text" placeholder="Search station" ng-model="searchStationName" />
+                            </div>
+                        </div>*@
+                                    <h3 class="nTitle">Facility Rental   </h3>
+                                    <div class="facility-rental-list">
+                                        <div class="station-capsule-wrapper margin-bottom-5 margin-right-10" ng-cloak ng-repeat="st in _publiStationList | filter:{ 'StationName': searchStationName } track by $index">
+                                            <div class="station-capsule clearfix flex-container" ng-click="showStationDetail(st.StationId)">
+                                                <div class="pull-left station-capsule__body clearfix" ng-cloak>
+                                                    <div class="pull-left station-capsule__img">
+                                                        <img class="thumbnail" ng-show="st.Thumbnail" ng-src="{{st.Thumbnail}}" alt="" />
+                                                    </div>
+                                                    <div class="pull-left station-capsule__detail">
+                                                        <div class="nTitle fs-13 station-capsule__detail-text-ellipsis">{{st.StationName}}</div>
+                                                        <div class="fs-12 station-capsule__detail-text--gray station-capsule__detail-text-ellipsis "><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i><span>{{st.Location}}</span></div>
+                                                        <div class="fs-12 station-capsule__detail-text--gray station-capsule__detail-text-ellipsis ">
+                                                            <i class="fa fa-fw fa-clock-o" aria-hidden="true"></i>
+                                                            <span>{{st.OpeningHour}} - {{st.ClosingHour}} <span ng-show="st.TimezoneShortName">({{st.TimezoneShortName}})</span></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="pull-left station-capsule__price"><span>{{(st.FeePerThirtyMinutes * 2) | currency}} /hr</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="events-div-wrapper">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 col-sm-12">
+                        <div class="organization-profile-filters" style="border-bottom: 1px solid #f5f5f5;">
+                            <div class="row">
+                                <div class="col-xs-12 col-lg-12 organization-profile-text-filters">
+                                    <div class="row">
+                                        <div class="col-x-xs-12 col-xs-7 col-md-12 form-group">
+                                            <input class="form-control" type="text" placeholder="Event Title / Location" ng-model="eventName" />
+                                        </div>
+                                        <div class="col-x-xs-12 col-xs-5 col-md-12 form-group">
+                                            <select class="form-control dropdownPading" ng-model="programTypeCode" ng-options="pt.ProgramTypeCode as pt.ProgramTypeName for pt in programTypeList">
+                                                <option value="">--- All ---</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-x-xs-12 col-xs-12 col-md-12 form-group">
+                                            <select class="form-control dropdownPading" ng-model="filterLocationId" ng-options="a.LocationId as a.LocationName for a in locationList">
+                                                <option value="">--- All Locations ---</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-lg-12 organization-profile-date-filters">
+                                    <div class="clearfix">
+                                        <div class="form-group" ng-class="windowSize < 992 ? 'inline-block margin-right-15 pull-left': ''" style="cursor:pointer;">
+                                            <span ng-class="windowSize < 992 ? 'pull-left': ''"><label class="text-left margin-top-5">From</label></span>
+                                            <div class="input-group" ng-class="windowSize < 992 ? 'pull-left': ''">
+                                                <input class="form-control picker-min-date" date-time name="pickerMinDate" ng-model="dates.startDate" id="pickerMinDate" view="date" timezone="UTC" min-view="date" format="MM/DD/YYYY">
+                                                <div class="input-group-btn  date-picker" style="right: 36px; top:1px; position: absolute">
+                                                    <button type="button" class="btn btn-default" aria-label="Help" aria-controls="datepicker_dateview" style="border: 1px solid #ccc;">
+                                                        <span>
+                                                            <i class="fa fa-calendar" aria-hidden="true"></i>
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group" ng-class="windowSize < 992 ? 'inline-block margin-right-15 pull-left': ''" style="cursor:pointer">
+                                            <span ng-class="windowSize < 992 ? 'pull-left': ''"><label class="text-left margin-top-5">To</label></span>
+                                            <div class="input-group" ng-class="windowSize < 992 ? 'pull-left': ''">
+                                                <input class="form-control picker-max-date" date-time name="pickerMinDate" ng-model="dates.endDate" id="pickerMinDate" view="date" timezone="UTC" min-view="date" format="MM/DD/YYYY">
+                                                <div class="input-group-btn date-picker" style="right: 36px; position: absolute">
+                                                    <button type="button" class="btn btn-default" aria-label="Help" style="border: 1px solid #ccc;">
+                                                        <span>
+                                                            <i class="fa fa-calendar" aria-hidden="true"></i>
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group searchBtnWrapper" ng-class="windowSize < 992 ? 'pull-left margin-left-10': ''">
+                                            <button class="btn btn-submit SearchBtn" type="button" ng-click="searchEvents()" ng-enter="searchEvents()"><i class="fa fa-search"></i> Search</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-9 col-sm-12">
+
+                        <div id="hideTillLoad" class="searchEventList-wrap" style="display:none">
+                            <div class="" id="eventPleaseWait"></div>
+                            <div class="row" ng-repeat="evtObj in _ListOfEventsArray track by $index">
+                                <div class="padding-15 nTitle searchEventListTilte" ng-if="evtObj.EventList.length>0">{{evtObj.EventTypeName}}</div>
+                                <div class="row isotop-grid clearfix">
+                                    <div class="clearfix">
+                                        <div class="col-xs-6 col-lg-4 col-x-xs-12 grid-sizer">
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-xs-6 col-x-xs-12 iso-grid-items" ng-repeat="item in evtObj.EventList track by $index" ng-class="_publiStationList.length>0?'col-lg-4':'col-lg-3'"> -->
+                                    <div class="col-xs-6 col-x-xs-12 col-lg-4 iso-grid-items" ng-repeat="item in evtObj.EventList track by $index">
+                                        <div class="org-events-div">
+                                            <div class="org-event-imgsec">
+                                                <img class="img-responsive" ng-src="{{item.EventImage}}" />
+                                                <div class="orr-event-imgsec-overlay"></div>
+                                            </div>
+                                            <div class="org-events-body text-center">
+                                                <div class="org-ext-info-div">
+                                                    <div class="nTitle" ng-class="{'text-middle':!item.SeasonTeamName || !item.Opponent}">
+                                                        <span ng-if="!item.ProgramTypeName && item.ProductShortName.length > 0">{{item.ProductShortName}}</span>
+                                                        <span ng-if="!item.ProgramTypeName && item.ProductShortName == ''">{{item.EventType}}</span>
+                                                        <span ng-if="item.ProgramTypeName">{{item.ProgramTypeName}}</span>
+                                                    </div>
+                                                    <div class="match-info clearfix" ng-show="!!item.SeasonTeamName && !!item.Opponent">
+                                                        <span class="pull-left info">{{item.SeasonTeamName}}</span>
+                                                        <span class="Vs">Vs.</span>
+                                                        <span class="pull-right info">{{item.Opponent}}</span>
+                                                    </div>
+
+                                                </div>
+                                                <div class="nTitle org-event-title">
+                                                    {{item.EventTitle}}
+                                                </div>
+                                                <div ng-if="item.Location" class="make-overflow-hidden location-overflow">
+                                                    <span class="info"><i class="fa fa-fw fa-map-marker"></i>{{item.Location}}</span><br />
+                                                </div>
+                                                <div ng-if="item.IsAlwaysVisible != true" class="make-overflow-hidden">
+                                                    <div class="org-event-date info">
+                                                        <!-- for single day event -->
+                                                        <div ng-if="(item.StartDateWithTimeZone | date: 'MM/dd/yyyy' : 'UTC') == (item.EndDateWithTimeZone | date: 'MM/dd/yyyy' : 'UTC')">
+                                                            <span>{{item.StartDateWithTimeZone | date:'EEE MMMM d, yyyy' : 'UTC'}} <br /></span>
+                                                            <span ng-if="item.AllDayFlag != true"> {{item.StartDateWithTimeZone | date:'h:mm a' : 'UTC'}} - {{item.EndDateWithTimeZone | date:'h:mm a' : 'UTC'}}</span>
+                                                        </div>
+                                                        <!-- for multi day event -->
+                                                        <div ng-if="(item.StartDateWithTimeZone | date: 'MM/dd/yyyy' : 'UTC') != (item.EndDateWithTimeZone | date: 'MM/dd/yyyy' : 'UTC')">
+                                                            <div ng-if="item.AllDayFlag == true"><div>{{item.StartDateWithTimeZone | date:'EEE MMMM dd, yyyy' : 'UTC'}}</div> <div>to</div> <div> {{item.EndDateWithTimeZone | date:'EEE MMMM dd, yyyy' : 'UTC'}}</div></div>
+                                                            <div ng-if="item.AllDayFlag != true"><div>{{item.StartDateWithTimeZone | date:'EEE MMMM dd, yyyy h:mm a' : 'UTC'}}</div> <div> to </div> <div>{{item.EndDateWithTimeZone | date:'EEE MMMM dd, yyyy h:mm a' : 'UTC'}}</div></div>
+                                                        </div>
+                                                        <div title="{{item.TimeZoneDisplayName}}">({{item.TimeZoneShortName}})</div>
+                                                    </div>
+                                                </div>
+                                                <div ng-if="item.IsAlwaysVisible == true" class="make-overflow-hidden">
+                                                    <div ng-if="item.ProductShortDescription.length>0">
+                                                        <span>{{item.ProductShortDescription}} <br /></span>
+                                                    </div>
+                                                </div>
+                                                <div class="margin-top-10">
+                                                    <label class="org-event-entrance-fee" ng-show="item.FeeAmount > 0"> $ {{item.FeeAmount |number:2}}</label>
+                                                    <label class="org-event-entrance-fee" ng-show="item.FeeAmount <= 0"> Free</label>
+                                                </div>
+                                            </div>
+                                            <div class="org-events-footer text-center">
+                                                <span class="info" ng-click="loginCheckForEventSignUp(item.EventMetaId, item.EventTitle, item.IsSignUpRequired, true)"> More Info </span>
+                                                <span class="info" ng-click="loginCheckForEventSignUp(item.EventMetaId, item.EventTitle, item.IsSignUpRequired, false,item)" ng-if="item.IsSignUpRequired && (item.EventTypeLookUpName !='products' && item.EventTypeLookUpName !='services')"> SignUp </span>
+                                                <span class="info" ng-click="loginCheckForEventSignUp(item.EventMetaId, item.EventTitle, item.IsSignUpRequired, false,item)" ng-if="item.IsSignUpRequired && (item.EventTypeLookUpName ==='products' || item.EventTypeLookUpName ==='services')"> Purchase </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="padding-15 eventSearchNoData" ng-if="isEventSearchEmpty">No data, Please Search.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="clearfix"></div>
+
+            <div class="events-footer">
+                <div class="container textToLinkRpl">
+                    <pre>@Model.OrgFooter</pre>
+                </div>
+            </div>
+            @Html.Partial("~/Views/Web/EventDetailPopUP.cshtml")
+            @*<ng-include-partial src="Views/Web/EventDetailPopUP.html"></ng-include-partial>*@
+
+            <!--Station detail view-->
+            @Html.Partial("~/Views/Web/_PublicStationDetail.cshtml")
+        </div>
+    </div>
+
+    @section scripts {
+        <script src="~/AngularApp/src/Web/OrganizationProfile/OrganizationProfileCtrl.js?v=1.1"></script>
+        <script>
+
+        </script>
+
+        <script>
+            $(window).load(function () {
+                $('#hideTillLoad').css({ 'display': 'block' });
+            });
+
+            $(document).ready(function () {
+                $(".textToLinkRpl").each(function () {
+                    $(this).html($(this).html().replace(/((http|https|ftp):\/\/[\w?=&.\/-;#~%-]+(?![\w\s?&.\/;#~%"=-]*>))/g, '<a href="$1" target="_blank">$1</a> '));
+                });
+            });
+
+            //Header Small on scroll
+
+            $(function () {
+                $(window).scroll(function () {
+                    var scroll = $(window).scrollTop();
+                    if (scroll >= 10) {
+                        $("header").addClass('header-fixed-top');
+                    } else {
+                        $("header").removeClass("header-fixed-top");
+                    }
+                });
+            });
+
+        </script>
+        @*<script src="~/Content/isotop/isotope.pkgd.min.js"></script>*@
+    }
+
+</div>

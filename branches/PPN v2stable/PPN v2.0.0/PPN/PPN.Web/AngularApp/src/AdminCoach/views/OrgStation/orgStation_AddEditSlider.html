@@ -1,0 +1,173 @@
+﻿<div id="orgStationFormSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">Add/Edit Activity Area</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveOrgStation()" data-toggle="modal">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="orgStationFormSliderCompExp" ng-click="orgStationFormSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="orgStationFormSliderCloseBtn" ng-click="orgStationFormSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="orgStationFormSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="pro-info-field">
+                <div class="row">
+                    <!--<div class="col-xs-12">
+                        <div class="clearfix org-banner-image">
+                            <img ng-src="{{stationImgSrc || '//:0' }}" />
+                            <label class="abs-edit-label"><i class="fa fa-pencil  margin-0" ng-click="openStationImageSlider()" title=" edit"> Edit</i></label>
+                        </div>
+                    </div>-->
+                    <div class="col-xs-12">
+                        <div class="clearfix">
+                            <div class="pull-left margin-right-5">
+                                <img class="thumbnail margin-bottom-0" ng-show="_orgStationObj.ThumbnailPath" ng-src="{{_orgStationObj.ThumbnailPath}}" style="width:80px;height:75px;padding:2px;" />
+                            </div>
+                            <div class="pull-left">
+                                <div class="nTitle margin-bottom-0" ng-show="_orgStationObj.Location">{{_orgStationObj.Location}}</div>
+                                
+                                <div ng-show="_orgStationObj.OpeningHour && _orgStationObj.ClosingHour">
+                                    <div class="info">
+                                        <i class="fa   fa-clock-o margin-0"></i>
+                                        <span> {{_orgStationObj.OpeningHour}} - {{_orgStationObj.ClosingHour}}</span>
+                                        <span ng-show="_orgStationObj.StationTimeZone">({{_orgStationObj.StationTimeZone}})</span>
+                                    </div>
+                                </div>
+                                <div class="nTitle fs-15 margin-bottom-0" style="opacity:0.8">{{_currentOrgName}}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--<div class="col-xs-12">
+                        <div class="clearfix margin-top-15 margin-bottom-15">
+                            <div class="col-xxs-12 col-xs-4">
+                                <span class="org-logo-image thumbnail" tabindex="1" ng-click="OpenOrgLogoUploadSlider()">
+                                    <img ng-src="{{orgLogo2}}" data-toggle="modal" id="orgLogo" data-target="#orgLogoModal" />
+                                    <label class="abs-edit-label"><i class="fa fa-pencil margin-0" ng-click="updateUserAddress(item)" title=" edit"> Edit</i></label>
+                                </span>
+                            </div>
+                            <div class="col-xxs-12 col-xs-8  k-content">
+                                <div class="box-col pull-left margin-right-15 text-center">
+                                    <input kendo-color-picker ng-model="_orgInfo.PrimaryColor" k-buttons="false" k-preview="false" k-input="false" />
+                                    <br /><label class="fs-12 info">Primary Color</label>
+                                </div>
+                                <div class="box-col pull-left text-center">
+                                    <input kendo-color-picker ng-model="_orgInfo.SecondaryColor" k-buttons="false" k-preview="false" k-input="false" />
+                                    <br /><label class="fs-12 info">Secondary Color</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>-->
+                </div>
+                <div class="clearfix">
+                    <hr class="margin-top-10" />
+                </div>
+                <!--<div class="row margin-bottom-15 padding-bottom-10" style="border-bottom: 1px solid #f2f3f3;">
+                    <div class="col-xs-12 margin-bottom-0" ng-show="_selectedLocation.LocationName">
+                        <i class="fa   fa-map-marker margin-left-0" aria-hidden="true"></i> {{_selectedLocation.LocationName}}
+                    </div>
+                    <div class="col-xs-12" ng-show="_orgStationObj.OpeningHour && _orgStationObj.ClosingHour">
+                        <span class="info">
+                            <i class="fa   fa-clock-o margin-left-0" aria-hidden="true"></i>
+                            <b> {{_orgStationObj.OpeningHour}} - {{_orgStationObj.ClosingHour}}</b>
+                            <span ng-show="_orgStationObj.StationTimeZone">({{_orgStationObj.StationTimeZone}})</span>
+                        </span>
+                    </div>
+                    <div class="col-xs-12">
+                        <span class="info"><i class="fa   fa-globe margin-left-0" aria-hidden="true"></i>{{_currentOrgName}}</span>
+                    </div>
+                </div>-->
+                <div class="row">
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Activity Area <span style="color:red;">*</span></label>
+                            <div class="col-xs-8">
+                                <input type="text" class="form-control" placeholder="Activity area name" ng-model="_orgStationObj.StationName">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Activity Area Type</label>
+                            <div class="col-xs-8">
+                                <select class="form-control" ng-model="_orgStationObj.StationTypeId" ng-options="t.StationTypeId as t.StationTypeName for t in _stationTypeList">
+                                    <option value="">Select..</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Fee per 30 minutes ($) <span style="color:red;">*</span></label>
+                            <div class="col-xs-8">
+                                <!--<input type="number" class="form-control" placeholder="Fee Per 30 minutes" ng-model="_orgStationObj.FeePerThirtyMinutes">-->
+                                <input kendo-numeric-text-box k-min="0" ng-model="_orgStationObj.FeePerThirtyMinutes" style="width:100%;" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Active <span style="color:red;">*</span></label>
+                            <div class="col-xs-8">
+                                <div class="btn-group" bs-radio-group data-toggle="buttons">
+                                    <label class="btn btn-default active" style="width:105px">
+                                        <input type="radio" class="btn btn-default" value="true" bs-radio ng-model="_orgStationObj.IsActive">Yes
+                                    </label>
+                                    <label class="btn btn-default" style="width:105px">
+                                        <input type="radio" class="btn btn-default" value="false" bs-radio ng-model="_orgStationObj.IsActive">No
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Publish</label>
+                            <div class="col-xs-8">
+                                <div class="btn-group" bs-radio-group data-toggle="buttons">
+                                    <label class="btn btn-default active" style="width:105px">
+                                        <input type="radio" class="btn btn-default" value="true" bs-radio ng-model="_orgStationObj.IsPublic">Yes
+                                    </label>
+                                    <label class="btn btn-default" style="width:105px">
+                                        <input type="radio" class="btn btn-default" value="false" bs-radio ng-model="_orgStationObj.IsPublic">No
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-12">Description</label>
+                            <div class="col-xs-12">
+                                <textarea rows="4" class="form-control" ng-model="_orgStationObj.Description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <!--<label class="top5">Station Image</label>-->
+                        <div class="text-left">
+                            <button class="btn btn-save" ng-click="openStationImageSlider()">Upload Image</button>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="form-group padding-bottom-40">
+                            <div class="event-image-section clearfix">
+                                <div class='image-wrapper' style="width: 200px; height: 200px; border: 1px solid #f2f3f3; border-radius: 6px;">
+                                    <img class="img-responsive img-thumbnail inline-block" style="width:200px;height:200px;" ng-show="stationImgSrc!=''" ng-src="{{stationImgSrc || '//:0' }}" />
+                                    <i class="fa   fa-times-circle-o fs-18" ng-click="removeStationImage()" ng-show="stationImgSrc"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

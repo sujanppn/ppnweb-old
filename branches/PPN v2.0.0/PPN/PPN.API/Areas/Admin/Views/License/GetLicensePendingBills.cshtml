@@ -1,0 +1,62 @@
+﻿@using PPN.Entities.StoredProcedures.Models.License
+@using PPN.API.Helper
+@model IEnumerable<OrgLicensePendingBill>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Organization License Pending Bills";
+}
+
+<style type="text/css">
+    .table-bordered > thead > tr > th, .table-bordered > thead > tr > td {
+        border-bottom-width: 2px;
+        vertical-align: middle;
+    }
+
+    .table-bordered > thead > tr > th {
+        background-color: #ececec;
+    }
+</style>
+
+<h4>@ViewBag.Title</h4>
+<hr />
+
+<form method="get">
+    <div class="col-md-12">
+        <div class="col-md-8"></div>
+        <div class="col-md-3">
+            <input type="text" placeholder="Organization name" class="form-control" value="@ViewBag.OrganizationName" id="orgName" name="orgName" />
+        </div>
+        <div class="col-md-1">
+            <input type="submit" class="btn btn-default" value="Search" />
+        </div>
+    </div>
+</form>
+<div class="clearfix"></div>
+<br />
+
+@if (Model != null) {
+    <table class="table table-bordered table-striped" >
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.OrganizationName)</th>
+                <th>@Html.DisplayNameFor(model => model.BillFromDate)</th>
+                <th>@Html.DisplayNameFor(model => model.BillToDate)</th>
+                <th>@Html.DisplayNameFor(model => model.TotalAmount)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model) {
+                <tr>
+                    <td>@item.OrganizationName</td>
+                    <td>@item.BillFromDate.ToShortDateString()</td>
+                    <td>@item.BillToDate.ToShortDateString()</td>
+                    <td align="right">@CommonHelper.GetUsdAmount(item.TotalAmount)</td>
+                    <td>@Html.ActionLink("Pay", "PayAPendingBill", new { billId = item.BillId, orgId = item.OrganizationId} )</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

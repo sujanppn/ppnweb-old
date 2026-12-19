@@ -1,0 +1,103 @@
+﻿@model PPN.API.Areas.Admin.Models.UpdateOrgBillModel
+@{
+    ViewBag.Title = "UpdateOrganizationBill";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var licenseType = ViewBag.LicenseType;
+}
+
+<h2>UpdateOrganizationBill</h2>
+
+@using (Html.BeginForm("UpdateOrganizationBill", "License", FormMethod.Post))
+{
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true)
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.LicenseTypeId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.LicenseTypeId, new SelectList(ViewBag.LicenseTypeList, "LicenseTypeId", "LicenseTypeName"))
+                    @Html.ValidationMessageFor(model => model.LicenseTypeId)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.LicenseSubTypeId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.LicenseSubTypeId, new SelectList(ViewBag.LicenseSubTypeList, "LicenseSubTypeId", "LicenseSubTypeName"))
+                    @Html.ValidationMessageFor(model => model.LicenseSubTypeId)
+                </div>
+            </div>*@
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.IsEnterprise, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.IsEnterprise)
+                    @Html.ValidationMessageFor(model => model.IsEnterprise)
+                </div>
+            </div>*@
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NumberOfPlayers, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NumberOfPlayers)
+                @Html.ValidationMessageFor(model => model.NumberOfPlayers)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EffectiveFromDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.EffectiveFromDate)
+                @Html.ValidationMessageFor(model => model.EffectiveFromDate)
+            </div>
+        </div>
+
+        @if (licenseType.ToLower() == "enterprise")
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.TotalAmount, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.TotalAmount, new { htmlAttributes = new { placeholder = "Amount Only for Enterprize" } })
+                    @Html.ValidationMessageFor(model => model.TotalAmount)
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.EffectiveToDate, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.EffectiveToDate)
+                    @Html.ValidationMessageFor(model => model.EffectiveToDate)
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.TotalMonths, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.TotalMonths)
+                    @Html.ValidationMessageFor(model => model.TotalMonths)
+                </div>
+            </div>
+        }
+
+        <div class="form-group">
+            @Html.HiddenFor(model => model.OrgLicenseDtlId)
+            @Html.HiddenFor(model => model.PPNBillId)
+            @Html.HiddenFor(model => model.OrganizationId)
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default"
+                       onclick="return confirm('Editing a bill will cancel your previous bill and generate new bill! \n Do you want to proceed?');return false;" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "GetOrganizationBill", new { organizationId = Model.OrganizationId })
+</div>

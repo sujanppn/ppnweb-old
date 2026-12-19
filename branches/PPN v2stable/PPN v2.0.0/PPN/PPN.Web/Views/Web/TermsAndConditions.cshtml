@@ -1,0 +1,46 @@
+﻿
+@{
+    var rootUrl = Url.Content("~/");
+    Layout = null;
+}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms And Conditions</title>
+
+    <base href="@rootUrl" />
+
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,700italic,700,500italic,500,400italic,300italic,300' rel='stylesheet' type='text/css'>
+    
+    <link rel="shortcut icon" href="~/WebContent/assets/images/ico/ppn.ico">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="~/WebContent/assets/images/ico/apple-touch-icon-144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="~/WebContent/assets/images/ico/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="~/WebContent/assets/images/ico/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="~/WebContent/assets/images/ico/apple-touch-icon-57-precomposed.png">
+
+    @Styles.Render("~/bundles/webLayoutCss")
+    @Html.Partial("_AppArea")
+
+</head>
+<body id="home" class="homepage">
+
+    <!--TermsAndConditions-->
+    <h3>Terms And Conditions</h3>
+
+    <div>
+
+    </div>    
+
+    <!--[if lt IE 9]>
+    <script src="~/WebContent/assets/js/html5shiv.js"></script>
+    <script src="~/WebContent/assets/js/respond.min.js"></script>
+    <![endif]-->
+    @Scripts.Render("~/bundles/WebLayoutJs")
+
+</body>
+</html>
+
+
+
+

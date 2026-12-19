@@ -1,0 +1,159 @@
+﻿<style>
+    .share-with-ul {
+        -webkit-column-count: 3; /* Chrome, Safari, Opera */
+        -moz-column-count: 3; /* Firefox */
+        column-count: 3;
+    }
+
+        .share-with-ul li:first-child {
+            margin-top: -10px;
+        }
+
+        .share-with-ul li .k-checkbox:checked + .k-checkbox-label:active:before {
+            box-shadow: none !important;
+        }
+
+    @media screen and (max-width:1199px) {
+        .share-with-ul {
+            -webkit-column-count: 2; /* Chrome, Safari, Opera */
+            -moz-column-count: 2; /* Firefox */
+            column-count: 2;
+        }
+    }
+
+    @media screen and (max-width:500px) {
+        .share-with-ul {
+            -webkit-column-count: 1; /* Chrome, Safari, Opera */
+            -moz-column-count: 1; /* Firefox */
+            column-count: 1;
+        }
+    }
+</style>
+<div id="documentUploadSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="documentUploadSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Upload Document</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveDocument()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="documentUploadSliderCompExp" ng-click="documentUploadSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="documentUploadSliderCloseBtn" ng-click="documentUploadSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="documentUploadSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-bottom:85px;">
+            <div class="clearfix">
+
+                <div>
+                    <div>
+                        <div>
+                            <!--<div>
+
+                                <h4 class="modal-title" id="uploadDoc">
+                                    {{Title}}
+                                </h4>
+                            </div>-->
+                            <!--<span style="color:red" class="col-md-12">{{message}}</span>-->
+                            <div class="modal-body pro-info-field" id="my_document">
+                                <form name="docForm">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Document Type</label>
+                                            <select class="form-control" ng-model="CoachDocument.DocTypeId " ng-options="dtype.Id as dtype.Value for dtype in DocumentTypeList"></select>
+                                        </div>
+                                        <div id="dropbox" class="dropbox" ng-class="dropClass"></div>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Document Name</label>
+                                            <input type="text" class="form-control" ng-model="CoachDocument.DocName" name="docName" required id="txtDocName" />
+                                        </div>
+
+                                        <div class="clearfix"></div>
+                                        <div class="col-md-12 form-group">
+                                            <label for="fname" ng-if="OrgList!=''">Shared With</label>
+                                            <ul class="share-with-ul">
+                                                <li ng-repeat="item in OrgList">
+                                                    <div class="checkbox">
+                                                        <input type="checkbox" id='checkboxpp{{$index+1}}' class="k-checkbox" ng-model="item.DocSharedOrgs " checked="" value="item.Id">
+                                                        <label class="k-checkbox-label" for="checkboxpp{{$index+1}}">
+                                                            {{item.Value}}
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="upload-zone form-group">
+                                    <div class="modal-title" style="background-color: white;" id="myModalLabel">
+
+                                        <div class="input-group">
+                                            <span class="input-group-btn choose-btn">
+                                                <span class="btn btn-primary btn-file">
+                                                    Choose File <input type="file" multiple ng-file-select="onFileSelect($files)" id="uploadFile" onchange="readImageName()">
+                                                </span>
+                                            </span>
+                                            <input type="text" id="nameOfSelectedFileFromCoachProfile" class="form-control" readonly>
+                                        </div>
+                                        <div id="dropbox" class="dropbox" ng-class="dropClass">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--<div class="modal-footer">
+                                <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                                <button type="button" class="btn btn-save" ng-click="saveDocument()">Save</button>
+                            </div>-->
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+
+<script>
+    function readImageName() {
+        var imageName = [];
+        var files = document.getElementById("uploadFile").files;
+        for (var i = 0; i < files.length; i++) {
+            imageName[i] = (files[i].name);
+        }
+        $('#txtDocName').val(imageName)
+      
+    }
+
+    $(document).on('change', '.btn-file :file', function () {
+        var input = $(this),
+            numFiles = input.get(0).files ? input.get(0).files.length : 1,
+            label = input.val().replace(/\\/g, '/').replace(/.*\//, '');
+        input.trigger('fileselect', [numFiles, label]);
+    });
+
+    $(document).ready(function () {
+        $('.btn-file :file').on('fileselect', function (event, numFiles, label) {
+            var input = $(this).parents('.input-group').find(':text'),
+                log = numFiles > 1 ? numFiles + ' files selected' : label;
+
+            if (input.length) {
+                input.val(log);
+            } else {
+                if (log) alert(log);
+            }
+
+        });
+    });
+</script>

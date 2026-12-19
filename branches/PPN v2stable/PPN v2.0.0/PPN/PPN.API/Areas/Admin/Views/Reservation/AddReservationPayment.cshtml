@@ -1,0 +1,472 @@
+﻿@using System.Web.Configuration
+@model PPN.API.Areas.Admin.Models.SettlementViewModel
+
+@{
+    ViewBag.Title = "Add Reservation Payment";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    var listItems = new List<SelectListItem>
+    {
+        new SelectListItem
+        {
+            Text = "Check",
+            Value = "C"
+        },
+        new SelectListItem
+        {
+            Text = "Wire Transfer",
+            Value = "W",
+            Selected = true
+        }
+    };
+
+    var defaultGridPageSize = 100;
+    var gridPageSizes = "100,200,500,1000";
+
+    var weburl = WebConfigurationManager.AppSettings["WebURL"].ToString();
+}
+
+<style type="text/css">
+    .btn-file {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .btn-file input[type=file] {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 100%;
+            min-height: 100%;
+            font-size: 100px;
+            text-align: right;
+            filter: alpha(opacity=0);
+            opacity: 0;
+            outline: none;
+            background: white;
+            cursor: inherit;
+            display: block;
+        }
+
+    .control-label {
+        text-align: left !important;
+    }
+</style>
+
+@Html.Partial("_PartialKendoUI")
+<h4>@ViewBag.Title</h4>
+<hr />
+@using (Html.BeginForm("SettleReservationPayment", "Reservation", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
+{
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model => model.ReservationPaymentIds)
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.OrganizationId, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.DropDownListFor(model => model.OrganizationId, (IEnumerable<SelectListItem>)ViewBag.Organizations , new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.OrganizationId)
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            @*<span id="undo" class="k-button hide-on-narrow open-button" onclick="">Select Payments</span>*@
+            <span id="undo" class="btn btn-primary" onclick="">Select Payments</span>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.PaymentType, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.DropDownListFor(model => model.PaymentType, listItems, "-- Select Status --", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.PaymentType)
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Amount, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.Amount)
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.File, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    <label class="btn btn-default btn-file">
+                        Upload File @*<input type="file" style="display: none;">*@
+                        @Html.TextBoxFor(model => model.File, new { type = "file", @style = "display:none" })
+                        @Html.ValidationMessageFor(model => model.File)
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.TransactionNo, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.TransactionNo, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.TransactionNo)
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.PaidDate, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.PaidDate, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.PaidDate)
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.BankName, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.BankName, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.BankName)
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.BankBranchAddress, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.BankBranchAddress, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.BankBranchAddress)
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.AccountName, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.AccountName, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.AccountName)
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.AccountNumber, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.AccountNumber, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.AccountNumber)
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <div class="col-md-offset-2 col-md-10">
+                @Html.ActionLink("Back to List", "List", "OrgPayment", null, null)
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <div class="col-md-offset-10 col-md-2">
+                    <input type="submit" value="Save" class="btn btn-default" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#OrganizationId").change(function () {
+            val1 = $("#OrganizationId").val();
+            $("#OrgId").val(val1);
+            $('#reservation-grid').data('kendoGrid').dataSource.read();
+        });
+        $("#PaidDate").kendoDatePicker();
+        $(".kn-datepicker").kendoDatePicker(); // use this class .kn-datepicker to put datepicker
+        var day = moment.utc("01/01/2017", "MM/DD/YYYY");
+        //$("#fromDateFilter").data("kendoDatePicker").value(moment().add(-1, 'years').format("MM/DD/YYYY"));
+        $("#fromDateFilter").data("kendoDatePicker").value(day.format("MM/DD/YYYY"));
+        $("#toDateFilter").data("kendoDatePicker").value(moment().format("MM/DD/YYYY"));
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        var myWindow = $("#window"),
+            undo = $("#undo");
+
+        undo.click(function () {
+            myWindow.data("kendoWindow").open();
+            undo.fadeOut();
+        });
+
+        function onClose() {
+            $(".open-button").show();
+            undo.fadeIn();
+        }
+        if (!myWindow.data("kendoWindow")) {
+            myWindow.kendoWindow({
+                modal: true,
+                title: "Select Payments",
+                //close: function () {
+                //    alert('cloe');
+                //    $(".open-button").show();
+                //},
+
+                close: onClose,
+                visible: false
+            }).data("kendoWindow").maximize();
+        }
+
+        $(".close-button").click(function () {
+            myWindow.data("kendoWindow").close();
+        });
+    });
+</script>
+
+<div id="window">
+    <div class="row">
+        <div class="col-xs-2"><label>From Date: </label><input class="kn-datepicker" id="fromDateFilter" /></div>
+        <div class="col-xs-2"><label>To Date: </label><input class="kn-datepicker" id="toDateFilter" /></div>
+        <div class="col-xs-2"><label>Reservation Title: </label><input class="form-control" id="evtTitleFilter" style="height:24px" /></div>
+        <div class="col-xs-2"><label>Name: </label><input class="form-control" id="nameFilter" style="height:24px" /></div>
+        <div class="col-xs-2"><label></label><br /><button class="btn btn-primary" onclick="reloadPaymentList()">Search</button></div>
+    </div>
+    <br />
+    <div>
+        <button class="btn btn-primary close-button" onclick="getTotalAmount()">OK</button>
+        @*<button class="k-button close-button" onclick="getTotalAmount()">OK</button>*@
+        <span>(Select required payment(s) and click OK to settle those payments.)</span>
+    </div>
+    <br />
+    <table class="adminContent">
+        <tr>
+            <td>
+                <div id="reservation-grid"></div>
+
+                <script>
+                    function toDateDisplayFormat(value) {
+                        var dateRegExp = /^\/Date\((.*?)\)\/$/;
+                        var date = dateRegExp.exec(value);
+                        return new Date(parseInt(date[1]));
+                    }
+
+                    $(document).ready(function () {
+                        $("#reservation-grid").kendoGrid({
+                            dataSource: {
+                                type: "json",
+                                transport: {
+                                    read: {
+                                        url: "@Html.Raw(Url.Action("ReservationPaymentList", "Reservation"))",
+                                        type: "POST",
+                                        dataType: "json",
+                                        data: additionalData
+                                    }
+                                },
+                                schema: {
+                                    data: "Data",
+                                    total: "Total",
+                                    errors: "Errors"
+                                },
+                                error: function (e) {
+                                    console.log(e);
+                                    this.cancelChanges();
+                                },
+                                pageSize: 100,
+                                serverPaging: false,
+                                serverFiltering: true,
+                                serverSorting: false
+                            },
+                            pageable: {
+                                refresh: true,
+                                pageSizes: [100, 200, 500]
+                            },
+                            sortable: true,
+                            scrollable: false,
+                            columns: [
+                                {
+                                    field: "ReservationPaymentId",
+                                    headerTemplate: "<input id='mastercheckbox' type='checkbox'/>",
+                                    headerAttributes: {
+                                        style: "text-align:center"
+                                    },
+                                    attributes: {
+                                        style: "text-align:center"
+                                    },
+                                    template: "<input type='checkbox' value='#=ReservationPaymentId#' amt='#=TotalAmount#' tr='#=TransactionFee#' cr='#=CreditCardFee#' cmsn='#=OrgCommission#' pm='#=PaymentMethod#' ps='#=PaymentStatusName#' class='checkboxGroups'/>",
+                                    width: 50,
+                                    sortable: false
+                                }, {
+                                    field: "PaidBy",
+                                    title: "Name",
+                                    width: 300
+                                }, {
+                                    field: "ReservationTitle",
+                                    title: "Reservation Title",
+                                    width: 300
+                                }, {
+                                    field: "ReservationFee",
+                                    title: "Reservation Fee",
+                                    width: 80
+                                }, {
+                                    field: "DiscountAmount",
+                                    title: "Discount",
+                                    width: 30
+                                }, {
+                                    field: "PaymentMethod",
+                                    title: "Payment Method",
+                                    width: 50
+                                }, {
+                                    field: "PaymentStatusName",
+                                    title: "Payment Status",
+                                    width: 40
+                                }, {
+                                    field: "TotalAmount",
+                                    title: "Amt Collected",
+                                    width: 40
+                                },
+                                {
+                                    field: "TransactionFee",
+                                    title: "Tr Fee",
+                                    width: 30
+                                },
+                                {
+                                    field: "CreditCardFee",
+                                    title: "Cr Fee",
+                                    width: 30
+                                },
+                                {
+                                    field: "OrgCommission",
+                                    title: "Commission",
+                                    width: 30
+                                },
+                                {
+                                    field: "PaidDate",
+                                    title: "Payment Date",
+                                    width: 40,
+                                    template: '#= kendo.toString( toDateDisplayFormat(PaidDate), "MM/dd/yyyy hh:mm tt" ) #',
+                                }
+                            ]
+                        });
+                    });
+                </script>
+                <script type="text/javascript">
+                    var selectedIds = [];
+                    var selectedPaymentList = [];
+
+                    $(document).ready(function () {
+
+                        $('#mastercheckbox').click(function (e) {
+                            $('.checkboxGroups').prop('checked', $(this).is(':checked')).change();
+                        });
+
+                        //wire up checkboxes.
+                        $('#reservation-grid').on('change', 'input[type=checkbox][id!=mastercheckbox]', function (e) {
+                            var $check = $(this);
+                            if ($check.is(":checked") == true) {
+                                var checked = jQuery.inArray($check.val(), selectedIds);
+                                if (checked == -1) {
+                                    //add id to selectedIds.
+                                    selectedIds.push($check.val());
+                                    selectedPaymentList.push({
+                                        Id: $check.val(),
+                                        Amount: $check.attr("amt"),
+                                        TrFee: $check.attr("tr"),
+                                        CrFee: $check.attr("cr"),
+                                        Cmsn: $check.attr("cmsn"),
+                                        PayMethod: $check.attr("pm"),
+                                        PaymentStatus:$check.attr("ps")
+                                    });
+                                }
+                            }
+                            else {
+                                var checked = jQuery.inArray($check.val(), selectedIds);
+                                if (checked > -1) {
+                                    //remove id from selectedIds.
+                                    selectedIds = $.grep(selectedIds, function (item, index) {
+                                        return item != $check.val();
+                                    });
+
+                                    selectedPaymentList = $.grep(selectedPaymentList, function (item, index) {
+                                        return item.Id != $check.val();
+                                    });
+                                }
+                            }
+                            $('#ReservationPaymentIds').val(selectedIds.toString());
+                            //updateMasterCheckbox();
+                        });
+                    });
+
+                    function additionalData() {
+                        return {
+                            OrganizationId: $('#@Html.FieldIdFor(model => model.OrganizationId)').val(),
+                            ShowAll: 0,
+                            StartDate: $("#fromDateFilter").val(),
+                            EndDate: $("#toDateFilter").val(),
+                            SearchText: $("#nameFilter").val(),
+                            SearchText2: $("#evtTitleFilter").val()
+                        };
+                    }
+
+                    function onDataBound(e) {
+
+                        $('#reservation-grid input[type=checkbox][id!=mastercheckbox]').each(function () {
+                            var currentId = $(this).val();
+                            var checked = jQuery.inArray(currentId, selectedIds);
+                            //set checked based on if current checkbox's value is in selectedIds.
+                            $(this).attr('checked', checked > -1);
+                        });
+
+                        //updateMasterCheckbox();
+                    }
+
+                    function updateMasterCheckbox() {
+                        var numChkBoxes = $('#reservation-grid input[type=checkbox][id!=mastercheckbox]').length;
+                        var numChkBoxesChecked = $('#reservation-grid input[type=checkbox][checked][id!=mastercheckbox]').length;
+                        $('#mastercheckbox').prop('checked', numChkBoxes == numChkBoxesChecked && numChkBoxes > 0);
+                    }
+
+                    function getTotalAmount() {
+                        var netAmt = 0, amt = 0, tr = 0, cr = 0, cm = 0, pm = "", ps = "";
+                        for (var i = 0; i < selectedPaymentList.length; i++) {
+                            amt = selectedPaymentList[i].Amount ? parseFloat(selectedPaymentList[i].Amount) : 0;
+                            tr = selectedPaymentList[i].TrFee ? parseFloat(selectedPaymentList[i].TrFee) : 0;
+                            cr = selectedPaymentList[i].CrFee ? parseFloat(selectedPaymentList[i].CrFee) : 0;
+                            //cm = selectedPaymentList[i].Cmsn ? parseFloat(selectedPaymentList[i].Cmsn) : 0;
+                            pm = selectedPaymentList[i].PayMethod;
+                            ps = selectedPaymentList[i].PaymentStatus;
+                            console.log(ps);
+                            if (pm === "CreditCard" || pm === "Credit Card") {
+                                if (ps != "Refunded") {
+                                    netAmt += (amt + cm - tr - cr);
+                                } else {
+                                    netAmt += (cm - tr);
+                                }
+                            }
+                            else if (pm === "CashCheck") {
+                                netAmt += (cm - tr);
+                            }
+                        }
+                        netAmt = Math.round(netAmt * 100) / 100;
+                        $("#Amount").val(netAmt);
+
+                        //$("#dialog").data("kendoWindow").close()
+                    }
+
+                    function reloadPaymentList() {
+                        $('#reservation-grid').data('kendoGrid').dataSource.read();
+                    }
+
+                </script>
+            </td>
+        </tr>
+    </table>
+
+</div>

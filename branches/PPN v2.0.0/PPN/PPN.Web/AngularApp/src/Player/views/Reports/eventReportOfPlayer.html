@@ -1,0 +1,96 @@
+﻿<style>
+    .k-list-filter input {
+        width: 94% !important;
+    }
+    #PlayerReadOnlyTemplateSlider .btn {
+        display: none !important;
+    }
+</style>
+
+<div class="main-content" ng-controller="EventReportOfPlayerCtrl">
+
+    <div class="clearfix payment-parent-div">
+        <div class='r-below-header yesPrint'>
+            <div class='col-md-12 r-page-title'>
+                <h1>Payment History</h1>
+                <br />
+            </div>
+        </div>
+        <div class="col-xs-12 noPrint">
+            <div class="row">
+                <div class="form-group tryoutreppage clearfix">
+                    <div class="col-xs-2 col-xxs-6">
+                        <label>From</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_filter.FromDate" style="width:100%;" />
+                    </div>
+                    <div class="col-xs-2 col-xxs-6">
+                        <label>To</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_filter.ToDate" style="width:100%;" />
+                    </div>
+
+                    <div class="col-xs-2 col-xxs-6">
+                        <label>Organization</label>
+                        <select ng-model='_filter.OrganizationId' ng-options="item.OrganizationId as item.OrganizationName for item in _organizationList" class="form-control" ng-change="_orgChange(item)"></select>
+                    </div>
+
+                    <div class="col-xs-2 col-xxs-6">
+                        <label style="width:100%;"></label>
+                        <button class="btn btn-submit SearchBtn" type="button" ng-click="searchEventListByUser()"><i class="fa fa-search"></i> Search</button>
+                    </div>
+                    <div class="col-xs-6 col-xxs-12">
+                        <label style="width:100%;"></label>
+                        <a class="k-button k-scheduler-cancel text-center pull-right" href="javascript:void(0);"
+                           style="margin-top: 0px;  min-width: 100px !important;margin-left: 15px;" onclick="window.print();">
+                            <i class="fa fa-print"> </i> print
+                        </a>
+                        <a class="k-button k-scheduler-cancel text-center pull-right" href="javascript:void(0);"
+                           style="margin-top: 0px; min-width: 100px !important;margin-left: 15px;" onclick="$('#eventReportGrid').data('kendoGrid').saveAsExcel();">
+                            <i class="fa fa-file-excel-o"> </i> export
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="col-xs-12 yesPrint">
+                <div class="clearfix">
+                    <div class="table-responsive">
+                        <div class="gridTable">
+                            <div class="maingrid" id="eventReportGrid"
+                                 k-options="eventReportGridOptions"
+                                 kendo-grid="eventReportGrid"
+                                 k-ng-delay="eventReportGridOptions.dataSource"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Row template for event list-->
+    <script type="text/x-kendo-template" id="eventReportByUserGrid_RowTemplate">
+        <tr>
+            <!--<td>{{dataItem.PlayerName}}</td>-->
+            <td>
+                <span class="hover-link" ng-click="showEventDetailSlider(dataItem.EventMetaId)">{{dataItem.EventTitle}}</span>
+            </td>
+            <td>{{dataItem.OrganizationName}}</td>
+            <!--<td>{{dataItem.EventFee | currency}}</td>
+            <td>{{dataItem.DiscountAmount | currency}}</td>-->
+            <td>{{dataItem.PaymentMethodDisplayName}}</td>
+            <td>{{dataItem.PaymentStatus}}</td>
+            <!--<td>{{}}</td>-->
+            <td>{{dataItem.TotalPaidAmt | currency}}</td>
+            <!--<td>{{dataItem.TransactionFee| currency}}</td>
+            <td>{{dataItem.CreditCardFee | currency}}</td>
+            <td>{{dataItem.RefundedAmount | currency}}</td>-->
+            <td>{{dataItem.PaidDate | date:'MM/dd/yyyy':'UTC'}}</td>
+        </tr>
+    </script>
+
+    <div class="append-this-section">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/playerReadOnlyTemplateSlider.html'></ng-include-partial>
+    </div>
+
+</div>

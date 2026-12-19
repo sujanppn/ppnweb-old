@@ -1,0 +1,71 @@
+﻿
+<div id="chatMobileSlider" class="popupSlide" style="display: none; margin-right: 0px !important; z-index: 10010;">
+    <div class="row">
+        <!--<div class="col-xs-12 popUpTitleBar" id="chatMobileSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Chat Group</div>
+                
+
+            </div>
+        </div>-->
+        <div id="chatGroupSliderBody" class="col-xs-12 popupSlideBody">
+            <div class="clearfix">
+
+                <div class="chatHistoryBoxWrap">
+                    <div class="chatBoxHeader">
+                        <div class="pull-left">
+                            <span class="callSlide chatGroupSliderBackBtn" id="chatMobileSliderCloseBtn" ng-click="sliderClose('#chatMobileSlider', 'S')">
+                                <i class="fa fa-arrow-left"></i>
+                            </span>
+                            <div class="msg-data-user-avatar pull-left margin-right-10">
+                                <img src="/Content/assets/images/avatar_small.png" alt="" ng-if="!_activeChat.ChatWithUserImage" />
+                                <img ng-src="{{_activeChat.ChatWithUserImage}}" on-error-src="{{rs_defaultUserImg}}" alt="" ng-if="_activeChat.ChatWithUserImage" />
+                            </div>
+                            <div class="msg-data chatBoxHeader-msg-data">
+                                <span class="msg-data-name">{{_activeChat.ChatWithUserFullName || _activeChat.GroupName}}</span>
+                                <!--<small class="msg-data-time">10:12 AM, Today</small>-->
+                                <span class="msg-data-time"><small class="chatSmallMsge" am-time-ago="_activeChat.ReplyDate" title="{{_activeChat.ReplyDate | date: 'MMM d, yyyy h:m a'}}"></small></span>
+                            </div>
+                        </div>
+                        <div class="pull-right grpChatAddMember" ng-if="_activeChat.GroupName">
+                            <a href="javascript:;" ng-click="openChatGroupSlider(_activeChat.ChatId);" title="Add Member"><i class="fa fa-plus-circle"></i></a>
+                            
+                        </div>
+                    </div>
+                    <div class="chatBoxBody">
+                        <div class="chatHistoryBox" id="divChatBoxId">
+                            <ul>
+                                <li ng-repeat="c in _activeChatHistory track by $index" class="msg-wrap" ng-class="(c.RepliedBy==userObj.UserId) ? 'my-msg-wrap pull-right align-right' : 'other-msg-wrap pull-left text-align-left'">
+                                    <div class="msg-data-user-avatar" ng-class="(c.RepliedBy==userObj.UserId) ? 'pull-right margin-left-10' : 'pull-left margin-right-10'">
+                                        <img src="/Content/assets/images/avatar_small.png" ng-if="!c.RepliedUserProfileImage" />
+                                        <img ng-src="{{c.RepliedUserProfileImage}}" on-error-src="{{rs_defaultUserImg}}" ng-if="c.RepliedUserProfileImage" />
+                                    </div>
+                                    <div class="msg-data" ng-class="(c.RepliedBy==userObj.UserId) ? 'pull-right text-align-right my-msg-data-bg' : 'align-left text-align-left other-msg-data-bg'">
+                                        <div class="msg-data-name">
+                                            <span ng-if="c.RepliedBy!=userObj.UserId"><!--<i class="fa fa-circle online"></i>--> {{c.RepliedByFullName}}</span>
+                                        </div>
+                                        <div class="msg" ng-class="(c.RepliedBy==userObj.UserId) ? 'my-msg pull-right' : 'other-msg pull-left'">
+                                            <p><span>{{c.Message}}</span></p>
+                                            <span class="msg-data-time"><small class="pull-right chatSmallMsge" am-time-ago="c.ReplyDate" title="{{c.ReplyDate | date: 'MMM d, yyyy h:m a'}}"></small></span>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <!--Chat Text Area-->
+                        <div class="chatInputAreaWrap">
+                            <div class="chatInputArea">
+                                <textarea class="form-control" ng-model="newMsg.Message" placeholder="Type your message" ng-enter="sendMsg()"></textarea>
+                                <div class="chatSendBtnWrap">
+                                    <button class="btn btn-save chatSendBtn pull-right" ng-click="sendMsg()"><i class="fa fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

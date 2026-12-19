@@ -1,0 +1,78 @@
+﻿
+<div id="playerLicenseSlider" class="popupSlide" style="display:none;margin-right:0px !important" ng-controller="PlayerLicenseMapCtrl">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="playerLicenseSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Map Player License To Organization</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="savePlayerLicenseMap()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="playerLicenseSliderCompExp" ng-click="playerLicenseSliderCompExp()">
+                        <i class="fa fa-compress"></i>
+                    </span>
+                    <span class="callSlide" id="playerLicenseSliderCloseBtn" ng-click="playerLicenseSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="playerLicenseSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row">
+                <div class="col-xs-12 col-sm-offset-1 col-sm-11">
+                    <div class="row">
+                        <div class="col-xs-12"><label>Choose Player License</label><span style="color:red">*</span></div>
+                        <div class="col-xs-12  form-group">
+                            <select class="form-control" ng-options="c.LicenseId as c.PlayerLicenseName for c in playerLicenseList" ng-model="_licenseMap.PlayerLicenseId">
+                                <option value="">Select..</option>
+                            </select>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-offset-1 col-sm-11">
+                    <div class="row">
+                        <div class="col-xs-12"><label>Choose Organization</label><span style="color:red">*</span></div>
+                        <div class="col-xs-12  form-group">
+                            <select class="form-control" ng-options="c.OrganizationId as c.OrganizationName for c in organizationList" ng-model="_licenseMap.OrganizationId">
+                                <option value="">Select..</option>
+                            </select>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-offset-1 col-sm-11">
+                    <div class="row">
+                        <div class="col-xs-4"><label>Remarks</label></div>
+                        <div class="col-xs-12  form-group">
+                            <textarea class="form-control" rows="5" ng-model="_licenseMap.Remarks"></textarea>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 playerLicenseSliderFoot"></div>
+    </div>
+
+    <script type="text/x-kendo-template" id="playerLicenseMapGrid_RowTemplate">
+        <tr>
+            <td>
+                <input type="checkbox" class="k-checkbox" id="op{{dataItem.UserId}}" ng-checked="{{dataItem.IsChecked}}" ng-click="onOrgPlayerSelect(dataItem,isChecked)" ng-model="isChecked" />
+                <label class="k-checkbox-label" for="op{{dataItem.UserId}}"></label>
+            </td>
+            <td>{{dataItem.PlayerName}}</td>
+            <td>{{dataItem.EffectiveFromDate}}</td>
+            <td>{{dataItem.EffectiveToDate}}</td>
+            <td>{{dataItem.TotalPeriodInMonths}}</td>
+            <td>
+                <span ng-show="isChecked" ng-click="saveplayerLicenseMap(dataItem)">
+                    <i class="fa fa-floppy-o"></i>
+                    <span ng-if="dataItem.EffectiveFromDate">Terminate</span>
+                    <span ng-if="!dataItem.EffectiveFromDate">Save</span>
+                </span>
+            </td>
+        </tr>
+    </script>
+</div>

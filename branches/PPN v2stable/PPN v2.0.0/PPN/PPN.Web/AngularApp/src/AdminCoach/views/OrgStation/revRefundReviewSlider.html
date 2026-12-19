@@ -1,0 +1,109 @@
+﻿<div id="revRefundReviewSlider" class="popupSlide" style="display: none; margin-right: 0px !important;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="revRefundReviewSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Reservation Cancel & Refund</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="revRefundReviewSliderCompExp" ng-click="minMaxSlider('revRefundReviewSlider', 'M')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="revRefundReviewSliderCloseBtn" ng-click="closeSlider('revRefundReviewSlider')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="revRefundReviewSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div style="text-align: center; width:100%">
+                <div style="margin:0 0 15px 0">
+                    <div>
+                        <h3 class="margin-top-0 margin-bottom-10">Review Your Cancellation</h3>
+                        <div class="padding-10 margin-bottom-10" style="background: rgb(249, 249, 249);">
+                            <div class="clearfix">
+                                <label class="pull-left margin-right-10">Title :</label>
+                                <span class="pull-left">{{_cancelRefundModel.Title}}</span>
+                            </div>
+                            <div class="clearfix">
+                                <label class="pull-left margin-right-10">Timezone :</label>
+                                <span class="pull-left">{{_cancelRefundModel.TimeZone}}</span>
+                            </div>
+                            <div class="clearfix">
+                                <label class="pull-left margin-right-10">Location :</label>
+                                <span class="pull-left">{{_cancelRefundModel.Location}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr style="background-color: #edeef1;">
+                                    <td width="20">S.N.</td>
+                                    <td>Activity Area</td>
+                                    <td>Reservation Date</td>
+                                    <td>Reservation Time</td>
+                                    <td>Amount</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="r in _cancelRefundModel.ReservationCheckList track by $index">
+                                    <td style="padding-right:0px;">{{$index + 1}}. </td>
+                                    <td>{{r.StationName}}</td>
+                                    <td class="fs-13">{{r.StartDate | date: 'EEE MMM dd, yyyy': 'UTC'}}</td>
+                                    <td class="fs-13">
+                                        <span>{{r.StartDate | date: 'h:mm a' : 'UTC'}}</span>
+                                        <span> - </span>
+                                        <span>{{r.EndDate | date: 'h:mm a' : 'UTC'}}</span>
+                                    </td>
+                                    <td class="padding-left-15">{{r.ReservationFee | currency}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="sm-table pull-right">
+                            <tbody>
+                                <!--<tr>
+                                    <td>
+                                        <span style="width: 250px; border: 1px solid transparent; text-align:left;" class="info">Reservation fee</span>
+                                        <span class="info fs-14" style="border: 1px solid transparent;  min-width:120px;">$90.00</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span style="width: 250px; border: 1px solid transparent; text-align:left;" class="info">Credit card processing and handling fee</span>
+                                        <span class="info fs-14" style="border: 1px solid transparent; min-width:120px;">$7.59</span>
+                                    </td>
+                                </tr>-->
+                                <tr style="border-top:1px solid #ccc;margin-top: 5px;">
+                                    <td style="height:55px">
+                                        <span style="width: 250px; margin-top: 5px; border: 1px solid transparent; text-align:left;" class="info fs-16">
+                                            <label><b>Total Refundable Amount</b><span ng-if="rs_IsOrgAdmin==true"> ($)</span></label>
+                                        </span>
+                                        <span style="margin-top: 5px; border: 1px solid transparent; min-width:120px; margin-right:5px;" class="info fs-16">
+                                            <b ng-if="rs_IsOrgAdmin!=true">
+                                                <span class="fs-20">$</span>
+                                                <span class="fs-18" >{{_cancelRefundModel.MaxRefundAmount | currency: ''}}</span>
+                                            </b>
+                                            <b ng-if="rs_IsOrgAdmin==true">
+                                                <!--<input class="form-control" ng-model="_cancelRefundModel.MaxRefundAmount" />-->
+                                                <input kendo-numeric-text-box k-min="0" k-max="{{_cancelRefundModel.MaxRefundAmount}}" 
+                                                       ng-model="_cancelRefundModel.RefundAmount" style="width:100%;" />
+                                            </b>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div><div class="clearfix"></div><br>
+                </div>
+                <div class="col-xs-12">
+                    <div class="row clearfix text-center">
+                        <button class="btn btn-add liSlNxt pull-right" 
+                                ng-click="cancelAndRefundReservation(_cancelRefundModel)"
+                                style="height:34px;width:160px">Cancel & Refund</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

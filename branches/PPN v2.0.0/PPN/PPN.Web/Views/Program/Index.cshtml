@@ -1,0 +1,34 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutCoachSPA.cshtml";
+    
+    var emailreg = "^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$";
+}
+
+
+<script src="~/AngularApp/src/Tryout/app.js"></script>
+<script src="~/AngularApp/src/Tryout/config.route.js"></script>
+<script src="~/AngularApp/src/Tryout/controller/tryout.TryoutCtrl.js"></script>
+<script src="~/AngularApp/src/Tryout/controller/tryout.ProgramRegistrantCtrl.js"></script>
+<script src="~/AngularApp/src/Tryout/controller/tryout.PlayerEvaluationCtrl.js"></script>
+
+
+<div ng-app="TryOutModule" block-ui="commonBlockUI" ng-cloak>
+
+    <div inform class="inform-fixed inform-animate inform-shadow"></div>
+
+    <div ng-view>
+
+
+    </div>
+
+
+
+</div>
+
+<script>
+    //$(document).ready(function () {
+    //    angular.bootstrap($('#tryOutModule'), ['TryOutModule']);
+    //});
+</script>

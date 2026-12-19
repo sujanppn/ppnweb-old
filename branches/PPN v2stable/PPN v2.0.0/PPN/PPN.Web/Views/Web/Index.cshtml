@@ -1,0 +1,31 @@
+﻿
+@{
+   
+    Layout = "~/Views/Shared/_LayoutWebSPA.cshtml";
+}
+
+
+
+
+
+<script src="~/AngularApp/src/Web/app.js"></script>
+<script src="~/AngularApp/src/Web/config.route.js"></script>
+
+<script src="~/AngularApp/src/Web/controller/LoginCtrl.js"></script>
+<script src="~/AngularApp/src/Web/controller/ForgotPwdCtrl.js"></script>
+<script src="~/AngularApp/src/Web/controller/ResendVerificationLinkCtrl.js"></script>
+<script src="~/AngularApp/src/Web/controller/RegisterCtrl.js"></script>
+<script src="~/AngularApp/src/Web/controller/RegisterSuccessCtrl.js"></script>
+<script src="~/AngularApp/src/Web/controller/ResponseInviteCtrl.js"></script>
+
+<div ng-app="WebModuleSPA" block-ui="commonBlockUI" ng-cloak>
+    <div inform class="inform-fixed inform-animate inform-shadow"></div>
+    @*<route-loading-indicator></route-loading-indicator>*@
+
+    <div ng-view>
+
+    </div>
+
+</div>
+
+

@@ -1,0 +1,39 @@
+﻿
+<div id="AddTeamCoachSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="AddTeamCoachSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Assign a coach</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveCoach(_coach);$event.stopPropagation();">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Assign</span>
+                    </span>
+                    <span class="expandcompress" id="AddTeamCoachSliderCompExp" ng-click="sliderMinMax('#AddTeamCoachSlider', 'S')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="AddTeamCoachSliderCloseBtn" ng-click="sliderClose('#AddTeamCoachSlider', 'S')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="AddTeamCoachSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="row">
+                    <div class="col-xs-12 form-group">
+                        <label>Role</label>
+                        <select class="form-control" ng-model="_coach.CoachType" ng-options="t.ShortName as t.DisplayName for t in seasonTeamRoles">
+                            <option value="">Select..</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-12 add-new-items-hitter multiselct form-group">
+                        <label>Coach</label>
+                        <select class="form-control" ng-model="_coach.CoachId" ng-options="t.CoachId as t.FullName for t in _orgCoaches">
+                            <option value="">Select..</option>
+                        </select>
+                    </div>
+                </div>
+            </div>            
+        </div>
+    </div>
+</div>

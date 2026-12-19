@@ -1,0 +1,36 @@
+﻿@model PPN.API.Models.ProgramBuilder.SuggestActivityDropMessageModel
+
+<div style="font-family: 'Open Sans', sans-serif;max-width:800px;margin:0 auto;padding-top:20px">
+    <div style="clear: both;">&nbsp;</div>
+
+    <div style="border: 1px solid #f9f6f6;padding: 15px;margin-bottom: 30px;background-color: #fdfdfd;">
+        <div style="text-align:center;margin-bottom:15px;">
+            <div style="text-align: left;">
+                <div style="margin-bottom:10px">Suggested Activity:-<strong></strong></div>
+                &nbsp;
+            </div>
+        </div>
+        <p></p>
+        <div style="margin-bottom:5px; margin-top:50px;">
+            Activity Name : @Model.ActivityName<br>
+        </div>
+
+        <div style="margin-bottom:5px; margin-top:50px;">
+            Activity Description : @Model.ActivityDescription<br>
+        </div>
+
+        <div style="margin-bottom:5px; margin-top:50px;">
+            Activity Measurement : @Model.Measurement<br>
+        </div>
+
+        <div style="margin-bottom:5px; margin-top:50px;">
+            Activity Unit : @Model.Unit<br>
+        </div>
+
+
+        <div style="margin-bottom:5px; margin-top:50px;">
+            Message : @Model.Message<br>
+        </div>
+
+    </div>
+</div>

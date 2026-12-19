@@ -1,0 +1,219 @@
+﻿<style>
+    .hide-in-this-page {
+        display: none;
+    }
+    table thead > tr > th {
+        vertical-align: middle !important;
+        font-weight: 500 !important;
+    }
+</style>
+<div class="main-content" ng-controller="PaymentAndBalanceCtrl" block-ui="downloadBlockUI" id="PaymentAndBalanceId">
+    <div class="clearfix paymentAndBalance-parent-div">
+        <div class='r-below-header yesPrint'>
+            <div class='col-md-12 r-page-title'>
+                <h1>Payments & Balance</h1>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 noPrint col-sm-push-8">
+            <div class="clearfix">
+                <div class="pull-right form-group">
+                    <a class="btn k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="printPaymentAndBalance()">
+                        <i class="fa fa-print"> </i> print
+                    </a>
+                    <a class="btn k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" onclick="fnExcelPaymentAndBalanceReport()">
+                        <i class="fa fa-file-excel-o"> </i> export
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 noPrint col-sm-pull-4">
+            <div class="row">
+                <div class="form-group tryoutreppage clearfix">
+                    <div class="col-xs-2 top5">
+                        Select
+                    </div>
+                    <div class="col-xs-4 padding-right-0">
+                        <select ng-model='year' ng-options="item.Value as item.DisplayValue for item in listOfYear" class="form-control"></select>
+                    </div>
+                    <div class="col-xs-3">
+                        <button class="btn btn-submit SearchBtn" type="button" ng-click="setSearchModel()"><i class="fa fa-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-12 yesPrint">
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered" id="paymentAndBalanceTable">
+                    <thead>
+                        <tr style="border-bottom:2px solid gray;">
+                            <th width="20px">#</th>
+                            <th>Year</th>
+                            <th>Month</th>
+                            <!--<th>Previous Month Balance</th>-->
+                            <th>Amount Settled</th>
+                            <!--<th>Monthly Revenue</th>-->
+                            <th>Monthly Revenue (Events)</th>
+                            <th>Monthly Revenue (Membership)</th>
+                            <th>Monthly Revenue (Reservation)</th>
+                            <th>Monthly Payments</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in listOfPaymentAndBalance track by $index">
+                            <td>{{$index+1}}</td>
+                            <td>{{selectedYear}}</td>
+                            <td><u> <a href="javascript:void(0)" ng-click="getPaymentSource(item,year,LastBalance)"> {{item.MonthName}} </a></u></td>
+                            <td>{{item.SettledAmount | currency}}</td>
+                            <!--<td><span ng-show="item.CollectedByPPN"></span> {{item.CollectedByPPN | currency}}</td>-->
+                            <td><span ng-show="item.CollectedByPPN"></span> {{item.EventPaymentCollection | currency}}</td>
+                            <td><span ng-show="item.CollectedByPPN"></span>{{item.OrgMembershipCollection | currency}}</td>
+                            <td><span ng-show="item.ReservationCollection"></span>{{item.ReservationCollection | currency}}</td>
+                            <td>
+                                <u>
+                                    <a href="javascript:void(0)" ng-click="getReceivedFromPPNDetail(item,year)">
+                                        <span ng-show="item.ReceivedFromPPN"></span> {{item.ReceivedFromPPN | currency}}
+                                    </a>
+                                </u>
+                            </td>
+                        </tr>
+                        <tr style="padding: 5px; background-color: #eee;">
+                            <td colspan="8" style="text-align:center" class="text-center">
+                                <span class="fs-14">Balance Due : &nbsp;</span>
+                                <span class="fs-16"><b>{{LastBalance | currency}}</b></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- player public profile section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+
+    <!--Coach Public Profile Section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+
+    <!--<div class="col-xs-12">
+        <div id="PaymentEventSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+            <div class="row">
+                <div class="col-xs-12 popUpTitleBar noPrint" id="PaymentEventSliderTitleBar">
+                    <div class="row">
+                        <div class="pull-left">&nbsp;</div>
+                        <div class="pull-right">
+
+                            <span class="callSlide" id="PaymentEventSliderCloseBtn" ng-click="PaymentEventSliderCloseBtn()">
+                                <i class="fa fa-times"></i>
+                            </span>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div id="PaymentEventSliderBody" class="col-xs-12 popupSlideBody" style="min-height: 500px; padding-top:0px;">
+                    <div class="clearfix">
+
+                        <div class="col-xs-12 margin-top-15 yesPrint">
+                            <div class="row">
+                                <div>
+                                    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/paymenteventreports.html'></ng-include-partial>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-12 addProgramFoot"></div>
+                </div>
+
+
+            </div>
+        </div>
+        <div class="append-here">
+
+        </div>
+    </div>-->
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/paymentSourceSlider.html'></ng-include-partial>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/receivedFromPPNDetailSlider.html'></ng-include-partial>
+
+    <div>
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/paymentEventPlayerRefundSlider.html'></ng-include-partial>
+    </div>
+
+    <div>
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/CashChequeUpdateSlider.html'></ng-include-partial>
+    </div>
+
+    <div>
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/CashChequeMemberShipUpdateSlider.html'></ng-include-partial>
+    </div>
+
+    <div>
+        <ng-include-partial src='AngularApp/src/CommonUser/views/eventInfoReadOnlySlider.html'></ng-include-partial>
+    </div>
+
+    <!--Reservation refund slider-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/reservationPaymentRefundSlider.html'></ng-include-partial>
+</div>
+
+<script type="text/javascript">
+
+    //var tableToExcel = (function () {
+    //    var uri = 'data:application/vnd.ms-excel;base64,'
+    //      , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+    //      , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+    //      , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+    //    return function (table, name) {
+    //        if (!table.nodeType) table = document.getElementById(table)
+    //        var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+    //        window.location.href = uri + base64(format(template, ctx))
+    //    }
+    //})();
+
+
+    function fnExcelPaymentAndBalanceReport() {
+        var tab_text = '<table border="1px" style="font-size:15px" ">';
+        var textRange;
+        var j = 0;
+        var tab = document.getElementById('paymentAndBalanceTable'); // id of table
+        var lines = tab.rows.length;
+
+        // the first headline of the table
+        if (lines > 0) {
+            tab_text = tab_text + '<tr bgcolor="#DFDFDF">' + tab.rows[0].innerHTML + '</tr>';
+        }
+
+        // table data lines, loop starting from 1
+        for (j = 1 ; j < lines; j++) {
+            tab_text = tab_text + "<tr>" + tab.rows[j].innerHTML + "</tr>";
+        }
+
+        tab_text = tab_text + "</table>";
+        tab_text = tab_text.replace(/<A[^>]*>|<\/A>/g, "");//remove if u want links in your table
+        tab_text = tab_text.replace(/<a[^>]*>|<\/a>/g, "");
+        tab_text = tab_text.replace(/<u[^>]*>|<\/u>/g, "");
+        tab_text = tab_text.replace(/<img[^>]*>/gi, "");                 // remove if u want images in your table
+        tab_text = tab_text.replace(/<input[^>]*>|<\/input>/gi, "");    // reomves input params
+        // console.log(tab_text); // aktivate so see the result (press F12 in browser)
+
+        var ua = window.navigator.userAgent;
+        var msie = ua.indexOf("MSIE ");
+
+        // if Internet Explorer
+        if (msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./)) {
+            txtArea1.document.open("txt/html", "replace");
+            txtArea1.document.write(tab_text);
+            txtArea1.document.close();
+            txtArea1.focus();
+            sa = txtArea1.document.execCommand("SaveAs", true, "DataTableExport.xls");
+        }
+        else // other browser not tested on IE 11
+            sa = window.open('data:application/vnd.ms-excel,' + encodeURIComponent(tab_text));
+        return (sa);
+    };
+
+</script>

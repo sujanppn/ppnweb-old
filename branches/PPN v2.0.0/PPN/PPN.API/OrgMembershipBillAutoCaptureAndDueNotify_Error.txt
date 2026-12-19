@@ -1,0 +1,11 @@
+Error Id26554 Message:Error #E00003: The 'AnetApi/xml/v1/schema/AnetApiSchema.xsd:cardNumber' element is invalid - The value XX is invalid according to its datatype 'String' - The actual length is less than the MinLength value.
+Error Id26554 Message:Error #E00003: The 'AnetApi/xml/v1/schema/AnetApiSchema.xsd:cardNumber' element is invalid - The value XX is invalid according to its datatype 'String' - The actual length is less than the MinLength value.
+Error Id21845 Message:Error #E00003: The 'AnetApi/xml/v1/schema/AnetApiSchema.xsd:expirationDate' element is invalid - The value XXXX is invalid according to its datatype 'String' - The actual length is less than the MinLength value.
+Error Id21845 Message:Error #E00003: The 'AnetApi/xml/v1/schema/AnetApiSchema.xsd:expirationDate' element is invalid - The value XXXX is invalid according to its datatype 'String' - The actual length is less than the MinLength value.
+Error Id21845 Message:Error #E00003: The 'AnetApi/xml/v1/schema/AnetApiSchema.xsd:expirationDate' element is invalid - The value XXXX is invalid according to its datatype 'String' - The actual length is less than the MinLength value.
+Error Id21845 Message:Error #E00003: The 'AnetApi/xml/v1/schema/AnetApiSchema.xsd:expirationDate' element is invalid - The value XXXX is invalid according to its datatype 'String' - The actual length is less than the MinLength value.
+
+
+
+
+

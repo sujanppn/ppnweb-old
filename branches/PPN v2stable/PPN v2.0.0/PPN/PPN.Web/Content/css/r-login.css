@@ -1,0 +1,364 @@
+/* line 6, ../scss/sass/r-login.scss */
+.ff, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, .r-form-page .form-group label, .register-progress-bar .pro-block {
+  font-family: "Raleway", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* line 14, ../scss/sass/r-login.scss */
+.navbar {
+  z-index: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+/* line 20, ../scss/sass/r-login.scss */
+.navbar .nav li.active a {
+  background: none;
+  box-shadow: none;
+}
+/* line 24, ../scss/sass/r-login.scss */
+.navbar .nav li.active a:hover {
+  background: none;
+}
+/* line 28, ../scss/sass/r-login.scss */
+.navbar .navbar-collapse.in {
+  background: #333;
+}
+
+/* line 36, ../scss/sass/r-login.scss */
+.btn-clean-light {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #FFF;
+  font-weight: 400;
+}
+/* line 42, ../scss/sass/r-login.scss */
+.btn-clean-light:hover {
+  background: #FFF;
+  color: #333;
+  box-shadow: none;
+}
+
+/* line 52, ../scss/sass/r-login.scss */
+.page-register .register-banner {
+  height: 50px;
+  background: url(../images/cover.png);
+  background-size: cover;
+}
+/* line 57, ../scss/sass/r-login.scss */
+.page-register .navbar-brand {
+  padding: 5px;
+}
+/* line 59, ../scss/sass/r-login.scss */
+.page-register .navbar-brand img {
+  height: 40px;
+}
+/* line 63, ../scss/sass/r-login.scss */
+.page-register .header-and-caro {
+  height: 90px;
+}
+/* line 66, ../scss/sass/r-login.scss */
+.page-register .image-wrapper {
+  width: 235px;
+  height: 235px;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* line 76, ../scss/sass/r-login.scss */
+footer {
+  padding: 50px 0;
+}
+/* line 78, ../scss/sass/r-login.scss */
+footer ul {
+  padding: 0;
+}
+/* line 79, ../scss/sass/r-login.scss */
+footer li {
+  list-style: none;
+}
+/* line 80, ../scss/sass/r-login.scss */
+footer .footer-menu li {
+  display: inline-block;
+}
+/* line 83, ../scss/sass/r-login.scss */
+footer .footer-social li {
+  display: inline-block;
+}
+
+/* line 92, ../scss/sass/r-login.scss */
+.r-form-page .slogan {
+  margin-bottom: 20px;
+}
+/* line 93, ../scss/sass/r-login.scss */
+.r-form-page .form-group {
+  margin: 20px 0;
+  padding-right: 35px;
+}
+/* line 97, ../scss/sass/r-login.scss */
+.r-form-page .form-group label {
+  font-weight: bold;
+  font-size: 16px;
+}
+/* line 102, ../scss/sass/r-login.scss */
+.r-form-page .form-group input {
+  height: auto;
+  padding: 5px 12px;
+}
+/* line 104, ../scss/sass/r-login.scss */
+.r-form-page .form-group.error {
+  background: url(../images/ico/cross.png) right bottom no-repeat;
+}
+/* line 108, ../scss/sass/r-login.scss */
+.r-form-page .form-group.success {
+  background: url(../images/ico/check.png) right bottom no-repeat;
+}
+/* line 112, ../scss/sass/r-login.scss */
+.r-form-page .form-group.with-checkbox {
+  display: block;
+  overflow: hidden;
+}
+/* line 116, ../scss/sass/r-login.scss */
+.r-form-page .error-msg {
+  display: block;
+  margin: 20px 0;
+  color: red;
+  display: none;
+  border: 1px solid red;
+  padding: 20px;
+}
+/* line 118, ../scss/sass/r-login.scss */
+.r-form-page .double-input {
+  overflow: hidden;
+}
+/* line 121, ../scss/sass/r-login.scss */
+.r-form-page .double-input .r-half-big {
+  width: 70%;
+  display: inline-block;
+}
+/* line 122, ../scss/sass/r-login.scss */
+.r-form-page .double-input .r-half-small {
+  width: 28%;
+  display: inline-block;
+}
+/* line 123, ../scss/sass/r-login.scss */
+.r-form-page .double-input .r-half-btn {
+  display: inline-block;
+  width: 80%;
+  float: left;
+}
+/* line 124, ../scss/sass/r-login.scss */
+.r-form-page .double-input .btn-form-add {
+  height: 43px;
+  width: 43px;
+  line-height: 43px;
+  font-size: 40px;
+  padding: 0;
+  float: left;
+  margin-left: 5px;
+}
+/* line 128, ../scss/sass/r-login.scss */
+.r-form-page .prev-accs h3 {
+  margin: 5px;
+}
+/* line 130, ../scss/sass/r-login.scss */
+.r-form-page .form-section .form-group {
+  background: #DBDBDB;
+  padding: 20px;
+  margin-top: 0;
+}
+/* line 131, ../scss/sass/r-login.scss */
+.r-form-page .parent-accounts {
+  padding-top: 0;
+}
+/* line 132, ../scss/sass/r-login.scss */
+.r-form-page .security-question {
+  margin-top: 20px;
+}
+/* line 133, ../scss/sass/r-login.scss */
+.r-form-page .address-block input,
+.r-form-page .address-block select {
+  margin: 5px 0;
+}
+/* line 136, ../scss/sass/r-login.scss */
+.r-form-page .r-date {
+  background: url(../images/ico/date.png) no-repeat center right;
+}
+/* line 137, ../scss/sass/r-login.scss */
+.r-form-page .r-search {
+  background: url(../images/ico/search.png) no-repeat center right;
+}
+/* line 138, ../scss/sass/r-login.scss */
+.r-form-page .r-card-visa {
+  background: url(../images/ico/visa.png) no-repeat center right;
+}
+/* line 141, ../scss/sass/r-login.scss */
+.r-form-page .two-smalls .row {
+  padding-left: 15px;
+}
+/* line 144, ../scss/sass/r-login.scss */
+.r-form-page .two-smalls .r-v-small {
+  width: 80px;
+  display: inline-block;
+}
+/* line 147, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans {
+  margin-bottom: 100px;
+}
+/* line 150, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col {
+  box-shadow: 0 0 5px #5E5E5E;
+  background: #fff;
+  text-align: center;
+  padding: 0;
+}
+/* line 151, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col h1 {
+  background: #F4951F;
+  padding: 20px 0;
+  margin: 0;
+  text-transform: uppercase;
+  color: #FFF;
+  font-size: 20px;
+}
+/* line 157, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+/* line 162, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col.m-intro h1 {
+  background: #4DB8FF;
+}
+/* line 163, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col.m-basic h1 {
+  background: #2A79C8;
+}
+/* line 164, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col.m-pro h1 {
+  background: #515060;
+}
+/* line 165, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col.m-intro, .r-form-page .membership-plans .m-col.m-basic {
+  position: relative;
+  z-index: 2;
+  box-shadow: 2px 1px 8px #5E5E5E;
+}
+/* line 166, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col.m-intro .select-btn, .r-form-page .membership-plans .m-col.m-basic .select-btn {
+  top: 80px;
+}
+/* line 168, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col.m-free, .r-form-page .membership-plans .m-col.m-pro {
+  position: relative;
+  top: 30px;
+}
+/* line 169, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col ul {
+  padding: 0;
+  list-style: none;
+  min-height: 357px;
+}
+/* line 170, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col ul li {
+  border-bottom: 1px dashed #CCC;
+  padding: 10px 0;
+}
+/* line 173, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col ul li:last-child {
+  border: none;
+}
+/* line 179, ../scss/sass/r-login.scss */
+.r-form-page .membership-plans .m-col .select-btn {
+  position: relative;
+  top: 50px;
+}
+/* line 188, ../scss/sass/r-login.scss */
+.r-form-page.register-payment .invoice-block {
+  background: #DBDADA;
+  margin: 20px 0;
+  color: #333;
+  padding: 20px;
+}
+/* line 189, ../scss/sass/r-login.scss */
+.r-form-page.register-payment .invoice-block .entries {
+  padding-left: 40px;
+}
+/* line 191, ../scss/sass/r-login.scss */
+.r-form-page.register-payment .invoice-block .entries .rate {
+  text-align: right;
+}
+/* line 194, ../scss/sass/r-login.scss */
+.r-form-page.register-payment .invoice-block .price-summary {
+  text-align: right;
+  margin-top: 50px;
+}
+
+/* line 208, ../scss/sass/r-login.scss */
+.register-progress-bar .pro-block {
+  text-align: center;
+  font-weight: bold;
+}
+/* line 211, ../scss/sass/r-login.scss */
+.register-progress-bar .pro-block .pro-dot {
+  margin: 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 500px;
+  background: #FFF;
+  color: #333;
+  font-size: 18px;
+  line-height: 25px;
+  border: 5px solid #333;
+}
+/* line 218, ../scss/sass/r-login.scss */
+.register-progress-bar .pro-block .caption {
+  margin: 20px 0 40px 0;
+}
+/* line 220, ../scss/sass/r-login.scss */
+.register-progress-bar .pro-block.active .pro-dot {
+  line-height: 40px;
+  border: none;
+  color: #fff;
+  background: #3498db;
+  transform: scale(1.5);
+}
+/* line 227, ../scss/sass/r-login.scss */
+.register-progress-bar .pro-block.checked .pro-dot {
+  text-indent: -99999px;
+  background: url("../images/ico/check-green.png") no-repeat center center;
+  background-color: #FFF;
+}
+/* line 235, ../scss/sass/r-login.scss */
+.register-progress-bar .bar-holder {
+  position: relative;
+}
+/* line 239, ../scss/sass/r-login.scss */
+.register-progress-bar .bar-holder .grey-base {
+  background: #CCC;
+  height: 10px;
+  padding: 0 80px;
+  width: 75%;
+  margin: 0 auto;
+  border-radius: 500px;
+  position: relative;
+  top: 25px;
+}
+
+@media screen and (max-width: 992px) {
+  /* line 256, ../scss/sass/r-login.scss */
+  .r-footer * {
+    text-align: center;
+  }
+
+  /* line 257, ../scss/sass/r-login.scss */
+  .m-col {
+    margin-bottom: 150px;
+  }
+
+  /* line 260, ../scss/sass/r-login.scss */
+  .grey-base {
+    display: none;
+  }
+}

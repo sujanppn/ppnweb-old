@@ -1,0 +1,318 @@
+﻿<style>
+    .contractSliderTable tbody tr td {
+        font-size:13px;
+        padding:5px;
+    }
+</style>
+<div ng-controller="UserContractCtrl">
+
+    <div id="contractSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="contractSliderSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Contract Information</div>
+                    <div class="pull-right">
+                        <span class="btn btn-cancel" ng-show="editMode==true" ng-click="_cancel()">Cancel</span>
+                        <span class="save-edit" ng-show="editMode==true" ng-click="_saveContract()">Save</span>
+                        <span class="btn btn-add pull-left" ng-show="editMode==false" ng-click="_addNewContract()" style="margin-bottom:0;margin-top:3px;"> add new contract</span>
+                        <span class="expandcompress" id="contractSliderCompExp" ng-click="contractSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="contractSliderCloseBtn" ng-click="contractSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="contractSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class="col-xs-12 pro-info-field" style="padding-top:0">
+                        <div class="row">
+                            <div class="kendo-row-count text-center"> <img class='img-thumbnail' ng-src='{{UserProfileImage?UserProfileImage:defaultUserImage}}' alt='' style="width:5%;" />  <br /><div class="nTitle"> {{userFullName}} <span class="info">{{userAge}}</span></div></div>
+
+                            <hr />
+                            <!--Contract form-->
+
+                            <div class="clearfix"></div>
+                            <div class="col-xs-12 col-sm-offset-1 col-sm-10 col-md-offset-2 col-md-8 contract-form" ng-show="editMode==true">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6">
+                                        <label class="top10">Contract</label>
+                                        <select class="form-control" ng-model="_newContract.OrgContractTypeId"
+                                                ng-options="c.ContractTypeId as c.ContractName for c in lookup.ContractTypeList"
+                                                ng-change="onContractTypeChange(_newContract.OrgContractTypeId)">
+                                            <option value="">None</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <label class="top10">Contract Status</label>
+                                        <select class="form-control" ng-model="_newContract.ContractStatusId" ng-options="c.Id as c.Value for c in lookup.ContractStatusList">
+                                            <option value="">None</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <label class="top10">Contract Price</label>
+                                        <input class="kendo-multiselect-fixes-under-panelbar" kendo-numeric-text-box k-min="0" k-ng-model="_newContract.ContractPrice" k-format="'c'" style="width: 100%;" />
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <label class="top10">Paid Amount</label>
+                                        <input class="kendo-multiselect-fixes-under-panelbar" kendo-numeric-text-box k-min="0" k-ng-model="_newContract.PaidAmount" k-format="'c'" style="width: 100%;" />
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 top10">
+                                        <a class="hover-link fs-13" href="javascript:void(0);" ng-click="downloadContractFile(fileData)" ng-if="HasContractFile"> <span ng-if="HasContractFile"><i class="fa fa-download"></i> {{ViewFiles}}</span>  </a>
+                                        <label class="fs-13" ng-if="! HasContractFile" style=" color: rgba(96, 93, 93, 0.68) !important;"> {{ViewFiles}} </label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 top10">
+                                        <label class="fs-13" style=" color: rgba(96, 93, 93, 0.68) !important;">(Contract Balance ${{_newContract.ContractPrice - _newContract.PaidAmount}} )</label>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <hr>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <label class="top10">Contract Effective Date (Start Date)</label>
+                                        <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%" ng-model="_newContract.EffectiveDate" />
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <label class="top10">Contract Renewal Date</label>
+                                        <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%" ng-model="_newContract.RenewalDate" />
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <label class="top10">Contract Expire Date</label>
+                                        <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%" ng-model="_newContract.EffectiveToDate" />
+                                    </div>
+
+                                    <div class="col-xs-12 col-sm-6">
+                                        <label class="top10">Contract Signed Date</label>
+                                        <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%" ng-model="_newContract.ContractSignedDate" />
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                    <hr>
+                                    <div class="col-xs-12 col-md-6">
+                                        <div class="row">
+                                            <div class="col-xs-12 top10">
+                                                <input id="mntpay" type="checkbox" class="form-control col-xs-1 k-checkbox" ng-model="_newContract.IsMonthlyPayment" style="margin-right:0" />
+                                                <label for="mntpay" class="col-xs-10 k-checkbox-label" style="margin-right:0">Monthy payment <span class="info top5">(Uncheck if membership is seasonal)</span></label>
+                                            </div>
+                                            <div class="col-xs-12 top10">
+                                                <input id="ismc" type="checkbox" class="form-control col-xs-1 padding-right-0 k-checkbox" ng-model="_newContract.IsMembershipContract" style="margin-right:0" />
+                                                <label for="ismc" class="col-xs-10 k-checkbox-label" style="margin-right:0">Is this membership contract ?</label>
+                                            </div>
+                                            <div class="col-xs-12 top10">
+                                                <input id="stc" type="checkbox" class="form-control col-xs-1 padding-right-0 k-checkbox" ng-model="_newContract.SendContract" style="margin-right:0" />
+                                                <label for="stc" class="col-xs-10 k-checkbox-label" style="margin-right:0">Send this contract for signature</label>
+                                            </div>
+                                            <div class="col-xs-12 top10" ng-if="_newContract.SendContract">
+                                                <!--<label>Sending Notes</label>-->
+                                                <textarea class="form-control" rows="5" ng-model="_newContract.ContractDocNote" placeholder="Sending Notes:-"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-md-6">
+                                        <div class="row">
+                                            <div class="col-xs-12 top10">
+                                                <label>Description</label>
+                                                <textarea class="form-control" rows="5" ng-model="_newContract.Note"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
+
+                            <div class="clearfix"></div>
+
+                            <div class="col-xs-12" ng-if="editMode==false">
+                                <div class="row">
+
+
+
+                                    <!--Current Contracts-->
+                                    <div class="col-xs-12" style="margin-bottom:25px;">
+
+                                        <div class="row">
+                                            <div class="nTitle">Current Contracts</div>
+
+                                            <div class="table-responsive">
+                                                <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table contractSliderTable">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Contract</th>
+                                                            <th>Validity</th>
+                                                            <th>Status</th>
+                                                            <th>Renew Date</th>
+                                                            <th>Price</th>
+                                                            <th>Paid Amount</th>
+                                                            <th>Requested On</th>
+                                                            <th>Responded On </th>
+                                                            <th>Responded Doc</th>
+                                                            <th>Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="c in currentContractList track by $index">
+
+                                                            <td><div style="width:120px;"> <a href="javascript:void(0)" ng-click="viewdocFileSendByCoach(c.ContractDocCode)"> {{c.OrgContractTypeName}} </a> </div></td>
+                                                            <td>
+                                                                <div style="width:180px;" ng-show="c.EffectiveDate!=null && c.EffectiveDate.length>0">
+                                                                    {{c.EffectiveDate | date: 'MMM dd, yyyy' : 'UTC'}} - {{c.EffectiveToDate | date: 'MMM dd, yyyy' : 'UTC'}}
+                                                                </div>
+                                                            </td>
+                                                            <td><div style="width: 220px;">{{c.ContractStatusName}}  <a ng-if="c.SignedContractDocCode=='' || c.SignedContractDocCode==null">  (Pending {{UserType}} Signature)</a> </div></td>
+                                                            <td><div style="width:90px;">{{c.RenewalDate | date: 'MMM dd, yyyy' : 'UTC'}}</div></td>
+                                                            <td><div style="width: 40px;">$ {{c.ContractPrice?c.ContractPrice:'0'}}</div></td>
+                                                            <td><div style="width: 90px;">$ {{c.PaidAmount?c.PaidAmount:'0'}}</div></td>
+                                                            <td><div style="width: 106px;">{{c.RequestedOn | date: 'MMM dd, yyyy' : 'UTC'}}</div></td>
+                                                            <td><div style="width: 106px;">{{c.RespondedOn | date: 'MMM dd, yyyy' : 'UTC'}}</div></td>
+                                                            <td><div style="width: 106px;"><a href="javascript:void(0)" ng-click="viewdocFileSendByPlayer(c.SignedContractDocCode)" ng-if="c.SignedContractDocCode !== '' && c.SignedContractDocCode !== null">View</a></div></td>
+                                                            <td>
+                                                                <div style="width: 230px;">
+                                                                    <!--<i> <a href="javascript:void(0)" ng-click="goToHistoryContractDocListSilder(c.OrgPlayerContractStatusId)">Doc Files</a></i>-->
+                                                                    <i class="fa fa-eye" ng-click="goToContractDocListSilder(c.OrgPlayerContractStatusId)"> Details </i>
+                                                                    <i class="fa fa-pencil" ng-click="_editPlayerContract(c.OrgPlayerContractStatusId)"> Edit</i>
+                                                                    <i class="fa fa-trash" ng-click="_deleteContract(c.OrgPlayerContractStatusId)"> Delete</i>
+                                                                </div>
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr ng-show="currentContractList.length==0">
+                                                            <td colspan="10">Contracts not found</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="clearfix"></div>
+                                    <hr />
+
+                                    <div class="clearfix"></div>
+
+                                    <!--Contract history-->
+                                    <div class="col-xs-12" style="margin-top:25px;">
+
+                                        <div class="row">
+                                            <div class="nTitle">Contract History</div>
+
+                                            <div class="table-responsive">
+                                                <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table contractSliderTable">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Contract</th>
+                                                            <th>Validity</th>
+                                                            <th>Status</th>
+                                                            <th>Renew Date</th>
+                                                            <th>Price</th>
+                                                            <th>Paid Amount</th>
+                                                            <th>Requested On</th>
+                                                            <th>Responded On </th>
+                                                            <th>Responded Doc</th>
+                                                            <th>Action</th>
+
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="c in contractHistoryList track by $index">
+                                                            <td><div style="width:120px;"> <a href="javascript:void(0)" ng-click="viewdocFileSendByCoach(c.ContractDocCode)"> {{c.OrgContractTypeName}} </a> </div> </td>
+                                                            <td>
+                                                                <div style="width:180px;" ng-if="c.EffectiveDate!=null && c.EffectiveDate.length>0">
+                                                                    {{c.EffectiveDate | date: 'MMM dd, yyyy' : 'UTC'}} - {{c.EffectiveToDate | date: 'MMM dd, yyyy' : 'UTC'}}
+                                                                </div>
+                                                            </td>
+                                                            <td><div style="width:220px;">{{c.ContractStatusName}}</div></td>
+                                                            <td><div style="width:90px;">{{c.RenewalDate | date: 'MMM dd, yyyy' : 'UTC'}}</div></td>
+                                                            <td><div style="width:40px;">$ {{c.ContractPrice?c.ContractPrice:'0'}}</div></td>
+                                                            <td><div style="width:90px">$ {{c.PaidAmount?c.PaidAmount:'0'}}</div></td>
+                                                            <td><div style="width:106px;">{{c.RequestedOn | date: 'MMM dd, yyyy' : 'UTC'}}</div></td>
+                                                            <td><div style="width:106px">{{c.RespondedOn | date: 'MMM dd, yyyy' : 'UTC'}}</div></td>
+                                                            <td><div style="width:106px;"><a href="javascript:void(0)" ng-click="viewdocFileSendByPlayer(c.SignedContractDocCode)" ng-if="c.SignedContractDocCode !== '' && c.SignedContractDocCode !== null">View</a></div> </td>
+                                                            <td>
+                                                                <div style="width:230px">
+                                                                    <!--<i> <a href="javascript:void(0)" ng-click="goToHistoryContractDocListSilder(c.OrgPlayerContractStatusId)">Doc Files</a></i>-->
+                                                                    <i class="fa fa-eye" ng-click="goToContractDocListSilder(c.OrgPlayerContractStatusId)"> Details </i>
+                                                                    <i class="fa fa-trash" ng-click="_deleteContract(c.OrgPlayerContractStatusId)"> Delete</i>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr ng-show="contractHistoryList.length==0">
+                                                            <td colspan="10">Contract history not found</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="clearfix"></div>
+                            <hr />
+                            <div class="clearfix"></div>
+
+                            <div class="col-xs-12" ng-if="editMode==true && isEditMode==true">
+                                <div class="row">
+                                    <h4>Document History</h4>
+                                    <div class="table-responsive">
+                                        <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table contractSliderTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Send By</th>
+                                                    <!--<th>Send</th>-->
+                                                    <th>Send On</th>
+                                                    <th>Notes</th>
+                                                    <th>File</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="item in docHistoryList track by $index">
+                                                    <td>{{item.SentBy}}</td>
+                                                    <!--<td>{{item.IsSigned}}</td>-->
+                                                    <td>
+                                                        <span ng-if="item.SentOn!=null && item.SentOn.length>0">
+                                                            {{item.SentOn | date: 'MMM dd, yyyy' : 'UTC'}}
+                                                        </span>
+                                                    </td>
+                                                    <td class="ab-td-230">{{item.Notes}}</td>
+                                                    <td class="ab-td-230">
+                                                        <!--<a href="javascript:void(0)" ng-click="viewDocHistoryFileInEditView(item.ContractDocCode)">View</a>-->
+                                                        <i class="fa fa-eye" ng-click="viewDocHistoryFileInEditView(item.ContractDocCode)"> View </i>
+
+                                                    </td>
+                                                </tr>
+                                                <tr ng-show="docHistoryList.length==0">
+                                                    <td colspan="7">Document history not found !</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 contractSliderFoot"></div>
+
+          
+        </div>
+    </div>
+    <div>
+        <ng-include src="'AngularApp/src/CommonUser/views/historyContractDocListSilder.html'"></ng-include>
+    </div>
+</div>
+<script>
+
+    function openPDF(url) {
+
+        //window.open(url, 'pdf');
+        var w = window.open(url, '_blank');
+        w.focus();
+    }
+
+</script>

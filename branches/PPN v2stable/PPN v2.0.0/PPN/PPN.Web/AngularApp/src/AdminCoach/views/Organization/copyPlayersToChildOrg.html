@@ -1,0 +1,64 @@
+﻿
+<div id="copyToChildOrgSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="copyToChildOrgSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Copy To Organization</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="copyToChildOrgSliderCompExp" ng-click="copyToChildOrgSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="copyToChildOrgSliderCloseBtn" ng-click="copyToChildOrgSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="copyToChildOrgSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix margin-bottom-15">
+                <div class="block-box">
+                    <div class="content-box">
+                        <div class="clearfix suscribe-list-wrap padding-bottom-10">
+                            <div class="col-sm-3 namecompany">
+                                <label class="top5">To Organization</label>
+                            </div>
+                            <div class="col-sm-6 namecompany">
+                                <select ng-options="c.OrganizationId as c.OrganizationName for c in childOrgModel.ChildOrgList" ng-model="childOrgModel.SelectedChildOrgId" ng-change="onChildOrgChange(childOrgModel.SelectedChildOrgId)" class="form-control"></select>
+                            </div>
+                            <div class="col-sm-3 optsubun text-right"><a class="btn btn-add" href="javascript:void(0)" ng-click="copyPlayersToChildOrg()">Copy</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+               
+                <table class="table gridTableMimic table-bordered">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;"></th>
+                            <th>Player Name</th>
+                            <th>Gender</th>
+                            <th>DOB</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in selectedPlayersShowInSlider">
+                            <td style="width:10%;"><img class='img-thumbnail' ng-src='{{item.UserProfileImage?item.UserProfileImage:defaultUserImage}}' alt='' /></td>
+                            <td>{{item.PlayerName}}</td>
+                            <td>{{item.Gender}}</td>
+                            <td>{{item.BirthDate | date:'MM/dd/yyyy':'UTC' }} ({{item.BirthDate | date:'MM/dd/yyyy':'UTC' | age }} yrs)</td>
+                            <td>
+                                <span class="hover-link" ng-click="_changeUserStatus(item)">{{item.UserStatus}}</span>
+                            </td>
+                            <td>
+                                <span class="hover-link" ng-click="removeFromSelectedList(item)">Remove</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

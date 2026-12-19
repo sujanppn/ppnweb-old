@@ -1,0 +1,39 @@
+﻿@using System.Web.Mvc.Html
+@using PPN.API.Helper
+@model PPN.Entities.StoredProcedures.Models.License.OrgLicenseBillDetailResponseModel
+      @{
+          var bill = Model.OrgLicenseBillDetail;
+          var package = Model.OrgLicensePackageList;
+      }     
+
+<div style="font-family: 'Open Sans', sans-serif; max-width: 800px; margin: 0 auto; padding-top: 20px">
+    @{
+        Html.RenderPartial("~/Views/EmailTemplates/Common/DoNotReply.cshtml");
+    }
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="text-align: left; padding: 15px 6% 0">
+                <div style="color: #0b9dd9; margin-bottom: 20px; margin-top: 0; text-align: center; text-transform: uppercase;">Bill available for your review</div>
+                <p align="justify" style="font-size: 13px; margin-top: 0px;">
+                    <b>Hi @bill.FullName</b>
+                    <br><br>
+                    As a valued customer, we want to make sure your business is able to function properly utilizing our Athlete Management System.
+                    Your PPN license(@bill.OrganizationName) <b>Invoice #@bill.BillId</b> is due and needs to be paid to continue use.
+                    You can make this payment through your PPN account by logging in, selecting the left hand side menu, select <b>"Organization Management & Set Up"</b>, then
+                    <b>"PPN License and Payments"</b> and make your payment there. <br /><br />
+
+                    There are so many valuable features our application can provide and we want to ensure you are taking advantage of them to better manage your business. If you feel you are not able to  maximize the use of this platform, please feel free to reach out so we can assist you with your implementation. <br /><br />
+                    Thank you for your business and we look forward to growing with you.<br /><br />
+
+                    If you want to learn more about the unique features of our platform and how other organizations are benefiting from our product, please contact your PPN representative or email us at <b>info@ppnsports.com</b>
+                    <br /><br />
+                </p>
+            </div>
+        </div>
+        @{
+          
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+
+</div>

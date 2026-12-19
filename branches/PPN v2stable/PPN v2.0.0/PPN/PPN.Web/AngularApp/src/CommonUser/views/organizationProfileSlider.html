@@ -1,0 +1,125 @@
+﻿
+<div ng-controller="OrganizationProfileSliderCtrl" class="container-fluid">
+    <div id="organizationProfileSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="bodyPartsSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Organization Profile</div>
+                    <div class="pull-right">
+
+
+                        <span class="callSlide" id="organizationProfileSliderCloseBtn" ng-click="organizationProfileSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="organizationProfileSliderBody" class="col-xs-12 popupSlideBody">
+                <div class="row">
+                    <div class="row">
+
+                        <div class="clearfix"></div>
+                        <header class="org-profile-header">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4 org-profile-logo">
+                                        <a href="javascript:void(0);" ng-click="goToWebSite()">
+                                            <img class="org-logo" ng-src="{{orgLogo}}" />
+                                        </a>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 org-profile-right-menu">
+                                        <div class="row">
+                                            <ul class="pull-right clearfix">
+                                                <li class="pull-left">
+                                                    <a href="javascript:void(0);"><i class="fa fa-fw fa-home"></i> <span>{{_orgInfo.OrganizationName}}</span></a>
+                                                </li>
+                                                <li class="pull-left">
+                                                    <a href="javascript:void(0);" ng-click="JoinInOrganization()" target="_blank"><i class="fa fa-fw fa-pencil-square-o" aria-hidden="true"></i> <span>Join now</span></a>
+                                                </li>
+                                                <li class="pull-left" ng-click="goToLoginPage()">
+                                                    <a href="javascript:void(0);" target="_blank"><i class="fa fa-fw fa-sign-in" aria-hidden="true"></i> <span>Login</span></a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+                        <div class="container org-profile-brandImg">
+
+                            <img class="img-responsive" src="{{_orgInfo.BrandImage}}" ng-if="_orgInfo.BrandImage">
+
+
+                            <div class="org-color-div" style="width: 100%; height: 220px; background-color: {{_orgInfo.PrimaryColor}}; " ng-if="_orgInfo.BrandImage=='' ||_orgInfo.BrandImage==null "></div>
+
+                            <hr style="margin-top:25px;margin-bottom:25px;" />
+
+                        </div>
+                        <div class="org-profile-desc" style="margin-bottom:25px;">
+                            <div class="container">
+                                <pre>{{_orgInfo.OrgIntroduction}}</pre>
+                                <div class="clearfix"></div>
+                                <a href="" class="pull-left info hover-link" style=" line-height: 45px;" ng-click="goToWebSite()" ng-show="_orgInfo.Website"><i class="fa fa-share-square-o" aria-hidden="true"></i> more about : : <span>@Model.OrganizationName</span> </a>
+                                <a href="" ng-click="JoinInOrganization()" class="pull-right join-now-btn">Join Now</a>
+                            </div>
+                        </div>
+
+                        <div class="events-div-wrapper clearfix container">
+                            <div class="col-xs-12">
+                                <div inform class="inform-fixed inform-animate inform-shadow"></div>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="row" ng-repeat="evtObj in _ListOfEventsArray track by $index">
+                                    <div class="col-xs-12 nTitle margin-bottom-15" ng-if="evtObj.EventList.length>0">{{evtObj.EventTypeName}}</div>
+                                    <div class="col-xs-6 col-md-4 col-lg-3" ng-repeat="item in evtObj.EventList track by $index">
+                                        <div class="org-events-div">
+                                            <!--<div class="org-ages-title nTitle" ng-if="isShowPlayingCatogery">
+                                                14U - 18U
+                                            </div>-->
+                                            <div class="org-event-imgsec">
+                                                <img class="img-responsive" src="{{item.EventImage}}" alt="event img" />
+                                                <div class="orr-event-imgsec-overlay"></div>
+                                            </div>
+                                            <div class="org-events-body text-center">
+                                                <div class="org-ext-info-div">
+                                                    <div class="nTitle" ng-class="{'text-middle':item.EventType!='Game' && item.EventType!='Tournament'}">{{item.EventType}}</div>
+                                                    <div class="match-info clearfix" ng-show="item.EventType=='Game'||item.EventType=='Tournament'"><span class="pull-left info">{{item.SeasonTeamName}}</span><span class="Vs">Vs.</span><span class="pull-right info">{{item.Opponent}}</span></div>
+                                                </div>
+                                                <div class="nTitle org-event-title">{{item.EventTitle}}</div>
+                                                <div>
+                                                    <label class="org-event-date">{{item.StartDate |date:'MM/dd/yyyy':'UTC'}}<span>&nbsp;&nbsp;</span>{{item.StartDate | date:'shortTime':'UTC'}}</label>
+                                                </div>
+                                                <div>
+                                                    <label class="org-event-entrance-fee" ng-show="item.FeeAmount > 0">{{item.FeeAmount | currency}}</label>
+                                                    <label class="org-event-entrance-fee" ng-show="item.FeeAmount <= 0"> Free</label>
+                                                </div>
+                                            </div>
+                                            <div class="org-events-footer text-center">
+                                                <span class="info" ng-click="loginCheckForEventSignUp(item.EventMetaId, item.EventTitle, item.IsSignUpRequired, true,item,'MoreInfo')"> More Info </span>
+                                                <span class="info" ng-click="loginCheckForEventSignUp(item.EventMetaId, item.EventTitle, item.IsSignUpRequired, false,item,'SignUp')" ng-if="item.IsSignUpRequired"> SignUp </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="events-footer">
+                            <div class="container">
+                                <pre>{{_orgInfo.OrgFooter}}</pre>
+                            </div>
+                        </div>
+                        <!--@Html.Partial("~/Views/Web/EventDetailPopUP.cshtml")-->
+
+                    </div>
+                    <ng-include-partial src='AngularApp/src/CommonUser/views/EventDetailPopUP.html'></ng-include-partial>
+                </div>
+            </div>
+            <div class="col-xs-12 surveyFormSliderFoot"></div>
+        </div>
+    </div>
+
+    
+   
+
+    
+</div>

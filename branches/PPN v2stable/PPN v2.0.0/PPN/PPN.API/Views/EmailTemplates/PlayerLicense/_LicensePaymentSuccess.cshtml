@@ -1,0 +1,75 @@
+﻿@using PPN.Entities.StoredProcedures.Models.License
+@model PlayerLicenseEmailResponse
+
+<div style="font-family: 'Open Sans', sans-serif;max-width:800px;margin:0 auto;padding-top:20px">
+
+    <span style="font-size: 11px;float:right;margin-bottom:2px;">Do not reply to this message. Your message will not be received.</span>
+    <div style="clear:both"></div>
+
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd; ">
+        <div style="text-align:center;margin-bottom:30px;">
+            @*<a target="_blank" href="https://ppnsports.com" style="display:inline-block">
+                    <img src="https://ppnsports.com/landing/img/logo.png" alt="ppn logo" style="width:60px;height:60px;">
+                </a>*@
+            <div style="text-align: left;padding:15px 6% 0">
+                <h2 style="color: #0b9dd9; margin-bottom:20px;margin-top:0;text-align:center">THANK YOU FOR YOUR PAYMENT</h2>
+                <p style="font-size: 13px;margin-top:0px;">
+                    <b>Hi @Model.Username !</b>,
+                    <br /> Thank you for your payment. Details are as follows:
+                </p>
+            </div>
+        </div>
+
+        @if (Model != null)
+        {
+            <div style="background-color: #0b9dd9; padding: 5px 6%;">
+                <b style="color:#fff">LICENSE DETAILS</b>
+            </div>
+            <div style="padding: 10px 6%; font-size: 13px; color: #404040; margin-bottom: 20px;">
+                <div style="margin-bottom: 5px;">
+                    <div style="margin-right:5px;display: inline-block;width: 155px;"><strong>License</strong></div>
+                    <span style="color:#6f6f6f;">@Model.LicenseId</span>
+                </div>
+                <div style="margin-bottom: 5px;">
+                    <div style="margin-right:5px;display: inline-block;width: 155px;"><strong>License Type</strong></div>
+                    <span style="color:#6f6f6f;">@Model.LicenseType</span>
+                </div>
+            </div>
+
+            <div style="background-color: #0b9dd9; padding: 5px 6%;">
+                <b style="color:#fff">PAYMENT DETAILS</b>
+            </div>
+            <div style="padding: 10px 6%; font-size: 13px; color: #404040; margin-bottom: 20px;">
+                <div style="margin-bottom: 5px;">
+                    <div style="margin-right:5px;display: inline-block;width: 155px;"><strong>Card Number</strong></div>
+                    <span style="color:#6f6f6f;">@Model.MaskedCreditCardNumber</span>
+                </div>
+                <div style="margin-bottom: 5px;">
+                    <div style="margin-right:5px;display: inline-block;width: 155px;"><strong>Card Type</strong></div>
+                    <span style="color:#6f6f6f;">@Model.CardType</span>
+                </div>
+                <div style="margin-bottom: 5px;">
+                    <div style="margin-right:5px;display: inline-block;width: 155px;"><strong>Payment Amount</strong></div>
+                    <span style="color:#6f6f6f;"><b style="font-size:16px">$</b><b>@Model.TotalAmount</b></span>
+                </div>
+                @if (Model.IsPaid == true)
+                {
+                    <div style="margin-bottom: 5px;">
+                        <div style="margin-right:5px;display: inline-block;width: 155px;"><strong>Payment date</strong></div>
+                        <span style="color:#6f6f6f;">@Model.PaymentDate</span>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <div style="margin-right:5px;display: inline-block;width: 155px;"><strong>Confirmation number</strong></div>
+                        <span style="color:#6f6f6f;">@Model.ConfirmationCode</span>
+                    </div>
+                }
+                @*else
+                {
+                    <div style="margin-bottom: 5px; margin-top: 5px;">
+                        <span style="margin-right:5px;display: inline-block;width: auto;">Your credit card will be charged $@Model.ReservationPaymentEmailModel.TotalAmount on @Model.ReservationPaymentEmailModel.PaymentDate</span>
+                    </div>
+                }*@
+            </div>
+        }
+    </div>
+</div>

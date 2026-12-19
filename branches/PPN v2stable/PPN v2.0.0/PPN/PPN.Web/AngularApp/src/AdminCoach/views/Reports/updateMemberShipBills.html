@@ -1,0 +1,46 @@
+﻿
+<div id="updateMemberShipBillSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">{{updateMemberShip.PlayerName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveUpdatedMemeberShipBill()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="updateMemberShipBillSliderCompExp" ng-click="updateMemberShipBillSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="updateMemberShipBillSliderCloseBtn" ng-click="updateMemberShipBillSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="updateMemberShipBillSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="col-xs-12 form-group">
+                <label>Membership Fee ($)</label>
+                <span class="form-control k-textbox">{{updateMemberShip.MembershipFee | number:2}}</span>
+            </div>
+            <div class="col-xs-12 form-group">
+                <label>Discount Amount ($)</label>
+                <input type="number" class="form-control" ng-model="updateMemberShip.DiscountAmt" ng-change="_calcTotalAmt()" />
+            </div>
+
+            <div class="col-xs-12 form-group">
+                <label>Total Amount ($)</label>
+                <span class="form-control k-textbox">
+                    {{updateMemberShip.BillTotalAmt |number:2}}
+                    <!--<span style="float:right; padding-right:20%;">
+                <span ng-if="_memReg.MembershipTypeId==1"> (Monthly)</span>
+                <span ng-if="_memReg.MembershipTypeId==2"> (Yearly)</span>
+            </span>-->
+                </span>
+            </div>
+            <div class="col-xs-12 form-group">
+                <label>Remarks <span style="color:red;">*</span></label>
+                <input type="text" class="form-control" ng-model="updateMemberShip.Remarks"  />
+            </div>
+        </div>
+    </div>
+</div>

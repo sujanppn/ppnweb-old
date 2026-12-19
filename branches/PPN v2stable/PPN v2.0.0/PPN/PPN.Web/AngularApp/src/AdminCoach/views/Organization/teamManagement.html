@@ -1,0 +1,310 @@
+﻿<style>
+    .km-pane-wrapper,.km-widget.km-view, .km-widget.km-pane {
+        min-height: 500px !important;
+    }
+</style>
+<div class="main-content noPadding" id="orgTeamsContent" ng-controller="OrgSeasonTeamCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Team Management</h1>
+        </div>
+    </div>
+    <div ng-if="_lookupSeasonList.length == 0">
+        <p style="text-align: center; font-size: 16px;" ng-if="isShowMessage">No active Seasons (Current or Future)</p>
+    </div>
+    <!--<div class="panel-body wrap-accordian" ng-if="_lookupSeasonList.length > 0">-->
+        <div class="panel-body wrap-accordian padding-top-0">
+            <!--<div class="clearfix"></div>-->
+
+            <div class="row lesspadding  pro-info-field">
+                <div class="clearfix" style="margin-bottom:10px;">
+                    <div class="col-xs-6 col-sm-3 form-group teams-season" ng-if="_lookupSeasonList.length > 0">
+                        <div class="row">
+                            <label>Season</label>
+                            <select style="height: initial !important;" class="form-control" ng-options="s.SeasonId as s.SeasonName for s in _lookupSeasonList" ng-model="_searchParams.SeasonId" ng-change="reloadSeasonTeamList()"></select>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-sm-3 form-group teams-season" style="padding-top:34px;padding-left:27px;">
+                        <div class="row">
+                            <div>
+                                <label>&nbsp;</label>
+                                <input type="checkbox" id="isAll" class="k-checkbox" ng-model="isAllSeason" ng-click="_getAllSeason(isAllSeason)" /> <label class="k-checkbox-label" for="isAll">Show All Season</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 xs-margin-top-0" style="margin-top:21px;" ng-if="_lookupSeasonList.length > 0">
+                        <div class="row">
+                            <div class="pull-right" ng-if="_hasEditAccess">
+                                <button class="btn btn-save pull-left" ng-click="_copySeasonTeamsModal()"><i class="fa fa-copy"></i>Copy Teams</button>
+                                <button class="btn btn-add pull-left" ng-click="_addSeasonTeam()"><i class="fa fa-plus"></i> Add New</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="_lookupSeasonList.length > 0">
+                    <div class="gridTable teamMgnt" >
+                        <div class="maingrid"
+                             id="seasonTeamGridKendo"
+                             options="seasonTeamGridOptions"
+                             kendo-grid="seasonTeamGridKendo"
+                             k-ng-delay="seasonTeamGridOptions.dataSource"></div>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+    <!--SeasonTeam Modal-->
+    <div class="modal fade" id="seasonTeamModal" tabindex="-1" role="dialog" aria-labelledby="seasonTeamModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="seasonTeamModalLabel">
+                        {{_seasonTeamModalTitle}}
+                        <!--<div class="pull-right gameTypeHeader">[Baseball]</div>-->
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>Team Name<span style="color:red">*</span></label>
+                            <input type="text" class="form-control" placeholder="Team Name" ng-model="_seasonTeam.SeasonTeamName">
+                        </div>
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>Active</label>
+                            <div>
+                                <div class="btn-group" ng-model="_seasonTeam.IsActive" bs-radio-group>
+                                    <label class="btn btn-default active"><input type="radio" class="btn btn-default" value="true">YES</label>
+                                    <label class="btn btn-default"><input type="radio" class="btn btn-default" value="false">NO</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>Team Gender</label>
+                            <select class="form-control" ng-model="_seasonTeam.Gender">
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group selectedOptions pro-info-field">
+                            <label>Playing Category<span style="color:red">*</span></label>
+                            <select class="form-control" ng-model="_seasonTeam.PlayingCategoryId" ng-options="d.Id as d.Value for d in _seasonTeamLookup.PLAYINGCATEGORY" ng-change="_addNewPlayingCategory()"></select>
+                        </div>
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>Division</label>
+                            <select class="form-control">
+                                <option value="" selected="selected">N/A</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>Team Type</label>
+                            <select class="form-control" ng-model="_seasonTeam.TeamTypeId" ng-options="d.Id as d.Value for d in _seasonTeamLookup.TEAMTYPE"></select>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Team Color</label>
+                            <div class="k-content fullwidth">
+                                <div class="box-col">
+                                    <ul>
+                                        <li>
+                                            <!--@*<input kendo-color-picker k-palette="'websafe'" ng-model="_seasonTeam.TeamColor" />*@-->
+                                            <input kendo-color-picker ng-model="_seasonTeam.TeamColor" k-buttons="false" k-preview="false" k-input="false" />
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 form-group fullwidth pro-info-field">
+                            <label>Replicate</label><br />
+                            <input kendo-numeric-text-box k-min="0" k-max="10" ng-model="_seasonTeam.ReplicateNo" k-format="'#'" />
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>League</label>
+                            <input type="text" class="form-control" placeholder="League name" ng-model="_seasonTeam.League">
+                        </div>
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>Governing organization</label><br />
+                            <label class="form-control">{{governingOrg}}</label>
+                            <!--<input type="text" class="form-control" value="{{governingOrg}}" readonly>-->
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>Allow Players access to their statistics from team data</label>
+                            <div>
+                                <div class="btn-group" ng-model="_seasonTeam.AllowToUseStat" bs-radio-group>
+                                    <label class="btn btn-default active"><input type="radio" class="btn btn-default" value="true">YES</label>
+                                    <label class="btn btn-default"><input type="radio" class="btn btn-default" value="false">NO</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 form-group pro-info-field">
+                            <label>Age Cut off date</label>
+                            <br />
+
+                            <div style="float:left; width:130px;">
+                                <label>Month </label>
+                                <select ng-model='_seasonTeam.CutoffMonth' month-options class="form-control" ng-change="getCuttOfMonth(_seasonTeam.CutoffMonth);"></select>
+                            </div>
+
+                            <div style="float:right; width:130px;">
+                                <label style="padding-left:11px;">Day</label>
+                                <!--<input type="text" ng-model="_seasonTeam.CutoffDay" class="form-control" ng-pattern="/^[0-9]*$/" />-->
+
+                                <div class="ors-check" style="padding-top:4px;">
+                                    <input kendo-numeric-text-box k-min="1" k-max="31" ng-model="_seasonTeam.CutoffDay" k-format="'0'" class="withCheckbox" id="bestScore">
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-save" ng-click="_saveSeasonTeam()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Add Playing Category Modal-->
+    <div class="modal fade" id="playingCategoryModal" tabindex="-1" role="dialog" aria-labelledby="playingCategoryModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="playingCategoryModalLabel">
+                        Add Playing Category
+                        <!--<div class="pull-right gameTypeHeader">[Baseball]</div>-->
+                    </h4>
+                </div>
+                <div class="modal-body pro-info-field">
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label>Playing Category: </label>
+                            <label>{{_currentPlayingCategory}}</label>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-md-6 form-group">
+                            <label>Skill Level</label>
+                            <select class="form-control" ng-model="_newPlayingCategory.TeamSkillLevelId" ng-options="d.Id as d.Value for d in _seasonTeamLookup.TEAMSKILLLEVEL" ng-change="generatePlayingCategory()"></select>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Age Level</label>
+                            <select class="form-control" ng-model="_newPlayingCategory.AgeGroupId"
+                                    ng-options="d.Id as d.Value for d in _seasonTeamLookup.AGELEVEL"
+                                    ng-change="generatePlayingCategory()">
+                                <option value="">N/A</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group fullwidth">
+                            <label>Minimum Roster Size</label>
+                            <input kendo-numeric-text-box k-min="0" k-max="100" ng-model="_newPlayingCategory.MinRosterSize" k-format="'#'" />
+                        </div>
+                        <div class="col-md-6 form-group  fullwidth">
+                            <label>Maximum Roster Size</label>
+                            <input kendo-numeric-text-box k-min="0" k-max="100" ng-model="_newPlayingCategory.MaxRosterSize" k-format="'#'" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-save" ng-click="_savePlayingCategory()" data-dismiss="modal">Save</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Copy SeasonTeam-->
+    <div class="modal fade" id="copySeasonTeamModal" tabindex="-1" role="dialog" aria-labelledby="copySeasonTeamModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="copySeasonTeamModalLabel">Copy Team From Past Season</h4>
+                </div>
+                <div class="modal-body pro-info-field">
+                    <div ng-if="orgSeasonListPast.length > 0">
+                        <div class="col-md-6 form-group">
+                            <label>Season</label>
+                            <select class="form-control" ng-model="_copySearch.SeasonId" ng-options="s.SeasonId as s.SeasonName for s in orgSeasonListPast" ng-change="getCopySeasonTeamList()"></select>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label style="height: 20px;width: 100%;"></label>
+                            <input type="checkbox" ng-model="_copySearch.CopyTeamMembers" />
+                            <label>Copy Team Members</label>
+                        </div>
+                        <div class="clearfix"></div>
+                        <table class="defaultTable" cellspacing="0" cellpadding="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Team Name</th>
+                                    <th>Team Type</th>
+                                    <th>Playing Category</th>
+                                    <th>Division</th>
+                                    <th>Team Gender</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="s in _copySearchSeasonTeams track by $index">
+
+                                    <td><input type="checkbox" style="display:block;" ng-model="s.dummyCheckBox" ng-change="_handleCheckboxCopySeasonTeam({{s.SeasonTeamId}})" id="copyTeam{{index+1}}" /></td>
+                                    <td class="text-left">{{s.SeasonTeamName}}</td>
+                                    <td>{{s.TeamType}}</td>
+                                    <td>{{s.PlayingCategory}}</td>
+                                    <td>{{s.Division}}</td>
+                                    <td>{{s.Gender}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div ng-if="orgSeasonListPast.length == 0">
+                        <p>No past seasons to copy from.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div ng-if="orgSeasonListPast.length > 0">
+                        <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-save" ng-click="_copySeasonTeams()">Copy Selected Team(s)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!--Print options Modal-->
+    <div class="modal fade view-list" id="printOptionsModal" tabindex="-1" role="dialog" aria-labelledby="printOptionsModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog" style="width: 400px !important;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    Print Options
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p style="text-align:center">
+                        <button class="btn btn-save" style="width:350px;font-size:13px;" ng-click="_printTeamRosterFromTeamManagement('teamrosterprint');$event.stopPropagation();">Roster for college coach (recruiting)</button>
+                    </p>
+                    <p style="text-align:center">
+                        <button class="btn btn-save" style="width: 350px; font-size: 13px;" ng-click="_printTeamRosterFromTeamManagement('teamRosterPrintLineup');$event.stoppropagation();">Lineup card (Team Roster)</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!--Coach Public Profile Section-->
+    <div>
+        <ng-include src="'AngularApp/src/CommonUser/views/coachPublicProfile.html'"></ng-include>
+    </div>
+
+</div>

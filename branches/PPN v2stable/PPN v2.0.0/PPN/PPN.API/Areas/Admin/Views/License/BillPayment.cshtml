@@ -1,0 +1,112 @@
+﻿@model PPN.API.Areas.Admin.Models.BillPaymentViewModel
+
+@{
+    ViewBag.Title = "BillPayment";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var organizationName = ViewBag.OrgName;
+}
+
+<h2>BillPayment @organizationName</h2>
+
+@using (Html.BeginForm("BillPayment", "License", FormMethod.Post))
+{
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true)
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.LicenseTypeId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.LicenseTypeId, new SelectList(ViewBag.LicenseTypeList, "LicenseTypeId", "LicenseTypeName"))
+                    @Html.ValidationMessageFor(model => model.LicenseTypeId)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.LicenseSubTypeId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.LicenseSubTypeId, new SelectList(ViewBag.LicenseSubTypeList, "LicenseSubTypeId", "LicenseSubTypeName"))
+                    @Html.ValidationMessageFor(model => model.LicenseSubTypeId)
+                </div>
+            </div>*@
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.IsEnterprise, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.IsEnterprise)
+                    @Html.ValidationMessageFor(model => model.IsEnterprise)
+                </div>
+            </div>*@
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.NumberOfTeams, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.NumberOfTeams)
+                    @Html.ValidationMessageFor(model => model.NumberOfTeams)
+                </div>
+            </div>*@
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TotalAmount, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TotalAmount)
+                @Html.ValidationMessageFor(model => model.TotalAmount)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Remarks, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Remarks)
+                @Html.ValidationMessageFor(model => model.Remarks)
+            </div>
+        </div>
+
+        @*<div class="form-group">
+            @Html.LabelFor(model => model.TotalAmount, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TotalAmount)
+                @Html.ValidationMessageFor(model => model.TotalAmount)
+            </div>
+        </div>*@
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaidDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.PaidDate)
+                @Html.ValidationMessageFor(model => model.PaidDate)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Payment Method", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.PaymentMethodSystemName)
+                @Html.ValidationMessageFor(model => model.PaymentMethodSystemName)
+            </div>
+        </div>
+
+        @*<div class="form-group">
+            @Html.LabelFor(model => model.BillingAddress, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.BillingAddress)
+                @Html.ValidationMessageFor(model => model.BillingAddress)
+            </div>
+        </div>*@
+
+        <div class="form-group">
+            @Html.HiddenFor(model => model.OrganizationId)
+
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "GetOrganizationBill", new { organizationId = Model.OrganizationId })
+</div>

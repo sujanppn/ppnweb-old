@@ -1,0 +1,168 @@
+﻿@using PPN.Entities.StoredProcedures.Models
+@model PPN.API.ViewModel.License.OrgLicenseUpdateViewModel
+
+@{
+    ViewBag.Title = "Add License";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+<hr />
+
+@using (Html.BeginForm("Save", "License", FormMethod.Post))
+{
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.OrganizationId)
+        @Html.HiddenFor(model => model.OrgLicenseId)
+        @Html.HiddenFor(model => model.PackageIds)
+        <div class="form-group">
+            @Html.LabelFor(model => model.LicenseTypeId, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.DropDownListFor(model => model.LicenseTypeId, new SelectList(ViewBag.LicenseTypeList, "LicensceTypeId", "LicensceTypeName"), new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.LicenseTypeId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NumberOfPlayers, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.NumberOfPlayers, new { @class = "form-control", onchange = "CalculateAmount();" })
+                @Html.ValidationMessageFor(model => model.NumberOfPlayers)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentFrequency, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.DropDownListFor(model => model.PaymentFrequency, new SelectList(ViewBag.PaymentFrequencyList, "Value", "Text"), new { @class = "form-control", onchange = "CalculateAmount();" })
+                @Html.ValidationMessageFor(model => model.PaymentFrequency)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentThroughPPN, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.PaymentThroughPPN, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.PaymentThroughPPN)
+            </div>
+        </div>
+
+        <div id="LicensePriceHide">
+            <div class="form-group">
+                @Html.LabelFor(model => model.NumberOfPlayerLicense, new { @class = "control-label col-md-2" })
+                <div class="col-md-3">
+                    @Html.TextBoxFor(model => model.NumberOfPlayerLicense, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.NumberOfPlayerLicense)
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.LicensePrice, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.LicensePrice, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+
+        @foreach (var item in (List<PPNPackage>)ViewBag.PPNPackages)
+        {
+            <div class="form-group">
+                <input class="ppnPackages" type="checkbox" value="@item.PPNPackageId" data-val-monthly="@item.MonthlyFee" data-val-yearly="@item.YearlyFee" onclick="CalculateAmount();" />
+                <div class="col-md-3">
+                    @Html.DisplayTextFor(model => item.PackageName)
+                </div>
+            </div>
+        }
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "OrgLicenseList")
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            var text = $("#LicenseTypeId option:selected").text();
+            if (text != "Enterprise") {
+                $("#LicensePriceHide").hide();
+            } else {
+                $("#LicensePrice").removeAttr("readonly");
+            }
+
+            $("#LicenseTypeId").on("change", function () {
+                var text2 = $("#LicenseTypeId option:selected").text();
+                if (text2 == "Enterprise") {
+                    $("#LicensePrice").removeAttr("readonly");
+                    $("#LicensePriceHide").show();
+                }
+                else {
+                    $("#LicensePrice").attr("readonly", "readonly");
+                    $("#LicensePriceHide").hide();
+                }
+            });
+        });
+
+        function CalculateAmount() {
+            var licenseTypeId = $("#LicenseTypeId").val();
+            var paymentFrequency = $("#PaymentFrequency").val();
+            var numOfPlayers = $("#NumberOfPlayers").val();
+
+            var pkgTotal = 0;
+            var packages = [];
+            $('.ppnPackages').each(function () {
+                var that = this;
+                if ($(that).prop("checked")) {
+                    packages.push($(that).val());
+                    if (paymentFrequency == "Monthly") {
+                        pkgTotal += parseFloat( $(that).attr("data-val-monthly"));
+                    }
+                    if (paymentFrequency == "Yearly") {
+                        pkgTotal += parseFloat($(that).attr("data-val-yearly"));
+                    }
+                }
+            });
+            $("#PackageIds").val(packages.toString());
+
+            if ($("#LicenseTypeId option:selected").text() == 'Enterprise') {
+                return;
+            }
+
+            if (numOfPlayers > 0) {
+            $.ajax({
+                url: '@Url.Action("GetLicenseType", "License")',
+                method: "GET",
+                data: { licenseTypeId: licenseTypeId, paymentFrequency: paymentFrequency, numOfPlayers: numOfPlayers },
+                dataType: "json",
+                success: function (data) {
+
+                        if (data.data.IsIntroductory == true) {
+                            if (paymentFrequency == "Monthly") {
+                                pkgTotal += parseFloat( data.data.IntroductoryMonthlyFee);
+                            } else {
+                                pkgTotal += parseFloat(data.data.IntroductoryYearlyFee);
+                            }
+                        } else {
+                            if (paymentFrequency == "Monthly") {
+                                pkgTotal += parseFloat(data.data.MonthlyFeePerPlayer * numOfPlayers);
+                            } else {
+                                pkgTotal += parseFloat(data.data.YearlyFeePerPlayer * numOfPlayers);
+                            }
+                    }
+                    $("#LicensePrice").val(pkgTotal);
+
+                }});
+            } else {
+                $("#LicensePrice").val(pkgTotal);
+            }
+        }
+    </script>
+}

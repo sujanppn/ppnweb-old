@@ -1,0 +1,92 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.Reports.PPNIncomeOrganizationwiseDetailModel>
+
+@{
+    ViewBag.Title = "PPN Income Organizationwise Detail";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IncomeFrom)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Description)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UserFullName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.PaymentMethod)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PaymentStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PaidDate)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.IncomeAmt)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IncomeFrom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserFullName)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentMethod)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaidDate)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.IncomeAmt)
+            </td>
+
+        </tr>
+    }
+
+    <tr>
+        <td>
+           
+        <td>
+          
+        </td>
+        <td>
+          
+        </td>
+
+        <td>
+           
+        </td>
+        <td>
+           
+        </td>
+        <td>
+            
+        </td>
+
+        <td>
+           $@Model.Sum(x=>x.IncomeAmt)
+        </td>
+
+    </tr>
+
+</table>

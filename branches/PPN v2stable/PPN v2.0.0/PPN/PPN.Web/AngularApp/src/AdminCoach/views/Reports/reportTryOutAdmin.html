@@ -1,0 +1,166 @@
+﻿<!--@{
+    ViewBag.Title = "Registrant";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+}-->
+<style>
+    #tryoutPlayerGridWrapper table th, #tryoutPlayerGridWrapper table td {
+        font-size: 12px;
+        padding: 2px 1px !important;
+        text-overflow: initial;
+        white-space: normal;
+        vertical-align: initial;
+    }
+
+</style>
+<script src="Components/Common/Global64Images.js"></script>
+<script src="Content/isotop/isotope.pkgd.min.js"></script>
+<div class="main-content">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Player Evaluation Report</h1>
+           <br /><br />
+        </div>
+    </div>
+
+    <div>
+        <div class="col-xs-12">
+            <div class="row">
+                <div class="col-xs-12 col-sm-4 col-md-3">
+                    <div class="form-group tryoutreppage border-wrap pro-info-field clearfix">
+                        <div class="col-xs-12">
+                            <label>Event Name</label>
+                            <input type="text" class="form-control customfield" placeholder="Event Name" ng-model="FilterModel.SearchText" />
+                        </div>
+                        <div class="col-xs-12">
+                            <label>Start Date <span style="color:red;">*</span></label>
+
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="FilterModel.StartDate" style="width:100%;" class="" />
+                        </div>
+                        <div class="col-xs-12">
+                            <label>End Date <span style="color:red;">*</span></label>
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="FilterModel.EndDate" style="width:100%;" class="" />
+                        </div>
+
+                        <div class="col-xs-12 margin-top-15">
+                            <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="reloadtryOutReportGrid()"><i class="fa fa-search"></i> Search</button>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-xs-12 col-sm-8 col-md-9">
+                    <div class="clearfix">
+                        <div class="table-responsive">
+                            <div class="gridTable">
+                                <div class="maingrid"
+                                     k-options="tryOutReportGridOptions"
+                                     kendo-grid="tryOutReportGridName"
+                                     k-ng-delay="tryOutReportGridOptions.dataSource"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--player Gird-->
+
+    <div>
+
+        <div class="row">
+
+            <div id="TryOutRptPlayerLst" class="popupSlide" style="display:none;margin-right:0px !important">
+                <div class="row">
+                    <div class="col-xs-12 popUpTitleBar" id="TryOutRptPlayerLstTitleBar">
+                        <div class="row">
+                            <div class="pull-left">{{eventTitle}}</div>
+                            <div class="pull-right">
+                                <span class="expandcompress" id="TryOutRptPlayerLstCompExp" ng-click="TryOutRptPlayerLstCompExp()">
+                                    <i class="fa fa-expand"></i>
+                                </span>
+                                <span class="callSlide" id="TryOutRptPlayerLstCloseBtn" ng-click="TryOutRptPlayerLstCloseBtn()">
+                                    <i class="fa fa-times"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="TryOutRptPlayerLstBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+                        <div class="row">
+                            <div class="col-sm-4 time-location-wrapper xs-margin-bottom-15">
+                                <div style="padding-bottom:20px;">
+                                    <i class="fa fa-fw fa-globe" aria-hidden="true"></i> <span>{{eventLocation}}</span>
+                                </div>
+                                <div style="padding-bottom:20px;">
+                                    <i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> <span>{{startDateOnPlayer| date:'MM/dd/yyyy' }}</span>
+                                </div>
+                                <!--<div ng-click="pdfReportTryoutPlayers()" style=" position: absolute; bottom: -45px;" class="hover-link info"><i class="fa fa-fw fa-file-pdf-o"></i> <span>Download PDF</span></div>-->
+                            </div>
+                            <div class="col-sm-8 xs-margin-bottom-15">
+                                <div class="row">
+                                    <div class="col-sm-9 form-group add-new-items-hitter multiselct xs-margin-bottom-15">
+                                        <label>Select Activity(s) </label>
+
+                                        <multi-select output-model="filterByActivities"
+                                                      input-model="_lookupActivity"
+                                                      button-label="ActivityName"
+                                                      item-label="ActivityName"
+                                                      item-value="PBActivityId"
+                                                      tick-property="IsChecked"
+                                                      helper-elements="all none filter" class="multiselectHeightControl">
+                                        </multi-select>
+                                    </div>
+                                    <div class="col-sm-3 margin-top-15">
+                                        <!--<div>
+                                            <input type="checkbox" id="showAllPlayers" class="k-checkbox" ng-model="_showllAllPlayerFlag" />
+                                            <label class="label k-checkbox-label" for="showAllPlayers">Show All Players</label>
+                                        </div>-->
+                                        <button class="btn btn-save" style="margin-top:10px;" ng-click="_reloadTryOutRptPlayerLstGrid()">OK</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-xs-5">
+                                <div ng-click="pdfReportTryoutPlayers()" class="hover-link info"><i class="fa fa-fw fa-file-pdf-o"></i> <span>Download PDF</span></div>
+                                <div ng-click="exportToExcel()" class="hover-link info"><i class="fa fa-fw fa-file-excel-o"></i> <span>Export to excel</span></div>
+                            </div>
+                            <div class="col-sm-8 col-xs-7">
+                                <!--<div class="pull-left margin-right-35">
+                                    <input type="checkbox" class="k-checkbox" ng-model="FilterModel.ShowEvaluationPoint" id="showEvaluationPoint" ng-change="_reloadTryOutRptPlayerLstGrid()" />
+                                    <label for="showEvaluationPoint" class="k-checkbox-label">Evaluation Score Only</label>
+                                </div>-->
+                                
+                                <div class="pull-left">
+                                    <input type="checkbox" id="showAllPlayers" class="k-checkbox" ng-model="_showllAllPlayerFlag" />
+                                    <label class="k-checkbox-label" for="showAllPlayers">Show All Players</label>
+                                </div>
+                            </div>
+
+                            <hr style="width:100%;"/>
+
+                            <!--append report grid dynamically from js-->
+                            <div class="col-xs-12" style="padding-bottom:25px;" id="tryoutPlayerGridWrapper"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <!-- Player Public Profile Section-->
+                <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+            </div>
+
+        </div>
+       
+    </div>
+
+    <div>
+        <!--tryout Details report per player-->
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/tryoutDetailsReports.html'></ng-include-partial>
+    </div>
+
+</div>

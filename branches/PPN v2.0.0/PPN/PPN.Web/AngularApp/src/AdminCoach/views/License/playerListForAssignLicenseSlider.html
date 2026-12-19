@@ -1,0 +1,77 @@
+﻿
+
+<div id="playerListForAssignLicenseSlider" class="popupSlide" style="display:none;height:100%;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="playerListForAssignLicenseSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">
+                    Players
+                </div>
+                <div class="pull-right">
+
+                    <span class="save-edit" ng-click="AssignLicenseToPlayer()" ng-show="playerListPush.length>0">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Assign License</span>
+                    </span>
+                    <!--<span class="expandcompress" id="playerListForAssignLicenseSliderCompExp" ng-click="playerListForAssignLicenseSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="playerListForAssignLicenseSliderCloseBtn" ng-click="playerListForAssignLicenseSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+
+                </div>
+            </div>
+        </div>
+        <div id="playerListForAssignLicenseSliderBody" class="col-xs-12 popupSlideBody">
+            <div class="row">
+
+                <div class="col-xs-12 clearfix">
+                    <div class="search-all input-group pro-info-field pull-left">
+                        <input class="form-control ng-pristine ng-untouched ng-valid" type="text" ng-model="_search.PlayerName" placeholder="Player Name" ng-enter="playerSearch()">
+                        <span class="input-group-btn">
+                            <button class="btn btn-submit mero-bttn" type="button" ng-click="playerSearch()"><i class="fa fa-search"></i></button>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-xs-12">
+                    <div class="clearfix margin-top-15">
+                        <div class="table-responsive" style="display:block;">
+                            <div class="gridTable">
+                                <div class="maingrid" id="PlayerListGrid"
+                                     options="playerList_kOptions"
+                                     kendo-grid="playerListId"
+                                     k-ng-delay="playerList_kOptions.dataSource"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/x-kendo-template" id="playerListTemplate">
+        <tr>
+
+            <!--<input type="checkbox" class="k-checkbox" id="invitees{{dataItem.ID | replacecolon}}" ng-checked="{{dataItem.IsChecked}}"
+                   ng-click="checkboxChecked(dataItem,isTrue)" ng-model="isTrue" />
+            <label class="k-checkbox-label" for="invitees{{dataItem.ID | replacecolon}}"></label>-->
+
+            <td class="text-center">
+                <input type='checkbox' class='k-checkbox' style="margin-left: 6px;" id="chk_p{{dataItem.UserId}}" ng-checked="{{dataItem.IsChecked}}" ng-model="isTrue" ng-click="checkboxChecked(dataItem,isTrue)" />
+                <label class="k-checkbox-label" for="chk_p{{dataItem.UserId}}"></label>
+            </td>
+            <td class='k-hierarchy-cell kendo-row-count text-center'><img class='img-thumbnail' width='100%' ng-src='{{dataItem.UserProfileImage?dataItem.UserProfileImage:defaultUserImage}}' alt='' style="margin-left:-5px;" /></td>
+            <td class="align-left">
+                <span class='hover-link pull-left' ng-click='getPlayerPublicProfile(dataItem.UserId)'>{{dataItem['PlayerName']}}</span>
+            </td>
+            <td class="fs-12">{{dataItem.Gender}}</td>
+            <td class="fs-12">{{dataItem.BirthDate | date:'MM/dd/yyyy':'UTC' }} ({{dataItem.BirthDate | date:'MM/dd/yyyy':'UTC' | age }} yrs)</td>
+            <td class="fs-12">
+                <span ng-if="dataItem.PlayerRank" class="hover-link" ng-click="openPlayerRank(dataItem.PlayerId,dataItem.PlayerRank)"><u>{{dataItem.PlayerRank}}</u></span>
+            </td>
+            <td class="fs-12">{{dataItem.GraduationYear}}</td>
+        </tr>
+    </script>
+
+</div>

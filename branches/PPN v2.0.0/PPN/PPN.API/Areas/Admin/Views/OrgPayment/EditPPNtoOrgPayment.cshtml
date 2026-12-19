@@ -1,0 +1,68 @@
+﻿@model PPN.API.Areas.Admin.Models.PPNtoOrgPaymentViewModel
+
+@{
+    ViewBag.Title = "PPNtoOrgPayment";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>EditPPNtoOrgPayment</h2>
+
+@using (Html.BeginForm("EditPPNtoOrgPayment", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true)
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.ActionType, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.ActionType)
+                    @Html.ValidationMessageFor(model => model.ActionType)
+                </div>
+            </div>*@
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrganizationId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("OrganizationId", String.Empty)
+                @Html.HiddenFor(model => model.OrganizationId)
+                @Html.ValidationMessageFor(model => model.OrganizationId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Amount, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Amount)
+                @Html.ValidationMessageFor(model => model.Amount)
+            </div>s
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.File, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.File, new { type = "file" })
+                @Html.ValidationMessageFor(model => model.File)
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "PPNTransactionFeeList")
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#OrganizationId").change(function () {
+            val1 = $("#OrganizationId").val();
+            $("#OrgId").val(val1);
+        });
+
+    });
+</script>

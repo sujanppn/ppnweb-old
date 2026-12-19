@@ -1,0 +1,48 @@
+﻿
+
+@model PPN.Entities.StoredProcedures.Models.Survey.SurveyCopyViewModel
+
+@{
+    ViewBag.Title = "CopySurvey";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>CopySurvey</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="form-horizontal">
+        <h4>Copy Survey</h4>
+        <hr />
+        @Html.ValidationSummary(true)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SurveyId, "SurveyId", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("SurveyId", "--Select Survey--")
+                @Html.ValidationMessageFor(model => model.SurveyId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrganizationId, "OrganizationId", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("OrganizationId", "--Select Organization--")
+                @Html.ValidationMessageFor(model => model.OrganizationId)
+            </div>
+        </div>
+
+       
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "SurveyList")
+</div>

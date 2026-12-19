@@ -1,0 +1,151 @@
+﻿<style>
+    .my-reservations table {
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 40px;
+    }
+
+    .my-reservations thead {
+        background: #3e94c9;
+        color: #fff;
+    }
+
+        .my-reservations thead tr th {
+            line-height: 28px !important;
+        }
+
+    .my-reservation__stadium-name {
+        margin-right: 5px;
+    }
+    .pay_nowbutton {
+        position: relative;
+        background-color: rgb(0, 153, 0);
+        display: inline-block;
+        padding: 5px 10px;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: .25em;
+        cursor: pointer;
+        border: 2px solid rgb(0,153,0);
+        margin-top:2px;
+    }
+    .pay_nowbutton:hover {
+        transition: all 0.3s;
+        background-color: transparent;
+        color: rgb(0, 153, 0);
+    }
+    .my-reservations tbody tr td {
+        vertical-align: middle;
+    }
+
+    .my-reservations__text {
+        /*font-size: 14px;*/
+        color: #4a4a4a;
+    }
+
+    .my-reservations__text--secondary, .my-reservations__text--paid {
+        color: #989898 !important;
+    }
+
+    .my-reservations__text--primary {
+        color: #f0ad4e !important;
+    }
+
+    .my-reservations__checkbox--correction label {
+        width: 15px;
+        height: 15px;
+        padding: 0;
+        margin-bottom: 0;
+    }
+</style>
+
+<div ng-controller="MyReservationCtrl">
+    <div id="myReservationSlider" class="popupSlide" style="display:none;margin-right:0px !important; min-height: 999px" >
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar noPrint" id="myReservationSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">My Reservations</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="myReservationSliderOkBtn()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                        </span>
+                        <span class="callSlide" id="myReservationSliderCloseBtn" ng-click="myReservationSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="myReservationSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-top:15px;">
+
+                <div class="nTitle margin-bottom-5"><i class="fa fa-fw fa-map-marker margin-0 fs-18"></i>{{_selectedLocation}}</div>
+
+                <div class="clearfix">
+                    <div class="my-reservations table-responsive margin-bottom-15 margin-top-15" ng-repeat="s in _myReservationList track by $index">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th width="40" class="text-center">
+                                        <!--<div class="my-reservations__checkbox--correction">
+                                            <input type="checkbox" class="k-checkbox" id="station{{s.StationId}}" />
+                                            <label class="k-checkbox-label" for="station{{s.StationId}}"></label>
+                                        </div>-->
+                                    </th>
+                                    <th colspan="4" class="clearfix">
+                                        <div class="clearfix">
+                                            <span class="pull-left nTitle margin-bottom-0 my-reservation__stadium-name">{{s.StationName}}</span>
+                                            <span class="pull-left nTitle fs-13  margin-bottom-0" style="margin-top:2px" ng-if="s.StationType"> (  {{s.StationType}} ) </span>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <!--<i class="fa fa-pencil pull-right" ng-click="_editStation(s.StationId)"> Edit</i>-->
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="fs-13" ng-repeat="r in s.ReservationList track by $index">
+                                    <td style="min-width:40px" class="text-center">
+                                        <div class="my-reservations__checkbox--correction" ng-show="!r.EventId && !_selReservationId">
+                                            <input type="checkbox" class="k-checkbox my-rev-chk" ng-model="r.checked" ng-click="updateSelection($index, s.ReservationList)" id="myreservation{{r.ReservationId}}" />
+                                            <label class="k-checkbox-label" for="myreservation{{r.ReservationId}}"></label>
+                                        </div>
+                                        <div ng-show="r.ReservationId == _selReservationId">
+                                            <i class="fa fa-trash-o" ng-click="removeSchduledReservation()"></i>
+                                        </div>
+                                    </td>
+                                    <td style="min-width:200px"><span class="my-reservations__text">{{r.Title}}</span></td>
+                                    <td style="min-width:335px">
+                                        <span class="my-reservations__text margin-right-5">{{r.StartDate | date: 'EEEE, MMMM dd, yyyy'}} </span>
+                                        <span class="my-reservations__text my-reservations__text--secondary">at {{r.StartDate | date: 'hh:mm a' : 'UTC'}} - {{r.EndDate | date: 'hh:mm a' : 'UTC'}}</span>
+                                    </td>
+                                    <td width="100">
+                                        <span class="my-reservations__text my-reservations__text--primary ">{{r.ReservationCharge | currency}} </span>
+                                    </td>
+                                    <td width="100">
+                                        <span class="my-reservations__text my-reservations__text--paid" ng-show="r.PaidDate"> Paid</span>
+                                        <span class="my-reservations__text" ng-show="!r.PaidDate"> Not Paid</span>
+                                        <span ng-show="!r.PaidDate" class="pay_nowbutton" ng-click="_payNowOption(r)">Pay Now</span>
+                                    </td>
+                                    <td style="min-width:100px">
+                                        <span class="my-reservations__text" ng-show="r.EventId>0">Event Scheduled</span>
+                                        <span class="my-reservations__text" ng-show="!r.EventId">Not Scheduled</span>
+                                    </td>
+                                    <!--<td style="min-width:200px">
+                                        <i class="fa fa-trash pull-right" style="width:90%;"> Cancel</i>
+                                    </td>-->
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="my-reservations table-responsive margin-bottom-15" ng-show="!_myReservationList.length">
+                        <span class="info">Reservations not found for the choosen location.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/creditCardReservationPayment.html'></ng-include-partial>
+</div>

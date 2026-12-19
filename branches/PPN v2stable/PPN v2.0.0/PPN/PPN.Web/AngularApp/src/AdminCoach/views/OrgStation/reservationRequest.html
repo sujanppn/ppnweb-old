@@ -1,0 +1,425 @@
+﻿
+<style>
+    .scheduler-top-btn-type {
+        height: 30px;
+        margin: 0.1em .16em !important;
+        line-height: 16px;
+    }
+
+    .invalid-reserve-date, .invalid-reserve-date .text-gray {
+        color: #f93f39 !important;
+        /*background-color: #D81C1C !important;*/
+    }
+
+    table table td {
+        padding: 0px 6px 0px 0px;
+    }
+
+    .text-gray {
+        color: #868686;
+    }
+
+    .reservation-add-btn {
+        min-width: 70px;
+        position: absolute;
+        right: 0;
+        top: -2px;
+    }
+
+    .k-recur-view .k-widget.k-dropdown.k-header.k-recur-weekday-offset {
+        width: 77px;
+    }
+
+    .k-recur-view .k-widget.k-dropdown.k-header.k-recur-weekday {
+        width: 125px;
+    }
+
+    .k-recur-view .k-widget.k-dropdown.k-header.k-recur-month {
+        width: 126px;
+        margin-right: 50px !important;
+    }
+
+    .k-recur-view {
+        min-width: 626px;
+        margin-right: 38px !important;
+        position: relative;
+        left: -80px;
+    }
+
+    #reservationEventSec > div:nth-child(2) > div > div:nth-child(2) > div > div > div > div.col-xs-12.col-sm-9.form-group > div > div > div:nth-child(4) > ul > li:nth-child(1) > span.k-widget.k-numerictextbox.k-recur-monthday {
+        width: 75px !important;
+    }
+
+    #reservationEventSec > div:nth-child(2) > div > div:nth-child(2) > div > div > div > div.col-xs-12.col-sm-9.form-group > div > div > div:nth-child(4) > ul > li:nth-child(1) > span.k-widget.k-dropdown.k-header.k-recur-month {
+        right: 150px;
+    }
+
+    @media screen and (min-width:880px) {
+        .k-recur-view {
+            min-width: 626px;
+        }
+    }
+
+    @media screen and (max-width:767px) {
+        .col-xs-pull-left {
+            float: left !important;
+        }
+
+        .k-recur-view {
+            min-width: 630px !important;
+        }
+    }
+
+    @media screen and (max-width:991px) {
+        .col-sm-pull-left {
+            float: left !important;
+        }
+
+        .k-recur-view {
+            left: 0px;
+        }
+    }
+
+    .available-status__dot--small-version {
+        width: 5px;
+        height: 5px;
+        margin-top: 6px;
+        padding: 3px;
+        margin-right: 5px;
+        background: #0e7ac7;
+    }
+</style>
+
+<div id="reservationRequestSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="reservationRequestSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Reservation Request</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="reservationRequest()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Send a request</span>
+                    </span>
+                    <span class="expandcompress" id="reservationRequestSliderCompExp" ng-click="minMaxSlider('reservationRequestSlider', 'M')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="reservationRequestSliderCloseBtn" ng-click="closeSlider('reservationRequestSlider')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="reservationRequestSliderBody" class="col-xs-12 popupSlideBody padding-left-right-0">
+            <div class="clearfix">
+
+                <!--Heading area-->
+                <div class="col-xs-12 margin-bottom-15 padding-bottom-5" style="border-bottom: 1px solid #f2f3f3;">
+                    <div class="clearfix">
+
+                        <div class="col-xs-12 col-sm-8 col-md-5">
+                            <div class="row">
+                                <div class="col-xs-3 padding-left-right-0" ng-if="rv_request.stationThumbnail" style="max-width:55px">
+                                    <img class="thumbnail" ng-src="{{rv_request.stationThumbnail}}" style="padding:2px;width:45px;height:45px;" />
+                                </div>
+                                <div class="col-xs-9  padding-left-right-0">
+                                    <div class="row">
+                                        <div class="col-xs-12 clearfix nTitle margin-bottom-5">
+                                            <span class="pull-left" style="width:70%">{{rv_request.stationName}}</span>
+                                            <!--<button class="btn btn-add reservation-add-btn" style="min-width:70px" ng-show="!rv_request.reservationId && !_reserveEntireLocation"
+                                                    ng-click="_addMultipleStationSlider(rv_request.startDate, rv_request.endDate)">
+                                                <i class="fa fa-fw fa-plus"></i>Add
+                                            </button>-->
+                                        </div>
+                                        <div class="col-xs-12" style="line-height:1;">
+                                            <span class="info"><label><i class="fa fa-fw fa-clock-o margin-0" style="margin-left:-1px !important"></i></label></span>
+                                            <span class="info"><b>{{rv_request.openingHour}} - {{rv_request.closingHour}} </b></span>
+                                            <span class="info margin-left-5">({{rv_request.timezone}})</span>
+                                        </div>
+                                        <div class="col-xs-12" style="line-height:1;">
+                                            <span class="info" style="margin-left:-1px !important"><label><i class="fa fa-fw fa-map-marker margin-0"></i></label></span>
+                                            <span class="info margin-right-5" style="margin-left:-1px !important">Location: </span>
+                                            <span class="info"><b>{{rv_request.location}}</b></span>
+                                        </div>
+                                        <!--<div class="col-xs-12" ng-show="rv_request.reservationId>0" style="line-height:1;">
+                                            <span class="pull-left info" style="margin-left:-1px !important"><label><i class="fa fa-fw fa-user-circle-o margin-left-0" aria-hidden="true"></i></label></span>
+                                            <span class="pull-left info margin-right-5" style="margin-left:-3px !important">Reserved By: </span>
+                                            <span class="pull-left info"><b>{{rv_request.reservedByName}}</b></span>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--<div class="col-md-7 col-sm-4 col-sm-offset-0 col-xs-12 col-xs-offset-1">
+                            <div class="row">
+                                <div class="col-xs-12 nTitle margin-bottom-0">
+                                    <div class="clearfix fs-13 pull-right col-sm-offset-2 col-xs-pull-left">
+                                        <div class="fs-14 pull-left" ng-show="!rv_request.reservationId">
+                                            <input type="checkbox" class="k-checkbox" ng-model="_reserveEntireLocation" id="_reserveEntireLocation"
+                                                   ng-change="_reserveFullDay=false;
+                                       _reserveEntireLocation ? '': (rv_request.rvStartTime = slotLastStartTime);
+                                       _reserveEntireLocation ? '': (rv_request.rvEndTime = slotLastEndTime);
+                                       _reserveEntireLocation ? '': (rv_request.startDate = rv_request.rvDate + ' ' + rv_request.rvStartTime);
+                                       _reserveEntireLocation ? '': (rv_request.endDate = rv_request.rvDate + ' ' + rv_request.rvEndTime);
+                                       onChangeEntireLocationCheckbox(_reserveEntireLocation, rv_request, _reserveFullDay)" />
+                                            <label class="k-checkbox-label" for="_reserveEntireLocation">Reserve entire location</label>
+                                        </div>
+                                        <div style="margin-left:20px;" class="margin-bottom-5 pull-left">
+                                            <div class="pull-left margin-right-10"><label><span ng-show="rv_request.reservationId>0">Entire Location </span>Rates :</label></div>
+                                            <div class="clearfix pull-left  margin-right-10">
+                                                <div class="available-status__dot available-status__dot--small-version pull-left"></div>
+                                                <span class="pull-left margin-right-5 info">Hourly - </span>
+                                                <span class="pull-left info"> {{_filter.FeePerThirtyMinutes * 2 | currency}}</span>
+                                            </div>
+                                            <div class="clearfix pull-left">
+                                                <div class="available-status__dot available-status__dot--small-version pull-left"></div>
+                                                <span class="pull-left margin-right-5 info">Daily - </span>
+                                                <span class="pull-left info"> {{_filter.FeePerDay | currency}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>-->
+                    </div>
+                </div>
+
+                <!--Reservation form-->
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-12">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-3 form-group">
+                                            <label class="top5">Title <span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-9 form-group">
+                                            <input type="text" class="form-control" placeholder="Reservation Title" ng-model="rv_request.title">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-3  form-group">
+                                            <label class="top5">Date and Time <span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-9">
+                                            <div class="clearfix">
+                                                <div class="form-group date-time-wrapper margin-right-15 pull-left" style="width:130px;">
+                                                    <input kendo-date-picker ng-model="rv_request.rvDate" k-format="'MM/dd/yyyy'" k-min="_dateToday"
+                                                           onkeydown="return false;" onkeyup="return false;"
+                                                           ng-change="rv_request.startDate = rv_request.rvDate + ' ' + rv_request.rvStartTime; rv_request.endDate = rv_request.rvDate + ' ' + rv_request.rvEndTime;
+                                               _adjustRecUntilDate(rv_request.endDate, rv_request.recurrenceRule);
+                                               _checkAvailability({
+                                                        'StationId': rv_request.stationId,
+                                                        'StationName': rv_request.stationName,
+                                                        'StartDate': rv_request.startDate,
+                                                        'EndDate': rv_request.endDate,
+                                                        'RecurrenceRule': rv_request.recurrenceRule,
+                                                        'IsRequest': true,
+                                                        'ReservationId': rv_request.reservationId,
+                                                        'LocationId': rv_request.locationId,
+                                                        'Title': rv_request.title
+                                                    });" />
+                                                </div>
+                                                <div class="pull-left" style="position:relative">
+                                                    <div class="pull-left form-group date-time-wrapper">
+                                                        <input kendo-time-picker ng-model="rv_request.rvStartTime" k-format="'hh:mm tt'" id="rvStartTime"
+                                                               style="width:116px;" onkeydown="return false;" onkeyup="return false;"
+                                                               ng-change="rv_request.startDate = rv_request.rvDate + ' ' + rv_request.rvStartTime;
+                                                   rv_request.rvEndTime = changeRvEndtimeByStartime(rv_request.startDate, rv_request.reservationHour);
+                                                   rv_request.endDate = rv_request.rvDate + ' ' + rv_request.rvEndTime;
+                                                   _checkAvailability({
+                                                        'StationId': rv_request.stationId,
+                                                        'StationName': rv_request.stationName,
+                                                        'StartDate': rv_request.startDate,
+                                                        'EndDate': rv_request.endDate,
+                                                        'RecurrenceRule': rv_request.recurrenceRule,
+                                                        'IsRequest': true,
+                                                        'ReservationId': rv_request.reservationId,
+                                                        'LocationId': rv_request.locationId,
+                                                        'Title': rv_request.title
+                                                    });" />
+                                                    </div>
+                                                    <div class="pull-left form-group date-time-wrapper margin-left-15">
+                                                        <input kendo-time-picker ng-model="rv_request.rvEndTime" k-format="'hh:mm tt'" id="rvEndTime"
+                                                               style="width:116px;" onkeydown="return false;" onkeyup="return false;"
+                                                               ng-change="rv_request.endDate = rv_request.rvDate + ' ' + rv_request.rvEndTime;
+                                                   _checkAvailability({
+                                                        'StationId': rv_request.stationId,
+                                                        'StationName': rv_request.stationName,
+                                                        'StartDate': rv_request.startDate,
+                                                        'EndDate': rv_request.endDate,
+                                                        'RecurrenceRule': rv_request.recurrenceRule,
+                                                        'IsRequest': true,
+                                                        'ReservationId': rv_request.reservationId,
+                                                        'LocationId': rv_request.locationId,
+                                                        'Title': rv_request.title
+                                                    });" />
+                                                    </div>
+                                                    <!--<div ng-show="_reserveEntireLocation" class="fs-14 margin-bottom-10" style="position: absolute; top: 9px; right: -55%;">
+                                                        <input type="checkbox" class="k-checkbox" ng-model="_reserveFullDay" id="_reserveFullDay"
+                                                               ng-change="_reserveFullDay ? (rv_request.rvStartTime = rv_request.openingHour): (rv_request.rvStartTime = slotLastStartTime);
+                                                       _reserveFullDay ? (rv_request.rvEndTime = rv_request.closingHour): (rv_request.rvEndTime = slotLastEndTime);
+                                                       rv_request.startDate = rv_request.rvDate + ' ' + rv_request.rvStartTime;
+                                                       rv_request.endDate = rv_request.rvDate + ' ' + rv_request.rvEndTime;
+                                                       onChangeEntireLocationCheckbox(_reserveEntireLocation, rv_request, _reserveFullDay)" />
+                                                        <label class="k-checkbox-label" for="_reserveFullDay">Reserve full day</label>
+                                                    </div>-->
+                                                </div>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-3 form-group">
+                                            <label class="top5">Reservation Type</label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-9 ">
+                                            <div class="clearfix">
+                                                <div class="form-group" style="width:130px;">
+                                                    <select ng-model="rv_request.reservationTypeId" style="width:100%"
+                                                            kendo-drop-down-list
+                                                            k-data-text-field="'ReservationTypeName'"
+                                                            k-data-value-field="'ReservationTypeId'"
+                                                            options="reservationType_kOptions"></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="col-xs-12  col-sm-3  form-group">
+                                            <label class="top5">Description</label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-9  form-group">
+                                            <textarea name="description" rows="3" class="k-textbox form-control" ng-model="rv_request.description"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--<div class="col-xs-12 col-md-6">
+                            <div class="row">
+                                <div class="col-xs-12" ng-if="!rv_request.reservationId">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-3  form-group">
+                                            <label class="top5 pull-right col-sm-pull-left">Repeat</label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-9  form-group">
+                                            <div kendo-recurrence-editor ng-model="rv_request.recurrenceRule" class="selectField repeat-wrapper"
+                                                 ng-change="onChangeRecurrenceRule(rv_request.recurrenceRule, rv_request.rvDate);_adjustRecUntilDate(rv_request.endDate, rv_request.recurrenceRule);"></div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>-->
+                    </div>
+                </div>
+
+                <!--Button bar-->
+                <div class="col-xs-12" style="background-color: #f3f3f3;">
+                    <div class="row">
+                        <!--Check Availability Button-->
+                        <div class="col-xs-6 margin-top-5 margin-bottom-5" ng-show="!rv_request.reservationId || true">
+                            <button class="btn btn-save" ng-click="_checkAvailability({
+                            'StationId': rv_request.stationId,
+                            'StationName': rv_request.stationName,
+                            'StartDate': rv_request.startDate,
+                            'EndDate': rv_request.endDate,
+                            'RecurrenceRule': rv_request.recurrenceRule,
+                            'IsRequest': true,
+                            'ReservationId': rv_request.reservationId,
+                            'LocationId': rv_request.locationId,
+                            'Title': rv_request.title
+                        });">
+                                Check Availability
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 margin-bottom-15"></div>
+
+                <!--New reservation case-->
+                <div class="col-xs-12 recurring-date-list" ng-show="_recurringDateList.length && !rv_request.reservationId">
+                    <div class="row">
+                        <div class="table-responsive">
+                            <table class="table gridTableMimic  table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>S.N.</th>
+                                        <th>Activity Area</th>
+                                        <th>Title</th>
+                                        <th>Date/Time</th>
+                                        <th>Availability</th>
+                                        <th ng-show="!_reserveEntireLocation">Fee</th>
+                                        <th style="width:110px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="d in _recurringDateList track by $index" ng-class="d.IsValid?'':'invalid-reserve-date'">
+                                        <td style="padding-right:0px;">{{$index+1}}.</td>
+                                        <td class="padding-left-15">
+                                            <div class="fs-14" style="width:180px;">{{d.StationName}}</div>
+                                            <span class="info" ng-class="d.IsValid?'':'invalid-reserve-date'">{{rv_request.location}}</span>
+                                            <!--<div class="fs-13 text-gray" style="width:55px">{{d.ReservationCharge | currency}}</div>-->
+                                        </td>
+                                        <td class="fs-13"><div>{{rv_request.title}}</div></td>
+
+                                        <td class="fs-13">
+                                            <div style="width:140px;">
+                                                <span>{{d.StartDate | date: 'EEE MMM dd, yyyy' : 'UTC'}}</span><br />
+                                                <span>{{d.StartDate | date: 'hh:mm a' : 'UTC'}} - {{d.EndDate | date: 'hh:mm a' : 'UTC'}}</span>
+                                            </div>
+                                        </td>
+                                        <td class="fs-13">
+                                            <div style="min-width:90px">
+                                                <span>{{d.IsValid==true?'Available':'Not available'}}</span>
+                                                <span ng-show="!d.IsValid && !_reserveEntireLocation">
+                                                    <i class="fa fa-edit notThisClass" style="background-color: whitesmoke"
+                                                       ng-click="openStationChangeSelectSlider($index, d.StartDate, d.EndDate)"></i>
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td class="fs-14" width="90" ng-show="!_reserveEntireLocation">
+                                            <b>{{d.ReservationCharge | currency}}</b>
+                                        </td>
+                                        <td class="fs-13" style="width:110px;">
+                                            <div>
+                                                <i class="fa fa-trash" style="min-width:80px;" ng-click="_removeStationDate($index, d.StartDate, d.EndDate)"> Remove</i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <table border="0" class="sm-table pull-right" style="margin-right:121px;">
+                            <tr style="margin-bottom:5px">
+                                <td style="width: 250px; border: 1px solid transparent; padding: 0px;" class="info">Reservation Fee</td>
+                                <td class="info fs-14" style="border: 1px solid transparent; padding: 0px;">{{_revFeeSummary.ReservationFee | currency}}</td>
+                            </tr>
+                            <tr style="margin-bottom:5px">
+                                <td style="width: 250px; border: 1px solid transparent; padding: 0px; " class="info">Credit card processing and handling fee</td>
+                                <td class="info fs-14" style="border: 1px solid transparent; padding: 0px; ">{{(_revFeeSummary.CreditCardFee + _revFeeSummary.TransactionFee) | currency}}</td>
+                            </tr>
+                            <tr style="border-top:1px solid #ccc">
+                                <td style="width: 250px; margin-top: 10px; border: 1px solid transparent; padding: 0px; " class="info fs-16"><label><b>Total Amount</b></label></td>
+                                <td style="margin-top: 2px; border: 1px solid transparent; padding: 0px; " class="info fs-16">
+                                    <b>
+                                        <span class="fs-20">$</span>
+                                        <span class="fs-18">{{_revFeeSummary.TotalAmount | currency: ''}}</span>
+                                    </b>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

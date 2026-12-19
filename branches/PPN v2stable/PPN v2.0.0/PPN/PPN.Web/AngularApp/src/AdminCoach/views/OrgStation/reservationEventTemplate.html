@@ -1,0 +1,563 @@
+﻿<style>
+    .scheduler-top-btn-type {
+        height: 30px;
+        margin: 0.1em .16em !important;
+        line-height: 16px;
+    }
+
+    .invalid-reserve-date, .invalid-reserve-date .text-gray {
+        color: #f93f39 !important;
+        /*background-color: #D81C1C !important;*/
+    }
+
+    table table td {
+        padding: 0px 6px 0px 0px;
+    }
+
+    .text-gray {
+        color: #868686;
+    }
+
+    .reservation-add-btn {
+        min-width: 70px;
+        position: absolute;
+        right: 0;
+        top: -2px;
+    }
+
+    .k-recur-view .k-widget.k-dropdown.k-header.k-recur-weekday-offset {
+        width: 77px;
+    }
+
+    .k-recur-view .k-widget.k-dropdown.k-header.k-recur-weekday {
+        width: 125px;
+    }
+
+    .k-recur-view .k-widget.k-dropdown.k-header.k-recur-month {
+        width: 126px;
+        margin-right: 50px !important;
+    }
+
+    .k-recur-view {
+        min-width: 626px;
+        margin-right: 38px !important;
+        position: relative;
+        left: -80px;
+    }
+
+    #reservationEventSec > div:nth-child(2) > div > div:nth-child(2) > div > div > div > div.col-xs-12.col-sm-9.form-group > div > div > div:nth-child(4) > ul > li:nth-child(1) > span.k-widget.k-numerictextbox.k-recur-monthday {
+        width: 75px !important;
+    }
+
+    #reservationEventSec > div:nth-child(2) > div > div:nth-child(2) > div > div > div > div.col-xs-12.col-sm-9.form-group > div > div > div:nth-child(4) > ul > li:nth-child(1) > span.k-widget.k-dropdown.k-header.k-recur-month {
+        right: 150px;
+    }
+
+    @media screen and (min-width:880px) {
+        .k-recur-view {
+            min-width: 626px;
+        }
+    }
+
+    @media screen and (max-width:767px) {
+        .col-xs-pull-left {
+            float: left !important;
+        }
+
+        .k-recur-view {
+            min-width: 630px !important;
+        }
+    }
+
+    @media screen and (max-width:991px) {
+        .col-sm-pull-left {
+            float: left !important;
+        }
+
+        .k-recur-view {
+            left: 0px;
+        }
+    }
+
+    .available-status__dot--small-version {
+        width: 5px;
+        height: 5px;
+        margin-top: 6px;
+        padding: 3px;
+        margin-right: 5px;
+        background: #0e7ac7;
+    }
+
+    .km-pane-wrapper .k-header .k-button {
+        color: #fff;
+        background-color: #E6E7E8 !important;
+        border-color: #E6E7E8 !important;
+    }
+
+    .k-header.km-header.km-header-custom {
+        line-height: 29px;
+        padding: 10px;
+        background-color: #e6e6e6 !important;
+    }
+    .pay_nowbutton {
+        position: relative;
+        background-color: rgb(0, 153, 0);
+        display: inline;
+        padding: 5px 10px;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: .25em;
+        cursor: pointer;
+        border: 2px solid rgb(0,153,0);
+    }
+    .pay_nowbutton:hover {
+        transition: all 0.3s;
+        background-color: transparent;
+        color: rgb(0, 153, 0);
+    }
+</style>
+<!-- Buttons for tab/mobile view-->
+<div ng-if="isTabNMob">
+    <div data-role="header" class="k-header km-header km-header-custom clearfix margin-bottom-15">
+        <div class="pull-right">
+            <a class="btn btn-save" ng-if="!dataItem.reservationId" ng-click="bookAndPay(dataItem)" style="min-width:140px;">Continue Reservation</a>
+            <!--<a class="k-button" ng-if="dataItem.reservationId>0 && _userMustPayReservation" ng-click="payNow(dataItem)" style="min-width:140px;">Pay</a>-->
+            <a class="bt-rev-update btn-save" ng-if="dataItem.reservationId>0 && !dataItem.requestId" ng-click="updateReservation(dataItem)" style="min-width:140px;">Continue Reservation</a>
+        </div>
+        <div class="pull-right margin-right-10">
+            <a class="k-scheduler-delete btn btn-delete  margin-right-10" ng-if="dataItem.reservationId>0" ng-click="cancelReservation(dataItem.reservationId)">Cancel Reservation</a>
+            <a href="\#" class="k-button btn k-scheduler-cancel" style="float:none">Cancel</a>
+        </div>
+    </div>
+</div>
+<div class="clearfix" id="reservationEventSec" style="min-height:999px">
+    <!--Heading area-->
+    <div class="col-xs-12 margin-bottom-15 padding-bottom-5" style="border-bottom: 1px solid #f2f3f3;">
+        <div class="clearfix">
+            <div class="col-xs-12 col-sm-8 col-md-5">
+                <div class="row">
+                    <div class="col-xs-3 padding-left-right-0" ng-if="dataItem.stationThumbnail" style="max-width:55px">
+                        <img class="thumbnail" ng-src="{{dataItem.stationThumbnail}}" style="padding:2px;width:45px;height:45px;" />
+                    </div>
+                    <div class="col-xs-9  padding-left-right-0">
+                        <div class="row">
+                            <div class="col-xs-12 clearfix nTitle margin-bottom-5">
+                                <span class="pull-left" style="width:70%">{{dataItem.stationName}}</span>
+                                <!--<button class="btn btn-add reservation-add-btn" style="min-width:70px" ng-show="!dataItem.reservationId && !_reserveEntireLocation"
+                                        ng-click="_addMultipleStationSlider(dataItem.startDate, dataItem.endDate)">
+                                    <i class="fa fa-fw fa-plus"></i>Add
+                                </button>-->
+                            </div>
+                            <div class="col-xs-12" style="line-height:1;">
+                                <span class="info"><label><i class="fa fa-fw fa-clock-o margin-0" style="margin-left:-1px !important"></i></label></span>
+                                <span class="info"><b>{{dataItem.openingHour}} - {{dataItem.closingHour}} </b></span>
+                                <span class="info margin-left-5">({{dataItem.timezone}})</span>
+                            </div>
+                            <div class="col-xs-12" style="line-height:1;">
+                                <span class="info" style="margin-left:-1px !important"><label><i class="fa fa-fw fa-map-marker margin-0"></i></label></span>
+                                <span class="info margin-right-5" style="margin-left:-1px !important">Location: </span>
+                                <span class="info"><b>{{dataItem.location}}</b></span>
+                            </div>
+                            <div class="col-xs-12" ng-show="dataItem.reservationId>0" style="line-height:1;">
+                                <span class="pull-left info" style="margin-left:-1px !important"><label><i class="fa fa-fw fa-user-circle-o margin-left-0" aria-hidden="true"></i></label></span>
+                                <span class="pull-left info margin-right-5" style="margin-left:-3px !important">Reserved By: </span>
+                                <span class="pull-left info"><b>{{dataItem.reservedByName}}</b></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7 col-sm-4 col-sm-offset-0 col-xs-12 col-xs-offset-1">
+                <div class="row">
+                    <div class="col-xs-12 nTitle margin-bottom-0">
+                        <div class="clearfix fs-13 pull-right col-sm-offset-2 col-xs-pull-left padding-right-0">
+                            <div class="fs-13 pull-left" ng-show="!dataItem.reservationId">
+                                <input type="checkbox" class="k-checkbox" ng-model="_reserveEntireLocation" id="_reserveEntireLocation"
+                                       ng-change="_reserveFullDay=false;
+                                       _reserveEntireLocation ? '': (dataItem.rvStartTime = slotLastStartTime);
+                                       _reserveEntireLocation ? '': (dataItem.rvEndTime = slotLastEndTime);
+                                       _reserveEntireLocation ? '': (dataItem.startDate = dataItem.rvDate + ' ' + dataItem.rvStartTime);
+                                       _reserveEntireLocation ? '': (dataItem.endDate = dataItem.rvDate + ' ' + dataItem.rvEndTime);
+                                       onChangeEntireLocationCheckbox(_reserveEntireLocation, dataItem, _reserveFullDay)" />
+                                <label class="k-checkbox-label" for="_reserveEntireLocation">Reserve entire location</label>
+                            </div>
+                            <div style="margin-left:20px;" class="margin-bottom-5 pull-left">
+                                <div class="pull-left margin-right-10"><label><span ng-show="dataItem.reservationId>0">Entire Location </span>Rates :</label></div>
+                                <div class="clearfix pull-left  margin-right-10">
+                                    <div class="available-status__dot available-status__dot--small-version pull-left"></div>
+                                    <span class="pull-left margin-right-5 info">Hourly - </span>
+                                    <span class="pull-left info"> {{_filter.FeePerThirtyMinutes * 2 | currency}}</span>
+                                </div>
+                                <div class="clearfix pull-left">
+                                    <div class="available-status__dot available-status__dot--small-version pull-left"></div>
+                                    <span class="pull-left margin-right-5 info">Daily - </span>
+                                    <span class="pull-left info"> {{_filter.FeePerDay | currency}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Reservation form-->
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12 col-md-6">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 col-lg-3 form-group">
+                                <label class="top5">Title <span style="color:red">*</span></label>
+                            </div>
+                            <div class="col-xs-12 col-sm-8 col-lg-9 form-group">
+                                <input type="text" class="form-control" placeholder="Reservation Title" ng-model="dataItem.title">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 col-lg-3  form-group">
+                                <label class="top5">Date and Time <span style="color:red">*</span></label>
+                            </div>
+                            <div class="col-xs-12 col-sm-8 col-lg-9">
+                                <div class="clearfix">
+                                    <div class="form-group date-time-wrapper margin-right-15 pull-left" style="width:140px;">
+                                        <input kendo-date-picker ng-model="dataItem.rvDate" k-format="'MM/dd/yyyy'" k-min="_dateToday"
+                                               onkeydown="return false;" onkeyup="return false;"
+                                               ng-change="dataItem.startDate = dataItem.rvDate + ' ' + dataItem.rvStartTime; dataItem.endDate = dataItem.rvDate + ' ' + dataItem.rvEndTime;
+                                               _adjustRecUntilDate(dataItem.endDate, dataItem.recurrenceRule);
+                                               _checkAvailability({
+                                                        'StationId': dataItem.stationId,
+                                                        'StationName': dataItem.stationName,
+                                                        'StartDate': dataItem.startDate,
+                                                        'EndDate': dataItem.endDate,
+                                                        'RecurrenceRule': dataItem.recurrenceRule,
+                                                        'IsRequest': false,
+                                                        'ReservationId': dataItem.reservationId,
+                                                        'LocationId': dataItem.locationId,
+                                                        'Title': dataItem.title,
+                                                        'rvStartTime': dataItem.rvStartTime,
+                                                        'rvEndTime': dataItem.rvEndTime
+                                                    });" />
+                                    </div>
+                                    <div class="pull-left" style="position:relative">
+                                        <div class="pull-left form-group date-time-wrapper">
+                                            <input kendo-time-picker ng-model="dataItem.rvStartTime" k-format="'hh:mm tt'" id="rvStartTime"
+                                                   style="width:116px;" onkeydown="return false;" onkeyup="return false;"
+                                                   ng-change="dataItem.startDate = dataItem.rvDate + ' ' + dataItem.rvStartTime;
+                                                   dataItem.rvEndTime = changeRvEndtimeByStartime(dataItem.startDate, dataItem.reservationHour);
+                                                   dataItem.endDate = dataItem.rvDate + ' ' + dataItem.rvEndTime;
+                                                   _checkAvailability({
+                                                        'StationId': dataItem.stationId,
+                                                        'StationName': dataItem.stationName,
+                                                        'StartDate': dataItem.startDate,
+                                                        'EndDate': dataItem.endDate,
+                                                        'RecurrenceRule': dataItem.recurrenceRule,
+                                                        'IsRequest': false,
+                                                        'ReservationId': dataItem.reservationId,
+                                                        'LocationId': dataItem.locationId,
+                                                        'Title': dataItem.title,
+                                                        'rvStartTime': dataItem.rvStartTime,
+                                                        'rvEndTime': dataItem.rvEndTime
+                                                    });" />
+                                        </div>
+                                        <div class="pull-left form-group date-time-wrapper margin-left-15">
+                                            <input kendo-time-picker ng-model="dataItem.rvEndTime" k-format="'hh:mm tt'" id="rvEndTime"
+                                                   style="width:116px;" onkeydown="return false;" onkeyup="return false;"
+                                                   ng-change="dataItem.endDate = dataItem.rvDate + ' ' + dataItem.rvEndTime;
+                                                   _checkAvailability({
+                                                        'StationId': dataItem.stationId,
+                                                        'StationName': dataItem.stationName,
+                                                        'StartDate': dataItem.startDate,
+                                                        'EndDate': dataItem.endDate,
+                                                        'RecurrenceRule': dataItem.recurrenceRule,
+                                                        'IsRequest': false,
+                                                        'ReservationId': dataItem.reservationId,
+                                                        'LocationId': dataItem.locationId,
+                                                        'Title': dataItem.title,
+                                                        'rvStartTime': dataItem.rvStartTime,
+                                                        'rvEndTime': dataItem.rvEndTime
+                                                    });" />
+                                        </div>
+                                        <div ng-show="_reserveEntireLocation" class="fs-14 margin-bottom-10" style="position: absolute; top: 9px; right: -55%;">
+                                            <input type="checkbox" class="k-checkbox" ng-model="_reserveFullDay" id="_reserveFullDay"
+                                                   ng-change="_reserveFullDay ? (dataItem.rvStartTime = dataItem.openingHour): (dataItem.rvStartTime = slotLastStartTime);
+                                                       _reserveFullDay ? (dataItem.rvEndTime = dataItem.closingHour): (dataItem.rvEndTime = slotLastEndTime);
+                                                       dataItem.startDate = dataItem.rvDate + ' ' + dataItem.rvStartTime;
+                                                       dataItem.endDate = dataItem.rvDate + ' ' + dataItem.rvEndTime;
+                                                       onChangeEntireLocationCheckbox(_reserveEntireLocation, dataItem, _reserveFullDay)" />
+                                            <label class="k-checkbox-label" for="_reserveFullDay">Reserve full day</label>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 col-lg-3 form-group">
+                                <label class="top5">Reservation Type</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-8 col-lg-9 ">
+                                <div class="clearfix">
+                                    <div class="form-group" style="width:130px;">
+                                        <select ng-model="dataItem.reservationTypeId" style="width:100%"
+                                                kendo-drop-down-list
+                                                k-data-text-field="'ReservationTypeName'"
+                                                k-data-value-field="'ReservationTypeId'"
+                                                options="reservationType_kOptions"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12  col-sm-4 col-lg-3  form-group">
+                                <label class="top5">Description</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-8 col-lg-9  form-group">
+                                <textarea name="description" rows="3" class="k-textbox form-control" ng-model="dataItem.description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="row">
+                    <div class="col-xs-12" ng-if="!dataItem.reservationId">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 col-lg-3  form-group">
+                                <label class="top5 pull-right col-sm-pull-left">Repeat</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-8 col-lg-9 form-group">
+                                <div kendo-recurrence-editor ng-model="dataItem.recurrenceRule" class="selectField repeat-wrapper"
+                                     ng-change="onChangeRecurrenceRule(dataItem.recurrenceRule, dataItem.startDate);_adjustRecUntilDate(dataItem.endDate, dataItem.recurrenceRule);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Button bar-->
+    <div class="col-xs-12" style="background-color: #f3f3f3;">
+        <div class="row">
+            <!--Check Availability Button-->
+            <div class="col-xs-4 margin-top-5 margin-bottom-5" ng-show="!dataItem.reservationId || true">
+                <button class="btn btn-save" ng-click="_checkAvailability({
+                            'StationId': dataItem.stationId,
+                            'StationName': dataItem.stationName,
+                            'StartDate': dataItem.startDate,
+                            'EndDate': dataItem.endDate,
+                            'RecurrenceRule': dataItem.recurrenceRule,
+                            'IsRequest': false,
+                            'ReservationId': dataItem.reservationId,
+                            'LocationId': dataItem.locationId,
+                            'Title': dataItem.title,
+                            'rvStartTime': dataItem.rvStartTime,
+                            'rvEndTime': dataItem.rvEndTime
+                        });">
+                    Check Availability
+                </button>
+            </div>
+            <button class="btn btn-add pull-right" style="min-width: 70px; margin-top: 5px; margin-right: 15px;" ng-show="!dataItem.reservationId && !_reserveEntireLocation"
+                    ng-click="_addMultipleStationSlider(dataItem.startDate, dataItem.endDate)">
+                <i class="fa fa-fw fa-plus"></i>Add
+            </button>
+            <!--option to update all reservation in that group -->
+            <div class="pull-right margin-top-10 margin-bottom-10 margin-right-10" ng-show="dataItem.reservationId && dataItem.isBulkPayment && !dataItem.isEntireLocation && _recurringDateList.length>1">
+                <div class="fs-14 pull-right">
+
+                    <input type="checkbox" class="k-checkbox" ng-model="isBulkUpdateReservation" id="isBulkUpdateReservation"
+                           ng-change="_checkAvailability({
+                            'StationId': dataItem.stationId,
+                            'StationName': dataItem.stationName,
+                            'StartDate': dataItem.startDate,
+                            'EndDate': dataItem.endDate,
+                            'RecurrenceRule': dataItem.recurrenceRule,
+                            'IsRequest': false,
+                            'ReservationId': dataItem.reservationId,
+                            'LocationId': dataItem.locationId,
+                            'Title': dataItem.title,
+                            'rvStartTime': dataItem.rvStartTime,
+                            'rvEndTime': dataItem.rvEndTime
+                        });" />
+                    <label class="k-checkbox-label" for="isBulkUpdateReservation">Update all the reservations listed below.</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12 margin-bottom-15"></div>
+
+    <!--New reservation case-->
+    <div class="col-xs-12 recurring-date-list" ng-show="_recurringDateList.length && !dataItem.reservationId">
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table gridTableMimic  table-bordered">
+                    <thead>
+                        <tr>
+                            <th>S.N.</th>
+                            <th>Activity Area</th>
+                            <th>Title</th>
+                            <th>Date/Time</th>
+                            <th>Availability</th>
+                            <th ng-show="!_reserveEntireLocation">Fee</th>
+                            <th style="width:110px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="d in _recurringDateList track by $index" ng-class="d.IsValid?'':'invalid-reserve-date'">
+                            <td style="padding-right:0px;">{{$index+1}}.</td>
+                            <td class="padding-left-15">
+                                <div class="fs-14" style="width:180px;">{{d.StationName}}</div>
+                                <span class="info" ng-class="d.IsValid?'':'invalid-reserve-date'">{{dataItem.location}}</span>
+                                <!--<div class="fs-13 text-gray" style="width:55px">{{d.ReservationCharge | currency}}</div>-->
+                            </td>
+                            <td class="fs-13"><div>{{dataItem.title}}</div></td>
+
+                            <td class="fs-13">
+                                <div class="pull-left" style="width:140px;">
+                                    <span>{{d.StartDate | date: 'EEE MMM dd, yyyy' : 'UTC'}}</span><br />
+                                    <span>{{d.StartDate | date: 'hh:mm a' : 'UTC'}} - {{d.EndDate | date: 'hh:mm a' : 'UTC'}}</span>
+                                </div>
+                                <span class="pull-right" ng-show="!_reserveEntireLocation">
+                                    <i class="fa fa-edit notThisClass" style="color:#ed9d2b;" ng-click="openEditStationSelectSlider($index, d)"></i>
+                                </span>
+                            </td>
+                            <td class="fs-13">
+                                <div style="min-width:90px">
+                                    <span>{{d.IsValid==true?'Available':'Not available'}}</span>
+                                    <span ng-show="!d.IsValid && !_reserveEntireLocation">
+                                        <i class="fa fa-edit notThisClass" style="background-color: whitesmoke"
+                                           ng-click="openStationChangeSelectSlider($index, d.StartDate, d.EndDate)"></i>
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="fs-14" width="90" ng-show="!_reserveEntireLocation">
+                                <b>{{d.ReservationCharge | currency}}</b>
+                            </td>
+                            <td class="fs-13" style="width:110px;">
+                                <div>
+                                    <i class="fa fa-trash" style="min-width:80px;" ng-click="_removeStationDate($index, d.StartDate, d.EndDate)"> Remove</i>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <table border="0" class="sm-table pull-right" style="margin-right:121px;">
+                <tr style="margin-bottom:5px">
+                    <td style="width: 250px; border: 1px solid transparent; padding: 0px;" class="info">Reservation Fee</td>
+                    <td class="info fs-14" style="border: 1px solid transparent; padding: 0px;">{{_revFeeSummary.ReservationFee | currency}}</td>
+                </tr>
+                <tr style="margin-bottom:5px">
+                    <td style="width: 250px; border: 1px solid transparent; padding: 0px; " class="info">Credit card processing and handling fee</td>
+                    <td class="info fs-14" style="border: 1px solid transparent; padding: 0px; ">{{(_revFeeSummary.CreditCardFee + _revFeeSummary.TransactionFee) | currency}}</td>
+                </tr>
+                <tr style="border-top:1px solid #ccc">
+                    <td style="width: 250px; margin-top: 10px; border: 1px solid transparent; padding: 0px; " class="info fs-16"><label><b>Total Amount</b></label></td>
+                    <td style="margin-top: 2px; border: 1px solid transparent; padding: 0px; " class="info fs-16">
+                        <b>
+                            <span class="fs-20">$</span>
+                            <span class="fs-18">{{_revFeeSummary.TotalAmount | currency: ''}}</span>
+                        </b>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <!--Edit reservation case-->
+    <div class="col-xs-12 recurring-date-list" ng-show="_recurringDateList.length && dataItem.reservationId>0">
+        <div class="row table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>S.N.</th>
+                        <th>Activity Area</th>
+                        <th>Title</th>
+                        <th>Date/Time</th>
+                        <th>Availability</th>
+                        <th>Status</th>
+                        <th ng-show="!dataItem.isEntireLocation">Fee</th>
+                        <th style="width:110px;" ng-show="!dataItem.isEntireLocation">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="d in _recurringDateList track by $index" ng-class="d.IsValid?'':'invalid-reserve-date'">
+                        <td style="padding-right:0px;">{{$index+1}}.</td>
+                        <td class="padding-left-15">
+                            <div class="fs-14" style="width:180px;">{{d.StationName}}</div>
+                            <span class="info" ng-class="d.IsValid?'':'invalid-reserve-date'">{{dataItem.location}}</span>
+                        </td>
+                        <td class="fs-13"><div>{{d.Title}}</div></td>
+
+                        <td class="fs-13">
+                            <div style="width:140px;">
+                                <span>{{d.StartDate | date: 'EEE MMM dd, yyyy' : 'UTC'}}</span><br />
+                                <span>{{d.StartDate | date: 'hh:mm a' : 'UTC'}} - {{d.EndDate | date: 'hh:mm a' : 'UTC'}}</span>
+                            </div>
+                        </td>
+                        <td class="fs-13">
+                            <div style="min-width:90px">
+                                <span>{{d.IsValid==true?'Available':'Not available'}}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="label label-success" ng-show="d.IsPaid">Paid</span>
+                            <span class="label label-warning" ng-show="!d.IsPaid">Not paid</span>
+                            <span ng-show="!r.PaidDate" class="pay_nowbutton" ng-click="_directPayNow(d)">Pay Now</span>
+                        </td>
+                        <td ng-show="!dataItem.isEntireLocation">{{d.ReservationCharge | currency}}</td>
+                        <td ng-show="!d.IsPaid && !dataItem.isEntireLocation" class="fs-13">
+                            <i class="fa fa-trash" ng-click="_cancelReservation(d.ReservationId, d.StartDate, d.EndDate, _recurringDateList, $index)" style="min-width:70px;"> Cancel</i>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <table border="0" class="sm-table pull-right" style="margin-right:92px;">
+            <tr style="margin-bottom:5px">
+                <td style="width: 250px; border: 1px solid transparent; padding: 0px;" class="info">Reservation fee</td>
+                <td class="info fs-14" style="border: 1px solid transparent; padding: 0px;">{{_revFeeSummary.ReservationFee | currency}}</td>
+            </tr>
+            <tr style="margin-bottom:5px">
+                <td style="width: 250px; border: 1px solid transparent; padding: 0px; " class="info">Credit card processing and handling fee</td>
+                <td class="info fs-14" style="border: 1px solid transparent; padding: 0px; ">{{(_revFeeSummary.CreditCardFee + _revFeeSummary.TransactionFee) | currency}}</td>
+            </tr>
+            <tr style="margin-bottom:5px" ng-show="_revFeeSummary.DiscountAmount>0">
+                <td style="width: 250px; border: 1px solid transparent; padding: 0px; " class="info">Discount amount</td>
+                <td class="info fs-14" style="border: 1px solid transparent; padding: 0px; ">({{_revFeeSummary.DiscountAmount | currency}})</td>
+            </tr>
+            <tr style="border-top:1px solid #ccc">
+                <td style="width: 250px; margin-top: 10px; border: 1px solid transparent; padding: 0px; " class="info fs-16"><label><b>Total Amount</b></label></td>
+                <td style="margin-top: 10px; border: 1px solid transparent; padding: 0px; " class="info fs-16">
+                    <b>
+                        <span class="fs-20">$</span>
+                        <span class="fs-18">{{_revFeeSummary.TotalAmount | currency: ''}}</span>
+                    </b>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <!--Buttons-->
+    <div class="reservation-btn-sec" ng-if="!isTabNMob">
+        <a class="btn btn-delete scheduler-top-btn-type notThisClass" ng-if="dataItem.reservationId>0" ng-click="cancelReservation(dataItem.reservationId)">Cancel Reservation</a>
+        <!--<a class="btn btn-success scheduler-top-btn-type notThisClass" ng-if="dataItem.reservationId>0 && _userMustPayReservation" ng-click="payNow(dataItem)" style="min-width:140px;">Pay</a>-->
+        <a class="btn btn-success scheduler-top-btn-type notThisClass bt-rev-update" ng-if="dataItem.reservationId>0 && !dataItem.requestId" ng-click="updateReservation(dataItem)" style="min-width:140px;">Continue Reservation</a>
+        <a class="btn btn-success scheduler-top-btn-type notThisClass" ng-if="!dataItem.reservationId" ng-click="bookAndPay(dataItem)" style="min-width:140px;">Continue Reservation</a>
+    </div>
+</div>
+<script>
+    $(window).load(function () {
+        //$('#edit.k-popup-edit-form.k-scheduler-edit-form.k-mobile-list.km-widget.km-view.ng-scope').unbind('touchmove');
+    });
+</script>

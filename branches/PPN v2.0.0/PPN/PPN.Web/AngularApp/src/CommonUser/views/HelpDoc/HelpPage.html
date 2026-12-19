@@ -1,0 +1,62 @@
+﻿<style>
+    .k-picker-wrap.k-state-default {
+        height: 34px !important;
+    }
+</style>
+<!--<script src="/Content/assets/fancybox/jquery.fancybox.js"></script>
+<link href="/Content/assets/fancybox/jquery.fancybox.css" rel="stylesheet" />-->
+<div class="main-content player-pro" ng-controller="HelpPageCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Help Contents</h1>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-md-3">
+        <div class="whiteWrapper">
+            <input type="text" class="form-control" placeholder="Search help topics" ng-model="_helpSearch" />
+            <hr />
+            <ul class="top5 listofPage">
+                <li ng-repeat="item in _helpList | filter: _helpSearch track by $index">
+                    <i class="{{item.CssClass}}"></i>
+                    <span class="hover-link" ng-click="getHelpContent(item.Id)">{{item.Title}}</span>
+                </li>
+            </ul>
+            <!--<a class="video" title="The Falltape" href="http://www.youtube.com/v/ZeStnz5c2GI?fs=1&amp;autoplay=1">video</a>-->
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h3 style="padding-top:0;margin-top:0;"><i class="{{_currentTopic.CssClass}}"></i> {{_currentTopic.Title}}</h3>
+        <hr />
+        <span ng-bind-html="_currentTopic.Description"></span>
+        <a href="{{_currentTopic.FileUrl}}" class="btn btn-save" target="_blank" ng-if="_currentTopic.FileUrl && _currentTopic.FileUrl.length">Download PDF <i class="fa fa-download"></i></a>
+    </div>
+
+</div>
+<script>
+    //$(document).ready(function () {
+    //    setTimeout(function () {
+    //        $(".helpVideo").click(function () {
+    //            $.fancybox({
+    //                'padding': 0,
+    //                'autoScale': false,
+    //                'transitionIn': 'none',
+    //                'transitionOut': 'none',
+    //                'title': this.title,
+    //                'width': 640,
+    //                'height': 385,
+    //                'href': this.href.replace(new RegExp("watch\\?v=", "i"), 'v/'),
+    //                'type': 'swf',
+    //                'swf': {
+    //                    'wmode': 'transparent',
+    //                    'allowfullscreen': 'true'
+    //                }
+    //            });
+
+    //            return false;
+    //        });
+    //    }, 1000);
+        
+    //});
+</script>

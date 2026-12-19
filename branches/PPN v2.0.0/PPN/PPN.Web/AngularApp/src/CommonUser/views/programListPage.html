@@ -1,0 +1,142 @@
+﻿
+<link href="Content/scheduler.css" rel="stylesheet" />
+
+<div class="main-content player-pro tryoutScheduler" id="tryoutContent">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Programs</h1>
+        </div>
+    </div>
+
+    <div class="col-xs-12 myteamStatus">
+        <div class="clearfix">
+            <div class="agenda">
+                <input type="button" value="New Event" class="TryOutnewEvent" ng-click="addNewProgram()" />
+                <div kendo-scheduler="scheduler" k-options="schedulerOptions" id="scheduler">
+                    <span k-event-template class='custom-event'>
+                        <span>{{dataItem.title}}</span>
+                        <span>{{dataItem.location}}</span>
+                        <span class="editTest"><i class="fa fa-pencil" ng-click="schedulerOptions.editEvent($event, dataItem,$event.isRecurrenceHead())"> Edit </i></span>
+                        <span ng-if="isCoach"><i class="fa fa-eye" ng-click="executeProgram(dataItem.eventMetaId,dataItem.programTemplateId)"> View </i></span>
+                    </span>
+                    <div k-all-day-event-template class='custom-all-day-event'>{{dataItem.title}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/x-kendo-template" id="customEditorTemplate" class="editEventModal">
+        
+        <ng-include-partial src='AngularApp/src/CommonUser/views/coachEventTemplate.html' ng-if="isCoach"></ng-include-partial>
+        <ng-include-partial src='AngularApp/src/CommonUser/views/playerEventTemplate.html' ng-if="!isCoach"></ng-include-partial>
+        
+    </script>
+
+    <ng-include-partial src='AngularApp/src/CommonUser/views/playerReadOnlyTemplateSlider.html' ng-if="!isCoach"></ng-include-partial>
+
+    <!--scheduler slider hack-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/schedulerSliderPartial.html'></ng-include-partial>
+   
+    <!--<ng-include-partial src="AngularApp/src/CommonUser/views/coachReadOnlyTemplate.html" ng-if="isCoach"></ng-include-partial>-->  
+
+    <ng-include-partial src='AngularApp/src/CommonUser/views/coachReadOnlyTemplateSlider.html' ng-if="isCoach"></ng-include-partial>
+
+    <ng-include-partial src="AngularApp/src/CommonUser/views/playerReadOnlyTemplate.html" ng-if="!isCoach"></ng-include-partial>
+    
+    <!--<ng-include-partial src="AngularApp/src/CommonUser/views/programExecute.html" ></ng-include-partial>-->
+    <ng-include-partial src='AngularApp/src/Player/views/Program/ProgramExecutePlayerSlider.html' ng-if="!isCoach"></ng-include-partial>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Program/ProgramExecuteCoachSlider.html' ng-if="isCoach"></ng-include-partial>
+   
+    <ng-include-partial src="AngularApp/src/CommonUser/views/PBTemplateForScheduler.html"></ng-include-partial>
+
+    <ng-include-partial src="AngularApp/src/CommonUser/views/inviteesListForScheduler.html"></ng-include-partial>
+
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/Discount/discountListSlider.html" ng-if="isCoach"></ng-include-partial>
+
+    <!--Coach Public Profile Section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+
+    <!-- player public profile section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+
+
+    <!--Survey report-->
+    <div class="col-xs-12">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/SurveyReportSlider.html'></ng-include-partial>
+    </div>
+
+    <!--Location-->
+    <div class="col-xs-12" ng-if="isCoach">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/saveLocationSlider.html'></ng-include-partial>
+    </div>
+    <!--end Location-->
+
+    <!--Tryout views-->
+    <div class="col-xs-12" ng-controller="ProgramRegistrantCtrl" ng-if="isCoach">
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/registrantPageSlider.html'></ng-include-partial>
+    </div>
+    <div ng-if="isCoach">
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/openAttendenceContractOfferSlider.html'></ng-include-partial>
+    </div>
+    <div class="col-xs-12" ng-controller="PlayerEvaluationCtrl" ng-if="isCoach">
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/evaluationPageSlider.html'></ng-include-partial>
+        <!--<ng-include src="'AngularApp/src/CommonUser/views/activityDetailView_tpl.html'"></ng-include>-->
+    </div>
+   
+    <!--Event Recurrence Date Slider-->
+    <ng-include-partial src="AngularApp/src/CommonUser/views/RecurrenceEventDatesSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/CommonUser/views/addEventRecurrenceDateSlider.html"></ng-include-partial>
+
+
+    <!--event image uploader-->
+    <div id="uploadEventImageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="uploadEventImageSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Upload Event Image</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="uploadEventImage()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                        </span>
+                        <span class="expandcompress" id="uploadEventImageSliderCompExp" ng-click="uploadEventImageSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="uploadEventImageSliderCloseBtn" ng-click="uploadEventImageSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="uploadEventImageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class='col-xs-12 upload-message'>
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <span class="btn btn-primary btn-file">
+                                    Choose File <input type="file" id="eventImageUploadField" class="profileFile" accept="image/x-png, image/jpeg">
+                                </span>
+                            </span>
+                            <input type="text" class="form-control" readonly>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 margin-top-15">
+                        <div class="cropArea">
+                            <img-crop image="selectedEventImg" result-image="croppedEventImg.EventImg" result-image-size="{w:1170,h:400}" area-type="rectangle" style="width:100%;height:187px;"></img-crop>
+                        </div>
+                    </div>
+                    <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                    <div class="col-xs-12 margin-top-15 text-center">
+                        <div style="width: 100%; height: 210px; border: 2px dotted #ccc;">
+                            <img ng-src="{{croppedEventImg.EventImg}}" style="width:100%;" />
+                        </div>
+                        <span class="info"><label>Note :</label> An image of size, about 1600 X 553 px is better.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+</div>

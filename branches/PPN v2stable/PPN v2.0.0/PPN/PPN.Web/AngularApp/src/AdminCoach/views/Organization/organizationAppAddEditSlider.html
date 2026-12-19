@@ -1,0 +1,47 @@
+﻿
+<div id="OrganizationAppAddEditSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="OrganizationAppAddEditSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{Heading}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveOrgApp()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="OrganizationAppAddEditSliderCompExp" ng-click="OrganizationAppAddEditSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="OrganizationAppAddEditSliderCloseBtn" ng-click="OrganizationAppAddEditSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="OrganizationAppAddEditSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix"> </div>
+
+            <div class="row">
+                <div class="col-md-12 add-new-items-hitter form-group">
+                    <label>Name <span style="color:red;">*</span></label>
+                    <input type="text" class="form-control" ng-model="_orgAPP.Name" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 add-new-items-hitter form-group">
+                    <label>URL</label>
+                    <input type="text" class="form-control" ng-model="_orgAPP.URL" placeholder="http://www.yoururl.com" />
+                </div>
+
+            </div>
+            <div class="row" style="display:none;">
+                <div class="col-md-12 add-new-items-hitter form-group">
+                    <label>Image URL</label>
+                    <input type="text" class="form-control" ng-model="_orgAPP.ImageURL" />
+                </div>
+            </div>
+      
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+</div>

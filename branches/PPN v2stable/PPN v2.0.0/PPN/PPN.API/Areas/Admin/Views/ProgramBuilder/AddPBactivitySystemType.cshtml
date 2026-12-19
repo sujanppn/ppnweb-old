@@ -1,0 +1,294 @@
+﻿@model PPN.Entities.Models.ProgramBuilder.PBActivity
+
+@{
+    ViewBag.Title = "AddPBactivitySystemType";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add PBactivity SystemType</h2>
+
+@{
+    var message = ViewBag.AlertMessage ?? string.Empty;
+}
+@using (Html.BeginForm())
+{
+
+    <div class="form-horizontal">
+        <h4>PBActivity</h4>
+        <hr />
+        @Html.ValidationSummary(true)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ActivityName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ActivityName)
+                @Html.ValidationMessageFor(model => model.ActivityName)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PBTemplateCategoryId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("PBTemplateCategoryId", String.Empty)
+                @Html.ValidationMessageFor(model => model.PBTemplateCategoryId)
+            </div>
+        </div>
+        <div id="hiddensportsType" hidden="hidden">
+            <div class="form-group">
+                @Html.Label("Sports Id", new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownList("SportsId", String.Empty)
+                    @*@Html.ValidationMessageFor(model => model.PBActivityId)*@
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PBActivityTypeId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("PBActivityTypeId", String.Empty)
+                @Html.ValidationMessageFor(model => model.PBActivityTypeId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PBActivityCategoryId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("PBActivityCategoryId", String.Empty)
+                @Html.ValidationMessageFor(model => model.PBActivityCategoryId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MeasurementTypeId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("measurementTypeIds", String.Empty)
+                @Html.HiddenFor(model => model.MeasurementTypeId)
+                @Html.ValidationMessageFor(model => model.MeasurementTypeId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MeasurementUnitId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("measurementUnitIds", String.Empty)
+                @Html.HiddenFor(model => model.MeasurementUnitId)
+                @Html.ValidationMessageFor(model => model.MeasurementUnitId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsLowestBest1, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.IsLowestBest1)
+                @Html.ValidationMessageFor(model => model.IsLowestBest1)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MeasurementTypeId2, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("measurementTypeIds2", String.Empty)
+                @Html.HiddenFor(model => model.MeasurementTypeId2)
+                @Html.ValidationMessageFor(model => model.MeasurementTypeId2)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MeasurementUnitId2, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("measurementUnitIds2", String.Empty)
+                @Html.HiddenFor(model => model.MeasurementUnitId2)
+                @Html.ValidationMessageFor(model => model.MeasurementUnitId2)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsLowestBest2, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.IsLowestBest2)
+                @Html.ValidationMessageFor(model => model.IsLowestBest2)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.MeasurementTypeId3, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("measurementTypeIds3", String.Empty)
+                @Html.HiddenFor(model => model.MeasurementTypeId3)
+                @Html.ValidationMessageFor(model => model.MeasurementTypeId3)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MeasurementUnitId3, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("measurementUnitIds3", String.Empty)
+                @Html.HiddenFor(model => model.MeasurementUnitId3)
+                @Html.ValidationMessageFor(model => model.MeasurementUnitId3)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsLowestBest3, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.IsLowestBest3)
+                @Html.ValidationMessageFor(model => model.IsLowestBest3)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsPublished, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.IsPublished)
+                @Html.ValidationMessageFor(model => model.IsPublished)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.UseinKPM, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.UseinKPM)
+                @Html.ValidationMessageFor(model => model.UseinKPM)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.UseSet, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.UseSet)
+                @Html.ValidationMessageFor(model => model.UseSet)
+            </div>
+        </div>
+        <div class="hiddenClass" hidden="hidden">
+            <div class="form-group">
+                @Html.LabelFor(model => model.TotalSets, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.TotalSets)
+                    @Html.ValidationMessageFor(model => model.TotalSets)
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.TotalReps, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.TotalReps)
+                    @Html.ValidationMessageFor(model => model.TotalReps)
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsActive, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.IsActive)
+                @Html.ValidationMessageFor(model => model.IsActive)
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "PBActivitySystemTypeList")
+</div>
+
+<script type="text/javascript">
+
+    $(function () {
+        var val1 = null, val2 = null, val3 = null, val4 = null, val5 = null;
+        var subitemsActivityType = null, subitemsActivityCategories = null;
+
+        $("#measurementTypeIds").change(function () {
+            val2 = $(this).val();
+            $("#MeasurementTypeId").val(val2);
+        });
+        $("#measurementUnitIds").change(function () {
+            val1 = $(this).val();
+            $("#MeasurementUnitId").val(val1);
+
+        });
+        $("#measurementTypeIds2").change(function () {
+            val2 = $(this).val();
+            $("#MeasurementTypeId2").val(val2);
+        });
+        $("#measurementUnitIds2").change(function () {
+            val1 = $(this).val();
+            $("#MeasurementUnitId2").val(val1);
+
+        });
+        $("#measurementTypeIds3").change(function () {
+            val2 = $(this).val();
+            $("#MeasurementTypeId3").val(val2);
+        });
+        $("#measurementUnitIds3").change(function () {
+            val1 = $(this).val();
+            $("#MeasurementUnitId3").val(val1);
+
+        });
+        $("#UseSet").change(function () {
+            var val = $(this).val();
+            //alert(val);
+            if (val === 'true') {
+
+                $(".hiddenClass").show();
+            }
+            else
+                $(".hiddenClass").hide();
+        });
+        $("#PBTemplateCategoryId").change(function () {
+            val3 = $(this).val();
+           
+            subitemsActivityType = "<option value='" + null + "'>--select Activity Type--</option>";
+            subitemsActivityCategories = "<option value='" + null + "'>--select Activity Category--</option>";
+            $.getJSON("@Url.Action("GetActivityTypes", "ProgramBuilder")", { templateCategoryId: val3 }, function (data) {
+                $.each(data, function (index, item) {
+                    subitemsActivityType += "<option value='" + item.Id + "'>" + item.Value + "</option>"
+                });
+                $("#PBActivityTypeId").html(subitemsActivityType)
+                $("#PBActivityCategoryId").html(subitemsActivityCategories)
+            });
+
+            if (val3 == 1) {
+                $("#hiddensportsType").show()
+                $("#SportsId").selected(null);
+            }
+            else {
+                $("#hiddensportsType").hide()
+            }
+
+        });
+
+        $("#SportsId").change(function () {
+            val5 = null;
+            val5 = $(this).val();
+            if(val4!=null)
+            {
+                loadActivityCategories(val3, val4, val5);
+            }
+        });
+
+        $("#PBActivityTypeId").change(function () {
+            val4 = $(this).val();
+            @*subitemsActivityCategories = "<option value='" + null + "'>--select Activity Category--</option>";
+            $.getJSON("@Url.Action("GetActivityCategories", "ProgramBuilder")", { templateCategoryId: val3, activityTypeId: val4, sportsId: val5 }, function (data) {
+                $.each(data, function (index, item) {
+                    subitemsActivityCategories += "<option value='" + item.Id + "'>" + item.Value + "</option>"
+                });
+                $("#PBActivityCategoryId").html(subitemsActivityCategories)
+            });*@
+            loadActivityCategories(val3, val4, val5);
+        });
+
+        function loadActivityCategories(val3, val4,val5) {
+            subitemsActivityCategories = "<option value='" + null + "'>--select Activity Category--</option>";
+            $.getJSON("@Url.Action("GetActivityCategories", "ProgramBuilder")", { templateCategoryId: val3, activityTypeId: val4, sportsId: val5 }, function (data) {
+                $.each(data, function (index, item) {
+                    subitemsActivityCategories += "<option value='" + item.Id + "'>" + item.Value + "</option>"
+                });
+                $("#PBActivityCategoryId").html(subitemsActivityCategories)
+            });
+        }
+        var message = '@message';
+        if (message)
+            alert(message);
+        @{ViewBag.AlertMessage = string.Empty;}
+    });
+</script>

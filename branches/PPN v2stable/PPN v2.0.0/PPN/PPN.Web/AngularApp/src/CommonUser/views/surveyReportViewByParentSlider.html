@@ -1,0 +1,66 @@
+﻿<!--Survey Report slider-->
+<div ng-controller="SurveyReportSliderViewByParentCtrl">
+
+    <div id="surveyReportViewByParentSlider" class="popupSlide" ng-class="{mobileView:isMobNTab}" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="surveyReportViewByParentSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{_selectedEvent.EventTitle}} ({{_selectedEvent.SurveyName}})</div>
+                    <div class="pull-right">
+                        <!--<span class="save-edit" ng-click="_viewQuestions(_selectedEvent)">View Questions</span>-->
+                        <span ng-show="! isMobNTab" class="expandcompress" id="surveyReportViewByParentSliderCompExp" ng-click="surveyReportViewByParentSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="surveyReportViewByParentSliderCloseBtn" ng-click="surveyReportViewByParentSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="surveyReportViewByParentSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class="pro-info-field clearfix" style="padding-top:0">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <!--Survey Q.Ans-->
+                                <div class="clearfix">
+                                    <div class="questionAnsWrapper" style="max-height:100%;overflow-y:scroll;">
+                                        <!--<div class="survayInfo">
+                                            <div class="survey-user clearfix">
+
+                                                <img class="img-max pull-left" ng-src="{{_selectedUser.UserProfileImage==''?dafaultImg:_selectedUser.UserProfileImage}}" />
+                                                <div class="pull-left">
+                                                    <span>{{_selectedUser.UserFullName}} </span><br />
+                                                    <span><i class="fa fa-globe"></i>Surveyed on: {{_selectedUser.SubmittedDate | date: 'MMM dd, yyyy hh:mm a'}}</span>
+                                                </div><br />
+
+                                            </div>
+                                        </div>-->
+                                        <hr />
+
+                                        <div ng-repeat="a in _surveyAnswers track by $index">
+                                            <div class="questionWrap clearfix">
+                                                <span class="questionNo pull-left">Q. </span>
+                                                <span class="question pull-left">{{a.Question}}</span>
+                                            </div>
+                                            <div class="answerWrap clearfix">
+                                                <div class="ans1" ng-if="a.UserSurveyAns.AnsOptionName"> &rArr; {{a.UserSurveyAns.AnsOptionName}} </div>
+                                                <div class="ans2" ng-if="a.UserSurveyAns.AnsText"> &rArr; {{a.UserSurveyAns.AnsText}} </div>
+                                                <div class="ans3" ng-if="a.UserSurveyAns.BodypartName"> &rArr; {{a.UserSurveyAns.BodypartName}}</div>
+                                            </div>
+                                            <hr />
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 surveyReportViewByParentSliderFoot"></div>
+        </div>
+
+    </div>
+
+</div>

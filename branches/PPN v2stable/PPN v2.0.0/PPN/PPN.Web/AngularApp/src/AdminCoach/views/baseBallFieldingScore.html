@@ -1,0 +1,147 @@
+﻿<style>
+
+    table#sample {
+        background-color: #fff;
+        width: 74%;
+    }
+
+        table#sample thead {
+            border: 2px solid #ccc;
+            background: #f2f2f2;
+        }
+
+            table#sample thead th {
+                font-weight: 400;
+                font-size: 12px;
+                padding: 3px 5px;
+            }
+
+        table#sample tr.myrow {
+            border-left: 2px solid #ccc;
+            border-right: 2px solid #ccc;
+            border-bottom: 2px solid #ccc;
+            font-size: 12px;
+        }
+
+        table#sample tr td {
+            padding: 3px 5px;
+        }
+
+</style>
+
+<div class="col-xs-12">
+    <div class="row">
+        <div class="col-xs-4 col-sm-3">
+            <div class="clearfix padding-left-0">
+                <div class="playerEvalPlayerDetail">
+                    <div class="col-xs-12">
+                        <div class="row search-wrap">
+                            <div class="search-all input-group pro-info-field" style="width:100%">
+                                <input class="form-control" type="text" placeholder="Player Name" ng-model="searchPlayers" style="width:100% !important;border-radius:4px 4px 0px 0px !important;" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+
+                            <ul id="listScroll">
+                                <li>
+                                    <a class="clearfix">
+                                        <span>&nbsp;</span>
+                                        <span class="playern">Player Name</span>
+                                    </a>
+                                </li>
+                                <div class="clearfix"></div>
+
+                                <li class="clearfix" ng-repeat="p in LineUpPlayerList | filter:searchPlayers track by $index">
+                                    <div class="tauko-wraper">
+                                        <div class="teamImg">
+                                            <div ng-if="p.UserProfileImage==='' "><img class="img-max" ng-src="{{dummyUserPhotoD}}" /></div>
+                                            <div ng-if="p.UserProfileImage!=='' "><img class="img-max" ng-src="{{p.UserProfileImage}}" /></div>
+                                        </div>
+                                    </div>
+                                    <div class="jiu-wraper game" ng-click="getPlayerData(p.UserFullName,p.PlayerId,p.UserProfileImage)">
+                                        <div class="jersy-no gmsc-page">{{p.UserFullName}}</div>
+
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </li>
+
+                            </ul>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-xs-8 col-sm-9">
+            <div class="clearfix">
+                <div class="col-xs-12">
+                    <input type="hidden" ng-model="PlayerInfo.Pid" />
+                    <div class="tauko-wraper">
+                        <div class="teamImg">
+                            <div><img class="img-max" src="Content/assets/images/ppn/user.jpg" /></div>
+                        </div>
+                    </div>
+                    <div>
+
+                        <!--{{PlayerInfo.PName}}-->
+
+                        <span>#100</span> Maahi Khadaka
+                    </div>
+
+                    <div>
+                        <input type="button" value="Prev" ng-click="getPrevPlayer(PlayerInfo.Pid)" />
+                        <input type="button" value="Next" ng-click="getNextPlayer(PlayerInfo.Pid)" />
+
+
+                    </div>
+
+                    <div>
+                        <select ng-model="" ng-options="item.Id as item.Value for item in InningList">
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+
+
+
+                </div>
+
+                <div class="col-xs-12" style="padding:2px;">
+                    <div class="col-xs-2">
+                        Errors
+                    </div>
+                    <div class="col-xs-6">
+                       <input type="text" class="form-control" />
+
+
+                    </div>
+                </div>
+                <div class="col-xs-12" style="padding:2px;">
+                    <div class="col-xs-2">
+                        Assists
+                    </div>
+                    <div class="col-xs-6">
+                        <input type="text" class="form-control" />
+
+
+                    </div>
+                </div>
+                <div class="col-xs-12" style="padding:2px;">
+                    <div class="col-xs-2">
+                        Total Chances
+                    </div>
+                    <div class="col-xs-6">
+                        <input type="text" class="form-control" />                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

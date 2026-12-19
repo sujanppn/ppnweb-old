@@ -1,0 +1,112 @@
+﻿@model IEnumerable<PPN.Entities.Models.ProgramBuilder.PBActivityFinal>
+
+@{
+    ViewBag.Title = "PBActivitySystemTypeList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>PBActivity SystemType List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddPBactivitySystemType")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.ActivityName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.SecurityType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PBTemplateCategoryName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PBactivityTypeName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PBActivityCategoryName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MeasurementType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MeasurementUnit)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.MeasurementType2)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MeasurementUnit2)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MeasurementType3)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MeasurementUnit3)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.MeasurementUnit3)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MeasurementUnit3)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MeasurementUnit3)
+        </th>*@
+
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ActivityName)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.SecurityType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PBTemplateCategoryName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PBactivityTypeName)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.PBActivityCategoryName)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.MeasurementType)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.MeasurementUnit)
+            </td>
+            @*<td>
+                @Html.DisplayFor(modelItem => item.MeasurementType2)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.MeasurementUnit2)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MeasurementType3)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.MeasurementUnit3)
+            </td>*@
+            <td>
+                @Html.ActionLink("Edit", "EditPBActivitySystemType", new { id = item.PBActivityId }) |
+                @Html.ActionLink("Delete", "DeletePBActivitySystemType", new { id = item.PBActivityId }, new { onclick = "return confirm('Are you sure you wish to delete?');" })
+            </td>
+        </tr>
+    }
+
+</table>

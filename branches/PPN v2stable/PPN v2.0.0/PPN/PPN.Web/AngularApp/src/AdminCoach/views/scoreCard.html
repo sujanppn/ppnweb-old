@@ -1,0 +1,213 @@
+﻿<style>
+    .gameScoreTabBody {
+        display: none;
+    }
+
+    .show-tab {
+        display: block;
+    }
+
+    .select-tab {
+        border-top: 1px solid #FFF;
+        color: #000;
+        border-bottom: 5px solid #FF8C21;
+        background: #E6E7E8;
+    }
+
+    table#sample {
+        background-color: #fff;
+        width: 74%;
+    }
+
+        table#sample thead {
+            border: 2px solid #ccc;
+            background: #f2f2f2;
+        }
+
+            table#sample thead th {
+                font-weight: 400;
+                font-size: 12px;
+                padding: 3px 5px;
+            }
+
+        table#sample tr.myrow {
+            border-left: 2px solid #ccc;
+            border-right: 2px solid #ccc;
+            border-bottom: 2px solid #ccc;
+            font-size: 12px;
+        }
+
+        table#sample tr td {
+            padding: 3px 5px;
+        }
+</style>
+
+<div class="main-content pro-info-field noPadding" ng-cloak id="game_content">
+
+    <div class="top-bar-game-stat" ng-init="">
+
+        <div class="col-md-3">
+            <!--{{GameStat.EventDate | date: 'MMMM d, y h:mm:ss a'}}-->
+            December 1, 2015 4:00:00 PM
+        </div>
+        <div class="col-md-3" style="text-align:center;">
+            <div ng-click="setTeamScoreOpenSlider()"><!--{{GameTitle}}--> Game aja ko test Event </div>
+        </div>
+
+        <div class="col-md-6">
+
+            <div style="text-align:center">
+                <!--{{GameStat.SeasonTeamName}} &nbsp;&nbsp;&nbsp; ({{GameStat.TeamScore}}-{{GameStat.OpponentScore}}) &nbsp;&nbsp;&nbsp; {{GameStat.OpponentTeamName}} <br />
+                <span style="font-size:12px; text-align:right;">({{GameStat.ShortNotes}})</span>-->
+
+
+                DD Test Team 1     (20-25)     test opponent today
+                (20-25 win)
+            </div>
+        </div>
+
+        <div class="clear"></div>
+        <div class="col-md-4">
+            <div class="user-badge clearfix">
+                <div class="logoname">
+                    <img class="img-thumbnail" ng-src="{{OrgSeasonTeam.RosterPhoto}}" id="teamLogo" />
+                </div>
+                <div>
+                    <!--{{GameStat.SeasonTeamName}}-->
+
+                    DD Test Team 1
+                </div>
+                <div class="linktext">
+                    <a href="" ng-click="#">Change LineUp</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="clearfix">
+                    <div class="checkboxalign">
+                        <center>Score Card</center>
+                        <hr />
+                        <div class="col-sm-3 col-xs-4">
+                            <div class="clearfix padding-left-0">
+                                <div class="playerEvalPlayerDetail">
+                                    <div class="col-xs-12">
+                                        <div class="row search-wrap">
+                                            <div class="search-all input-group pro-info-field" style="width:100%">
+                                                <input class="form-control" type="text" placeholder="Player Name" ng-model="searchPlayers" style="width:100% !important;border-radius:4px 4px 0px 0px !important;" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <!--<div><input type="button" ng-click="saveAllData()" value="Save" /></div>-->
+                                            <ul id="listScroll">
+                                                <li>
+                                                    <a class="clearfix">
+                                                        <span>&nbsp;</span>
+                                                        <span class="playern">Player Name</span>
+                                                        <span class="playerpos">Pos.</span>
+                                                    </a>
+                                                </li>
+                                                <div class="clearfix"></div>
+
+                                                <li class="clearfix" ng-repeat="p in LineUpPlayerList | filter:searchPlayers track by $index">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <div ng-if="p.UserProfileImage==='' "><img class="img-max" ng-src="{{dummyUserPhotoD}}" /></div>
+                                                            <div ng-if="p.UserProfileImage!=='' "><img class="img-max" ng-src="{{p.UserProfileImage}}" /></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper game" ng-click="getPlayerData(p.UserFullName,p.PlayerId,p.UserProfileImage)">
+                                                        <div class="jersy-no gmsc-page">{{p.UserFullName}}</div>
+                                                        <span class="playerpose">{{p.PositionName}}</span>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                </li>
+
+                                                <span><br /><br /><br /></span>
+                                                (Reserve Player)
+                                                <li class="clearfix" ng-repeat="p in LineUpPlayerList | filter:searchPlayers track by $index" ng-if="p.IsSubstitute">
+
+                                                    <div>
+                                                        <div class="tauko-wraper">
+                                                            <div class="teamImg">
+                                                                <div ng-if="p.UserProfileImage==='' "><img class="img-max" ng-src="{{dummyUserPhotoD}}" /></div>
+                                                                <div ng-if="p.UserProfileImage!=='' "><img class="img-max" ng-src="{{p.UserProfileImage}}" /> {{p.UserProfileImage}}</div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="jiu-wraper game">
+                                                            <div class="jersy-no">{{p.UserFullName}}</div><span>{{p.PositionName}}</span>
+                                                            <div class="clearfix"></div>
+                                                        </div>
+                                                    </div>
+                                                </li>
+
+                                            </ul>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-9 col-xs-8  pro-info-field">
+                            <div class="row">
+                                <input type="hidden" ng-model="PlayerInfo.Pid" />
+
+                                <div class="tauko-wraper">
+                                    <div class="teamImg">
+                                        <div><img class="img-max" ng-src="{{UserProfileImageSelected}}" /></div>
+                                    </div>
+                                </div>
+
+                                <div>
+
+                                    <!--<input type="button" value="Prev" ng-click="getPrevPlayer(PlayerInfo.Pid)" />
+                                    <input type="button" value="Next" ng-click="getNextPlayer(PlayerInfo.Pid)" />-->
+
+                                </div>
+
+                                <span>
+                                    {{PlayerInfo.PName}}
+                                </span>
+
+                                <br />
+
+                                <div ng-repeat="s in StatisticList track by $index">
+                                    <h4>{{s.Name}}</h4>
+                                    <table class="thisTab" style="margin-left:40px; margin-bottom:30px;">
+                                        <tr>
+                                            <td ng-repeat="g in s.GameStatistics" cell-padding="5">
+
+                                                <span style="display:block; font-size12px; padding-bottom:5px;">{{g.Name}}</span>
+
+                                                <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                    <input kendo-numeric-text-box k-min="0" k-max="10000" ng-model="g.Value" />
+                                                </div>
+                                            </td>
+
+                                        </tr>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <br />
+                  
+                   
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+    </div>

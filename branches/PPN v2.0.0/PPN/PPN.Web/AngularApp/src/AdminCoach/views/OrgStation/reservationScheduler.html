@@ -1,0 +1,284 @@
+﻿
+<style>
+    .custom-event-2 {
+        display: block;
+        min-height: 25px;
+        height: 100%;
+        line-height: 25px !important;
+        color: #fff;
+        font-size: 12px !important;
+    }
+    .capsule {
+        display: inline-block;
+        height: 25px;
+        color: #fff;
+        border: 1px solid #ccc;
+        text-align: center;
+        font-size: 12px;
+        line-height: 25px;
+        margin-left: 5px;
+        padding: 0 10px;
+    }
+    .bg-available {
+        background: rgba(204, 204, 204, 0.02);
+        border: 1px solid #e9e9e9;
+        color: #4a4a4a;
+    }
+    .bg-reserved, .my-reservation--reserved {
+        background: #3e94c9;
+    }
+    .bg-my-reservation {
+        background: #875CAE;
+    }
+    .bg-booked, .my-reservation--booked {
+        background: #ee9d31;
+    }
+    .bg-restricted {
+        /*background: #D81C1C;*/
+        /*background: #e28e6c;*/
+        color:#4a4a4a;
+        background: url("../../../../../Content/images/stripe.png") repeat;
+        background-size: 8px 37px;
+    }
+    .text-available {
+        color: rgba(204, 204, 204, 0.02);
+    }
+    .text-reserved {
+        color: #3e94c9;
+    }
+    .text-my-reservation {
+        color: #875CAE;
+    }
+    .text-booked {
+        color: #ee9d31;
+    }
+    .text-restricted {
+        color: #D81C1C;
+    }
+    .reservation-scheduler.k-scheduler .k-header .k-link.k-scheduler-refresh {
+        margin-top: 15px;
+    }
+    .my-reservation-reserved-booked {
+        width: 10px;
+        height: 10px;
+        border-radius: 100%;
+        margin-top: 8px;
+        border: 1px solid #fff;
+    }
+    .my-res {
+        background-color: #875CAE !important;
+    }
+    .multiSelect .button {
+        min-height: 34px !important;
+        max-height: 34px !important;
+        overflow: hidden;
+    }
+    .restricted-hour {
+        /*background-color: #e28e6c !important;*/
+        /*background-size: 19px 35px;*/
+        background: url("../../../../../Content/images/stripe.png") repeat;
+        background-size: 19px 36px;
+    }
+    @media screen and (max-width:991px) {
+        .sm-pull-left {
+            float: left !important;
+        }
+        .sm-margin-top-0 {
+            margin-top: 0px !important;
+        }
+        .sm-label-100 {
+            width:90px;
+        }
+    }
+    .k-widget.k-dropdown.k-header.reservation-location > span > span:first-child {
+        height: 50px;
+        line-height: 17px;
+        padding: 8px 0px 10px 3px;
+    }
+    .k-widget.k-dropdown.k-header.reservation-location > span > span:last-child {
+        line-height: 50px;
+    }
+    .station-price {
+        color: #999;
+        font-weight: 400;
+    }
+    .station-header-color {
+        color: #3e94c9;
+    }
+    #rv_scheduler .k-state-selected > .k-link {
+        color: #333 !important;
+        background: #F0F0F0 !important;
+        display: block;
+        margin-top: 5px;
+    }
+    .multiSelect .buttonLabel {
+        line-height: 24px;
+    }
+    .k-slot-cell .station-header-color {
+        max-width: 80%;
+        word-wrap: break-word;
+        word-break: break-all;
+    }
+</style>
+
+<div class="main-content player-pro" id="reservationSchedulerCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Reservations</h1>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-xs-12">
+        <div class="margin-top-10 sm-pull-left" style="max-width:500px;margin:0 auto">
+            <div class="clearfix">
+                <label class="pull-left top5" style="width:130px;">Location</label>
+                <div class="pull-left">
+                    <select class="form-control" ng-model="_filter.LocationId" style="min-width: 200px;"
+                            ng-options="t.LocationId as t.LocationName for t in _locationList" ng-change="onLocationChange()">
+                        <option value="" ng-if="!_locationList.length">Select Location..</option>
+                    </select>
+                    <span class="info" ng-show="_filter.TimeZone">({{_filter.TimeZone}})</span>
+                    <!--<select kendo-drop-down-list id="resrevationLocation"
+                            class="reservation-location" style="width: 100%;"
+                            ng-model="_filter.LocationId"
+                            k-data-source="location_kOptions"
+                            ng-change="onLocationChange()"></select>-->
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="margin-top-10  sm-pull-left" style="max-width:500px;margin:0 auto">
+            <div class="clearfix">
+                <label class="pull-left top5" style="width:130px;">Activity Area Type</label>
+                <div class="pull-left">
+                    <select class="form-control" ng-model="_filter.StationTypeId" ng-change="filterReservationCalendar(true)"
+                            ng-options="s.StationTypeId as s.StationTypeName for s in _stationTypeList" style="min-width:200px;">
+                        <option value="">All Activity Areas..</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix" style="margin-top:15px;"></div>
+        <div class="pull-left add-new-items-hitter multiselct margin-top-10 margin-right-15" style="width:300px;">
+            <multi-select output-model="_filter.Stations"
+                          output-properties="StationId"
+                          input-model="_stationResource"
+                          button-label="StationName"
+                          item-label="StationName"
+                          tick-property="IsChecked"
+                          helper-elements="all none" style="overflow:hidden">
+            </multi-select>
+        </div>
+        <div class="pull-left  padding-top-5   margin-top-5 margin-right-15">
+            <div class="clearfix">
+                <div class="pull-left">
+                    <input kendo-time-picker ng-model="_filter.StartTime" k-format="'hh:mm tt'" style="width:112px" />
+                </div>
+                <div class="pull-left">
+                    <input kendo-time-picker ng-model="_filter.EndTime" k-format="'hh:mm tt'" style="width:112px" />
+                </div>
+                <div class="pull-left">
+                    <button class="btn btn-submit SearchBtn" ng-click="filterReservationCalendar()">
+                        <!--<i class="fa fa-search"></i> Filter-->
+                        Apply filter
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="pull-right sm-pull-left margin-bottom-5 margin-top-10">
+            <div class="clearfix top5">
+                <span class="pull-left capsule bg-available">Available</span>
+                <span class="pull-left capsule bg-reserved">Reserved</span>
+                <span class="pull-left capsule bg-my-reservation">My Reservation</span>
+                <span class="pull-left capsule bg-booked">Booked</span>
+                <span class="pull-left capsule bg-restricted">Restricted</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12">
+        <div class="scheduler-wrapper clearfix">
+            <div class="col-xs-12 scheduler-header-wrapper">
+                <div class="row">
+                    <div class="col-xs-10 col-sm-10">
+                        <div class="clearfix filter-section padding-left-0"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="row">
+                    <div kendo-scheduler="rv_scheduler" k-options="schedulerOptions" id="rv_scheduler" class="not-this-scheduler reservation-scheduler">
+                        <div k-event-template class='custom-event-2' ng-class="_myUserId==dataItem.reservedById?'my-res':''" ng-style="{'background-color': dataItem.colorCode,'border-color':dataItem.colorCode}">
+                            <!--<span class="pull-left my-reservation-reserved-booked my-res" ng-show="_myUserId==dataItem.reservedById"></span>-->
+                            <!--<span class="pull-left my-reservation-reserved-booked my-reservation--reserved"></span>-->
+                            <span class="pull-left margin-left-10">{{dataItem.title}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <!-- station resource group header template, angular template not supported -->
+    <script id="stationGroupHeaderTemplate" type="text/x-kendo-template">
+        <div class="clearfix" style="width:222px;">
+            <div class="pull-left margin-right-5 margin-bottom-10">
+                <img src="#=data.ThumbnailPath#" alt="" width="150" height="150" />
+            </div>
+            <div class="pull-left text-left station-header-color">
+                <span class="hover-link" style="white-space:pre-wrap !important; text-align:left;"
+                      onclick="getStationReadView(#=data.Id#)"><strong>#=data.Name#</strong></span><br />
+                <span class="info fs-13 station-price" >$#=data.FeePerHour# /hr</span>
+            </div> 
+        </div>
+    </script>
+    <!--scheduler slider hack-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/reservationSliderPartial.html'></ng-include-partial>
+    <script type="text/x-kendo-template" id="reservationEditTemplate" class="editEventModal">
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/reservationEventTemplate.html'></ng-include-partial>
+    </script>
+    <!--Reservation payment-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/creditCardReservationPayment.html'></ng-include-partial>
+    <!--Reservation read only view-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/reservationReadOnlyTemplate.html'></ng-include-partial>
+    <!-- Station Change Select Slider-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/stationChangeSelectSlider.html'></ng-include-partial>
+    <!-- Reservation request Slider-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/reservationRequest.html'></ng-include-partial>
+    <!-- Reservation confirmation Slider-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/revConfirmationSlider.html'></ng-include-partial>
+    <!--Add multiple station slider-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/AddMultipleStationSelectSlider.html'></ng-include-partial>
+    <!--Reservation Date update slider-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/reservationDateUpdateSlider.html'></ng-include-partial>
+    <!--Station read only slider-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/orgStation_ReadOnlySlider.html'></ng-include-partial>
+    <!--edit station of the list-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/editStationSelectSlider.html'></ng-include-partial>
+    <!--refun confirmation slider-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/orgstation/revRefundReviewSlider.html'></ng-include-partial>
+</div>
+
+<script>
+    //tweak for executing angulr scripts inside kendoGroupHeader template
+    function getStationReadView(stationId) {
+        var scope = $("#reservationSchedulerCtrl").scope();
+        scope.getStationReadView(stationId);
+    }
+
+    //for closing the kendo pupup with the esc key press
+    //$(document).bind("keypress", function (e) {
+    //    console.log(2222);
+    //    console.log(e.keyCode);
+
+    //    if (e.keyCode == 27) {
+    //        console.log(21212);
+
+    //        var visibleWindow = $(".k-window:visible > .k-window-content");
+    //        if (visibleWindow.length)
+    //            visibleWindow.data("kendoWindow").close();
+
+    //        console.log(21212);
+    //    }
+    //});
+
+</script>

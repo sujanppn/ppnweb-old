@@ -1,0 +1,216 @@
+﻿<style>
+    #MembersViewSlider #MembersViewSliderTitleBar .info {
+        background: #0b9dda;
+        color: #fff !important;
+        /* height: 25px; */
+        margin: 5px;
+        padding: 2px 8px;
+        font-size: 13px;
+        border-radius: 4px;
+    }
+
+        #MembersViewSlider #MembersViewSliderTitleBar .info:hover {
+            background: #0c93cc;
+            text-decoration: none !important;
+        }
+
+    #MembersViewSlider .popUpTitleBar .info i.fa.fa-file-pdf-o, #MembersViewSlider .popUpTitleBar .info i.fa.fa-print {
+        font-size: 13px !important;
+        line-height: 20px;
+        margin: 0;
+    }
+</style>
+<div ng-if="isCoach">
+    <div ng-controller="GroupMemberListCtrl">
+        <div id="MembersViewSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+            <div class="row">
+                <div class="col-xs-12 popUpTitleBar" id="MembersViewSliderTitleBar">
+                    <div class="row">
+                        <div class="pull-left">{{orgGroupName}} (Group Members)</div>
+
+                        <!-- <div class="row">
+                            <div class="pull-right">
+                                <div ng-click="_callPlayerList('print')" style="float:left">
+                                    <span class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5" style="color:#777"><i class="fa fa-fw fa-print" aria-hidden="true"></i>Print</span>
+                                </div>
+                                <div ng-click="_callPlayerList();" style="float:left">
+                                    <span class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5" style="color:#777"><i class="fa fa-fw fa-file-excel-o" aria-hidden="true"></i>Export</span>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <div class="pull-right not-teacher-student">
+                            <div class="hover-link info pull-left" ng-click="_callPlayerList('print')" style="background-color:#E6E7E8 !important; margin-right:5px;">
+                                <i class="fa fa-print" style="color:black"></i><span style="color:black;"> Print</span>
+                            </div>
+
+                            <div ng-click="_callPlayerList();" class="hover-link info pull-left">
+                                <i class="fa fa-fw fa-file-pdf-o"></i> <span>Export</span>
+                            </div>
+
+                            <div ng-if="isAddFromCoachOrgGroupCtrl" style="float:left;">
+                                <button class="btn btn-save yes-teacher-student" style="margin-top:3px" ng-click="allPlayerFromMemberList()">Manage Players</button>
+                            </div>
+                            <span class="expandcompress" id="MembersViewSliderCompExp" ng-click="MembersViewSliderCompExp()">
+                                <i class="fa fa-expand"></i>
+                            </span>
+                            <span class="callSlide" id="MembersViewSliderCloseBtn" ng-click="MembersViewSliderCloseBtn()">
+                                <i class="fa fa-times"></i>
+                            </span>
+
+                        </div>
+                        
+
+                    </div>
+                    
+                </div>
+
+                <div id="MembersViewSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                    <div class="clearfix"> </div>
+                    <div class="row margin-bottom-10">
+                        <div class="col-xs-4" style="float:right;">
+                            <input class="form-control" id="ex3" type="text" ng-model="playerName" placeholder="player">
+                        </div>
+                    </div>
+                    <table class="footable table table-striped table-bordered report-footable-table">
+
+                        <thead>
+                            <tr>
+                                <th><input type='checkbox' class='k-checkbox' id='chk_ppGroupAll' ng-click='selectAllGroupPlayers(orgGroupMemberListInView)' /><label class='k-checkbox-label' for='chk_ppGroupAll'></label></th>
+                                <!--<th>S.N.</th>-->
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Gender</th>
+                                <th>Birth Date</th>
+                                <th>Phone Number</th>
+                                <th>Graduation</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                            </tr>
+                            <tr></tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in orgGroupMemberListInView | filter: playerName  track by $index">
+                                <!--<td>{{ $index+1 }}</td>-->
+                                <td class="text-center"><input type='checkbox' class='k-checkbox' style="margin-left: 6px;" ng-click="getCurrentMemberOfGroup(item)" id="chk_pG{{item.UserId}}" /><label class="k-checkbox-label" for="chk_pG{{item.UserId}}"></label></td>
+                                <td><img ng-src="{{item.UserImage?item.UserImage:defaultUserImage}}" style="width:45px;height:45px;" class="img-thumbnail" /> </td>
+                                <td>
+                                    <a href="javascript:void(0);" class="not-teacher-student">
+                                        <span ng-if="item.UserType=='Coach'" ng-click="getCoachPublicProfile(item.UserId)"> {{item.UserName}}</span>
+                                    </a>
+                                    <a href="javascript:void(0);" class="not-teacher-student">
+                                        <span ng-if="item.UserType=='Player'" ng-click="getPlayerPublicProfile(item.UserId)"> {{item.UserName}}</span>
+                                    </a>
+                                </td>
+                                <td>{{item.Gender}}</td>
+                                <td>{{item.BirthDate | date:'MM/dd/yyyy':'UTC'}}</td>
+                                <td>{{item.PhoneNumber}}</td>
+                                <td><span ng-if="item.GraduationYear >0">{{item.GraduationYear}}</span></td>
+                                <td><span class="yes-teacher-student">{{ item.UserType }}</span></td>
+                                <td>{{ item.UserStatusName}}</td>
+
+                            </tr>
+                        </tbody>
+
+                        <tfoot ng-if="orgGroupMemberListInView.length<=0 ||orgGroupMemberListInView.length==null ">
+                            <tr style=" background: #f9f9f9;"> <th align=LEFT colspan=10>Data not found.</th>  </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+
+        </div>
+
+
+
+
+        <div id="GroupMembersSelectSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+            <div class="row">
+                <div class="col-xs-12 popUpTitleBar" id="GroupMembersSelectSliderTitleBar">
+                    <div class="row">
+                        <div class="pull-left">Select</div>
+
+                        <div class="pull-right not-teacher-student">
+                            <span class="expandcompress" id="GroupMembersSelectSliderCompExp" ng-click="GroupMembersSelectSliderCompExp()">
+                                <i class="fa fa-expand"></i>
+                            </span>
+                            <span class="callSlide" id="GroupMembersSelectSliderCloseBtn" ng-click="GroupMembersSelectSliderCloseBtn()">
+                                <i class="fa fa-times"></i>
+                            </span>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="GroupMembersSelectSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                    <div class="clearfix"> </div>
+                    <div class="col-sm-12">
+                        <h4>Player status</h4>
+                        <div class="margin-bottom-20 padding-bottom-10" style="border-bottom: 1px solid #e5e5e5;">
+                            <div class="margin-bottom-5">
+                                <input type="checkbox" id="activeCheckbox" class="k-checkbox" ng-model="CheckboxModel._isActive">
+                                <label for="activeCheckbox" class="k-checkbox-label">Active</label>
+                            </div>
+                            <div class="margin-bottom-5">
+                                <input type="checkbox" id="inactiveCheckbox" class="k-checkbox" ng-model="CheckboxModel._isInactive">
+                                <label for="inactiveCheckbox" class="k-checkbox-label">Inactive</label>
+                            </div>
+                            <div class="margin-bottom-5">
+                                <input type="checkbox" id="terminatedCheckbox" class="k-checkbox" ng-model="CheckboxModel._isTerminated">
+                                <label for="terminatedCheckbox" class="k-checkbox-label">Terminated</label>
+                            </div>
+                            <div class="margin-bottom-5">
+                                <input type="checkbox" id="30daytrialCheckbox" class="k-checkbox" ng-model="CheckboxModel._is30DaysTrial">
+                                <label for="30daytrialCheckbox" class="k-checkbox-label">30 Days Trial</label>
+                            </div>
+                        </div>
+
+                        <h4>Fields</h4>
+                        <div ng-repeat="item in listOfFields" class="margin-bottom-5">
+                            <input type="checkbox" id="checkbox{{$index}}" class="k-checkbox" ng-click="createTable(item);" ng-model="item.Value">
+                            <label for="checkbox{{$index}}" class="k-checkbox-label">{{item.DName}}</label>
+                        </div>
+
+                        <div id="printSectionPlayers" style="display:none;">
+                            <div style="clear: both; font-family: Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+                                <div style="float:left;margin-right:10px;">
+                                    <div style="width: 90px; height: 90px; border: 2px solid #000;">
+                                        <img src="{{_orgLogo}}" style="width:100%;height:100%" /><br />
+                                    </div>
+                                </div>
+                                <div style="float: left; margin-top: 15px;">
+                                    <div style=" font-size: 18px; color: #4a4a4a;">{{_organizationName}}</div>
+                                    <div>
+                                        <span style=" font-size: 14px; color: #757575;">{{_cityName}}</span><br />
+                                        <!--<label class="fs-14 margin-right-5">State : </label><span class="fs-13">{{_cityName}}</span>-->
+                                    </div>
+                                </div>
+                                <div style="clear:both;"></div>
+                                <div>
+                                    <div class="pull-left" style="margin-top:20px;">Group: {{orgGroupName}}</div>
+
+                                    <h3 class="text-center" style=" color: #4a4a4a;">Players</h3>
+                                </div>
+                                <div id="showData">
+
+                                </div>
+                                <div style="text-align: center; margin-top: 15px; color: #a2a2a2">
+                                    <span style="font-size:13px">Powered by Peak Performance Network. ( https://www.ppnsports.com )</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <button type="button" class="btn k-scheduler-cancel text-center pull-right" ng-click="printAndExportTable();" ng-show="_isPrintAndExportHideShow"><i class="fa fa-print margin-right-5" aria-hidden="true"></i> Print</button>
+                        <button type="button" class="btn k-scheduler-cancel text-center pull-right margin-right-15" ng-click="printAndExportTable('export');" ng-hide="_isPrintAndExportHideShow"><i class="fa fa-file-excel-o margin-right-5" aria-hidden="true"></i> Export</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+  
+</div>

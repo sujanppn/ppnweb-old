@@ -1,0 +1,53 @@
+﻿@model IEnumerable<PPN.Entities.Models.Survey.SurveyQuestion>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.QuestionType.QuestionTypeName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Survey.SurveyName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Question)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QuestionNumber)
+        </th>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.PageNumber)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.QuestionType.QuestionTypeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Survey.SurveyName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Question)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.QuestionNumber)
+        </td>
+      
+        <td>
+            @Html.DisplayFor(modelItem => item.PageNumber)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.QuestionId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.QuestionId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.QuestionId })
+        </td>
+    </tr>
+}
+
+</table>

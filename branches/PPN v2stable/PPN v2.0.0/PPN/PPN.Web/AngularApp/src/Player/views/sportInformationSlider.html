@@ -1,0 +1,133 @@
+﻿
+
+<div id="SportInformationSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="SportInformationSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{sliderTitle}} Sport Information {{_defaultSportName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveSportInfo()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="SportInformationSliderCompExp" ng-click="SportInformationSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="SportInformationSliderCloseBtn" ng-click="SportInformationSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="SportInformationSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div id="add-sport" aria-labelledby="sportsModalLabel" data-backdrop="static">
+                    <form name="sportForm">
+                        <div class="pro-info-field pro-info-field">
+                            <div class='address-add'>
+                                <div class="row">
+                                    <div class="col-xs-12 form-group" ng-if="sliderTitle=='Edit'">
+                                        <span class="pro-sport-title">{{_sportsName}}</span>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <div class="row">
+                                            <div class="col-xs-12 form-group" ng-if="sliderTitle=='Add'">
+                                                <label for="fname" class="margin-right-15">Sport<span style="color:red">*</span></label>
+                                                <!--<span ng-if="_newSports.SportId>0" style="text-transform:uppercase">{{_sportsName}}</span>-->
+                                                <select class="form-control" style="width:75%;" ng-model="_newSports.SportId" ng-options="sp.Id as sp.Value for sp in sportsList"
+                                                        required ng-change="onSportsChange(false, sp.Value)">
+                                                    <option value="">Select a sport..</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-xs-12 form-group" ng-if="_newSports.SportId>0">
+                                                <div class="row">
+                                                    <div ng-repeat="item in dominantSideList track by $index" class="col-xs-12 col-md-6">
+                                                        <label for=" fname">{{item.DominantPlaceName}}</label>
+                                                        <div class="clearfix kg-lg-wrapper">
+                                                            <div class="btn-group" ng-model="item.DominantType" bs-radio-group style="border: 1px solid rgb(161, 199, 218); border-radius: 2px; ">
+                                                                <label class="btn btn-default"><input type="radio" class="btn btn-primary" value="L">Left</label>
+                                                                <label class="btn btn-default"><input type="radio" class="btn btn-default" value="R">Right</label>
+                                                                <label class="btn btn-default" ng-if="item.DominantPlaceName=='Bats' && _sportsName!='hockey'"><input type="radio" class="btn btn-primary" value="B">Switch</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 form-group multiselct">
+                                                <label for="fname">Preferred Jersey Number</label><br/>
+                                                <!--<input kendo-numeric-text-box class="kendo-multiselect-fixes-under-panelbar" ng-model="_newSports.PreferredJerseyNumber" k-format="'#'" />-->
+                                                <input type="text" class="form-control" ng-model="_newSports.PreferredJerseyNumber" maxlength="3"  />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <div class="row">
+                                            <div class="col-xs-12 form-group add-new-items-hitter multiselct">
+                                                <label for="fname">Prefered Playing Positions<!--<span style="color:red">*</span>--></label><br />
+                                                <!--<select kendo-multi-select="refMultiSelect" k-options="SportPositionOptions" k-ng-model="_newSports.PlayerPositionIds" required></select>-->
+
+                                                <multi-select input-model="sportPositionOptions"
+                                                              button-label="Value"
+                                                              item-label="Value"
+                                                              tick-property="IsChecked"
+                                                              helper-elements="all none filter">
+                                                </multi-select>
+                                            </div>
+                                            <div class="col-xs-12 form-group multiselct" ng-if="showHideHitterType==true">
+                                                <label for="fname">Hitter Type<!--<span style="color:red">*</span>--></label>
+                                                <!--<select kendo-multi-select k-options="hitterOptions" k-ng-model="_newSports.HitterTypeIds"></select>-->
+                                                <multi-select ng-model="d.Id"
+                                                              input-model="hitterOptions"
+                                                              button-label="Value"
+                                                              item-label="Value"
+                                                              tick-property="IsChecked"
+                                                              helper-elements="all none filter">
+                                                </multi-select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="clearfix"></div>
+                                    <hr />
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Draft Year</label>
+                                        <input type="text" class="form-control intValidation" ng-model="_newSports.DraftYear" placeholder="eg. 2000" required maxlength="4" />
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Draft League</label>
+                                        <input type="text" class="form-control" ng-model="_newSports.DraftLeague" />
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Draft Team</label>
+                                        <input type="text" class="form-control" ng-model="_newSports.DraftTeam" />
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Draft Position</label>
+                                        <select class=" form-control" ng-model="_newSports.DraftPosition" ng-options="spo.Id as spo.Value for spo in draftPositionList" required>
+                                            <option value="">N/A</option>
+                                        </select>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <hr />
+
+                                    <div class="col-md-12 form-group">
+                                        <label for="fname">Biography</label>
+                                        <textarea rows="12" class="form-control" ng-model="_newSports.Biography" style="height:initial !important;"></textarea>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="col-xs-12 SportInformationFoot"></div>
+    </div>
+</div>

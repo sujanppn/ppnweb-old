@@ -1,0 +1,57 @@
+﻿
+
+<div class="main-content noPadding">
+
+    <div ng-controller="DiscountCtrl">
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title margin-bottom-15'>
+                <h1>Discount Codes</h1>
+            </div>
+
+            <div class="clearfix">
+                <div class="col-xs-12">
+                    <a href="JavaScript:void(0);" ng-click="addDiscountDetails()" class="btn btn-add pull-right"><i class="fa fa-plus"></i> Add New</a>
+
+                </div>
+                <div class="col-xs-12">
+                    <br />
+                </div>
+
+                <div class="col-xs-12">
+                    <div class="table-responsive">
+                        <div class="gridTable">
+                            <div class="maingrid"
+                                 options="discountsGridOptions"
+                                 kendo-grid="discountsGrid"
+                                 k-ng-delay="discountsGridOptions.dataSource"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!--Row template for org players-->
+                <script type="text/x-kendo-template" id="discountsRowTemplate">
+                    <tr>
+                        <td>{{dataItem.CouponCode}}</td>
+                        <td>{{dataItem.DiscountName}}</td>
+                        <td><span>$</span> {{dataItem.DiscountAmount|number:2}}</td>
+                        <td>{{dataItem.DiscountPercentage}}</td>
+                        <td><span>$</span> {{dataItem.MaximumDiscountAmount|number:2}}</td>
+                        <td>{{dataItem.EffectiveDate|date:'MM/dd/yyyy hh:mm a':'UTC'}}</td>
+                        <td>{{dataItem.EffectiveToDate|date:'MM/dd/yyyy hh:mm a':'UTC'}}</td>
+                        <td>{{dataItem.LimitationTimes}}</td>
+                        <td>{{dataItem.DiscountTypeName}}</td>
+                        <td><i class="fa fa-pencil" ng-click="editDiscountDetails(dataItem)"> Edit </i></td>
+                    </tr>
+                </script>
+            </div>
+
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/Discount/addEditDiscountSlider.html'></ng-include-partial>
+
+            <!--<ng-include-partial src='AngularApp/src/AdminCoach/views/Discount/selectEventListSlider.html'></ng-include-partial>-->
+
+           
+
+        </div>
+    </div>
+
+</div>

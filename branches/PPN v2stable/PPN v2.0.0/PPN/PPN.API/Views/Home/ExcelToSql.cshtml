@@ -1,0 +1,22 @@
+﻿ 
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Excel To Sql</title>
+    <h1>@ViewBag.Message </h1>
+    <h1>ImportNumber: @ViewBag.ImportNumber</h1>
+</head>
+<body>
+   @using (Html.BeginForm("ExcelToSql", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+   {
+    <input type="file" name="file" />
+    <input type="submit" value="OK" />
+   }
+</body>
+</html>

@@ -1,0 +1,57 @@
+﻿<style>
+    #chatGroupMemberSliderBody .list-group-item {
+        display: inline-block;
+        width: 100%;
+        height: 58px;
+    }
+    .remove-icon {
+        min-width: 75px !important;
+    }
+</style>
+<div id="chatGroupMemberSlider" class="popupSlide" style="display: none; margin-right: 0px !important; z-index: 10010;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="chatGroupMemberSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Chat Group Members <span ng-show="_newGroup.Name">({{_newGroup.Name}})</span></div>
+                <div class="pull-right">
+                    <!--<span class="save-edit" ng-click="saveChatGroup()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>-->
+                    <span class="expandcompress" ng-click="sliderMinMax('#chatGroupMemberSlider', 'S')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" ng-click="sliderClose('#chatGroupMemberSlider', 'S')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="chatGroupMemberSliderPopupTop">
+            <div class="col-md-6 col-sm-6 col-xs-12 margin-top-10">
+                <input ng-model="filterGroup.MemberName" class="form-control" placeholder="Search by name" />
+            </div>
+        </div>
+        
+        <div id="chatGroupMemberSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+
+                <ul class="list-group checked-list-box">
+                    <li class="list-group-item" ng-repeat="c in _groupMembers | filter: {'Name': filterGroup.MemberName } track by $index">
+                        <div class="msg-data-user-avatar pull-left margin-right-10">
+                            <img ng-src="{{c.UserProfileImage?c.UserProfileImage:dummyUserImg}}" alt="" on-error-src="{{dummyUserImg}}" />
+                        </div>
+                        <label class="label">
+                            <div class="msg-data">
+                                <span class="msg-data-name" style="width: 100%; display: block; margin-bottom: 5px;">{{c.Name}}</span>
+                                <small class="chatSmallMsge pull-left" am-time-ago="c.LastSeenDate"></small>
+                            </div>
+                        </label>
+                        <i class="fa fa-trash remove-icon pull-right" title="Remove" ng-if="_activeChat.IsAdmin"
+                           ng-click="removeChatGroupMember(_newGroup.ChatId, c.UserId)"> Remove</i>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+</div>

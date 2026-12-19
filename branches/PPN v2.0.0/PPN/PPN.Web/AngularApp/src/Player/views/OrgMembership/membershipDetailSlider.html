@@ -1,0 +1,108 @@
+﻿
+<div>
+    <div id="membershipDetailSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="membershipDetailSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Membership Details</div>
+                    <div class="pull-right">
+                        <!--<span class="expandcompress" id="membershipDetailSliderCompExp" ng-click="membershipDetailSliderCompExp()">
+                            <i class="fa fa-compress"></i>
+                        </span>-->
+                        <span class="callSlide" id="membershipDetailSliderCloseBtn" ng-click="membershipDetailSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="membershipDetailSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+
+                            <div class="col-xs-12" ng-show="_myMembership!=null">
+                                <div class="mem-sub-avatar-wrapper notThisClass clearfix">
+                                    <span class="pull-left mem-sub-avatar margin-right-10" ng-if="_ProfileImage">
+                                        <img ng-src="{{_ProfileImage ?_ProfileImage:'/Content/assets/images/avatar.png'}}" />
+                                    </span>
+                                    <span class="pull-left nTitle margin-top-15 fs-16">{{_userFullName}}</span>
+                                    <div class="pull-right" style="line-height: 50px;padding-right: 15px;">
+                                        <div ng-if="pendingPaymetList.length==1">
+                                            <span class="info margin-right-5 fs-14">( Due Amount : <b>{{TotalPadingAmount | currency}}</b> )</span>
+                                            <!--<span class="btn" ng-click="_openCreditCardSlider(pendingPaymetList[0])" style="background-color:green;color:white;" ng-if="TotalPadingAmount>0">Pay</span>-->
+                                        </div>
+                                        <div ng-if="pendingPaymetList.length>1">
+                                            <span class="xs-controls"><i class="fa fa-fw fa-edit"></i></span>
+                                            <span class="hover-link info" ng-click="_selectBillSlider()">Select Bills</span><br />
+                                        </div>
+                                        <div ng-if="pendingPaymetList.length==0">
+                                            <span class="info">(No Due)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mem-sub-list-wrapper" ng-show="isMemberShipFound">
+                                    <div class="mem-sub-list clearfix">
+                                        <div class="pull-left">
+                                            <label>Membership Type</label>
+                                        </div>
+                                        <div class="pull-left">
+                                            <span>{{_myMembership.MembershipTypeName}}</span>
+                                        </div>
+                                        <div class="pull-right">
+                                            <span class="xs-controls"><i class="fa fa-fw fa-edit"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="mem-sub-list clearfix">
+                                        <div class="pull-left">
+                                            <label>Membership Fee</label>
+                                        </div>
+                                        <div class="pull-left">
+                                            <span class="margin-right-5 fs-15"><b>{{_myMembership.TotalAmt | currency}}</b></span>
+                                            <span ng-if="_myMembership.OrgMembershipBillId && _myMembership.IsBillPaid==true" class="btn-capsule btn-capsule--success">Paid</span>
+                                        </div>
+                                    </div>
+                                    <div class="mem-sub-list clearfix">
+                                        <div class="pull-left">
+                                            <label>Membership Begin Date</label>
+                                        </div>
+                                        <div class="pull-left">
+                                            <span>{{_myMembership.EffectiveDate | date: 'MMM dd, yyyy'}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="mem-sub-list clearfix">
+                                        <div class="pull-left">
+                                            <label>Membership End Date</label>
+                                        </div>
+                                        <div class="pull-left">
+                                            <span>{{_myMembership.EffectiveToDate | date: 'MMM dd, yyyy'}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="mem-sub-list clearfix">
+                                        <div class="pull-left">
+                                            <label>Automatic Payment</label>
+                                        </div>
+                                        <div class="pull-left">
+                                            <span>Disabled</span>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix" ng-if="!_myMembership.CancelFrom">
+                                        <div class="pull-right btn btn-danger" ng-click="cancleOrgMembership(_myMembership.OrgMembershipRegistrationId)">
+                                            <span>Cancel Membership</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-show="isMemberShipFound==false">
+                                    <div class="text-center">
+                                        <span class="nTitle padding-10">No Subscriptions</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 membershipDetailSliderFoot"></div>
+        </div>
+    </div>
+</div>

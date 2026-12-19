@@ -1,0 +1,54 @@
+﻿
+<div class="checkboxalign printProfileDetailsWrap HitterPrintProfileDetailsWrap" style="padding-bottom: 0px;">
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="row">
+                <div class="col-xs-7">
+                    <div class="row">
+                        <div class="col-md-3 col-sm-4 PlayerInfoLeft">
+                            <div class="tryout-avatar avatar-w text-center padding-bottom-5 padding-top-5" style="margin-bottom: 0 !important;">
+                                <img ng-src="{{PlayerInfoDetail.UserProfileImage}}" alt="" class="img-max nav-user-photo" style="width:110px;">
+                            </div>
+                        </div>
+                        <div class="col-md-9 col-sm-8 PlayerInfoRight">
+                            <div class="clearfix">
+                                <div class="profile-main-info profile-general-info">
+                                    <h4 style="font-size: 15px; margin: 0 0 5px 0;" class="ng-binding">{{PlayerInfoDetail.PlayerName}}</h4>
+                                    <ul>
+                                        <li class="clearfix"><label class="fs-12 margin-right-10">Born: </label><span class="info fs-12">{{PlayerInfoDetail.DateOfBirth | date: 'MM/dd/yyyy'}} (Age : {{PlayerInfoDetail.Age}})</span> </li>
+                                        <li class="clearfix"><label class="fs-12 margin-right-10">Height / Weight: </label> <span class="info fs-12 margin-left-0">{{PlayerInfoDetail.HeightFeet}}&nbsp;ft {{PlayerInfoDetail.HeightInch}}&nbsp;inch &nbsp;/&nbsp;  {{PlayerInfoDetail.UserWeight}}&nbsp;Pound</span></li>
+
+                                        <li class="clearfix"><label class="fs-12 margin-right-10">Graduation Year: </label><span class="info fs-12">{{PlayerInfoDetail.GraduationYear}}</span></li>
+                                        <li class="clearfix"><label class="fs-12 margin-right-10">Email: </label> <span class="info fs-12">{{PlayerInfoDetail.UserEmail}}</span></li>
+                                        <li class="clearfix"><label class="fs-12 margin-right-10">Phone: </label> <span class="info fs-12">{{PlayerInfoDetail.PhoneNumber}}</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-5">
+                    <div class="ReportOrganizationLogo pull-right" style="/**padding: 28px 0;**/">
+
+                        <img ng-src="{{PlayerInfoDetail.OrganizationLogo}}" alt="6tools" style="width:80px;" id="HHperPlayerDetailsReportsOrgLogo" class="pull-right" />
+
+                        <div class="ReportOrganizationNameNEvent text-right pull-left margin-right-10">
+                            <h3 class="margin-0">{{PlayerInfoDetail.OrganizationName}}</h3>
+                            <h4 class="margin-0">{{PlayerInfoDetail.EventTitle}}</h4>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+         
+    <div class="eval-btn-set clearfix">
+
+    </div>
+    <hr />
+
+</div>

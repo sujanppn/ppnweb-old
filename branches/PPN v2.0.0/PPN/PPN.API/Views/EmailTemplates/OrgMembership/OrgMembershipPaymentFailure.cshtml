@@ -1,0 +1,30 @@
+﻿@using PPN.API.Helper
+@model PPN.Entities.StoredProcedures.Models.Org.OrgMembershipBillPartialModel
+<div style="font-family: 'Open Sans', sans-serif; max-width: 800px; margin: 0 auto; padding-top: 20px">
+    @{
+        Html.RenderPartial("~/Views/EmailTemplates/Common/DoNotReply.cshtml");
+    }
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="text-align: left; padding: 15px 6% 0">
+                <div style="color: #0b9dd9; margin-bottom: 20px; margin-top: 0; text-align: center; text-transform: uppercase;">Unable to Process Payment</div>
+                <p style="font-size: 13px; margin-top: 0px;">
+                    <b>Hi @Model.PlayerName</b>
+                    <br><br>
+                    We attempted to draft your payment for your most recent @Model.OrganizationName's Membership invoice #@Model.OrgMembershipBillId, but it looks like the credit/debit card information we have on file for you did not successfully process the transaction. 
+                    This can happen for a variety of reasons including incorrect card number, card is expired or possibly insufficient funds.
+                    <br/>
+                    Please log in to your <a href="@CommonHelper.GetWebRootUrl()">ppnsports.com</a> account and re-enter your information or make a one-time payment with another form of payment by @Convert.ToDateTime(Model.BillDueDate).ToShortDateString()
+                    <br />
+                    <br />
+                    If you have any questions about this invoice or the balance due on your account, please contact us immediately.<br />
+                    We will continue to reach you to resolve this matter.
+                </p>
+            </div>
+        </div>
+        @{
+            Html.RenderPartial("~/Views/EmailTemplates/Common/OrgAddressTemplate.cshtml", Model.OrganizationId);
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+</div>

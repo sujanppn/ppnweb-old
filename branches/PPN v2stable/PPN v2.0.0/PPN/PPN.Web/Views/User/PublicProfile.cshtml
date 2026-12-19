@@ -1,0 +1,141 @@
+﻿@{
+    ViewBag.Title = "PublicProfile";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+}
+
+<div class="main-content">
+
+    <div ng-controller="PublicProfileCtrl">
+
+        <div class='r-below-header'>
+            <div class="col-md-4 r-club-name col-sm-12">
+                <span class='arrow-thing'>
+                    <span class="fa fa-angle-left" onclick='rLoad("r-club-name")'></span>
+                </span>
+                <div class='name-logo loading-fade'>
+                    <img src="~/Content/assets/images/ppn/club.png">
+                    <h2>Seattle Sockeyes</h2>
+                </div>
+                <span class='arrow-thing'>
+                    <span class="fa fa-angle-right" onclick='rLoad("r-club-name")'></span>
+                </span>
+            </div>
+            <!-- eo club name -->
+            <div class='col-md-4 col-sm-12 r-page-title'>
+                <h1> Profile</h1>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+        <!-- eo r-below-header -->
+
+
+        <div class="row">
+            <div class="col-md-6 ">
+                <div class="profile-user-box">
+
+                        <div class="col-md-4 user-badge">
+                            <div class="avatar-w">
+                                <img src="" alt="" class="img-max nav-user-photo">
+                            </div>
+                            <div class="sub-avatar-buttons">
+                                <ul class='user-btns'>
+                                    <li>
+                                        <img src="~/Content/assets/images/ppn/user-icon-1.png">
+                                    </li>
+
+                                    <li>
+                                        <img src="~/Content/assets/images/ppn/user-icon-2.png">
+                                    </li>
+                                    <li>
+                                        <img src="~/Content/assets/images/ppn/user-icon-3.png">
+                                    </li>
+                                </ul>
+                            </div>
+
+
+                            <div class='small-dtls text-center'>
+                                @*<span class='badge dark'>U18 Black</span>*@
+                                    <div class='checkbox-wrapper on' data='on' data-toggle="modal" data-target="#status-change">
+                                        <span class='toogle-btn'>
+                                            <span class="toogle-dot"></span>
+                                        </span>
+                                        <span class='status-item'>
+                                            <span class='fa fa-check'></span> Available
+                                        </span>
+                                    </div>
+                            </div>
+
+                        </div>
+                        <div class="col-md-8">
+                            <div class="profile-main-info">
+                                <h1>
+                                    <span class="pull-left">#23 Markus Okur</span>
+                                </h1>
+                                <div class="clearfix"></div>
+                                <span>Southlake, TX</span>
+                                <ul>
+                                    <li><strong>Born :</strong> July 1, 1999 [Age 23]</li>
+                                    <li><strong>Height :</strong> 6' 8"</li>
+                                    <li><strong>Weight :</strong>  208 lbs</li>
+                                    <li><strong>Bats :</strong> Right</li>
+                                    <li><strong>Throws :</strong> Right</li>
+                                    <li><strong>Graduate :</strong> 2016</li>
+                                    <li>
+                                        <strong class="pull-left">Teams :</strong> <p class="pull-left">
+                                            #23 18U Black (C, SP, 3B)<br />
+                                            Dallas Dodgers, Grapevine, TX<br />
+                                            #45 18U Green (C, SP, 3B)<br />
+                                            Tenxans, Southlake, TX
+                                        </p>
+                                        <div class="clearfix"></div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+
+                </div>
+                <!-- eo profile-user-box -->
+            </div>
+            <!-- eo col-md-6 -->
+            <div class="col-md-6">
+                <div style="padding-top:100px;">
+                    <b>Bio :</b>
+                    <div class="bio">Completely synergize resource sucking relationships via premier niche markets. Professionally cultivate one-to-one customer service with robust ideas.Completely synergize resource sucking relationships via premier niche markets. Professionally cultivate one-to-one customer service with robust ideas.Completely synergize resource sucking relationships via premier niche markets. Professionally cultivate one-to-one customer service with robust ideas.Completely synergize resource sucking relationships via premier niche markets. Professionally cultivate one-to-one customer service with robust ideas.Completely synergize resource sucking relationships via premier niche markets. Professionally cultivate one-to-one customer service with robust ideas.</div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-md-12">
+            <ul class="tabs nav nav-pills">
+                <li><a href="javascript:void(0);" class="statsInformationTab current">Stats</a></li>
+                <li><a href="javascript:void(0);" class="kpmInformationTab">KPM</a></li>
+            </ul>
+            <div class="grayBg paddingAll form-group">
+                <div class="thisTab statsInformation" style="display:block;">
+                    <div class="col-xs-12">
+                        Stats
+                    </div>
+                </div>
+                <div class="thisTab kpmInformation" style="display:none;">
+                    <div class="col-xs-12">
+                        Kpm
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <!-- eo row1 -->
+
+    </div>
+
+    <input type="hidden" id="_user" />
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#user-info").html(localStorage._Username);
+        $("#_user").val('@ViewBag.UserName');
+    });
+</script>

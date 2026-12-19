@@ -1,0 +1,33 @@
+﻿<!--Roster positions-->
+<div class="clearfix">
+
+    <div class="col-xs-12 alert my-alert" style="padding:5px;">
+        <div class="col-xs-12 text-center">
+            <span class="pull-right">
+                <button class="btn btn-save" ng-click="_saveRoster('SAVE')" style="min-width: 100px;"
+                        ng-show="_seasonTeam.RosterStatus=='new' || _seasonTeam.RosterStatus=='saved'">
+                    Save
+                </button>
+            </span>
+
+            <span class="pull-right">
+                <button class="btn btn-save ng-hide" ng-show="_seasonTeam.RosterStatus!='approved' || isOrgAdmin" ng-click="_saveRoster('SUBMIT')" style="min-width: 100px;">{{rosterSubmitButtonText}}</button>
+            </span>
+            <span class="pull-right">
+                <a class="k-button k-scheduler-cancel text-center" href="javascript:void(0);" ng-click="printTeamRosterHokey()" style="min-width: 100px !important;">
+                    <i class="fa fa-print"> </i> print
+                </a>
+            </span>
+        </div>
+    </div>
+
+    <div class="col-xs-12 ">
+        <div class="row">
+            <div class="ground general-ground hockey-ground team-roster-general-ground block__list">
+                <div class="ground-in"></div>
+                <div class="clearfix" id="roster-positions"> </div>
+            </div>
+        </div>
+    </div>
+
+</div>

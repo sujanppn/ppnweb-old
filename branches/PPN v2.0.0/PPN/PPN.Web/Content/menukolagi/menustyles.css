@@ -1,0 +1,342 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+#cssmenu,
+#cssmenu ul,
+#cssmenu ul li,
+#cssmenu ul li a {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    list-style: none;
+    line-height: 1;
+    display: block;
+    position: relative;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    text-align: left;
+    line-height: 22px;
+}
+
+    #cssmenu ul ul {
+        display: none;
+    }
+
+    #cssmenu > ul > li.active > ul {
+        display: block;
+    }
+
+.align-right {
+    float: right;
+}
+
+#cssmenu > ul > li > a {
+    padding: 5px 8px;
+    cursor: pointer;
+    z-index: 2;
+    font-size: 14px;
+    font-weight:300;
+    text-decoration: none;
+    color: #fff;
+    -webkit-transition: color .2s ease;
+    -o-transition: color .2s ease;
+    transition: color .2s ease;
+    height: 40px;
+    overflow: hidden;
+    text-transform: capitalize;
+    display: table-cell;
+    vertical-align: middle;
+    width: 230px;
+}
+
+    #cssmenu > ul > li > a:hover {
+        color: #1072A3;
+        background-color: #fff;
+    }
+
+#cssmenu ul > li.has-sub > a:after {
+    position: absolute;
+    right: 12px;
+    top: 15px;
+    z-index: 5;
+    display: block;
+    height: 10px;
+    width: 2px;
+    background: #fff;
+    content: "";
+    -webkit-transition: all 0.1s ease-out;
+    -moz-transition: all 0.1s ease-out;
+    -ms-transition: all 0.1s ease-out;
+    -o-transition: all 0.1s ease-out;
+    transition: all 0.1s ease-out;
+}
+
+#cssmenu ul > li.has-sub > a:before {
+    position: absolute;
+    right: 8px;
+    top: 19px;
+    display: block;
+    width: 10px;
+    height: 2px;
+    background: #fff;
+    content: "";
+    -webkit-transition: all 0.1s ease-out;
+    -moz-transition: all 0.1s ease-out;
+    -ms-transition: all 0.1s ease-out;
+    -o-transition: all 0.1s ease-out;
+    transition: all 0.1s ease-out;
+}
+
+#cssmenu ul > li.has-sub.open > a:before, #cssmenu ul > li.has-sub.open > a:after, #cssmenu ul > li.has-sub > a:hover:before, #cssmenu ul > li.has-sub > a:hover:after {
+    background: #a4a4a4;
+}
+
+#cssmenu ul > li.has-sub.open > a:after,
+#cssmenu ul > li.has-sub.open > a:before {
+    -webkit-transform: rotate(45deg);
+    -moz-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    -o-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+#cssmenu ul ul li a, #cssmenu ul ul li span {
+    padding: 6px 5px 6px 40px;
+    cursor: pointer;
+    z-index: 2;
+    font-size: 14px;
+    text-decoration: none;
+    color: #4A4A4F;
+    background: #FFFFFF;
+    -webkit-transition: color .2s ease;
+    -o-transition: color .2s ease;
+    transition: color .2s ease;
+    height: 33px;
+    overflow: hidden;
+    text-transform: capitalize;
+    display: block;
+    box-sizing: border-box;
+}
+
+#cssmenu ul ul ul li a, #cssmenu ul ul ul li span {
+    padding-left: 32px;
+}
+
+#cssmenu ul ul li a:hover, #cssmenu ul ul li span:hover {
+    color: #1072A3;
+    background-color: #F5F7FA;
+}
+
+#cssmenu ul ul > li.has-sub > a:after {
+    top: 16px;
+    right: 26px;
+    background: #dddddd;
+}
+
+#cssmenu ul ul > li.has-sub > a:before {
+    top: 20px;
+    background: #ddd;
+}
+
+.menu-wraper {
+    display: inline-block;
+    position: fixed;
+    z-index: 9998;
+    top: 53px;
+    left: -10px;
+    padding-left: 6px;
+    height: 100%;
+    background: rgb(16, 114, 163);
+    /*box-shadow: -2px 3px 8px 2px #062031;*/
+    background-color: #3E94C9;
+}
+
+#cssmenu {
+    width: 230px !important;
+    /* -- font-family: Raleway, sans-serif; -- This font is not called in CSS*/
+    color: #fff;
+    border-width: 0px;
+    border-style: solid;
+    border-color: #E6E7E8;
+    display: block;
+    float: left;
+    max-width: 0;
+    height: 0;
+    overflow: hidden;
+    padding: 0;
+    -moz-transform: translate(0,0);
+    -webkit-transform: translate(0,0);
+    -o-transform: translate(0,0);
+    -ms-transform: translate(0,0);
+    transform: translate(0,0);
+    background-color: #3E94C9;
+    /* border: 0 solid #ffb34b; */
+    -webkit-transition: max-width 0.15s linear 0s, height 0s linear 0.15s, padding 0s linear 0.15s, border-width 0s linear 0.15s;
+    -o-transition: max-width 0.15s linear 0s, height 0s linear 0.15s, padding 0s linear 0.15s, border-width 0s linear 0.15s;
+    transition: max-width 0.15s linear 0s, height 0s linear 0.15s, padding 0s linear 0.15s, border-width 0s linear 0.15s;
+}
+/*.mybtn {
+    cursor: pointer;
+    position: absolute;
+    right: -41px;
+    background: #3E94C9;
+    padding: 8px;
+    top: 0px;
+    color: #fff;
+    border-radius: 0px 2px 2px 0px;
+    box-shadow: 2px 2px rgba(62, 148, 201, 0.38);
+}*/
+
+
+/* -- Added by Navaraj, previous menu disabled -- */
+.mybtn {
+    cursor: pointer;
+    position: absolute;
+    right: -38px;
+    background: rgb(62, 148, 201);
+    padding: 8px;
+    top: 0px;
+    color: #fff;
+    /*border-radius: 0px 2px 2px 0px;
+    box-shadow: -2px 1px 4px 0px  #000;*/
+}
+
+
+.clear {
+    clear: both;
+}
+
+#cssmenu.open {
+    max-width: 230px !important;
+    max-height: 1000px;
+    -webkit-transition-delay: 0s;
+    -moz-transition-delay: 0s;
+    -o-transition-delay: 0s;
+    transition-delay: 0s;
+}
+
+#cssmenu > ul > li {
+    background: rgb(62, 148, 201);
+    border: 1px solid rgba(255, 255, 255, 0.47);
+    border-top: none;
+    border-right: none;
+}
+
+    #cssmenu > ul > li :last-child {
+        border-bottom: none;
+    }
+
+#cssmenu ul ul li {
+    border-bottom: 1px solid #DDDDDD;
+}
+
+    #cssmenu ul ul li :last-child {
+        border-bottom: none;
+    }
+
+#cssmenu > ul > li > a > i {
+    margin-right: 6px;
+    font-size: 17px;
+    width: 20px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.25);
+}
+
+.has-sub.open a.active {
+    background: #F5F7FA !important;
+    color: #1072A3 !important;
+}
+
+li.has-sub.open > a {
+    border-bottom: 1px solid #DDD !important;
+}
+
+li.has-sub.open > ul li {
+    position: relative;
+}
+
+    li.has-sub.open > ul li:before {
+        content: '';
+        width: 0;
+        border-left: 1px dotted rgba(74, 74, 74, 0.77);
+        position: absolute;
+        height: 33px;
+        top: 0px;
+        left: 21px;
+        z-index: 3;
+    }
+
+    li.has-sub.open > ul li:not(.notThisClass):after {
+        content: '';
+        width: 9px;
+        border-top: 1px dotted rgba(74, 74, 74, 0.77);
+        position: absolute;
+        height: 0;
+        top: 17px;
+        left: 22px;
+        z-index: 3;
+    }
+
+ul ul li.open:after {
+    width: 0 !important;
+    border: 4px solid transparent !important;
+    border-left: 4px solid #1072A3 !important;
+    top: 14px !important;
+    left: 21px !important;
+    background-color: rgb(249, 249, 249) !important;
+}
+
+#cssmenu ul ul > li:not(.notThisClass):hover:after {
+    width: 0 !important;
+    border: 4px solid transparent !important;
+    border-left: 4px solid #00547D !important;
+    top: 14px !important;
+    left: 21px !important;
+    background-color: #f5f7fa !important;
+}
+
+#cssmenu > ul > li:first-child {
+    border-top: 1px solid rgba(111, 111, 111, 0.2);
+}
+
+.badge {
+    margin-left: 5px;
+    color: #fff;
+    background: #333;
+}
+.k-scheduler-content .alertIcon .fa-fw:hover {
+    background: transparent;
+}
+
+
+
+/*for menu's bottom copy rights*/
+.menu-logo-wrapper {
+    display:block;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 15px 0;
+    min-height: 132px;
+    transition:all 0.1s ease-in-out;
+    -webkit-transition:all 0.1s ease-in-out;
+    -moz-transition:all 0.1s ease-in-out;
+    -o-transition:all 0.1s ease-in-out;
+}
+.menu-logo-wrapper::after {
+    content: "Powered by :: Peak Performance Network";
+    /* height: 70px; */
+    background-image: url(../assets/images/ppn/logo-invert.png);
+    background-size: 55px 55px;
+    background-repeat: no-repeat;
+    background-position: 50% 0;
+    position: absolute;
+    text-align: center;
+    color: #fff;
+    font-size: 13px;
+    line-height: 18px;
+    padding-top: 60px;
+    bottom: 10px;
+}

@@ -1,0 +1,172 @@
+﻿
+<div id="addLocationSlider" class="popupSlide"  style="display:none;margin-right:0px !important">
+    <div class="row" ng-controller="LocationEntryCtrl">
+        <div class="col-xs-12 popUpTitleBar" id="addLocationSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Add/Edit Location</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveLocation()">Save</span>
+                    <span class="expandcompress" id="addLocationSliderCompExp" ng-click="addLocationSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="addLocationSliderCloseBtn" ng-click="addLocationSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="addLocationSliderBody" class="col-xs-12 popupSlideBody">
+            <div class="clearfix">
+                <form class="form-horizontal" role="form">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4  col-sm-offset-1 top5">Location Name<span style="color:red;">*</span></label>
+                                <div class="col-xs-6">
+                                    <input type="text" class="form-control" placeholder="Location Name" ng-model="location.LocationName">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4 col-sm-offset-1 top5">Timezone</label>
+                                <div class="col-xs-6">
+                                    <select class="form-control" ng-model="location.TimeZone"
+                                            ng-options="t.Identifier as t.DisplayName for t in _timezonList">
+                                        <option value="">Select timezone..</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4 col-sm-offset-1 top5">Hours Open</label>
+                                <div class="col-xs-3">
+                                    <input kendo-time-picker style="width:100%" k-format="'hh:mm tt'" ng-model="location.OpeningHour" />
+                                </div>
+                                <div class="col-xs-3">
+                                    <input kendo-time-picker style="width:100%" k-format="'hh:mm tt'" ng-model="location.ClosingHour" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12" permission-check permission-name="rentalreservation">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4 col-sm-offset-1 top5">Do you manage this location?</label>
+                                <div class="col-xs-6">
+                                    <div class="btn-group" bs-radio-group data-toggle="buttons">
+                                        <label class="btn btn-default active" style="width:105px">
+                                            <input type="radio" class="btn btn-default" value="true" bs-radio ng-model="location.AllowStation">Yes
+                                        </label>
+                                        <label class="btn btn-default" style="width:105px">
+                                            <input type="radio" class="btn btn-default" value="false" bs-radio ng-model="location.AllowStation">No
+                                        </label>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <span class="info margin-top-10">(Enable this for reservation)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12" ng-show="location.AllowStation" permission-check permission-name="rentalreservation">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4 col-sm-offset-1 top5">Fee per 30 minutes ($)</label>
+                                <div class="col-xs-6">
+                                    <!--<input type="number" class="form-control" placeholder="Fee per 30 minutes" ng-model="location.FeePerThirtyMinutes">-->
+                                    <input kendo-numeric-text-box k-min="0" ng-model="location.FeePerThirtyMinutes" style="width:100%;" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12" ng-show="location.AllowStation" permission-check permission-name="rentalreservation">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4 col-sm-offset-1 top5">Fee per day ($)</label>
+                                <div class="col-xs-6">
+                                    <!--<input type="number" class="form-control" placeholder="Fee per day" ng-model="location.FeePerDay">-->
+                                    <input kendo-numeric-text-box k-min="0" ng-model="location.FeePerDay" style="width:100%;" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4  col-sm-offset-1 top5">Country</label>
+                                <div class="col-xs-6">
+                                    <select class="form-control" ng-options="d.Id as d.Value for d in _countryList" ng-model="location.CountryId" ng-change="OnCountryChange(true)">
+                                        <option value="">Select a country..</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4 col-sm-offset-1 top5">State/Province/Region</label>
+                                <div class="col-xs-6">
+                                    <select class="form-control" ng-options="d.Id as d.Value for d in _countryStateList" ng-model="location.StateId">
+                                        <option value="">Select State/Province/Region..</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4  col-sm-offset-1 top5">Address</label>
+                                <div class="col-xs-6">
+                                    <input type="text" class="form-control" placeholder="Street Address/P.O Box" ng-model="location.Street1">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4 col-sm-offset-1"></label>
+                                <div class="col-xs-6">
+                                    <input type="text" class="form-control" placeholder="Suit Apartment number" ng-model="location.Street2">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4  col-sm-offset-1 top5">City</label>
+                                <div class="col-xs-6">
+                                    <input type="text" class="form-control" placeholder="City" ng-model="location.City">
+                                </div>
+                            </div>
+                        </div>                        
+                        
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4 col-sm-offset-1 top5">Zip Code</label>
+                                <div class="col-xs-6">
+                                    <input type="text" class="form-control" placeholder="Zip Code" ng-model="location.ZipCode" maxlength="10">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4  col-sm-offset-1 top5">Url</label>
+                                <div class="col-xs-6">
+                                    <input type="text" class="form-control" ng-model="location.Url"
+                                           placeholder="eg. https://www.google.com.np/maps/place/Toyota+Stadium/@33.1543339,-96.8351719,15z/data=!4m5!3m4!1s0x0:0xca817d41ce60dc81!8m2!3d33.1543339!4d-96.8351719">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-6 col-sm-4  col-sm-offset-1 top5">Notes</label>
+                                <div class="col-xs-6">
+                                    <input type="text" class="form-control" id="inputLabel4" placeholder="Notes" ng-model="location.Notes">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div><!-- /.row this actually does not appear to be needed with the form-horizontal -->
+                </form>
+            </div>
+
+        </div>
+        <div class="col-xs-12 addLocationSliderFoot"></div>
+    </div>
+
+    <div>
+
+    </div>
+
+
+</div>

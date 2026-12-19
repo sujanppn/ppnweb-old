@@ -1,0 +1,59 @@
+﻿@model PPN.Entities.Models.ProgramBuilder.ActivityGroup
+
+@{
+    ViewBag.Title = "EditActivityGroup";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Edit Activity Group</h2>
+
+@using (Html.BeginForm())
+{
+   
+    
+    <div class="form-horizontal">
+        <h4>ActivityGroup</h4>
+        <hr />
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.ActivityGroupId)
+        @Html.HiddenFor(model => model.CreatedDate)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ActivityGroupName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ActivityGroupName)
+                @Html.ValidationMessageFor(model => model.ActivityGroupName)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SportsId, "SportsId", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("SportsId", String.Empty)
+                @Html.ValidationMessageFor(model => model.SportsId)
+            </div>
+        </div>
+
+        
+
+       
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PBTemplateCategoryId, "PBTemplateCategoryId", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("PBTemplateCategoryId", String.Empty)
+                @Html.ValidationMessageFor(model => model.PBTemplateCategoryId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "ActivityGroupList")
+</div>

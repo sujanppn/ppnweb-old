@@ -1,0 +1,103 @@
+﻿@model IEnumerable<PPN.Entities.Models.Sports.SportsType>
+
+@{
+    ViewBag.Title = "Sports Type List";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Sports Type List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddSportType")
+</p>
+<table class="table">
+    <tr>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.SportsName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.DefSportsId)
+        </th>
+
+        @*<th>
+            @Html.DisplayNameFor(model => model.SportsIcon)
+        </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.EnableForProgram)
+        </th>
+
+        @*<th>
+            @Html.DisplayNameFor(model => model.CreatedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeletedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeletedDate)
+        </th>*@
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+      
+        <td>
+            @Html.DisplayFor(modelItem => item.SportsName)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.DefSportsId)
+        </td>
+
+        @*<td>
+            @Html.DisplayFor(modelItem => item.SportsIcon)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.EnableForProgram)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.CreatedBy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CreatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UpdatedBy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UpdatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DeletedBy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DeletedDate)
+        </td>*@
+        <td>
+            @Html.ActionLink("Edit", "EditSportType", new { id = item.SportsId }) |
+            @Html.ActionLink("Delete", "DeleteSportType", new { id = item.SportsId }, new { onclick = "return confirm('Are you sure you wish to delete?');" }) 
+            
+        </td>
+    </tr>
+}
+
+</table>

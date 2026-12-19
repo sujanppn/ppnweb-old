@@ -1,0 +1,205 @@
+﻿<style>
+    .license-detail__product-taken-wrapper > label {
+        display: block;
+        font-size: 18px;
+        position: relative;
+        text-transform: capitalize;
+        font-weight: 300;
+        margin-bottom: 10px;
+    }
+
+    .license-detail__product-taken-wrapper {
+        border-top: 1px solid #e2e2e2;
+    }
+
+    .license-detail__date {
+    }
+
+    .license-detail__product-taken {
+        margin: 5px 0;
+        font-weight: 500;
+        position: relative;
+        padding-left: 20px;
+    }
+
+        .license-detail__product-taken:before {
+            content: "\f14a";
+            font-family: "FontAwesome";
+            position: absolute;
+            top: 2px;
+            left: 0px;
+            color: #4a4a4a;
+            font-size: 12px;
+        }
+
+    .license-detail__label {
+        width: 170px;
+        margin: 0px;
+    }
+
+    .license-detail__footer {
+        text-align: right;
+        background: #596273;
+    }
+
+    table, td, th {
+        border: 1px solid #eeeeee;
+        text-align: left;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        padding: 10px 15px !important;
+    }
+</style>
+
+<div class="main-content" ng-controller="LicenseUpgradeDowngradeCtrl">
+    <div class="r-below-header">
+        <div class="col-md-12 r-page-title">
+            <h1>{{title}}</h1>
+        </div>
+    </div>
+    <div style="max-width:800px;margin:0 auto 50px">
+        <div class="search-wrap clearfix margin-bottom-10">
+            <div class="pull-right" id="bakcToscheduler" style="display: block;">
+                <a ng-href="/admin-c#/licenseDetail" class="btn btn-close do-hover" style="cursor: pointer;">Back</a>
+            </div>
+        </div>
+        <div class="highlight-div padding-bottom-0">
+            <!--<h5 style="text-align:center;">Current License</h5>-->
+
+           
+
+            <!--<div class="alert alert-info text-center margin-0 margin-bottom-20 ng-scope" ng-if="!_licenseData.IsTrial &amp;&amp; _licenseData.LicenseFee>0">
+                <div class="inline-block clearfix">
+                    <span class="nTitle  fs-30  info pull-left margin-right-5 ng-binding">$99.00</span>
+                </div>
+            </div>-->
+
+            <div class="alert alert-info text-center margin-0 margin-bottom-20">
+                <div class="inline-block clearfix">
+                    <span class="nTitle  fs-25  info pull-left margin-right-15"> Current License</span>
+                    <span class="nTitle  fs-25  info pull-left margin-right-5"> ({{_currentLicenseDetail.LicenseFee|currency}} / {{_currentLicenseDetail.PaymentFrequency}})</span>
+                </div>
+            </div>
+
+
+            <div class="license-detail padding-15 padding-top-0">
+
+
+                <div class="nTitle license-detail__license-type fs-20 info margin-bottom-10 ">
+                    <strong class="margin-right-10">{{_currentLicenseDetail.LicenseTypeName}}</strong>
+                    <span class="info fs-15" ng-if="_currentLicenseDetail.LicenseDescription">({{_currentLicenseDetail.LicenseDescription}})</span>
+                </div>
+                <div class="margin-bottom-15">
+                    <label class="margin-right-5">Number Of Players</label>
+                    <div class="reg-wiz-tab-panel__input info" style="width: 100px;">
+                        <input type="number" class="form-control" ng-model="upgradeDowngradeViewModel.NumberOfPlayers" ng-change="updateLicenseChange()">
+                    </div>
+                </div>
+                <div class="clearfix">
+                    <div class="col-xs-12 margin-bottom-20">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="row regwizpanel-title margin-bottom-5">PRODUCTS</div>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="pull-left reg-wiz-tab-panel__label-input-wrapper margin-right-20">
+                                        <div class="clearfix">
+                                            <div style="margin-top:8px" ng-repeat="item in upgradeDowngradeListViewModel.ListOfProducts" ng-if="item.MonthlyFee>0 || item.YearlyFee>0">
+                                                <span>
+                                                    <input type="checkbox" class="k-checkbox" id="kCheckbox{{$index}}" ng-model="item.Value" ng-click="updateLicenseChange();" />
+                                                    <label class="k-checkbox-label" for="kCheckbox{{$index}}">
+                                                        {{item.PackageName}}
+                                                    </label>
+                                                    <span ng-if="_currentLicenseDetail.PaymentFrequency=='Monthly' && item.MonthlyFee>0" class="info">( {{item.MonthlyFee|currency}} / {{_currentLicenseDetail.PaymentFrequency}} )</span>
+                                                    <span ng-if="_currentLicenseDetail.PaymentFrequency=='Yearly'&& item.YearlyFee>0" class="info">( {{item.YearlyFee|currency}} / {{_currentLicenseDetail.PaymentFrequency}} )</span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper" ng-if="_changedPackageViewModel.TotalPrice>0">
+                        <div class="row">
+                            <div class="pull-right">
+                                <div class="pull-left margin-right-20">
+                                    <label class="margin-right-5 fs-18 pull-left margin-bottom-0" style="margin-top:4px;">Amount due today &nbsp;:&nbsp; </label>
+                                    <span class="fs-25 red-text pull-left"><strong>{{_changedPackageViewModel.TotalPrice|currency}}</strong></span>
+                                </div>
+                                <div class="pull-left margin-left-10">
+                                    <button class="pull-left btn btn-add" ng-click="openUpgaradeDowngradePaymentSlider()">Pay Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper" ng-if="_changedPackageViewModel.TotalPrice==0">
+                        <div class="row">
+                            <button class="pull-right btn btn-add" ng-click="ugaradeDowngradeChange()">Update</button>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+
+                            <!--<table class="table-striped table-condensed highlight-div" style="max-width:800px;" border="1" ng-if="_changedPackageViewModel.TotalPrice>0 || _changedPackageViewModel.TotalPrice==0 ">
+                                <tr ng-if="_changedPackageViewModel.NextBillFromDate">
+                                    <td><label>Next invoice date</label></td>
+                                    <td style="background: rgba(73, 219, 249, 0.85); color: #fff; " class="fs-18">{{_changedPackageViewModel.NextBillFromDate|date:'MM/dd/yyyy':'UTC'}}</td>
+                                </tr>
+                                <tr ng-if="_changedPackageViewModel.NextBillTotalLicensePrice>0">
+                                    <td><label>New monthly amount</label></td>
+                                    <td style="background: #62d9f1; color: #fff; ">
+                                        <strong class="fs-18">{{_changedPackageViewModel.NextBillTotalLicensePrice|currency}}</strong>
+                                        <span ng-show="_currentLicenseDetail.PaymentFrequency">({{_currentLicenseDetail.PaymentFrequency}})</span>
+                                    </td>
+                                </tr>
+                                <tr ng-if="_changedPackageViewModel.NextBillTotalLicensePrice>0">
+                                    <td><label>Next bill packages</label></td>
+                                    <td style="background-color:#fff">
+                                        <div class="list-items clearfix" ng-repeat="item in _changedPackageViewModel.NextBillPackage">
+                                            <label class="pull-left">{{item.Value}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>-->
+
+                            <table class="table-striped table-condensed highlight-div" style="max-width:800px;" border="1" ng-if="_changedPackageViewModel.TotalPrice>0 || _changedPackageViewModel.TotalPrice==0 ">
+                                <tr ng-if="_changedPackageViewModel.NextBillFromDate">
+                                    <td><label>Next invoice date</label></td>
+                                    <td  class="fs-18">{{_changedPackageViewModel.NextBillFromDate|date:'MM/dd/yyyy':'UTC'}}</td>
+                                </tr>
+                                <tr>
+                                    <td><label>New monthly amount</label></td>
+                                    <td>
+                                        <strong class="fs-18">{{_changedPackageViewModel.NextBillTotalLicensePrice|currency}}</strong>
+                                        <!--<span ng-show="_currentLicenseDetail.PaymentFrequency">({{_currentLicenseDetail.PaymentFrequency}})</span>-->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><label>Next bill packages</label></td>
+                                    <td>
+                                        <div class="list-items clearfix" ng-repeat="item in _changedPackageViewModel.NextBillPackage">
+                                            <label class="pull-left">{{item.Value}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <ng-include-partial src="AngularApp/src/AdminCoach/views/License/upgradeDowngradePaymentSlider.html"></ng-include-partial>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+</div>

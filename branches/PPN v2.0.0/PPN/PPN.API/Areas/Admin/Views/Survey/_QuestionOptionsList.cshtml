@@ -1,0 +1,63 @@
+﻿@model IEnumerable<PPN.Entities.Models.Survey.QuestionOption>
+
+@{
+    string allowEdit = (ViewBag.AllowEdit.ToString().ToLower());
+}
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.SurveyQuestions.Question)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.OptionText)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DisplayOrder)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CanWrite)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.HasBodyParts)
+        </th>
+        <th></th>
+    </tr>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            if (item.DeletedDate == null)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.SurveyQuestions.Question)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.OptionText)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DisplayOrder)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CanWrite)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.HasBodyParts)
+                    </td>
+                    <td>
+                        @if (allowEdit == "true")
+                        {
+                            @Html.ActionLink("Edit", "EditQuestionOptions", new { id = item.QuestionOptionId }) @:|
+                            @Html.ActionLink("Delete", "DeleteQuestionOptions", new { id = item.QuestionOptionId }, new { onclick = "return confirm('Are you sure you want to delete?');" })
+                        }
+
+                    </td>
+                </tr>
+            }
+        }
+    }
+
+</table>

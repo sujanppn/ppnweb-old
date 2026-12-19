@@ -1,0 +1,44 @@
+﻿
+<div id="CancelMembershipSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="CancelMembershipSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Cancel membership of "<span> {{_currentCancelMemberData.UserFullName}}</span>"</div>
+                <div class="pull-right">
+                    <span class="callSlide" id="CancelMembershipSliderCloseBtn" ng-click="CancelMembershipSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+                <!--<div class="pull-right" style="margin-top:3px;">
+                    <button class="btn btn-save" ng-click="_saveDataCancelMembership()">Save</button>
+                </div>-->
+            </div>
+        </div>
+        <div id="CancelMembershipSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="row">
+                <div class="col-xs-6">
+                    <label class="margin-right-15">Cancel from</label>
+                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_currentCancelMemberData.CancelFromDate" />
+
+                </div>
+
+                <!--<div>
+                    Pending bill amount({{_currentCancelMemberData.PendingBillAmount|currency}})
+                </div>
+
+                <br /> <br />
+                <div style="padding-left:20px;" ng-init="_currentCancelMemberData.IsRemoveBills=true;">
+                    <input type="checkbox" ng-model="_currentCancelMemberData.IsRemoveBills" /><span>Remove pending bills</span>
+                </div>-->
+
+                <div class="col-xs-6" style="float:right;">
+                    <button class="btn btn-save" ng-click="_saveDataCancelMembership()">Save</button>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

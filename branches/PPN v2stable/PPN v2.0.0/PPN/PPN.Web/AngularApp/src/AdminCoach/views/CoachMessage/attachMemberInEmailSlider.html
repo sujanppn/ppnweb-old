@@ -1,0 +1,442 @@
+﻿
+
+<div id="memberInMessage" class="popupSlide" style="display:none;height:100%;">
+
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="memberInMessageTitleBar">
+            <div class="row">
+                <div class="pull-left">
+                    Add Players
+                </div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveAllMember()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>OK</span>
+                    </span>
+                    <span class="expandcompress" id="memberInMessageCompExp" ng-click="memberInMessageCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="memberInMessageCloseBtn" ng-click="memberInMessageCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+
+                </div>
+            </div>
+        </div>
+        <div id="memberInMessageBody" class="col-xs-12 popupSlideBody msg-tabs-wrapper">
+            <div class="row">
+                <div class="col-xs-12 col-md-4 form-group">
+
+                    <div class="adv-search-wrapper clearfix">
+                        <div class="col-xs-12 padding-left-0">
+                            <label class="pull-left margin-right-5">Filter from current season only</label>
+                            <div class="pull-left">
+                                <input type="checkbox" checked="checked" class="k-checkbox" id="filterFromCurrSeason" ng-model="memberFilter.CurrentSeasonOnly" />
+                                <label class="k-checkbox-label" for="filterFromCurrSeason">&nbsp;</label>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="border-wrap clearfix" ng-hide="filterByContractStatus">
+                            <div class="col-xs-12">
+                                <label>Name</label>
+                                <input class="form-control" type="text" placeholder="Search by name (coach/player)" ng-model="memberFilter.Name" id="playerAndTeamNameIdAttachMemberInEmail" ng-enter="searchByMemberName(false)">
+                            </div>
+                            <div class="col-xs-12">
+                                <label>By Type</label>
+                                <div class="select-wrap">
+                                    <select class="form-control" ng-model="memberFilter.Type">
+                                        <option value="">All</option>
+                                        <option value="P">Player</option>
+                                        <option value="T">Team</option>
+                                        <option value="G">Group</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-xs-12">
+                                <label>Graduation Year</label>
+                                <!--<input class="form-control" type="text" placeholder="Search by graduation year" ng-model="GraduationYear" id="graduationYearId">-->
+                                <select kendo-multi-select
+                                        k-data-source="gradYearLookup"
+                                        k-data-text-field="'Value'"
+                                        k-data-value-field="'Id'"
+                                        ng-model="memberFilter.GradYears"
+                                        k-auto-close="false"></select>
+                            </div>
+                            <div class="col-xs-12">
+                                <label>Age Level</label>
+                                <div class="select-wrap">
+                                    <select kendo-multi-select
+                                            k-data-source="ageLevelList"
+                                            k-data-text-field="'Value'"
+                                            k-data-value-field="'Id'"
+                                            ng-model="memberFilter.AgeGroupIds"
+                                            k-auto-close="false"></select>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 margin-top-15">
+                                <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="searchByMemberName(false)"><i class="fa fa-search"></i> Search</button>
+                            </div>
+
+                        </div>
+                        <div class="border-wrap clearfix">
+                            <div class="">
+                                <div class="col-xs-12">
+                                    <label class="pull-left margin-right-5">By Contract Status <span></span></label>
+                                    <div class="pull-left">
+                                        <input type="checkbox" ng-model="filterByContractStatus" class="k-checkbox" id="filterByContractStatusChkbox" ng-click="getfilterByContractStatusModl(filterByContractStatus)" />
+                                        <label class="k-checkbox-label" for="filterByContractStatusChkbox">&nbsp;</label>
+                                    </div>
+                                </div>
+                                <div ng-if="filterByContractStatus" class="col-xs-12">
+                                    <div class="select-wrap">
+                                        <select style="height: initial !important;"
+                                                class="form-control"
+                                                ng-label="Select..."
+                                                ng-options="c.Id as c.Value for c in contractStatusList"
+                                                ng-model="contractStatusId"
+                                                ng-change="getAdhocPlayerList(contractStatusId)"></select>
+                                    </div>
+
+                                    <div class="clearfix">
+                                        <label>Name</label>
+                                        <input class="form-control" ng-model="memberFilter.contractStatusByName" type="text" placeholder="Name">
+                                    </div>
+
+                                    <div class="margin-top-15">
+                                        <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="searchByContractStatus()"><i class="fa fa-search"></i> Search</button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="border-wrap clearfix pro-info-field" ng-hide="filterByContractStatus">
+                            <div class="col-xs-12">
+                                <label>Search by Date Of Births </label>
+                                <div class="select-wrap">
+                                    <input kendo-date-picker style="width:45%" ng-model="memberFilter.DobStart" />
+                                    <span style="margin:0 5px;line-height:39px;"> - </span>
+                                    <input kendo-date-picker style="width:45%" ng-model="memberFilter.DobEnd" />
+                                </div>
+                            </div>
+                            <div class="col-xs-12 margin-top-15">
+                                <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="searchByMemberName(true)"><i class="fa fa-search"></i> Search</button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-xs-12 col-md-8">
+                    <div class="clearfix">
+                        <div id="secondpopup">
+                            <div class="col-xs-12 added-invities-wrapper">
+                                <div class="added-invities-section">
+                                    <div class="selected-items-wrap inline-block" ng-repeat="item in memberListPush">
+                                        <span class="selected-items ng-binding ng-scope" ng-click="removeMember(item)">
+                                            {{item.Value}}<span class="k-scheduler-mark"></span>
+                                            <i class="fa fa-times"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 margin-bottom-15">
+                                <span class="added-invities-section-toggle hover-link">view All <i class="fa fa-chevron-circle-down"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                        <div class="table-responsive programeList" style="display:block;">
+                            <div class="gridTable">
+                                <div class="maingrid" id="memberTemplateGrid"
+                                     options="member_kOptions"
+                                     kendo-grid="memberUserId"
+                                     k-ng-delay="member_kOptions.dataSource"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <script type="text/x-kendo-template" id="memberListTemplate">
+                <tr>
+                    <td>
+                        <input type="checkbox" class="k-checkbox" id="member{{dataItem.Id | replacecolon}}"
+                               ng-checked="{{dataItem.IsChecked}}" ng-click="checkboxCheckedMember(dataItem,isTrue)" ng-model="isTrue" />
+                        <label class="k-checkbox-label" for="member{{dataItem.Id | replacecolon}}"></label>
+                    </td>
+                    <td>
+                        <a href="javascript:void(0)">  <span ng-if="dataItem.UserType=='C'" ng-click="getCoachPublicProfile(dataItem.UserId)"> {{dataItem.FullName}}</span> </a>
+                        <a href="javascript:void(0)">  <span ng-if="dataItem.UserType=='P'" ng-click="getPlayerPublicProfile(dataItem.UserId)">{{dataItem.FullName}}</span></a>
+                        <span ng-if="dataItem.UserType=='T'"> {{dataItem.FullName}}</span>
+                        <a href="javascript:void(0)"> <span ng-if="dataItem.UserType=='G'" ng-click="getGroupMemberListView(dataItem)">{{dataItem.FullName}}</span></a>
+                    </td>
+                    <td>{{dataItem.BirthDate}}</td>
+                    <td>{{dataItem.StatusName}}</td>
+                    <td>{{dataItem.GraduationYear}}</td>
+                    <td>
+                        <span ng-if="dataItem.UserType=='C'"><span>Coach</span></span>
+                        <span ng-if="dataItem.UserType=='P'"><span>Player</span></span>
+                        <span ng-if="dataItem.UserType=='T'"> <span>Team</span></span>
+                        <span ng-if="dataItem.UserType=='G'"><span>Group</span></span>
+                    </td>
+                </tr>
+            </script>
+            <!--<ul class="tabs nav nav-pills">
+                <li><a href="" class="clickhereFilterByNameTab text-capitalize current" style="text-transform:capitalize !important;">General Filter</a></li>
+                <li><a href="" class="clickhereFilterByEventTab text-capitalize" style="text-transform:capitalize !important;">Filter by Events</a></li>
+            </ul>-->
+
+            <!--<div class="clickhereFilterByName thisSliderTab boxWrapper clearfix padding-top-15" id="FilterByName">
+                <div class="row">
+                    <div class="col-xs-12 col-md-4 form-group">
+
+                        <div class="adv-search-wrapper clearfix">
+                            <div class="col-xs-12 padding-left-0">
+                                <label class="pull-left margin-right-5">Filter from current season only</label>
+                                <div class="pull-left">
+                                    <input type="checkbox" checked="checked" class="k-checkbox" id="filterFromCurrSeason" ng-model="memberFilter.CurrentSeasonOnly" />
+                                    <label class="k-checkbox-label" for="filterFromCurrSeason">&nbsp;</label>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="border-wrap clearfix" ng-hide="filterByContractStatus">
+                                <div class="col-xs-12">
+                                    <label>Name</label>
+                                    <input class="form-control" type="text" placeholder="Search by name (coach/player)" ng-model="memberFilter.Name" id="playerAndTeamNameIdAttachMemberInEmail" ng-enter="searchByMemberName(false)">
+                                </div>
+                                <div class="col-xs-12">
+                                    <label>By Type</label>
+                                    <div class="select-wrap">
+                                        <select class="form-control" ng-model="memberFilter.Type">
+                                            <option value="">All</option>
+                                            <option value="P">Player</option>
+                                            <option value="T">Team</option>
+                                            <option value="G">Group</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <label>Graduation Year</label>
+                                    <select kendo-multi-select
+                                            k-data-source="gradYearLookup"
+                                            k-data-text-field="'Value'"
+                                            k-data-value-field="'Id'"
+                                            ng-model="memberFilter.GradYears"
+                                            k-auto-close="false"></select>
+                                </div>
+                                <div class="col-xs-12">
+                                    <label>Age Level</label>
+                                    <div class="select-wrap">
+                                        <select kendo-multi-select
+                                                k-data-source="ageLevelList"
+                                                k-data-text-field="'Value'"
+                                                k-data-value-field="'Id'"
+                                                ng-model="memberFilter.AgeGroupIds"
+                                                k-auto-close="false"></select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 margin-top-15">
+                                    <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="searchByMemberName(false)"><i class="fa fa-search"></i> Search</button>
+                                </div>
+
+                            </div>
+                            <div class="border-wrap clearfix">
+                                <div class="">
+                                    <div class="col-xs-12">
+                                        <label class="pull-left margin-right-5">By Contract Status <span></span></label>
+                                        <div class="pull-left">
+                                            <input type="checkbox" ng-model="filterByContractStatus" class="k-checkbox" id="filterByContractStatusChkbox" ng-click="getfilterByContractStatusModl(filterByContractStatus)" />
+                                            <label class="k-checkbox-label" for="filterByContractStatusChkbox">&nbsp;</label>
+                                        </div>
+                                    </div>
+                                    <div ng-if="filterByContractStatus" class="col-xs-12">
+                                        <div class="select-wrap">
+                                            <select style="height: initial !important;"
+                                                    class="form-control"
+                                                    ng-label="Select..."
+                                                    ng-options="c.Id as c.Value for c in contractStatusList"
+                                                    ng-model="contractStatusId"
+                                                    ng-change="getAdhocPlayerList(contractStatusId)"></select>
+                                        </div>
+
+                                        <div class="clearfix">
+                                            <label>Name</label>
+                                            <input class="form-control" ng-model="memberFilter.contractStatusByName" type="text" placeholder="Name">
+                                        </div>
+
+                                        <div class="margin-top-15">
+                                            <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="searchByContractStatus()"><i class="fa fa-search"></i> Search</button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="border-wrap clearfix pro-info-field" ng-hide="filterByContractStatus">
+                                <div class="col-xs-12">
+                                    <label>Search by Date Of Births </label>
+                                    <div class="select-wrap">
+                                        <input kendo-date-picker style="width:45%" ng-model="memberFilter.DobStart" />
+                                        <span style="margin:0 5px;line-height:39px;"> - </span>
+                                        <input kendo-date-picker style="width:45%" ng-model="memberFilter.DobEnd" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 margin-top-15">
+                                    <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="searchByMemberName(true)"><i class="fa fa-search"></i> Search</button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="col-xs-12 col-md-8">
+                        <div class="clearfix">
+                            <div id="secondpopup">
+                                <div class="col-xs-12 added-invities-wrapper">
+                                    <div class="added-invities-section">
+                                        <div class="selected-items-wrap inline-block" ng-repeat="item in memberListPush">
+                                            <span class="selected-items ng-binding ng-scope" ng-click="removeMember(item)">
+                                                {{item.Value}}<span class="k-scheduler-mark"></span>
+                                                <i class="fa fa-times"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-12 margin-bottom-15">
+                                    <span class="added-invities-section-toggle hover-link">view All <i class="fa fa-chevron-circle-down"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix">
+                            <div class="table-responsive programeList" style="display:block;">
+                                <div class="gridTable">
+                                    <div class="maingrid" id="memberTemplateGrid"
+                                         options="member_kOptions"
+                                         kendo-grid="memberUserId"
+                                         k-ng-delay="member_kOptions.dataSource"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <script type="text/x-kendo-template" id="memberListTemplate">
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="k-checkbox" id="member{{dataItem.Id | replacecolon}}"
+                                   ng-checked="{{dataItem.IsChecked}}" ng-click="checkboxCheckedMember(dataItem,isTrue)" ng-model="isTrue" />
+                            <label class="k-checkbox-label" for="member{{dataItem.Id | replacecolon}}"></label>
+                        </td>
+                        <td>
+                            <a href="javascript:void(0)">  <span ng-if="dataItem.UserType=='C'" ng-click="getCoachPublicProfile(dataItem.UserId)"> {{dataItem.FullName}}</span> </a>
+                            <a href="javascript:void(0)">  <span ng-if="dataItem.UserType=='P'" ng-click="getPlayerPublicProfile(dataItem.UserId)">{{dataItem.FullName}}</span></a>
+                            <span ng-if="dataItem.UserType=='T'"> {{dataItem.FullName}}</span>
+                            <a href="javascript:void(0)"> <span ng-if="dataItem.UserType=='G'" ng-click="getGroupMemberListView(dataItem)">{{dataItem.FullName}}</span></a>
+                        </td>
+                        <td>{{dataItem.BirthDate}}</td>
+                        <td>{{dataItem.StatusName}}</td>
+                        <td>{{dataItem.GraduationYear}}</td>
+                        <td>
+                            <span ng-if="dataItem.UserType=='C'"><span>Coach</span></span>
+                            <span ng-if="dataItem.UserType=='P'"><span>Player</span></span>
+                            <span ng-if="dataItem.UserType=='T'"> <span>Team</span></span>
+                            <span ng-if="dataItem.UserType=='G'"><span>Group</span></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>-->
+
+
+            <!--<div class="clickhereFilterByEvent thisTab boxWrapper clearfix padding-top-15" id="FilterByEvent" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 col-md-4 form-group">
+                <div class="adv-search-wrapper clearfix">
+                    <div class="clearfix"></div>
+                    <div class="border-wrap clearfix">
+                        <div class="col-xs-12">
+                            <label>Event Name</label>
+                            <input type="text" class="form-control customfield" placeholder="Event Name" ng-model="FilterModelEvent.SearchText" />
+                        </div>
+                        <div class="col-xs-12">
+                            <label>From</label>
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="FilterModelEvent.StartDate" style="width:100%;" />
+                        </div>
+                        <div class="col-xs-12">
+                            <label>To</label>
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="FilterModelEvent.EndDate" style="width:100%;" />
+                        </div>
+                        <div class="col-xs-12">
+                            <button class="btn btn-submit SearchBtn" type="button" ng-click="filterByEvent()" style="margin-top: 28px; width: 138px;"><i class="fa fa-search"></i> Find events</button>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="col-xs-12 col-md-8">
+                <div class="clearfix">
+                    <div id="secondpopup">
+                        <div class="col-xs-12 added-invities-wrapper">
+                            <div class="added-invities-section">
+                                <div class="selected-items-wrap inline-block" ng-repeat="item in memberListPush">
+                                    <span class="selected-items ng-binding ng-scope" ng-click="removeMember(item)">
+                                        {{item.Value}}<span class="k-scheduler-mark"></span>
+                                        <i class="fa fa-times"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 margin-bottom-15">
+                            <span class="added-invities-section-toggle hover-link">view All <i class="fa fa-chevron-circle-down"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix">
+                    <div class="table-responsive" style="display:block;">
+                        <div class="gridTable">
+                            <div class="maingrid" id="memberTemplateEventGrid"
+                                 options="eventList_kOptions"
+                                 kendo-grid="FilterByEvent"
+                                 k-ng-delay="eventList_kOptions.dataSource"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <script type="text/x-kendo-template" id="eventListTemplateId">
+
+            <tr>
+                <td>
+                    <input type="checkbox" class="k-checkbox" id="member{{dataItem.EventMetaId}}EM"
+                           ng-checked="{{dataItem.IsChecked}}" ng-click="checkboxCheckedEvent(dataItem,isTrue)" ng-model="isTrue" />
+                    <label class="k-checkbox-label" for="member{{dataItem.EventMetaId}}EM"></label>
+                </td>
+            <td>{{dataItem.EventName}}</td>
+            <td>{{dataItem.StartDate | date:'MM/dd/yyyy' : 'UTC'}}</td>
+            </tr>
+        </script>
+    </div>-->
+
+
+        </div>
+    </div>
+
+
+
+</div>
+
+
+

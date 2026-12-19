@@ -1,0 +1,337 @@
+﻿<style>
+    .underLineOnHover:hover{
+        text-decoration:underline;
+    }
+</style>
+
+<link href="Content/scheduler.css" rel="stylesheet" />
+
+<div class="main-content player-pro tryoutScheduler noPadding gameManagement" id="gameScheduleContent">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Game Management</h1>
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="clearfix">
+            <div class="pull-right" id="bakcToscheduler">
+                <label class="hover-link info" ng-click="backToScheduler()" style="cursor: pointer;"><b><i class="fa fa-chevron-circle-left fs-14" aria-hidden="true"></i>Back To Game Management</b></label>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-md-12 myteamStatus">
+
+        <div class="clearfix">
+            <ul class="tabs nav nav-pills">
+                <li><a href="" class="clickhereTabScheduled current">Scheduled</a></li>
+                <li><a href="" class="clickhereTabHistory" ng-click="getGameHistory()">History</a></li>
+            </ul>
+
+            <div class="pro-info-field boxWrapper">
+
+                <!--Scheduled-->
+                <div class="thisTab clickhereTabScheduledcont playerEvaluationCorrection">
+                    <div class="agenda">
+                        <div class="margin-bottom-5 clearfix">
+                            <input type="button" value="New Event" class="TryOutnewEvent pull-left" ng-click="schedulerOptions.addEvent({ActionType: 'NewAdd', Data: null})" />
+                            <div class="search-all input-group pro-info-field pull-right" style="width:300px !important">
+                                <input class="form-control ng-pristine ng-valid ng-touched pull-right" type="text" placeholder="Search Events"
+                                       ng-model="txtSearch" style="width:250px !important" ng-enter="eventTitleSerach()">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-submit SearchBtn" type="button" ng-click="eventTitleSerach()"><i class="fa fa-search"></i></button>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div id="defaultSceduler">
+                            <div kendo-scheduler="scheduler" k-options="schedulerOptions" id="scheduler">
+                                <div k-event-template class='clearfix'>
+                                    <div>{{dataItem.title}}</div>
+                                    <div>{{dataItem.location}}</div>
+                                    <div class="clearfix" style="margin-top:5px;" ng-if="_sportsName != 'baseball' && _sportsName != 'softball' ">
+                                        <span class="pull-right" permission-check permission-name="GameRosterPrint"><i class="fa fa-print btn-media" ng-click="printOptions(dataItem.eventMetaId, dataItem.seasonTeamId)" style="line-height:18px;"></i></span>
+                                        <span class="pull-right">
+                                            <i class="fa fa-eye" ng-if='dataItem.isAllDay' ng-click="gotoGameRoster(dataItem.eventMetaId, dataItem.recurrenceId, dataItem.seasonTeamId, dataItem.teamRosterStatus,dataItem,$event)"> Roster </i>
+                                            <i class="fa fa-eye" ng-if='!dataItem.isAllDay' ng-click="gotoGameRosterNoAll(dataItem.eventMetaId, dataItem.recurrenceId, dataItem.seasonTeamId, dataItem.teamRosterStatus,dataItem,$event)"> Roster</i>
+                                        </span>
+                                        <span class="editTest pull-right"><i class="fa fa-pencil" ng-click="schedulerOptions.editEvent($event, dataItem,$event.isRecurrenceHead())" event-id="{{dataItem.eventMetaId}}"> Edit </i></span>
+                                        <span class="editTest pull-left" permission-check permission-name="GameStats"><i class="fa fa-line-chart" ng-click="goToStatDialog(dataItem.title,dataItem.eventMetaId,dataItem.seasonTeamId,dataItem)"> Stat </i></span>
+                                    </div>
+
+                                    <div class="clearfix" style="margin-top:5px;" ng-if="_sportsName == 'baseball' || _sportsName == 'softball' ">
+
+                                        <div class="row">
+                                            <div class="col-sm-8">
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div>
+                                                            <span class="underLineOnHover" style="font-weight:bold; cursor:pointer;" ng-if='dataItem.isAllDay' ng-click="gotoGameRoster(dataItem.eventMetaId, dataItem.recurrenceId, dataItem.seasonTeamId, dataItem.teamRosterStatus,dataItem,'home',false, $event)">(H) {{dataItem.SeasonTeamName}} <span ng-if="dataItem.HomeTeamScore!=null">- {{dataItem.HomeTeamScore}} </span> <i class="fa fa-eye"> Roster</i></span>
+                                                            <span class="underLineOnHover" style="font-weight:bold; cursor:pointer;" ng-if='!dataItem.isAllDay' ng-click="gotoGameRosterNoAll(dataItem.eventMetaId, dataItem.recurrenceId, dataItem.seasonTeamId, dataItem.teamRosterStatus,dataItem,'home',false, $event)">(H) {{dataItem.SeasonTeamName}} <span ng-if="dataItem.HomeTeamScore!=null">- {{dataItem.HomeTeamScore}}</span><i class="fa fa-eye"> Roster</i></span>
+                                                        </div>
+                                                        <div style="margin-top:5px;">
+                                                            <span class="editTest pull-left" permission-check permission-name="GameStats"><i class="fa fa-line-chart" ng-click="goToStatDialog(dataItem.title,dataItem.eventMetaId,dataItem.seasonTeamId,dataItem, 'home', false)"> Stat</i></span>
+                                                            <span class="pull-left" permission-check permission-name="GameRosterPrint"><i class="fa fa-print btn-media" ng-click="printOptions(dataItem.eventMetaId, dataItem.seasonTeamId, dataItem, 'home')" style="line-height:18px;"></i></span>
+                                                        </div>
+                                                    
+                                                    </div>
+                                                    <div class="col-sm-6" ng-if="dataItem.opponentTeamGameRosterId>0">
+                                                        <div>
+                                                            <span class="underLineOnHover" style="font-weight:bold; cursor:pointer;" ng-if='dataItem.isAllDay' ng-click="gotoGameRoster(dataItem.eventMetaId, dataItem.recurrenceId, dataItem.seasonTeamId, dataItem.teamRosterStatus,dataItem,'away', false, $event)">(A) {{dataItem.opponent}} <span ng-if="dataItem.AwayTeamScore!=null">- {{dataItem.AwayTeamScore}}</span> <i class="fa fa-eye"> Roster</i></span>
+                                                            <span class="underLineOnHover" style="font-weight:bold; cursor:pointer;" ng-if='!dataItem.isAllDay' ng-click="gotoGameRosterNoAll(dataItem.eventMetaId, dataItem.recurrenceId, dataItem.seasonTeamId, dataItem.teamRosterStatus,dataItem,'away', false, $event)">(A) {{dataItem.opponent}} <span ng-if="dataItem.AwayTeamScore!=null">- {{dataItem.AwayTeamScore}}</span> <i class="fa fa-eye"> Roster</i></span>
+                                                        </div>
+                                                        <div style="margin-top:5px;">
+                                                            <span class="editTest pull-left" permission-check permission-name="GameStats"><i class="fa fa-line-chart" ng-click="goToStatDialog(dataItem.title,dataItem.eventMetaId,dataItem.seasonTeamId,dataItem, 'away', false)"> Stat</i></span>
+                                                            <span class="pull-left" permission-check permission-name="GameRosterPrint"><i class="fa fa-print btn-media" ng-click="printOptions(dataItem.eventMetaId, dataItem.seasonTeamId, dataItem, 'away')" style="line-height:18px;"></i></span>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <span class="editTest pull-right"><i class="fa fa-pencil" ng-click="schedulerOptions.editEvent($event, dataItem,$event.isRecurrenceHead())" event-id="{{dataItem.eventMetaId}}"> Edit </i></span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div k-all-day-event-template class='custom-all-day-event'>{{dataItem.title}}</div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="clearfix"></div>
+
+                </div>
+
+                <!--History-->
+                <div class="thisTab clickhereTabHistorycont" style="display:none;min-height:400px">
+                    <div class="agenda">
+                        <div class="row clearfix">
+                            <div class="row clearfix pro-info-field">
+                                <div class="col-xs-12 ">
+                                    <div class="col-xs-6 col-md-3 form-group">
+                                        <label>Season</label>
+                                        <select class='form-control' ng-model="filterHistory.SeasonId" ng-options="a.SeasonId as a.SeasonName for a in _pastAndCurrentSeasonList" ng-change="searchTryoutHistory()">
+                                            <option value="">All</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3 form-group">
+                                        <label>Event Title</label>
+                                        <input class="form-control" type="text" placeholder="Search tryouts history" ng-model="filterHistory.searchText"
+                                               ng-enter="getGameHistory()">
+                                    </div>
+                                    <div class="col-xs-6 col-md-2 form-group">
+                                        <label>From</label>{{filterHistory.FromDate}}
+                                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filterHistory.StartDate" style="width:100%;" />
+                                    </div>
+
+                                    <div class="col-xs-6 col-md-2 form-group">
+                                        <label>To</label>{{filterHistory.ToDate}}
+                                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filterHistory.EndDate" style="width:100%;" />
+                                    </div>
+
+                                    <div class="col-xs-12 col-md-2 form-group hidden-xs hidden-sm" style="padding-top:25px">
+                                        <button class="btn btn-submit SearchBtn pull-left" ng-click="getGameHistory()"><i class="fa fa-search"></i><span>Search</span></button>
+                                    </div>
+
+                                    <div class="col-xs-12 col-md-2 form-group visible-xs visible-sm">
+                                        <button class="btn btn-submit SearchBtn pull-right" ng-click="getGameHistory()"><i class="fa fa-search"></i><span>Search</span></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="table-responsive">
+                            <div class="gridTable">
+                                <div class="maingrid"
+                                     kendo-grid="gameHistoryGrid"
+                                     k-options="gameHistoryGridOptions"
+                                     k-ng-delay="gameHistoryGridOptions.dataSource"
+                                     style="border:0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script type="text/x-kendo-template" id="customEditorTemplate" class="editEventModal">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/coachEventTemplate.html'></ng-include-partial>
+    </script>
+    <div>
+        <!--<ng-include-partial src='AngularApp/src/CommonUser/views/coachReadOnlyTemplate.html'></ng-include-partial>-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/coachReadOnlyTemplateSlider.html'></ng-include-partial>
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PBTemplateForScheduler.html'></ng-include-partial>
+    </div>
+
+    <div class="col-xs-12">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/eventTitleList.html'></ng-include-partial>
+    </div>
+    <div class="col-xs-12">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/inviteesListForScheduler.html'></ng-include-partial>
+    </div>
+
+    <!--Coach Public Profile Section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+
+    <!-- player public profile section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+
+    <!--Location-->
+    <div class="col-xs-12">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/saveLocationSlider.html'></ng-include-partial>
+    </div>
+
+    <!--Survey report-->
+    <div class="col-xs-12">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/SurveyReportSlider.html'></ng-include-partial>
+    </div>
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/Discount/discountListSlider.html"></ng-include-partial>
+
+    <!--scheduler slider hack-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/schedulerSliderPartial.html'></ng-include-partial>
+
+    <ng-include src="'AngularApp/src/AdminCoach/views/baseBallGameStats.html'" ng-if="_sportsName == 'baseball' || _sportsName == 'softball'"></ng-include>
+    <ng-include src="'AngularApp/src/AdminCoach/views/gameStatsSoccer.html'" ng-if="_sportsName == 'soccer'"></ng-include>
+
+    <!--Event Recurrence Date Slider-->
+    <ng-include-partial src="AngularApp/src/CommonUser/views/RecurrenceEventDatesSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/CommonUser/views/addEventRecurrenceDateSlider.html"></ng-include-partial>
+
+    <!--Print options Modal-->
+    <div class="modal fade view-list" id="printOptionsModal" tabindex="-1" role="dialog" aria-labelledby="printOptionsModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog" style="width: 400px !important;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    Print Options
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p style="text-align:center">
+                        <button class="btn btn-save" style="width:350px;font-size:13px;" ng-click="_printGameRoster('gameRosterPrintForCoach');$event.stopPropagation();">Roster for college coach (recruiting)</button>
+                    </p>
+                    <p style="text-align:center">
+                        <button class="btn btn-save" style="width: 350px; font-size: 13px;" ng-click="_printGameRoster('gameRosterPrintLineup');$event.stoppropagation();">Lineup card (Game Roster)</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Row template for game history grid-->
+    <script type="text/x-kendo-template" id="gameHistoryGridRowTemplate">
+        <tr>
+            <td>{{dataItem.EventName}}</td>
+            <td>{{dataItem.Location}}</td>
+            <td>{{dataItem.StartDate | date: 'MM/dd/yyyy': 'UTC'}} ({{dataItem.StartDate | date:'shortTime':'UTC'}}-{{dataItem.EndDate | date:'shortTime':'UTC'}})</td>
+            <td ng-if="_sportsName != 'baseball' && _sportsName != 'softball' ">
+                <span ng-if="dataItem.SeasonTeamId>0">
+                    <i class="fa fa-eye" ng-click="gotoGameRosterFromHistory(dataItem.EventMetaId, dataItem.RecurrenceId, dataItem.SeasonTeamId, dataItem.TeamRosterStatus,dataItem.StartDate)"> Roster</i>
+                </span>
+                <span ng-if="dataItem.SeasonTeamId>0">
+                    <i class="fa fa-line-chart" ng-click="goToStatDialog(dataItem.EventName,dataItem.EventMetaId,dataItem.SeasonTeamId)"> Stat </i>
+                </span>
+            </td>
+
+            <td ng-if="_sportsName == 'baseball' || _sportsName == 'softball' ">
+                <div class="row" >
+                    <div>
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div>
+                                        <span class="underLineOnHover" style="font-weight:bold; cursor:pointer;" ng-if='dataItem.AllDayFlag' ng-click="gotoGameRoster(dataItem.EventMetaId, dataItem.RecurrenceId, dataItem.SeasonTeamId, dataItem.TeamRosterStatus,dataItem,'home', true, $event)">(H) {{dataItem.SeasonTeamName}} <span ng-if="dataItem.HomeTeamScore!=null">- {{dataItem.HomeTeamScore}}</span> <i class="fa fa-eye"> Roster</i></span>
+                                        <span class="underLineOnHover" style="font-weight:bold; cursor:pointer;" ng-if='!dataItem.AllDayFlag' ng-click="gotoGameRosterNoAll(dataItem.EventMetaId, dataItem.RecurrenceId, dataItem.SeasonTeamId, dataItem.TeamRosterStatus,dataItem,'home', true, $event)">(H) {{dataItem.SeasonTeamName}} <span ng-if="dataItem.HomeTeamScore!=null">- {{dataItem.HomeTeamScore}}</span><i class="fa fa-eye"> Roster</i></span>
+                                   
+                                    </div>
+                                    <div style="margin-top:5px;">
+                                        
+                                        <span class="editTest pull-left" permission-check permission-name="GameStats"><i class="fa fa-line-chart" ng-click="goToStatDialog(dataItem.EventName,dataItem.EventMetaId,dataItem.SeasonTeamId,dataItem, 'home', true)"> Stat</i></span>
+                                        <span class="pull-left" permission-check permission-name="GameRosterPrint"><i class="fa fa-print btn-media" ng-click="printOptions(dataItem.EventMetaId, dataItem.SeasonTeamId, dataItem, 'home')" style="line-height:18px;"></i></span>
+
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-6" ng-if="dataItem.OpponentTeamGameRosterId>0">
+                                    <div>
+                                        <span class="underLineOnHover" style="font-weight:bold; cursor:pointer;" ng-if='dataItem.AllDayFlag' ng-click="gotoGameRoster(dataItem.EventMetaId, dataItem.RecurrenceId, dataItem.SeasonTeamId, dataItem.TeamRosterStatus,dataItem,'away', true, $event)">(A) {{dataItem.Opponent}} <span ng-if="dataItem.AwayTeamScore!=null">- {{dataItem.AwayTeamScore}}</span> <i class="fa fa-eye"> Roster</i></span>
+                                        <span class="underLineOnHover" style="font-weight:bold; cursor:pointer;" ng-if='!dataItem.AllDayFlag' ng-click="gotoGameRosterNoAll(dataItem.EventMetaId, dataItem.RecurrenceId, dataItem.SeasonTeamId, dataItem.TeamRosterStatus,dataItem,'away', true, $event)">(A) {{dataItem.Opponent}} <span ng-if="dataItem.AwayTeamScore!=null">- {{dataItem.AwayTeamScore}}</span> <i class="fa fa-eye"> Roster</i></span>
+
+                                    </div>
+                                    <div style="margin-top:5px;">
+                                       
+                                        <span class="editTest pull-left" permission-check permission-name="GameStats"><i class="fa fa-line-chart" ng-click="goToStatDialog(dataItem.EventName,dataItem.EventMetaId,dataItem.SeasonTeamId,dataItem, 'away', true)"> Stat</i></span>
+                                        <span class="pull-left" permission-check permission-name="GameRosterPrint"><i class="fa fa-print btn-media" ng-click="printOptions(dataItem.EventMetaId, dataItem.SeasonTeamId, dataItem, 'away')" style="line-height:18px;"></i></span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </script>
+
+    <!--event image uploader-->
+    <div id="uploadEventImageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="uploadEventImageSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Upload Event Image</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="uploadEventImage()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                        </span>
+                        <span class="expandcompress" id="uploadEventImageSliderCompExp" ng-click="uploadEventImageSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="uploadEventImageSliderCloseBtn" ng-click="uploadEventImageSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="uploadEventImageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class='col-xs-12 upload-message'>
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <span class="btn btn-primary btn-file">
+                                    Choose File <input type="file" id="eventImageUploadField" class="profileFile" accept="image/x-png, image/jpeg">
+                                </span>
+                            </span>
+                            <input type="text" class="form-control" readonly>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 margin-top-15">
+                        <div class="cropArea">
+                            <img-crop image="selectedEventImg" result-image="croppedEventImg.EventImg" result-image-size="{w:1170,h:400}" area-type="rectangle" style="width:100%;height:187px;"></img-crop>
+                        </div>
+                    </div>
+                    <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                    <div class="col-xs-12 margin-top-15 text-center">
+                        <div style="width: 100%; height: 210px; border: 2px dotted #ccc;">
+                            <img ng-src="{{croppedEventImg.EventImg}}" style="width:100%;" />
+                        </div>
+                        <span class="info"><label>Note :</label> An image of size, about 1600 X 553 px is better.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+</div>

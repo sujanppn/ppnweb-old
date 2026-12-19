@@ -1,0 +1,123 @@
+﻿
+
+
+
+<div id="kpmMeasurementDisplay" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="kpmMeasurementDisplayTitleBar">
+            <div class="row">
+                <div class="pull-left">Measurements</div>
+                <div class="pull-right">
+
+
+                    <!--<span class="expandcompress" id="PersonalContactSliderCompExp" ng-click="PersonalContactSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="kpmMeasurementDisplayCloseBtn" ng-click="kpmMeasurementDisplayCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="kpmMeasurementDisplayBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="clearfix" ng-if="_kpmType=='exercisedrill'">
+                <div class="kpmMeasurementDisplayHeader margin-bottom-15">
+                    <div>
+                        <b>Activity Name :</b>
+                        {{_kpmActivityMeasuredData.ActivityName}}
+                    </div>
+
+                    <div>
+                        <b> Measurement :</b>
+                        <span ng-if="_kpmActivityMeasuredData.DefaultRankingMeasurement=='1'">{{_kpmActivityMeasuredData.MeasurementTypeName1}}</span>
+                        <span ng-if="_kpmActivityMeasuredData.DefaultRankingMeasurement=='2'">{{_kpmActivityMeasuredData.MeasurementTypeName2}}</span>
+                        <span ng-if="_kpmActivityMeasuredData.DefaultRankingMeasurement=='3'">{{_kpmActivityMeasuredData.MeasurementTypeName3}}</span>
+                    </div>
+
+                    <div>
+                        <b>Unit :</b>
+                        <span ng-if="_kpmActivityMeasuredData.DefaultRankingMeasurement=='1'">{{_kpmActivityMeasuredData.UnitName1}}</span>
+                        <span ng-if="_kpmActivityMeasuredData.DefaultRankingMeasurement=='2'">{{_kpmActivityMeasuredData.UnitName2}}</span>
+                        <span ng-if="_kpmActivityMeasuredData.DefaultRankingMeasurement=='3'">{{_kpmActivityMeasuredData.UnitName3}}</span>
+                    </div>
+                </div>
+
+
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th>Dates</th>
+                        <th>Measurement</th>
+                    </tr>
+
+                    <tr ng-repeat="item in _kpmActivityMeasuredData.Measurements track by $index">
+
+                        <td ng-if="item.DefaultRankingMeasurement=='1'">
+                            <span>{{item.MeasuredDate | date}}</span>
+                        </td>
+                        <td ng-if="item.DefaultRankingMeasurement=='1'">
+                            <span> {{item.MeasuredValue1 }}</span>
+                        </td>
+
+                        <td ng-if="item.DefaultRankingMeasurement=='2'">
+                            <span>{{item.MeasuredDate | date}}</span>
+                        </td>
+                        <td ng-if="item.DefaultRankingMeasurement=='2'">
+                            {{item.MeasuredValue2}}
+                        </td>
+
+                        <td ng-if="item.DefaultRankingMeasurement=='3'">
+                            <span>{{item.MeasuredDate | date}}</span>
+                        </td>
+                        <td ng-if="item.DefaultRankingMeasurement=='3'">
+                            {{item.MeasuredValue3}}
+                        </td>
+
+
+                    </tr>
+
+                </table>
+
+
+            </div>
+
+
+            <div class="clearfix" ng-if="_kpmType=='biometrics'">
+                <div class="kpmMeasurementDisplayHeader margin-bottom-15">
+                    <div>
+                        <b>Name :</b>
+                        {{_kpmBoimatricMeasuredDate[0].BioCategoryName}}
+                    </div>
+
+                    <div>
+                        <b>Unit :</b>
+                        <span>  {{_kpmBoimatricMeasuredDate[0].UnitName}} </span>
+                    </div>
+                </div>
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Dates</th>
+                        <th>Measurement</th>
+                    </tr>
+                    <tr ng-repeat="item in _kpmBoimatricMeasuredDate track by $index">
+
+                        <td>
+                            <span>{{item.MeasuredDate | date}}</span>
+                        </td>
+                        <td>
+                            <span> {{item.MeasuredValue }}</span>
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

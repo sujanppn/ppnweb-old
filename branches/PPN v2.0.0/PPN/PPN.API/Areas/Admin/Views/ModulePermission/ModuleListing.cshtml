@@ -1,0 +1,59 @@
+﻿@using PPN.Entities.StoredProcedures.Models.Permission
+@model IEnumerable<PPNModuleGetModel>
+
+@{
+    ViewBag.Title = "Module List";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h4>@ViewBag.Title</h4>
+<hr />
+
+<div class="col-md-12" style="text-align:right;">
+    @Html.ActionLink("New Module", "CreateModule")
+</div>
+
+<table class="table table-striped table-bordered">
+
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.ModuleName)</th>
+            <th>@Html.DisplayNameFor(model => model.LookupName)</th>
+            <th>@Html.DisplayNameFor(model => model.IsActive)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Count() > 0)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ModuleName</td>
+                    <td>@item.LookupName</td>
+                    <td>
+                        @if (item.IsActive)
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        { 
+                            <span>No</span>
+                        }
+                    </td>
+                    <th>
+                        @Html.ActionLink("Edit", "UpdateModule", new { @moduleId = item.ModuleId }) |
+                        @Html.ActionLink("Delete", "DeleteModule", new { @moduleId = item.ModuleId }) 
+                    </th>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4"> No records available for listing.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

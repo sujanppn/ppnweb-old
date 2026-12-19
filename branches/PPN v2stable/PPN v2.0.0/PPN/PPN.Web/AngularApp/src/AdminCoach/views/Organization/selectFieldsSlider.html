@@ -1,0 +1,58 @@
+﻿
+<div id="selectFieldsSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="selectFieldsSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Select Fields</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="getListToCommaSepString(true)">
+                        <i class="fa fa-floppy-o pull-left"></i><span>OK</span>
+                    </span>
+                    <span class="expandcompress" id="selectFieldsSliderCompExp" ng-click="selectFieldsSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="selectFieldsSliderCloseBtn" ng-click="selectFieldsSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="selectFieldsSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix"> </div>
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="clearfix">
+                        <div>
+                            <div class="col-xs-12 added-invities-wrapper">
+                                <div class="added-invities-section">
+                                    <div class="selected-items-wrap inline-block" ng-repeat="item in field.LstOfSelectedFields">
+                                        <span class="selected-items ng-binding ng-scope" ng-click="removeField(item)">
+                                            {{item.DName}}<span class="k-scheduler-mark"></span>
+                                            <i class="fa fa-times"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="col-xs-6">
+                        <input type="checkbox" id="checkboxIsPE" class="k-checkbox" ng-click="selectPlayerEvaluation(isPlayerEvaluation)" ng-model="isPlayerEvaluation">
+                        <label for="checkboxIsPE" class="k-checkbox-label">Player Evaluation</label>
+                    </div>
+                    <!--<div ng-repeat="limit in getLimits(field.ListOfFields)" class="col">-->
+                    <div ng-repeat="item in field.ListOfFields | limitTo : 16" class="margin-bottom-5 col-xs-6">
+                        <input type="checkbox" id="checkbox{{$index}}" class="k-checkbox" ng-click="getCurrentFieldItem(item)" ng-model="item.Value">
+                        <label for="checkbox{{$index}}" class="k-checkbox-label">{{item.DName}}</label>
+                    </div>
+                    <!--</div>-->
+                </div>
+            </div>
+
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+</div>

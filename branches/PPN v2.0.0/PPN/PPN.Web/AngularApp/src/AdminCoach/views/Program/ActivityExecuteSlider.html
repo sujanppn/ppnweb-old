@@ -1,0 +1,321 @@
+﻿
+<!--execute activity slider-->
+<!--this is not in use. Included in ProgramExecuteCoach.html-->
+<div class="popupSlide boxWrapper paddingAll" id="executeActivity" style="display:none;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="executeActivityTitleBar">
+            <div class="row">
+                <div class="pull-left">Execute Activity</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="executeActivityCompExp" ng-click="executeActivityCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="executeActivityCloseBtn" ng-click="executeActivityCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 popupSlideBody" id="executeActivityBody">
+
+            <div class="highlight-div margin-bottom-10" style="background: rgba(97, 176, 233, 0.77); color: #fff; padding: 15px 15px 5px;">
+                <div class="container">
+                    <div class="clearfix">
+                        <div class="col-xs-12 col-sm-6 col-sm-push-3 text-center margin-bottom-10">
+                            <div class="nTitle text-uppercase">{{currentActivity.ActivityName}}</div>
+                            <div class="clearfix inline-block fs-13">
+                                <span class="pull-left margin-right-15">{{currentActivity.SetCount}} Sets</span>
+                                <span class="pull-left margin-right-20">{{currentActivity.RepCount}} Reps</span>
+                                <!--<span class="pull-left">Rest 90 sec</span>-->
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-3 col-sm-pull-6 margin-bottom-10">
+                            <div class="nTitle text-uppercase fs-15">{{currentActivity.ActivityGroupName}}</div>
+                            <div class="text-uppercase fs-13">{{currentActivity.SectionName}}</div>
+                        </div>
+
+                        <div class="col-xs-6 col-sm-3 margin-bottom-10">
+                            <span class="pull-right do-hover">
+                                <i class="fa fa-picture-o fs-20" title="Preview images"
+                                   ng-click="previewImages(currentActivity.ImagePath)" ng-if="currentActivity.ImagePath && currentActivity.ImagePath.length > 0"></i>
+                            </span>
+                            <span class="pull-right margin-right-15 do-hover">
+                                <i class="fa fa-fw fa-film fs-18" title="Preview video"
+                                   ng-click="loadVideo(currentActivity.VideoPath)"
+                                   ng-if="currentActivity.VideoPath && currentActivity.VideoPath.length && currentActivity.VideoPath[0].IsUrl!=true"></i>
+                                <i class="fa fa-fw fa-film fs-18" title="Preview video"
+                                   ng-click="openVideoPlayer(currentActivity.VideoPath[0].FileUrl)"
+                                   ng-if="currentActivity.VideoPath && currentActivity.VideoPath.length && currentActivity.VideoPath[0].IsUrl==true"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-sm-3 col-xs-4">
+                <div class="clearfix padding-left-0">
+                    <div class="playerEvalPlayerDetail">
+                        <div class="col-xs-12">
+                            <div class="row">
+                                <button class="btn btn-add" style="width:100%"> ADD A PLAYER </button>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="row search-wrap">
+                                <div class="search-all input-group pro-info-field" style="width:100%">
+                                    <input class="form-control" type="text" placeholder="Player Name" style="width:100% !important;border-radius:4px 4px 0px 0px !important;" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="row">
+                                <ul id="listScroll">
+                                    <li><a class="clearfix"><span><b>PLAYERS</b></span></a></li>
+                                    <li class="pl-list" ng-repeat="p in playersList track by $index" id="try-{{p.UserId}}"
+                                        ng-click="getUserDataByActivityId(currentActivity.ActivityMasterId, p)">
+                                        <a class="clearfix">
+                                            <span ng-show="p.TryOutNumber">#{{p.TryOutNumber}}</span>
+                                            <span class="EvalPlayerName">{{p.FullName}}</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-9 col-xs-8 padding-left-0">
+                <div class="clearfix">
+                    <div class="prg-exe-user-info-sec highlight-div padding-0 margin-top-0">
+                        <div class="prg-exe-user-info-sec-small clearfix padding-top-10  padding-bottom-10 padding-right-0 padding-left-0">
+                            <div class="pull-left prg-exe-user-info-sec-small__user-name clearfix">
+                                <div class="prg-exe-user-info-sec-small__user-detail clearfix margin-top-5">
+                                    <div class="col-xs-12  col-md-6 border-right">
+                                        <div class="clearfix">
+                                            <div class="pull-left prg-exe-user-info-sec-small__user-image margin-right-5">
+                                                <img ng-if="!_playerDetail.UserProfileImage" src="../../../../Content/assets/images/avatar.png" alt="" class="img-responsive">
+                                                <img ng-if="_playerDetail.UserProfileImage" ng-src="{{_evtData.EventImage}}" alt="" class="img-responsive" />
+                                            </div>
+                                            <div class="pull-left">
+                                                <div class="nTitle pull-left margin-right-10"><span ng-show="_playerDetail.TryOutNumber">   #{{_playerDetail.TryOutNumber}}</span> {{_playerDetail.FullName}}</div>
+                                                <div class="info fs-14 pull-left" style="margin-top:4px;" ng-show="_playerDetail.PositionName">{{_playerDetail.PositionName}}</div>
+                                                <div class="clearfix"></div>
+                                                <span class="pull-left fs-13" ng-show="_playerDetail.BirthDate">{{_playerDetail.BirthDate | date: 'MMM d, yyyy'}} (Age: {{_playerDetail.Age}})</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12  col-md-3 padding-top-5 padding-bottom-5 border-right">
+                                        <div class="clearfix">
+                                            <span class="pull-left fs-13">
+                                                <span>{{_playerDetail.HeightFeet}} ft.</span>
+                                                <span>{{_playerDetail.HeightInch}} inch.</span>
+                                                <span> / </span>
+                                            </span>
+                                            <span class="pull-left fs-13"> {{_playerDetail.Weight}} lbs</span>
+                                        </div>
+                                        <div class="clearfix">
+                                            <div class="pull-left" ng-repeat="d in _playerDetail.SportsDominants track by $index">
+                                                <label class="pull-left fs-13 margin-bottom-0">{{d.Name}} : </label>
+                                                <span class="pull-left fs-13">{{d.Value}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-md-3 padding-top-5 padding-bottom-5">
+                                        <div class="pull-left">
+                                            <label class="pull-left fs-13">Graduation : </label>
+                                            <span class="pull-left fs-13">{{_playerDetail.GraduationYear}}</span>
+                                        </div>
+                                        <div class="pull-right">
+                                            <div class="prg-exe-user-info-sec-small__user-eval prg-exe-user-info-sec-small__user-eval--blue">
+                                                <div class="inline-block">
+                                                    <b>{{currentActivity.EvaluationPoint}}</b>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 margin-top-10">
+                        <div class="row">
+                            <section class="activity-section margin-bottom-20">
+                                <div class="activity-section__panel clearfix">
+                                    <div class="activity-section__list">
+                                        <div class="activity-section__list-detail clearfix">
+                                            <div class="padding-left-15 padding-right-15" style="padding-top:30px; padding-bottom:30px">
+                                                <div class="prg-exe-activity-set">
+                                                    <div class="col-xs-12">
+                                                        <div class="clearfix">
+                                                            <div class="pull-left" style="width:200px;min-height:1px;">
+                                                                <div ng-show="executedActivity.AllowMultiRepsMeasurement">
+                                                                    <ppn-counter value="currentActivity.Sets"
+                                                                                 min="0"
+                                                                                 max="99999"
+                                                                                 innerlabel="'SET '"></ppn-counter>
+                                                                </div>
+                                                            </div>
+                                                            <div class="prg-exe-activity-set__measurement pull-left margin-right-20 margin-bottom-5">
+                                                                <label class="pull-left  margin-right-15 top5 text-right" style="width:50px;">Reps</label>
+                                                                <div class="prg-exe-activity-set__measurement-input-wrapper pull-right">
+                                                                    <input type="number" class="form-control" min="0" ng-model="currentActivity.Reps">
+                                                                </div>
+                                                            </div>
+                                                            <div class="pull-left">
+                                                                <div class="pull-left">
+
+                                                                    <div class="prg-exe-activity-set__measurement clearfix" ng-if="currentActivity.MeasurementType">
+                                                                        <label class="pull-left  margin-right-15 top5 text-right">{{currentActivity.MeasurementType}}</label>
+                                                                        <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                            <input type="number" class="form-control" min="0" ng-model="currentActivity.MeasuredValue">
+                                                                        </div>
+                                                                        <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13">
+                                                                            {{currentActivity.MeasurementUnit}}
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="prg-exe-activity-set__measurement clearfix top5" ng-if="currentActivity.MeasurementType2">
+                                                                        <label class="pull-left  margin-right-15 top5 text-right">{{currentActivity.MeasurementType2}}</label>
+                                                                        <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                            <input type="number" class="form-control" min="0" ng-model="currentActivity.MeasuredValue2">
+                                                                        </div>
+                                                                        <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13">
+                                                                            {{currentActivity.MeasurementUnit2}}
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="prg-exe-activity-set__measurement clearfix top5" ng-if="currentActivity.MeasurementType3">
+                                                                        <label class="pull-left  margin-right-15 top5 text-right">{{currentActivity.MeasurementType3}}</label>
+                                                                        <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                            <input type="number" class="form-control" min="0" ng-model="currentActivity.MeasuredValue3">
+                                                                        </div>
+                                                                        <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13">
+                                                                            {{currentActivity.MeasurementUnit3}}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="pull-left" style="width:200px;">
+                                                                    <div id="eval-point-container">
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-xs-12 padding-15 margin-top-20">
+                                                                <div class="prg-exe-activity-set__btn-group">
+                                                                    <button class="btn btn-add pull-right" ng-click="logActivityData(currentActivity)">SUBMIT LOG</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="prg-exe-activity-set__measurement-list margin-top-30 clearfix">
+                                                        <div class="ppn-tab-panel-wrapper">
+                                                            <div class="ppn-tab margin-bottom-10 clearfix">
+                                                                <div class="col-xs-4  triggerPanel do-hover active" targetpanel="#currentLog">Current Logs</div>
+                                                                <div class="col-xs-4  triggerPanel do-hover" targetpanel="#pastLog" ng-click="getActivityLogPastData()">Past Logs</div>
+                                                            </div>
+                                                            <div class="ppn-panel-wrapper">
+                                                                <div class="ppn-panel" id="currentLog">
+                                                                    <div class="clearfix padding-left-5 padding-right-5 border-bottom padding-top-5 padding-bottom-5">
+                                                                        <div class="pull-left">
+                                                                            <span class="info"><i class="fa fa-calendar" aria-hidden="true"></i> {{currentDate | date: 'EEE MMM d, yyyy'}}</span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="table-responsive">
+                                                                        <table class="table table-striped">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th></th>
+                                                                                    <th><span>Reps</span></th>
+                                                                                    <th ng-if="currentActivity.MeasurementType"><span>{{currentActivity.MeasurementType}}</span></th>
+                                                                                    <th ng-if="currentActivity.MeasurementType2"><span>{{currentActivity.MeasurementType2}}</span></th>
+                                                                                    <th ng-if="currentActivity.MeasurementType3"><span>{{currentActivity.MeasurementType3}}</span></th>
+                                                                                    <th></th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <tr ng-repeat="l in currentActivity.ActivitySets track by $index">
+                                                                                    <td class="sn">{{$index + 1}}</td>
+                                                                                    <td>{{l.Reps}}</td>
+                                                                                    <td ng-if="currentActivity.MeasurementType"><span>{{l.MeasuredValue}} {{currentActivity.MeasurementUnit}}</span></td>
+                                                                                    <td ng-if="currentActivity.MeasurementType2"><span>{{l.MeasuredValue2}} {{currentActivity.MeasurementUnit2}}</span></td>
+                                                                                    <td ng-if="currentActivity.MeasurementType3"><span>{{l.MeasuredValue3}} {{currentActivity.MeasurementUnit3}}</span></td>
+                                                                                    <td class="text-center">
+                                                                                        <span><i class="fa fa-fw fa-edit notThisClass fs-18 do-hover"></i></span>
+                                                                                        <span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover" ng-click="deleteActivityLog(l.ActivitySetId)"></i></span>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="ppn-panel" id="pastLog" style="display:none;">
+                                                                    <div class="prg-exe-activity-past-log">
+                                                                        <div class="prg-exe-activity-set__measurement-list">
+                                                                            <!--<div class="clearfix padding-left-5 padding-right-5 border-bottom padding-top-5 padding-bottom-5">
+                                                                                <div class="pull-left">
+                                                                                    <span class="info"><i class="fa fa-calendar" aria-hidden="true"></i> {{currentDate | date: 'EEE MMM d, yyyy'}}</span>
+                                                                                </div>
+                                                                            </div>-->
+                                                                            <div class="table-responsive">
+                                                                                <div class="activity-measurement-list">
+                                                                                    <div ng-if="currentActivity.UseSet==true">
+                                                                                        <div class="attendees-list" ng-repeat="dt in _logDates">
+                                                                                            <div>
+                                                                                                <div class="clearfix padding-left-5 padding-right-5  margin-top-10">
+                                                                                                    <div class="attendee-list-filter">
+                                                                                                        <span class="info"><i class="fa fa-calendar" aria-hidden="true"></i> {{dt | date: 'EEE MMM d, yyyy'}}</span>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <table class="table table-striped ">
+                                                                                                    <thead>
+                                                                                                        <tr>
+                                                                                                            <th></th>
+                                                                                                            <th><span class="info text-primary" ng-if="currentActivity.UseSet==true">Reps</span></th>
+                                                                                                            <th><span class="info text-primary" ng-if="currentActivity.MeasurementType">{{currentActivity.MeasurementType}}</span></th>
+                                                                                                            <th><span class="info text-primary" ng-if="currentActivity.MeasurementType2">{{currentActivity.MeasurementType2}}</span></th>
+                                                                                                            <th><span class="info text-primary" ng-if="currentActivity.MeasurementType3">{{currentActivity.MeasurementType3}}</span></th>
+                                                                                                        </tr>
+                                                                                                    </thead>
+                                                                                                    <tbody>
+                                                                                                        <tr class="attendee-list-item" ng-repeat="a in getLogDataByDate(dt) | orderBy:'-PlayerActivitySetId'">
+                                                                                                            <td>{{$index+1}}.</td>
+                                                                                                            <td>{{a.Reps}}</td>
+                                                                                                            <td><span ng-show="currentActivity.MeasurementType">{{a.MeasuredValue}} {{currentActivity.MeasurementUnit}}</span></td>
+                                                                                                            <td><span ng-show="currentActivity.MeasurementType2">{{a.MeasuredValue2}} {{currentActivity.MeasurementUnit2}}</span></td>
+                                                                                                            <td><span ng-show="currentActivity.MeasurementType3">{{a.MeasuredValue3}} {{currentActivity.MeasurementUnit3}}</span></td>
+                                                                                                        </tr>
+                                                                                                    </tbody>
+                                                                                                </table>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="prg-exe-activity-set__detail-description margin-top-30">
+                                                        <div class="nTitle fs-16 text-uppercase margin-bottom-20">Activity Description</div>
+                                                        <pre style="color: #636262">
+                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi consequat ex massa, sed scelerisque magna ornare in. In ac lacus at ligula sollicitudin consequat id in nibh. Phasellus elit lacus, tempus vitae facilisis nec, lacinia eu sem. Duis nec mi vitae odio sodales consectetur eu non nulla. Cras quis dolor ut nisi euismod consequat in et ipsum. In in mattis velit, non varius risus. Aliquam lobortis nunc id congue ultrices. Morbi et ante at ante convallis feugiat. Duis at dolor felis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Vivamus suscipit arcu tellus, eget tristique justo facilisis in. Maecenas sed tellus ut libero consectetur vulputate rutrum fermentum nibh. Proin nec dui rhoncus, convallis lorem sed, dignissim tortor. Nunc nec diam tellus.
+                                                            Integer sapien mauris, ornare ut vulputate et, ullamcorper vel tortor. Curabitur in cursus quam. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vestibulum eget arcu risus. Aliquam erat volutpat. Integer id lacinia massa. Ut scelerisque dolor nec lorem rutrum ornare. Sed posuere tempor posuere. Nullam sodales lectus vitae lacus aliquam, et lacinia magna tempor. Quisque mattis, lorem mollis mattis fringilla, lacus augue lacinia nibh, at viverra neque felis et metus. Nunc feugiat egestas augue a porta. Maecenas egestas felis ac nibh lobortis porttitor. Phasellus consequat a nisi id convallis. Fusce aliquet gravida mi, et pellentesque odio suscipit vel. Donec et purus velit. Duis laoreet molestie nisl at dictum.
+                                                            </pre>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

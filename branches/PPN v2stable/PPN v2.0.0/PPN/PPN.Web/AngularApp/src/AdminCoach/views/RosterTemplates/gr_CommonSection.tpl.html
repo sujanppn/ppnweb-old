@@ -1,0 +1,137 @@
+﻿
+<style>
+    .top-margin37 {
+        margin-top: 37px;
+    }
+
+    .lineupRow {
+        min-height: 32px;
+        margin-left: 20px;
+    }
+
+    .minH64 {
+        min-height: 64px !important;
+    }
+
+    .logo-hover {
+        border: 5px solid RED;
+    }
+
+    .overlay-custom-wrap {
+        position: relative;
+    }
+
+    .overlay-custom {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 100%;
+        width: 100%;
+        background-color: rgba(0,0,0,.5);
+        z-index: 9999;
+        color: #fff;
+        display: inline-block;
+    }
+
+    .h22 {
+        height: 22px;
+    }
+
+    .unavailable-player {
+        background-color: rgb(166, 166, 166) !important;
+        border-bottom-style: solid;
+    }
+
+    .cptl.capitalize {
+        text-transform: capitalize;
+    }
+</style>
+
+<div class='r-below-header'>
+    <!-- eo club name -->
+    <div class='col-md-12 r-page-title'>
+        <h1>
+            Game Roster Builder <br />
+            <span style="display:inline-block;margin-top:20px;">{{currentDate}}</span>
+        </h1>
+        <div class="GameType" ng-show="_sportsName">[{{_sportsName}}]</div>
+    </div>
+    <!-- eo list carousel -->
+</div>
+
+<!--Game event details -->
+<div class="clearfix">
+    <div class="col-xs-12">
+        <div class="clearfix">
+            <div class="col-xs-12 col-sm-3 text-center profile-user-box-wrap">
+                <span>Team Picture</span>
+                <div class="clearfix  profile-user-box">
+                    <div class="game-roster-team-pic" ng-style="{'background-color':_gameEvent.TeamColor}">
+                        <div class="user-badge">
+                            <div>
+                                <img class="img-thumbnail" ng-src="{{teamLogo}}" id="teamLogo" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-main-info reshape-gen-info profile-general-info col-xs-12 col-sm-9">
+                <div class="row">
+                    <ul class="col-xs-12">
+                        <li class="clearfix"><label class="labelTagPC">Team Name</label><span class="capitalize cptl"> {{_gameEvent.SeasonTeamName}}</span></li>
+                        <li class="clearfix"><label class="labelTagPC">Game Event </label><span class="capitalize cptl"> {{_gameEvent.EventTitle}}</span></li>
+                        <li class="clearfix"><label class="labelTagPC">Location</label><span class="capitalize cptl">  {{_gameEvent.Location}}</span></li>
+                        <li class="clearfix"><label class="labelTagPC">Game Roster Status</label><span style="text-transform:uppercase;"> {{_gameEvent.GameRosterStatus}}</span></li>
+                        <li class="clearfix">
+                            <label class="labelTagPC">Date</label>
+                            <span ng-show="_gameEvent.StartDateWithTimeZone">
+                                <span>{{_gameEvent.StartDateWithTimeZone | date: 'MM/dd/yyyy': 'UTC'}} </span>
+                                <span ng-show="_gameEvent.AllDayFlag != true">
+                                    <span>( {{_gameEvent.StartDateWithTimeZone | date: 'hh:mm a': 'UTC'}}</span>
+                                    <span>-</span>
+                                    <span>{{_gameEvent.EndDateWithTimeZone  | date: 'hh:mm a': 'UTC'}} )</span>
+                                </span>
+                                <span> ( {{_gameEvent.EventTimeZone}} )</span>
+                            </span>
+                        </li>
+                        <li class="clearfix"><label class="labelTagPC">Opponent</label><span> {{_gameEvent.Opponent}}</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="clearfix"></div>
+
+<!--Coaches & Management section-->
+<ng-include-partial src='AngularApp/src/AdminCoach/views/RosterTemplates/tr_CoachSection.tpl.html'></ng-include-partial>
+
+<div class="clearfix"></div>
+
+<!--Print options Modal-->
+<div class="modal fade view-list" id="printOptionsModal" tabindex="-1" role="dialog" aria-labelledby="printOptionsModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 400px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                Print Options
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="text-align:center">
+                    <button class="btn btn-save" style="width:350px;font-size:13px;" ng-click="_printGameRoster('gameRosterPrintForCoach');$event.stopPropagation();">Roster for college coach (recruiting)</button>
+                </p>
+                <p style="text-align:center">
+                    <button class="btn btn-save" style="width: 350px; font-size: 13px;" ng-click="_printGameRoster('gameRosterPrintLineup');$event.stoppropagation();">Lineup card (Game Roster)</button>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="clearfix"></div>

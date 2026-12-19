@@ -1,0 +1,683 @@
+﻿@{
+    ViewBag.Title = "PlayerHome";
+    Layout = "~/Views/Shared/_LayoutPlayer.cshtml";
+}
+
+
+@if (Request.Browser.IsMobileDevice || PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true))
+{
+    <style>
+        .k-scheduler-weekview .k-scheduler-header.k-state-default, .k-scheduler-agendaview .k-scheduler-header.k-state-default, .k-scheduler-dayview .k-scheduler-header.k-state-default, .k-scheduler-monthview .k-scheduler-header.k-state-default {
+            padding-right: 1px !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-widget {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            border-radius: 4px;
+        }
+
+        .repeatField .k-widget.k-dropdown {
+            width: 220px;
+        }
+
+        .k-widget.k-numerictextbox {
+            border: 1px solid #ccc !important;
+        }
+
+        /*.pro-info-field .k-numeric-wrap .k-select {
+                height: 2.214em !important;
+            }
+            .pro-info-field .k-picker-wrap .k-select {
+                height: 2.214em !important;
+            }*/
+        .km-pane-wrapper .k-mobile-list .k-widget {
+            float: none;
+        }
+
+        .for-special .k-widget.k-datepicker.k-header {
+            border: 1px solid #C1BDB8;
+            padding: 0px 12px !important;
+            width: 145px !important;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        .for-special .k-picker-wrap.k-state-default, .for-special .k-picker-wrap.k-state-default {
+            background-color: transparent !important;
+        }
+
+        .for-special .k-picker-wrap.k-state-default {
+            background-color: transparent !important;
+            margin: 0px !important;
+            height: 34px !important;
+            width: 83px !important;
+        }
+
+        .for-special .k-select {
+            line-height: 2.3em !important;
+        }
+
+        .TabEventInformation .k-datepicker, .TabEventInformation .k-timepicker {
+            border-bottom: 1px solid #ccc !important;
+        }
+
+        span.k-widget.k-timepicker.k-header, .k-widget.k-datepicker.k-header {
+            border: 1px solid #ccc;
+            padding: 0px 12px !important;
+        }
+
+        .pro-info-field .k-timepicker .k-input {
+            background-color: rgba(255, 255, 255, 0) !important;
+        }
+
+        .thisTab .k-picker-wrap.k-state-default > .k-select {
+            border-radius: 0px;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-widget, .km-pane-wrapper .k-edit-field > *:not([type="checkbox"]):not([type="radio"]):not(.k-button) {
+            /*min-width: 40%;*/
+            padding: 0 5px !important;
+            margin: 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background-color: #fff !important;
+        }
+
+        .km-pane-wrapper .k-edit-field > *:not([type="checkbox"]):not([type="radio"]):not(.k-button) {
+            width: 100%;
+            padding: 0 2px !important;
+            margin: 0;
+        }
+
+        .k-mobile-list .k-edit-field [type=radio] {
+            border: 1px solid #ccc !important;
+            font-size: inherit;
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+
+        .k-picker-wrap.k-state-disabled, .k-numeric-wrap.k-state-disabled {
+            border: none !important;
+        }
+
+        .repeatField #recurrenceEditor .k-header {
+            width: 112px !important;
+            height: 34px;
+            padding-left: 5px !important;
+        }
+
+        .repeatField #recurrenceEditor .k-reset li:last-child .k-recur-month-radio, .repeatField .k-reset li:last-child label {
+            margin-right: 16px;
+        }
+
+        .reminder .tabpush {
+            margin: 4px 0 0 52px;
+        }
+
+        .km-pane-wrapper .km-pane .k-mobile-list input {
+            float: none !important;
+        }
+
+        .k-formatted-value.k-recur-count.k-input {
+            padding-left: 5px !important;
+        }
+
+        .k-recur-weekday-checkbox {
+            border: 1px solid #ccc !important;
+        }
+
+        #popwrap {
+            height: auto;
+            overflow-y: initial;
+        }
+
+        .k-window widgetEvent {
+            margin-top: 0px;
+        }
+
+        .k-widget.k-multiselect.k-header {
+            clear: both;
+            display: table;
+            content: "";
+            padding: 4px 0px 1px !important;
+        }
+
+        .forTablet .k-datepicker input, .forTablet .k-timepicker input {
+            margin: 0px;
+        }
+
+        .k-widget.k-datepicker.k-header {
+            border-bottom: 1px solid #ccc !important;
+        }
+
+        .k-input {
+            height: 32px !important;
+        }
+
+        .k-select {
+            line-height: 2.2em !important;
+        }
+
+        .forTablet .k-numerictextbox {
+            height: 34px !important;
+        }
+
+        .forTablet .k-datepicker input, .forTablet .k-timepicker input {
+            margin-top: 0px !important;
+            margin-right: 0px !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-datepicker .k-select, .km-pane-wrapper .k-mobile-list .k-datetimepicker .k-select, .km-pane-wrapper .k-mobile-list .k-numerictextbox .k-select, .forTablet .k-picker-wrap .k-select, .forTablet .k-numeric-wrap .k-select, .forTablet .k-dropdown-wrap .k-select {
+            line-height: 1.6em !important;
+        }
+
+        .forTablet .k-timepicker {
+            width: 80px !important;
+        }
+
+        .forTablet .k-numerictextbox {
+            padding-top: 0px !important;
+        }
+
+        .tryoutPopupWrap {
+            height: 100% !important;
+            padding-bottom: 100px !important;
+        }
+
+        .km-pane-wrapper .km-switch {
+            float: none !important;
+            position: relative !important;
+        }
+
+        .mobile-fixs {
+            width: 155px !important;
+        }
+
+        .end-wrapper {
+            padding-left: 5px !important;
+        }
+
+        .padding-left-5 {
+            padding-left: 5px !important;
+        }
+
+        .k-recur-view ul.k-reset {
+            border-color: transparent !important;
+        }
+
+        span.k-icon.k-i-close {
+            position: absolute !important;
+            right: -1px !important;
+            top: 2px !important;
+        }
+
+        .ul[role='listbox'] li.k-button.ng-scope {
+            background-color: #fff !important;
+            border-color: rgba(73, 68, 68, 0.31) !important;
+            color: #4a4a4a !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-state-disabled {
+            height: 30px;
+            background-color: transparent;
+            border: none;
+        }
+
+        .km-pane-wrapper *:not(.k-state-default):not(.k-pager-input) > input:not([type="checkbox"]):not([type="radio"]) {
+            margin: 0px !important;
+        }
+
+        .k-scheduler-edit-form .repeat-wrapper .k-edit-field {
+            width: 100% !important;
+        }
+
+        .repeatField ul.k-reset li {
+            display: block !important;
+        }
+
+        .k-recur-view .k-edit-field label.k-check {
+            border: none !important;
+            float: left;
+            width: 54px !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-recur-view > .k-edit-field .k-check:first-child {
+            margin-top: 0 !important;
+        }
+
+        span.k-widget.k-dropdown.k-header.k-recur-month {
+            float: none !important;
+        }
+
+        ul[role='listbox'].k-reset li.k-button {
+            background-color: #fff !important;
+            border-color: #ccc !important;
+        }
+
+
+        .km-header-custom > div a {
+            display: inline-block !important;
+            min-width: 50px !important;
+        }
+
+        #btnAttendinglist, .k-edit-buttons, .k-header.km-header:not(.km-header-custom) {
+            display: none;
+        }
+
+        .selected-filters {
+            padding: 0 !important;
+        }
+
+        a.k-scheduler-update {
+            padding: 10px !important;
+        }
+
+        ul.km-widget.km-actionsheet li a {
+            color: #4a4a4a !important;
+            word-spacing: 0em;
+        }
+
+        .repeatField div[kendo-recurrence-editor] .k-recur-view > div:first-child + div {
+            margin-top: 0 !important;
+        }
+    </style>
+}
+
+<link rel='stylesheet' href='~/Content/assets/css/r-weather.css'>
+<link rel='stylesheet' href='~/WebContent/assets/css/main.css'>
+<link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+
+<script src="@Url.Content("~/Content/assets/js/jquery.simpleWeather.min.js")"></script>
+
+
+<div class="main-content" ng-controller="PerformanceCenterCtrl">
+    <div class="container-fluid">
+
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <h1>Performance Center</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="profile-user-box">
+                    <div class="user-badge">
+                        <div class="avatar-w">
+                            <img src="" alt="" class="img-max nav-user-photo" style="max-width:200px;">
+                        </div>
+                        <div class="sub-avatar-buttons">
+                            <ul class='user-btns'>
+                                <li>
+                                    <img src="~/Content/assets/images/ppn/user-icon-1.png">
+                                </li>
+
+                                <li>
+                                    <img src="~/Content/assets/images/ppn/user-icon-2.png">
+                                </li>
+                                <li>
+                                    <img src="~/Content/assets/images/ppn/user-icon-3.png">
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="small-dtls r-page-title-secondspan text-center" style="display: block;">
+                    <div class='checkbox-wrapper' data-toggle="modal" id="statusswitch">
+                        <button class='toogle-btn pro-ck-btn' ng-click="AvailableChange()" id="showstatus">
+                            <span class="toogle-dot"></span>
+                        </button>
+                        <span id="statusname">{{mode}}</span>
+
+                    </div>
+                    <div class="clearfix" style="height:5px;"></div>
+                    <span ng-if="_userInfo.AvailableState !=''" id="availability-note" style="float: none;"><a href="#" style='text-decoration:underline' data-title='{{_userInfo.UnAvailabilityNote}}' bs-tooltip="StateNotes">{{_userInfo.AvailableState}}</a></span>
+                    <div class="clearfix" style="height:5px;"></div>
+                    <span ng-if="_userInfo.AvailableState !=''" class="pro-retrn-date1 text-center">[ {{ReturnEndDate}} ]</span>
+                </div>
+                <div class="visible-sm visible-xs"><br /><br /></div>
+                <!-- eo profile-user-box -->
+            </div>
+
+            <div class="col-xs-12 col-md-9">
+
+                <div class="row">
+                    <div class="col-xs-12 col-md-8 padding-left-0-not-xs-sm">
+                        <div class="clearfix">
+                            <div class="col-xs-12 col-sm-6 padding-left-0">
+
+                                <h1 class="ppprofileName">
+                                    <div class="pull-left r-page-title-firstspan" style="margin-right:10px;">{{_userInfo.FirstName}} {{_userInfo.LastName}}</div>
+                                    <div class="clearfix"></div>
+                                    <span class="address">{{_userInfo.City}} <span ng-if="_userInfo.StateName!=null && _userInfo.StateName!=''"> , </span> {{_userInfo.StateName}}</span>
+                                </h1>
+                                <div class="clearfix"></div>
+                                <br />
+                                <div class="profile-main-info">
+                                    <ul class="clearfix">
+                                        <li class="clearfix"><label class="labelTagPC">Born</label><span>:</span> {{_userInfo.DateOfBirth}} {{_userInfo.Age}}</li>
+                                        <div class="clearfix"></div>
+                                        <li class="clearfix"><label class="labelTagPC">Height </label><span>:</span> {{_userInfo.HeightFeet}}</li>
+                                        <div class="clearfix"></div>
+                                        <li class="clearfix"><label class="labelTagPC">Weight</label><span>:</span> {{_userInfo.Weight}}  {{_userInfo.WeightUnitShortName}}</li>
+                                        <div class="clearfix"></div>
+                                       @* <span ng-repeat="m in _userInfo.DominantPlaceList">
+                                            <li class="clearfix" ng-if="m.Value=='L'"><label class="labelTagPC">{{m.Name}}</label><span>: </span> Left</li>
+                                            <li class="clearfix" ng-if="m.Value=='R'"><label class="labelTagPC">{{m.Name}}</label><span>: </span> Right</li>
+                                            <li class="clearfix" ng-if="m.Value=='B'"><label class="labelTagPC">{{m.Name}}</label><span>: </span> Both</li>
+                                        </span>*@
+                                        <li class="clearfix" ng-repeat="m in _userInfo.DominantPlaceList">
+                                            <div ng-if="m.Value=='L'"><label class="labelTagPC">{{m.Name}}</label><span>: </span> Left </div>
+                                            <div ng-if="m.Value=='R'"><label class="labelTagPC">{{m.Name}}</label><span>: </span> Right </div>
+                                            <div ng-if="m.Value=='B'"><label class="labelTagPC">{{m.Name}}</label><span>: </span> Both </div>
+                                        </li>
+                                        <div class="clearfix"></div>
+                                        <li class="clearfix"><label class="labelTagPC">Graduate </label><span>:</span> {{_userInfo.GraduationYear}}</li>
+                                        <div class="clearfix"></div>
+                                        <li class="clearfix">
+                                            <label class="labelTagPC pull-left">Teams </label><span>:</span> <p class="pull-left">
+                                                {{_userInfo.SeasonTeamNames}}<br />
+                                            </p>
+
+                                        </li>
+                                        <div class="clearfix"></div>
+                                        <li class="clearfix">
+                                            <label class="labelTagPC bio-label" style="width:77px;">Bio</label><span class="pull-left">:</span>
+                                            <div class="clearfix"></div>
+                                            <div class="bio" style="float:none;" data-ng-if="_userInfo.Biography.length > 0">
+                                                <div class="hideDetail">
+                                                    {{_userInfo.Biography}}
+                                                </div>
+                                                <a href="#bioghaphy" class="moreLink" data-toggle="modal" ng-if="_userInfo.Biography.length > 500">read more →</a>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="features-modal modal fade" id="bioghaphy" tabindex="-1" role="dialog" aria-hidden="true">
+                                                <div class="modal-content">
+                                                    <div class="close-modal" data-dismiss="modal">
+                                                        <div class="lr">
+                                                            <div class="rl">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="container">
+                                                        <div class="row">
+                                                            <div class="col-lg-8 col-lg-offset-2">
+                                                                <div class="modal-body textalign-left">
+                                                                    <h4><i class="fa fa-user fa-2x pull-left"></i><div class="pull-left">{{_userInfo.FirstName}} {{_userInfo.LastName}}<br /><span style="font-size: 12px; color: #4A4A4A;">Player Biography</span></div></h4>
+                                                                    <div class="clearfix"></div>
+                                                                    <hr class="star-primary">
+                                                                    <pre style="padding:10px;">{{_userInfo.Biography}}</pre>
+
+                                                                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </li>
+                                        <div class="clearfix"></div>
+                                    </ul>
+                                </div>
+
+                                <div class="modal fade" id="CoachStatusChange" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" data-backdrop="static">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="closeAvailable()">
+                                                    <span aria-hidden="true">×</span>
+                                                </button>
+                                                <h4 class="modal-title" id="myModalLabel">
+                                                    Add Note
+                                                </h4>
+                                            </div>
+                                            <div class="modal-body pro-info-field">
+                                                <div class="form-group">
+                                                    <div class="row form-group">
+                                                        <div class="col-sm-6">
+                                                            <label>Available State</label>
+                                                            <select class="form-control" ng-model="_newNote.AvailabilityId" ng-options="avid.Id as avid.Value for avid in GetAvailableList" ng-change="SelectedIndexChangeInAvailabel()"></select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class=" col-xs-6 form-group">
+                                                            <label for="fname">From <br />(MM/DD/YYYY)</label>
+
+                                                            <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%;" ng-model="_newNote.StartDate" />
+                                                        </div>
+
+                                                        <div class="col-xs-6 form-group">
+
+                                                            <label for="fname">Return Date <br />(MM/DD/YYYY)</label>
+                                                            <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%;" ng-model="_newNote.EndDate" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class="col-sm-12">
+                                                            <label>Remarks</label>
+                                                            <textarea class='avail-note form-control' ng-model="_newNote.Note"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                                                <button type="button" class="btn btn-save" ng-click="ChangeAvailableStatus()">Save</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="padding: 15px 0px;" class="col-xs-12 visible-xs clearfix">
+                                <br> <hr style="border-bottom: none !important;">
+                            </div>
+                            <div class="col-xs-12 col-sm-6  report-table" ng-if="EvaluationResult!=null && EvaluationResult!='' && EvaluationResult!=undefined">
+                                <div class="row">
+                                    <div>{{EvaluationResult.StartDate}}</div>
+                                    <div class="r-page-title-firstspan" style="margin-right:10px;">{{EvaluationResult.EventTitle}}</div>
+                                    <div>{{EvaluationResult.OrgName}},{{EvaluationResult.OrgCity}},{{EvaluationResult.OrgState}} </div>
+                                    <div class="clearfix"></div>
+                                    <ul>
+                                        <li ng-repeat="item in EvaluationResult.EvaluationAverage track by $index" ng-click="getActivityDetailByTab(item.Id)" class="eval-result">
+                                            <h3>{{item.Name}} </h3>
+                                            <strong>{{item.Value}}</strong>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-4 report-graph" ng-if="EvaluationResult!=null && EvaluationResult!='' && EvaluationResult!=undefined">
+                        <div class="text-center knob-holder clearfix customKnob">
+                            <label>{{EvaluationResult['AverageScore']}}</label>
+                            <input knob knob-data="EvaluationResult.TotalScore |number:2" knob-options="knobOptions" class="dial">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Activity Modal-->
+        <div class="modal fade" id="activityModal" tabindex="-1" role="dialog" aria-labelledby="activityModalLabel">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="font-size: 45px; height: 25px; width: 30px;"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title" id="activityModalLabel">Activity List ({{_activityDetail.ActivityGroupName}})</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="col-md-12" ng-if="_activityDetail.Activities.length > 0">
+
+                            <!--Rendered when Evaluation Group exists-->
+                            <div ng-repeat="d in _activityDetail.EvaluationGroups track by $index">
+                                <hr ng-if="!$first" />
+                                <div class="top5">{{d.Value}}</div>
+                                <div class="table-responsive">
+                                    <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table">
+                                        <tr>
+                                            <th>Activity</th>
+                                            <th>Measurements</th>
+                                            @*<th ng-if="_activityDetail.HasAccuracy">Accuracy ( % )</th>*@
+                                            <th>Evaluation</th>
+                                        </tr>
+                                        <tr ng-repeat="a in evalGroupActivities[$index] track by $index">
+                                            <td style="vertical-align:middle"><span style="width: 170px; display: inline-block; text-align: left;">{{a.ActivityName}}</span></td>
+                                            <td style="width: 150px;">
+                                                <div class="modifiedNB" style="width: 150px; display: inline-block; text-align: center;" ng-if="a.MeasurementUnit != null && a.MeasurementUnit != ''">
+                                                    <span>{{a.MeasuredValue | number: 2}} {{a.MeasurementUnit}}</span>
+                                                </div>
+                                                <div style="width: 150px; display: inline-block; text-align: center" ng-if="a.MeasurementUnit == null || a.MeasurementUnit == ''">N/A</div>
+                                            </td>
+                                            @*<td ng-if="_activityDetail.HasAccuracy" style="vertical-align:middle">
+                                                    <span class="pointer badge" style="font-size:14px">{{a.AccuracyValue}}%</span>
+                                                </td>*@
+                                            <td style="width: 150px;">
+                                                <div style="width:50px;float:right;">{{a.EvaluationPoint==0||a.EvaluationPoint==null?'N/A':a.EvaluationPoint}}</div>
+                                                <div style="width:80px;height:20px;float:right;background-color:{{a.Color}}"></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            @*<td style="border-color: transparent;" ng-if="_activityDetail.HasAccuracy"></td>*@
+                                            <td style="border-color: transparent;"></td>
+                                            <td style="border-bottom-color: transparent; border-left-color: transparent;"></td>
+                                            <td style="text-align:center;"><strong>{{calculateEvaluationPerGroup($index)}}</strong></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!--Rendered when Evaluation Group does not exist-->
+                            <div class="table-responsive" ng-if="_activityDetail.EvaluationGroups.length == 0">
+                                <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table">
+                                    <tr>
+                                        <th>Activity</th>
+                                        <th>Measurements</th>
+                                        @*<th ng-if="_activityDetail.HasAccuracy">Accuracy ( % )</th>*@
+                                        <th>Evaluation</th>
+                                    </tr>
+                                    <tr ng-repeat="a in _activityDetail.Activities track by $index">
+                                        <td style="vertical-align:middle"><span style=" width: 170px; display: inline-block; text-align: left;">{{a.ActivityName}}</span></td>
+                                        <td style="width: 150px;">
+                                            <div class="modifiedNB" style="width: 150px; display: inline-block; text-align: center" ng-if="a.MeasurementUnit != null && a.MeasurementUnit != ''">
+                                                <span>{{a.MeasuredValue | number: 2}} {{a.MeasurementUnit}}</span>
+                                            </div>
+                                            <div style="width: 150px; display: inline-block; text-align: center" ng-if="a.MeasurementUnit == null || a.MeasurementUnit == ''">N/A</div>
+                                        </td>
+                                        @*<td ng-if="_activityDetail.HasAccuracy" style="vertical-align:middle">
+                                                <span class="pointer badge" style="font-size:14px">{{a.AccuracyValue}}%</span>
+                                            </td>*@
+                                        <td style="width: 150px;">
+                                            <div style="width:50px;float:right;">{{a.EvaluationPoint==0||a.EvaluationPoint==null?'N/A':a.EvaluationPoint}}</div>
+                                            <div style="width:80px;height:20px;float:right;background-color:{{a.Color}}"></div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <hr />
+                            <div class="col-xs-12" style="text-align:right">
+                                {{_activityDetail.ActivityGroupName}} Evaluation :
+                                <span ng-if="_activityDetail.EvaluationGroups.length > 0">{{getActivityTotalWithEvaluationGroup()}}</span>
+                                <span ng-if="_activityDetail.EvaluationGroups.length == 0">{{calculateEvaluation()}}</span>
+                            </div>
+
+                            <div class="clearfix"></div>
+
+                        </div>
+                        <div class="col-md-12" ng-if="_activityDetail.Activities.length == 0">
+                            No Activities.
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-close" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12" style="margin:40px 0px 50px;">
+            <ul class="tabs nav nav-pills">
+                <li><a href="javascript:void(0);" class="statsInformationTab current">Stats</a></li>
+                <li><a href="javascript:void(0);" class="kpmInformationTab">KPM</a></li>
+                <li><a href="javascript:void(0);" class="testInformationTab">Test</a></li>
+            </ul>
+            <div class="grayBg paddingAll form-group">
+                <div class="thisTab statsInformation" style="display:block;min-height:200px;">
+                    <div class="col-xs-12">
+                       
+                    </div>
+                </div>
+                <div class="thisTab kpmInformation" style="display: none; min-height: 200px;">
+                    <div class="col-xs-12">
+                     
+                    </div>
+                </div>
+                <div class="thisTab testInformation" style="display: none; min-height: 200px;">
+                    <div class="col-xs-12">
+                      
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+        <div class="ticker-wrap">
+            <ul ng-controller="PlayerTickerCtrl" class="ticker">
+                <li ng-repeat="item in TickerNotificationList" class="pull-left"><span>{{item.StartDate | date:'MM/dd/yyyy'}}</span><a href="#">{{item.TickerData | date:'MM/dd/yyyy'}}</a></li>
+            </ul>
+        </div>
+        <input type="hidden" id="_user" />
+
+
+    </div>
+</div>
+<div class="clearfix"></div>
+
+<script>
+    $(document).ready(function () {
+        // $("#user-info").html(localStorage._Username);
+        //$("#user-info").empty();
+        $("#user-info").html(localStorage._Username);
+        //$("#_user").val('@Model');
+
+
+        $(document).on("click", ".statsInformationTab", function (e) {
+            $(".thisTab").hide();
+            $(".statsInformation").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+        $(document).on("click", ".kpmInformationTab", function (e) {
+            $(".thisTab").hide();
+            $(".kpmInformation").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+        $(document).on("click", ".testInformationTab", function (e) {
+            $(".thisTab").hide();
+            $(".testInformation").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+
+        $('#agendas').slimScroll({
+            height: '300px'
+        });
+        //$('#news').slimScroll({
+        //    height: '300px'
+        //});
+        //    $('.bio').slimScroll({
+        //        height: '150px'
+        //});
+
+    });
+</script>

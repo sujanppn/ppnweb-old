@@ -1,0 +1,62 @@
+﻿
+<div id="orgDocumentPreviewSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="orgDocumentPreviewSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Download Document</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="ImageUrl(documentDetails.FileId,documentDetails.Filename)">
+                        <i class="fa fa-download"></i><span>Download</span>
+                    </span>
+                    <span class="expandcompress" id="orgDocumentPreviewSliderCompExp" ng-click="orgDocumentPreviewSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="orgDocumentPreviewSliderCloseBtn" ng-click="orgDocumentPreviewSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="orgDocumentPreviewSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="" id="upload-preview" aria-labelledby="uploadDoc">
+                    <div class="">
+                        <div class="">
+                            <div class="">
+                                <h4 class="modal-title" id="myModalLabel">Download Document</h4>
+                            </div>
+                            <div class="modal-body profile-general-info">
+                                <div class="row form-group">
+                                    <div class="col-xs-2 text-center" style="height:140px;">
+                                        <img ng-src="{{documentDetails.FileLocation}}" class="thumbnail" style="width:100%;height:auto;">
+                                        <i class="fa fa-download for-img-download" ng-show="FileType.indexOf('image') != -1" ng-click="ImageUrl(documentDetails.FileId,documentDetails.Filename)" id="documentDownloadId"></i>
+                                    </div>
+                                    <ul class="col-xs-10 documentDownload">
+                                        <li class="clearfix"> <label class="labelTagPC">Document Type</label><span>{{documentDetails.DocumentTypeName}}</span></li>
+                                        <li class="clearfix"><label class="labelTagPC">Document Name</label><span> {{documentDetails.Filename}}</span></li>
+                                        <!--<li class="clearfix"><label class="labelTagPC">File Type</label><span>{{documentDetails.FileType}}</span></li>
+                                        <li class="clearfix"><label class="labelTagPC">File Name</label><span>{{documentDetails.FileName}}</span></li>
+                                        <li class="clearfix"><label class="labelTagPC">Shared with</label><span>{{documentDetails.DocSharedOrgNames}}</span></li>-->
+                                    </ul>
+                                    <div class="clearfix"></div>
+                                    <hr />
+                                    <div class="col-md-12 form-group text-center">
+                                        <img ng-src="{{documentDetails.FileLocation}}" class="img-responsive inline-block thumbnail" ng-show="FileType.indexOf('image') != -1">
+                                    </div>
+                                    <!--<a ng-click="ImageUrl(documentDetails.UserDocId,documentDetails.FileName)" class="bth btn-save pull-right text-center" id="documentDownloadId">
+                                        <i class="fa fa-download"></i>
+                                        Download
+                                    </a>-->
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

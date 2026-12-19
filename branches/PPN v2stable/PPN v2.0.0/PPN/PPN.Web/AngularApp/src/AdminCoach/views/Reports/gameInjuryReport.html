@@ -1,0 +1,95 @@
+﻿<style>
+    .demo-section.k-content.wide {
+        width: 100%;
+        overflow-x: scroll;
+        overflow-y: hidden;
+    }
+</style>
+<div ng-controller="GameInjuryReportCtrl" id="GameInjuryReportCtrl">
+
+    <div class='main-content r-below-header row paddingAllBig'>
+        <div class='col-xs-12 col-md-offset-3 col-md-6 noPrint'>
+            <div class="r-page-title">
+                <h1>Game Injury Reports</h1>
+
+            </div>
+        </div>
+        <div class="clearfix">
+            <div class="pull-right">
+                <a class="btn k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 5px;  min-width: 100px !important;" ng-click="printReportGameInjury()">
+                    <i class="fa fa-print"> </i> print
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="clearfix">
+        <div class="col-xs-12">
+            <div style="width:250px;margin: 0 auto 20px;text-align: center;">
+                <label>Select team</label>
+                <select class="form-control" ng-model="_filter.SeasonTeamId"
+                        ng-options="s.Id as s.Value for s in seasonTeamLookup"
+                        ng-change="refreshChart()">
+                    <option value="">Select team..</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-xs-12">
+            <div class="row">
+
+                <div ng-show="_filter.ChartType=='line'">
+                    <div class="col-xs-4 col-sm-2">
+                        <label>From year</label>
+                        <select class="form-control" ng-model="_filter.FromYear"
+                                ng-options="s.Id as s.Value for s in yearLookup"></select>
+                    </div>
+                    <div class="col-xs-4 col-sm-2">
+                        <label>To year</label>
+                        <select class="form-control" ng-model="_filter.ToYear"
+                                ng-options="s.Id as s.Value for s in yearLookup"></select>
+                    </div>
+                    <div class="col-xs-4 col-sm-2">
+                        <button class="btn btn-save" style="margin-top:25px;" ng-click="refreshChart()">Search</button>
+                    </div>
+                </div>
+
+                <div ng-show="_filter.ChartType=='column'">
+                    <div class="col-xs-2">
+                        <label>Year</label>
+                        <select class="form-control" ng-model="_filter.FromYearCol"
+                                ng-options="s.Id as s.Value for s in yearLookup"></select>
+                    </div>
+                    <div class="col-xs-2">
+                        <button class="btn btn-save" style="margin-top:25px;" ng-click="refreshChart()">Search</button>
+                    </div>
+                </div>
+
+
+                <div class="col-sm-5 col-xs-12 pull-right">
+                    <div style="margin-top:25px;">
+                        <span class="fs-12 margin-right-10">Bar chart</span>
+                        <div class="btn-group" ng-model="_filter.ChartType" bs-radio-group>
+
+                            <label class="btn btn-default" ng-click="refreshChart('column')">
+                                <input type="radio" class="btn btn-primary" value="column">
+                                <i class="fa fa-bar-chart"></i>
+                            </label>
+
+                            <label class="btn btn-default" ng-click="refreshChart('line')">
+                                <input type="radio" class="btn btn-default" value="line" ng-change="refreshChart()">
+                                <i class="fa fa-line-chart"></i>
+                            </label>
+                        </div>
+                        <span class="fs-12 margin-left-10">Line chart (yearly)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12">
+            <div class="chart-tab">
+                <div class="demo-section k-content wide" id="gameInjuryChartWrap"></div>
+            </div>
+        </div>
+    </div>
+</div>

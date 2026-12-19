@@ -1,0 +1,245 @@
+﻿
+<style>
+    .page-header {
+        display: none;
+    }
+
+    .menu-wraper {
+        display: none;
+    }
+
+
+    .ch-image {
+        width: 45px;
+        margin-right: 15px;
+    }
+
+    .coach-content, .player-content {
+        box-sizing: border-box;
+        padding-left: 35px;
+    }
+
+    .margin-top-40 {
+        margin-top: 40px;
+    }
+
+    .margin-bottom-40 {
+        margin-bottom: 40px;
+    }
+
+    .player-content {
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+    .build-roster {
+        padding-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 5px;
+    }
+
+    hr {
+        border-color: rgba(211, 211, 211, 0.52);
+    }
+
+    .top-info-table.table-print th, .top-info-table.table-print td {
+        text-align: left;
+    }
+
+    .table-print th, .table-print td {
+        text-align: center;
+    }
+
+    .inside-build-roster {
+        background: #fbfbfb;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+    }
+
+        .inside-build-roster h4 {
+            margin-top: 0px;
+            font-weight: bold;
+        }
+
+    .img-wrapper, .info-wrapper {
+        float: left;
+        display: inline-block;
+        padding: 15px;
+    }
+
+    .img-wrapper {
+        width: 200px;
+    }
+
+    .info-wrapper {
+        width: 650px;
+    }
+
+
+    .profile-general-info ul li {
+        line-height: 24px;
+        padding: 0px;
+    }
+
+    .table {
+        margin-bottom: 10px;
+    }
+
+        .table.table-striped.table-bordered th {
+            font-size: 12px;
+        }
+
+    tbody tr td {
+        font-size: 9px;
+    }
+
+    .info-wrapper-title {
+        font-size: 16px;
+        color: #4a4a4a;
+        font-weight: 500;
+    }
+
+        .info-wrapper-title > span.evaluation {
+            border-radius: 0;
+        }
+
+    .profile-general-info ul li .labelTagPC {
+        width: 30%;
+    }
+
+        .profile-general-info ul li .labelTagPC + div {
+            width: 60%;
+        }
+
+    .top-info-table tbody tr td:nth-of-type(3) {
+        width: 90px;
+    }
+
+    .top-info-table tbody tr td:nth-of-type(2) {
+        width: 200px;
+        word-wrap: break-word;
+        word-break: break-all;
+    }
+
+    .top-info-table tbody tr td:nth-of-type(1) {
+        min-width: 120px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(13) {
+        word-wrap: break-word;
+        word-break: break-all;
+    }
+
+    .info-wrapper-title > span.evaluation {
+        border-radius: 0;
+    }
+
+    .profile-general-info ul li .labelTagPC {
+        width: 30%;
+    }
+
+        .profile-general-info ul li .labelTagPC + div {
+            width: 60%;
+        }
+
+    .inside-build-roster .player-name {
+        font-size: 10px;
+    }
+
+    .top-info-table.table > thead > tr > th, .top-info-table.table > tbody > tr > td {
+        border: none !important;
+        padding: 1px 5px 0 1px;
+        font-size: 11px;
+    }
+
+    .lg-table.table > tbody > tr > td {
+        /*border: none !important;*/
+        border-right: 1px solid #ddd !important;
+        padding: 1px 3px !important;
+    }
+
+    .main-content {
+        padding-top: 20px;
+    }
+
+    div.nTitle {
+        margin-top: 8px;
+    }
+
+    .PlayerJerseyNo {
+        width: 18px;
+        display: inline-block;
+    }
+</style>
+
+<div class="main-content noPadding" ng-controller="TeamRosterUniformCtrl" id="teamRosterContent">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Team Roster </h1>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12">
+                <img class="pull-left" style="width: 80px; height: 80px;  padding: 0 4px;" ng-src="{{teamLogo}}" id="teamLogo" />
+                <div class="pull-left" style="width:35%;line-height:15px;padding:0 4px;">
+                    <div class="clearfix">
+                        <div class="clearfix"><span class="nTitle fs-13 pull-left" style="text-transform:uppercase;">{{_seasonTeam.SeasonTeamName}}</span><span class="info pull-left">({{_seasonTeam.Gender}})</span></div>
+
+                        <div class="margin-top-5 margin-bottom-5"><span class="info">{{_seasonTeam.PlayingCategoryName}}</span></div>
+                        <div>
+                            <label class="margin-bottom-0">League :</label>
+                            <span class="info">{{_seasonTeam.League}}</span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="pull-left" style="width: 50%; padding: 0 4px;">
+                    <table class="table table-print top-info-table margin-bottom-0">
+                        <thead>
+                            <tr>
+                                <th style="text-decoration:underline">COACH(S)</th>
+                                <th style="text-decoration:underline">EMAIL</th>
+                                <th style="text-decoration:underline">PHONE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr ng-repeat="c in _coachListForPrint track by $index">
+                                <td style="text-transform: capitalize; font-weight: 500;">
+                                    {{c.FullName}}
+                                    ({{c.CoachTitleFull}})
+                                </td>
+                                <td>{{c.UserEmail}}</td>
+                                <td>{{c.PhoneNumber}}</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12">
+                <div class="clearfix">
+                    <div class="nTitle fs-14 margin-bottom-10" style="text-align:center;">TEAM ROSTER UNIFORM REPORT</div>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+        </div>
+
+        <hr style="width:100%;" />
+
+        <!--append report grid dynamically from js-->
+        <div class="col-xs-12" style="padding-bottom:25px;" id="uniformPlayerGridWrapper"></div>
+    </div>
+
+</div>

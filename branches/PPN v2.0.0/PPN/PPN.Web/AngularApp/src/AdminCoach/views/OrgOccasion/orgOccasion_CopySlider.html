@@ -1,0 +1,55 @@
+﻿<style>
+    .occasion-color .k-colorpicker .k-selected-color {
+        width: 11em !important;
+    }
+    .line-height-30 {
+        line-height:30px;
+    }
+</style>
+
+<div id="copyOrgOccasionSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">Copy Holiday Calendar</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_copyOrgOccasionCalendar()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Copy</span>
+                    </span>
+                    <span class="expandcompress" id="copyOrgOccasionSliderCompExp" ng-click="copyOrgOccasionSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="copyOrgOccasionSliderCloseBtn" ng-click="copyOrgOccasionSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="copyOrgOccasionSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="pro-info-field">
+                <div class="row">
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-3 line-height-30">From (year)</label>
+                            <div class="col-xs-4">
+                                <select class="form-control" ng-options="y.Id as y.Value for y in yearList" ng-model="_copy.FromYear">
+                                    <option value="">Select year..</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-3 line-height-30">To (year)</label>
+                            <div class="col-xs-4">
+                                <select class="form-control" ng-options="y.Id as y.Value for y in yearList" ng-model="_copy.ToYear">
+                                    <option value="">Select year..</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

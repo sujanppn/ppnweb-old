@@ -1,0 +1,173 @@
+﻿@model IEnumerable<PPN.Entities.Models.User.PlayerImport>
+
+@{
+    ViewBag.Title = "ImportPlayerList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>ImportPlayerList</h2>
+
+<p>
+    @Html.ActionLink("Insert Players", "InsertImportedPlayerList")
+</p>
+<div class="row">
+    <div class="col-md-12">
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.Label("labelImportNumber", "Import Number")
+                @Html.DropDownList("ImportNumber", String.Empty)
+            </div>
+        </div>
+        @*<div class="col-md-4">
+            <div class="form-group">
+                @Html.Label("LabelOrganizationId", "Organization ID")
+                @Html.TextBox("OrganizationId")
+            </div>
+        </div>*@
+        <div class="col-md-3">
+            <input type="button" id="SearchButton" value="Search">
+        </div>
+    </div>
+</div>
+<br>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.ImportNumber)
+        </th>
+        @*<th>
+                @Html.DisplayNameFor(model => model.ImportDate)
+            </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.FirstName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LastName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PlayerEmail)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DateOfBirth)
+        </th>
+        @*<th>
+                @Html.DisplayNameFor(model => model.Gender)
+            </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.PhoneNumber)
+        </th>
+        @*<th>
+                @Html.DisplayNameFor(model => model.JoinDate)
+            </th>*@
+        @*<th>
+                @Html.DisplayNameFor(model => model.JerseyNumber)
+            </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.ParentEmail)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.OrganizationId)
+        </th>
+        @*<th>
+                @Html.DisplayNameFor(model => model.SeasonId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HitDominantSide)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ThrowDominantSide)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ImportedFlag)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerPositionId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerPositionName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SportsId)
+            </th>
+            <th></th>*@
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ImportNumber)
+            </td>
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.ImportDate)
+                </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateOfBirth)
+            </td>
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.Gender)
+                </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.PhoneNumber)
+            </td>
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.JoinDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.JerseyNumber)
+                </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.ParentEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrganizationId)
+            </td>
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.SeasonId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.HitDominantSide)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ThrowDominantSide)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ImportedFlag)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PlayerPositionId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PlayerPositionName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SportsId)
+                </td>*@
+            <td>
+                @Html.ActionLink("Edit", "EditImportedPlayer", new { SerialNumber = item.SerialNumber, ImportNumber = item.ImportNumber }) |
+                @Html.ActionLink("Delete", "DeleteImportedPlayer", new { SerialNumber = item.SerialNumber, ImportNumber = item.ImportNumber }, new { onclick = "return confirm('Are you sure you wish to delete?');" })
+            </td>
+        </tr>
+    }
+
+</table>
+<script type="text/javascript">
+    $(document).ready(function () {
+        
+        $("#SearchButton").click(function () {
+            val1 = $("#ImportNumber").val();
+            //val2 = $("#OrganizationId").val();
+            window.location.href = '@Url.Action("ImportPlayerList", "Admin")?importNumber=' + val1 ;
+                               
+        });
+    });
+</script>

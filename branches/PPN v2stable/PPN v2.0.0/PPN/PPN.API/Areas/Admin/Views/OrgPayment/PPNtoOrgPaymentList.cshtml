@@ -1,0 +1,77 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.Org.OrgPaymentFromPPNModel>
+
+@{
+    ViewBag.Title = "PPNTransactionFeeList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>PPNTransactionFeeList</h2>
+
+<p>
+    @Html.ActionLink("Create New", "SavePPNTransactionFee", "Admin")
+</p>
+<div class="row">
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.Label("labelOrgName", "Organization Id")
+                @Html.DropDownList("OrganizationId", String.Empty)
+            </div>
+        </div>
+        @*<div class="col-md-4">
+                <div class="form-group">
+                    @Html.Label("LabelOrganizationId", "Organization ID")
+                    @Html.TextBox("OrganizationId")
+                </div>
+            </div>*@
+        <div class="col-md-3">
+            <input type="button" id="SearchButton" value="Search">
+        </div>
+    </div>
+</div>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.OrganizationName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpToCost)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TransactionFee)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrganizationName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpToCost)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TransactionFee)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "EditPPNTransactionFee", new { id = item.Id }) |
+                @Html.ActionLink("Delete", "DeleteTransactionFee", new { id = item.Id }, new { onclick = "return confirm('Are you sure you want to delete?');" })
+            </td>
+        </tr>
+    }
+
+</table>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#SearchButton").click(function () {
+            val1 = $("#OrganizationId").val();
+            //val2 = $("#OrganizationId").val();
+            window.location.href = '@Url.Action("PPNTransactionFeeList", "Admin")?orgId=' + val1;
+
+        });
+    });
+</script>

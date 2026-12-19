@@ -1,0 +1,24 @@
+﻿@model int
+
+@{
+    PPN.Service.Common.ICommonSystemAndJobService commonService = new PPN.Service.Common.CommonSystemAndJobService();
+    var orgAddress = commonService.GetOrganizationAddress(Model);
+    var apiUrl = PPN.API.Helper.CommonHelper.GetApiRootUrl();
+    var orgLogo = string.IsNullOrEmpty(orgAddress.ProfilePhoto) ? "" : (apiUrl + orgAddress.ProfilePhoto);
+}
+
+<div style="background-color:#404040;padding:15px 6%;color:#e8e7e7;font-size: 12px;">
+    <span style="float:left;margin-right:15px">
+        @if (!String.IsNullOrEmpty(orgLogo))
+        {
+            <img src="@orgLogo" alt="@orgAddress.OrganizationName" style="width:60px;height:60px;margin-top:0px">
+        }
+    </span>
+    <div style="float:left;">
+        <div style="font-size: 15px;margin-bottom:5px;">Thank you !</div>
+        <div>@orgAddress.OrganizationName</div>
+        <div style="color:#fff;">@orgAddress.Address1</div>
+        <div style="color:#fff;">@orgAddress.City, @orgAddress.StateName @orgAddress.ZipCode</div>
+    </div>
+    <div style="clear: both"></div>
+</div>

@@ -1,0 +1,5 @@
+
+ALTER TABLE PlayerActivityGroupNote ADD ActionPlan VARCHAR(MAX) NULL, Summary VARCHAR(MAX) NULL;
+
+
+ALTER TABLE Chat ADD GroupId INT NULL, GroupType CHAR(1) NULL;

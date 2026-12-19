@@ -1,0 +1,137 @@
+﻿
+<div id="recruitingContact" class="popupSlide" style="display:none;height:100%;">
+
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="recruitingContactTitleBar">
+            <div class="row">
+                <div class="pull-left">Select Recruiting Contacts</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveAllRecruitingContact()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                    </span>
+                    <span class="expandcompress" id="recruitingContactCompExp" ng-click="recruitingContactCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="recruitingContactCloseBtn" ng-click="recruitingContactCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+
+                </div>
+            </div>
+        </div>
+        <div id="recruitingContactBody" class="col-xs-12 popupSlideBody">
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="clearfix">
+                        <div class="pull-left">
+                            <div class="search-all input-group pro-info-field pull-left">
+                                <input class="form-control" ng-model="searchTextRecruitingCoach" placeholder="Coach Name" ng-enter="_refreshRecruitingCoachGrid(searchTextRecruitingCoach)">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-submit mero-bttn" type="button" ng-click="_refreshRecruitingCoachGrid(searchTextRecruitingCoach)"><i class="fa fa-search"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn btn-add pull-right" ng-click="OpenRecruitingCoachCreateSlider()"><i class="fa fa-plus"></i> ADD RECRUITING CONTACT</button>
+                    </div>
+                    <div>
+                        <label class="pull-left margin-right-5">Show recruiters from all organization</label>
+                        <div class="pull-left">
+                            <input type="checkbox" checked="checked" class="k-checkbox ng-pristine ng-untouched ng-valid" id="filterFromAllOrg" ng-change="_showCoachesFromAllOrg()" ng-model="_getFromAllOrganization">
+                            <label class="k-checkbox-label" for="filterFromAllOrg">&nbsp;</label>
+                        </div>
+                    </div>
+                </div>                
+            </div>
+
+            <div class="row">
+
+                <div class="col-xs-12">
+                    <div class="clearfix">
+                        <div class="table-responsive" style="display:block;">
+                            <div class="gridTable">
+
+                                <!--<table class="footable table table-striped table-bordered report-footable-table" data-page-size="{{_contactList.length}}">
+                                    <thead>
+                                        <tr>
+                                            <th width="20">
+                                                <input type="checkbox" class="k-checkbox" id="chk_allContacts"
+                                                       ng-click="handleSelectAllContacts()" ng-model="isAllContactChecked" />
+                                                <label class="k-checkbox-label" for="chk_allContacts"></label>
+                                            </th>
+                                            <th>Coach Name</th>
+                                            <th>Designation</th>
+                                            <th>College/Institute</th>
+                                            <th>Sports</th>
+                                            <th>Address/State/City</th>
+                                            <th>Phone</th>
+                                            <th>Email</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                        <tr></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="c in _contactList track by $index">
+                                            <td>                                                
+                                                <input type="checkbox" class="k-checkbox" id="contact{{c.RecruitingCoachId}}"
+                                                       ng-click="onSelectRecruitingContact(c,isContactChecked)" ng-model="isContactChecked" />
+                                                <label class="k-checkbox-label" for="contact{{c.RecruitingCoachId}}"></label>
+                                            </td>
+                                            <td>{{c.CoachName}}</td>
+                                            <td>{{c.DesignationName}}</td>
+                                            <td>{{c.Institute}}</td>
+                                            <td>{{c.SportsName}}</td>
+                                            <td>{{c.Address}}</td>
+                                            <td>{{c.PhoneNo | phoneNumber}}</td>
+                                            <td>{{c.Email}}</td>
+                                            <td>{{c.Notes}}</td>
+                                            
+                                        </tr>
+                                    </tbody>
+
+                                    <tfoot ng-if="_contactList.length==0">
+                                        <tr style=" background: #f9f9f9;">
+                                            <th align=LEFT colspan=10>Data not found.</th>
+                                        </tr>
+                                    </tfoot>
+
+                                </table>-->
+
+                                <div class="maingrid"
+                                     id="recruitingCoachGrid"
+                                     options="recruitingCoachGridOptions"
+                                     kendo-grid="recruitingCoachGrid"
+                                     k-ng-delay="recruitingCoachGridOptions.dataSource"></div>
+                            </div>
+
+                            <script type="text/x-kendo-template" id="recruitingGrid_RowTemplate">
+                                <tr>
+                                    <td>
+                                        <input type="checkbox" class="k-checkbox" id="contact{{dataItem.RecruitingCoachId}}"
+                                               ng-click="onSelectRecruitingContact(dataItem,isContactChecked)" ng-model="isContactChecked" />
+                                        <label class="k-checkbox-label" for="contact{{dataItem.RecruitingCoachId}}"></label>
+                                    </td>
+                                    <td>{{dataItem.CoachName}}</td>
+                                    <td>{{dataItem.DesignationName}}</td>
+                                    <td>{{dataItem.Institute}}</td>
+                                    <td>{{dataItem.SportsName}}</td>
+                                    <td>{{dataItem.Address}}</td>
+                                    <td>{{dataItem.PhoneNo | phoneNumber}}</td>
+                                    <td>{{dataItem.Email}}</td>
+                                    <td>{{dataItem.OrganizationName}}</td>
+                                    <td>{{dataItem.Notes}}</td>
+                                    <td><i class="fa fa-pencil" title='Edit' ng-click="OpenEditRecruitingCoachCreateSlider(dataItem)"> Edit</i>
+                                        <i class="fa fa-trash" title="Delete" ng-click="DeleteRecruitingCoach(dataItem.RecruitingCoachId)" > Delete</i>
+                                    </td>
+                                </tr>
+                            </script>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

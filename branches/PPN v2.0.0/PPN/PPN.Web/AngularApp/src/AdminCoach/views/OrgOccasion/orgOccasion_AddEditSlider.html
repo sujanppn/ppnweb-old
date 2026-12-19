@@ -1,0 +1,95 @@
+﻿<style>
+    .occasion-color .k-colorpicker .k-selected-color {
+        width: 11em !important;
+    }
+</style>
+
+<div id="orgOccasionSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">Add/Edit Holiday</div>
+                <div class="pull-right">
+                    <span class="pull-left" ng-show="_orgOccasion.OrgOccasionId > 0" 
+                          ng-click="_deleteOrgOccasion(_orgOccasion.OrgOccasionId)" style="margin: 3px 5px;">
+                        <a class="k-button k-scheduler-delete" href="javascript:void(0);">Delete</a>
+                    </span>
+                    <span class="save-edit" ng-click="_saveOrgOccasion()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="orgOccasionSliderCompExp" ng-click="orgOccasionSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="orgOccasionSliderCloseBtn" ng-click="orgOccasionSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="orgOccasionSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="pro-info-field">
+                <div class="row">
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Holiday name or type<span style="color:red;">*</span></label>
+                            <div class="col-xs-8">
+                                <input class="form-control" placeholder="Holiday name or type" ng-model="_orgOccasion.OccasionName">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Select day<span style="color:red;">*</span></label>
+                            <div class="col-xs-4">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%" ng-model="_orgOccasion.StartDate" ng-change="onStartDateChange()" />
+                            </div>
+                            <!--<div class="col-xs-3">
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%" ng-model="_orgOccasion.EndDate" />
+                            </div>-->
+                        </div>
+                    </div>
+                    <!--<div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Is Holiday<span style="color:red;">*</span></label>
+                            <div class="col-xs-8">
+                                <div class="btn-group" bs-radio-group data-toggle="buttons">
+                                    <label class="btn btn-default active" style="width:105px">
+                                        <input type="radio" class="btn btn-default" value="true" bs-radio ng-model="_orgOccasion.IsHoliday">Yes
+                                    </label>
+                                    <label class="btn btn-default" style="width:105px">
+                                        <input type="radio" class="btn btn-default" value="false" bs-radio ng-model="_orgOccasion.IsHoliday">No
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>-->
+                    <div class="col-md-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-4">Color Code</label>
+                            <div class="col-xs-8">
+                                <div class="k-content">
+                                    <div class="box-col occasion-color">
+                                        <ul>
+                                            <li>
+                                                <input kendo-color-picker ng-model="_orgOccasion.ColorCode"
+                                                       k-buttons="false" k-preview="false" k-input="false" />
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <div class="row">
+                            <label class="col-xs-12">Description</label>
+                            <div class="col-xs-12">
+                                <textarea rows="4" class="form-control" ng-model="_orgOccasion.Description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

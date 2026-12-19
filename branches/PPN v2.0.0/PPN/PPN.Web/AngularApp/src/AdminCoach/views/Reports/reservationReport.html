@@ -1,0 +1,280 @@
+﻿
+<style>
+    .reservation-panel {
+        /*border: 1px solid #e6e6e6;*/
+    }
+    .reservation-panel__heading {
+        padding: 15px;
+        border-bottom: 1px solid #f2f3f3;
+        line-height: 30px;
+    }
+    .reservation-panel__body {
+        position: relative;
+        padding: 25px 15px 25px;
+        border-bottom: 1px solid #f2f3f3;
+        margin-bottom: 15px;
+        background: #F8FAFA;
+    }
+    .reservation-panel__check-circle {
+        color:green;
+    }
+    .reservation-panel__title--link {
+        color: #64a4cd;
+        opacity: 0.8;
+        cursor: pointer;
+    }
+    .reservation-panel__title--link:hover {
+        text-decoration:underline;
+        opacity:1;
+    }
+    .search-wrap {
+        float:right;
+    }
+    .summary-div-info__text--primary {
+        color: #f57d7d !important;
+    }
+    .summary-div-info-wrapper {
+        height:auto !important; 
+    }
+    .settled-payment-div {
+        position: absolute;
+        bottom: 5px;
+        right: 14%;
+        line-height:25px;
+    }
+    @media screen and (max-width:679px) {
+        .search-wrap; {
+            float: left;
+        } 
+    }
+</style>
+
+<div id="rr_content">
+    <div class="main-content noPadding">
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <h1 class="noPrint">Reservation Report</h1>
+            </div>
+        </div>
+        <div class="clearfix">
+            <div class="col-xs-12">
+                <div class="reservation-panel">
+                    <div class="reservation-panel__heading clearfix padding-bottom-0">
+                        <div class="nTitle pull-left margin-right-35 margin-bottom-10">Filter data</div>
+                        <!--<div class="nTitle pull-left margin-right-20 margin-bottom-10 reservation-panel__title--link fs-14">Export</div>
+                        <div class="pull-left margin-right-20 margin-bottom-10">
+                            <a class="btn k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="printReport()">
+                                <i class="fa fa-print"> </i> print
+                            </a>
+                        </div>-->
+                        <div class="pull-right">
+                            <span class="btn k-button k-scheduler-cancel text-center" style="margin: 0 0 0 20px; color: black !important; min-width: 100px !important; " ng-click="exportRvReport()">
+                                <i class="fa fa-file-excel-o"> </i> export
+                            </span>
+                            <span class="btn k-button k-scheduler-cancel text-center" 
+                                  style="margin: 0 0 0 20px; color:black !important;  min-width: 100px !important;" ng-click="printRvReport()">
+                                <i class="fa fa-print"> </i> print
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reservation-panel__body">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-5">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                        <label class="top5">Date</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group  date-time-wrapper">
+                                        <div class="row">
+                                            <div class="col-xs-6 padding-right-5">
+                                                <input kendo-date-picker ng-model="_filter.StartDate" />
+                                            </div>
+                                            <div class="col-xs-6 padding-left-5">
+                                                <input kendo-date-picker ng-model="_filter.EndDate" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                        <label class="top5">Location</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group">
+                                        <!--<select ng-model="_filter.LocationId"
+                                                id="_filterLocationId"
+                                                kendo-drop-down-list
+                                                k-data-text-field="'Value'"
+                                                k-data-value-field="'Id'"
+                                                k-data-source="[{'Id':1, Value: 'Texas'}]" style="width:100%"></select>-->
+                                        <select class="form-control" ng-model="_filter.LocationId" ng-change="onLocationChange()"
+                                                ng-options="s.LocationId as s.LocationName for s in _locationList">
+                                            <option value="">All..</option>
+                                        </select>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                        <label class="top5">Activity Area Type</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group">
+                                        <select class="form-control" ng-model="_filter.StationTypeId" ng-change="onStationTypeChange()"
+                                                ng-options="s.StationTypeId as s.StationTypeName for s in _stationTypeList">
+                                            <option value="">All..</option>
+                                        </select>
+                                        
+                                        <!--<select ng-model="_filter.StationTypeId"
+                                                id="_filterStationTypeId"
+                                                kendo-drop-down-list
+                                                k-data-text-field="'Value'"
+                                                k-data-value-field="'Id'"
+                                                k-data-source="[{'Id':1, Value: 'Ad-hoc'}]" style="width:100%"></select>-->
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                        <label class="top5">Activity Area</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group">
+                                        <!--<select ng-model="_filter.StationId"
+                                                id="_filterStationId"
+                                                kendo-drop-down-list
+                                                k-data-text-field="'Value'"
+                                                k-data-value-field="'Id'"
+                                                k-data-source="[{'Id':1, Value: 'Hitting Station'}]" style="width:100%"></select>-->
+                                        <select class="form-control" ng-model="_filter.StationId" 
+                                                ng-options="s.StationId as s.StationName for s in _stationList">
+                                            <option value="">All..</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-5 col-md-offset-2">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                        <label class="top5">Title</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group">
+                                        <input class="form-control" placeholder="Reservation title" ng-model="_filter.Title" ng-enter="filterReservationReport()">
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                        <label class="top5">Booked By</label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group">
+                                        <!--<select ng-model="_filter.BookedBy"
+                                                id="_filterBookedBy"
+                                                kendo-drop-down-list
+                                                k-data-text-field="'Value'"
+                                                k-data-value-field="'Id'"
+                                                k-data-source="[{'Id':1, Value: 'Demo User'}]" style="width:100%"></select>-->
+                                        <!--<select class="form-control" ng-model="_filter.BookedBy"
+                                                ng-options="s.Id as s.Value for s in _bookerList">
+                                            <option value="">All..</option>
+                                        </select>-->
+                                        <input kendo-auto-complete k-ng-model="_filter.BookedBy" ng-model="_filter.BookedByName" options="bookedBy_kOptions" style="width: 100%;border-radius:5px;" />
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group">
+                                        <button class="btn btn-submit SearchBtn" ng-click="filterReservationReport()">Apply filter</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settled-payment-div clearfix">
+                                <span class="fs-14 pull-left">*</span>
+                                <span class="pull-left"> 
+                                    <i class="fa fa-fw fa-check-circle reservation-panel__check-circle fs-25 margin-0" aria-hidden="true"></i>
+                                </span>
+                                <span class="pull-left"><b class="fs-16"> = settled payment</b></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+           
+            <div class="col-xs-12 margin-bottom-15 yesPrint">
+                <div  class="clearfix summary-top-wrapper">
+                    <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                        <div class="text-center summary-div-info-wrapper">
+                            <div class="summary-div-info padding-top-0 padding-left-0">
+                                <div><span class="fs-14 nTitle margin-bottom-15">Reservations</span></div>
+                                <div><label class="fs-20 summary-div-info__text--primary margin-bottom-15">{{_resReportSummary.NoOfReservations}}</label></div>
+                                <div><span class="info"><!--Held over 27 days--></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                        <div class="text-center summary-div-info-wrapper">
+                            <div class="summary-div-info padding-top-0 padding-left-0">
+                                <div><span class="fs-14 nTitle margin-bottom-15">Hours used</span></div>
+                                <div>
+                                    <label class="fs-20 summary-div-info__text--primary margin-bottom-15">
+                                        <span>{{_resReportSummary.Hours}}</span>
+                                        <span ng-show="_resReportSummary.HoursUsedPercentage">({{_resReportSummary.HoursUsedPercentage | number: 2}}%)</span>
+                                    </label>
+                                </div>
+                                <div><span class="info"><!--Average meeting 0.3 hours--></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                        <div class="text-center summary-div-info-wrapper">
+                            <div class="summary-div-info padding-top-0 padding-left-0">
+                                <div><span class="fs-14 nTitle margin-bottom-15">Cancellations</span></div>
+                                <div><label class="fs-20 summary-div-info__text--primary margin-bottom-15">{{_resReportSummary.NoOfCancelledReservation}}</label></div>
+                                <div><span class="info"><!--Average per meeting 10--></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                        <div class="text-center summary-div-info-wrapper">
+                            <div class="summary-div-info padding-top-0 padding-left-0">
+                                <div><span class="fs-14 nTitle margin-bottom-15">Revenue</span></div>
+                                <div><label class="fs-20 summary-div-info__text--primary margin-bottom-15">{{_resReportSummary.Revenue | currency}}</label></div>
+                                <div><span class="info"><!--Generic units--></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 gridTable table-responsive">
+                <div class="maingrid"
+                     kendo-grid="rvReportGrid"
+                     options="rvReportGrid_kOptions"
+                     k-ng-delay="rvReportGrid_kOptions.dataSource"
+                     id="rvReportGrid">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Row template for survey grid-->
+    <script type="text/x-kendo-template" id="rvReportGrid_RowTemplate">
+        <tr class="fs-13">
+            <td>{{dataItem.Title}}</td>
+            <td style="line-height: 1.2;">
+                <div>{{dataItem.StationName}}</div>
+                <div class="info fs-11">{{(dataItem.FeePerThirtyMinutes * 2) | currency}} /hr</div>
+            </td>
+            <td style="line-height: 1.2;">
+                <div>{{dataItem.StartDate | date: 'MMM dd, yyyy' : 'UTC'}}</div>
+                <div class="info fs-12">{{dataItem.StartDate | date: 'h:mm a': 'UTC'}} - {{dataItem.EndDate | date: 'h:mm a': 'UTC'}}</div>
+            </td>
+            <td>{{dataItem.StationTypeName}}</td>
+            <td>{{dataItem.LocationName}}</td>
+            <td>{{dataItem.Hours}}</td>
+            <td>{{dataItem.TotalAmount | currency}}</td>
+            <td>
+                <span ng-show="!dataItem.Cancelled">
+                    <span class="label label-success fs-11" ng-show="dataItem.IsPaid">Paid</span>
+                    <span class="label label-warning fs-11" ng-show="!dataItem.IsPaid">Not paid</span>
+                </span>
+                <span class="label label-danger fs-11" ng-show="dataItem.Cancelled">Cancelled</span>
+            </td>
+            <td>{{dataItem.ReservedBy}}</td>
+            <td></td>
+        </tr>
+    </script>
+</div>

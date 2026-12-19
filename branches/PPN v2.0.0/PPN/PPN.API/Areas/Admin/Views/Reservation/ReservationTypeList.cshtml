@@ -1,0 +1,46 @@
+﻿@using PPN.Entities.StoredProcedures.Models.Reservation;
+@model List<ReservationTypeSelectListModel>
+@{
+    ViewBag.Title = "ReservationTypeList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+<h2>Reservation Type List</h2>
+
+@Html.ActionLink("Create", "ReservationTypeUpdate")
+
+<table class="table">
+    <tr>
+        <th>
+            Reservation Type Name
+        </th>
+        <th>
+            Lookup Name
+        </th>
+        <th>
+            Is Active
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ReservationTypeName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LookupName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "ReservationTypeUpdate", new { id = item.ReservationTypeId }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.ReservationTypeId })
+            </td>
+        </tr>
+    }
+
+</table>

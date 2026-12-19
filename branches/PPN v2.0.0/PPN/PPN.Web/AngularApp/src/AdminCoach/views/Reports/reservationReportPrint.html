@@ -1,0 +1,155 @@
+﻿
+<style>
+    .page-header {
+        display: none;
+    }
+
+    .menu-wraper {
+        display: none;
+    }
+
+    .roster-bld-right {
+        padding-top: 20px !important;
+    }
+
+    .ch-image {
+        width: 45px;
+        margin-right: 15px;
+    }
+
+    .coach-content, .player-content {
+        box-sizing: border-box;
+        padding-left: 35px;
+    }
+
+    .margin-top-40 {
+        margin-top: 40px;
+    }
+
+    .margin-bottom-40 {
+        margin-bottom: 40px;
+    }
+
+    .player-content {
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+    .table-print th, .table-print td {
+        text-align: left;
+    }
+    .summary-div-wrapper > div {
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+</style>
+
+
+<div class="main-content noPadding" ng-controller="ReservationReportCtrl" id="ReservationReportCtrl">
+
+    <div class='r-below-header row paddingAllBig'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Reservation Report</h1>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+
+    <div class="col-xs-12 margin-bottom-15 yesPrint">
+        <div class="clearfix">
+            <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                <div class="text-center summary-div-info-wrapper">
+                    <div class="summary-div-info padding-top-0 padding-left-0">
+                        <div><span class="fs-14 nTitle margin-bottom-15">Reservations</span></div>
+                        <div><label class="fs-20 summary-div-info__text--primary margin-bottom-15">{{_resReportSummary.NoOfReservations}}</label></div>
+                        <!--<div><span class="info">Held over 27 days</span></div>-->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                <div class="text-center summary-div-info-wrapper">
+                    <div class="summary-div-info padding-top-0 padding-left-0">
+                        <div><span class="fs-14 nTitle margin-bottom-15">Hours used</span></div>
+                        <div>
+                            <label class="fs-20 summary-div-info__text--primary margin-bottom-15">
+                                <span>{{_resReportSummary.Hours}}</span>
+                                <span ng-if="_resReportSummary.HoursUsedPercentage">({{_resReportSummary.HoursUsedPercentage | number: 2}}%)</span>
+                            </label>
+                        </div>
+                        <!--<div><span class="info">Average meeting 0.3 hours</span></div>-->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                <div class="text-center summary-div-info-wrapper">
+                    <div class="summary-div-info padding-top-0 padding-left-0">
+                        <div><span class="fs-14 nTitle margin-bottom-15">Cancellations</span></div>
+                        <div><label class="fs-20 summary-div-info__text--primary margin-bottom-15">{{_resReportSummary.NoOfCancelledReservation}}</label></div>
+                        <!--<div><span class="info">Average per meeting 10</span></div>-->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                <div class="text-center summary-div-info-wrapper">
+                    <div class="summary-div-info padding-top-0 padding-left-0">
+                        <div><span class="fs-14 nTitle margin-bottom-15">Revenue</span></div>
+                        <div><label class="fs-20 summary-div-info__text--primary margin-bottom-15">{{_resReportSummary.Revenue | currency}}</label></div>
+                        <!--<div><span class="info">Generic units</span></div>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <table class="table table-striped table-bordered table-print">
+                    <thead>
+                        <tr>
+                            <th>S.N.</th>
+                            <th>Title</th>
+                            <th>Activity Area</th>
+                            <th>Reservation Date</th>
+                            <th>Activity Area Type</th>
+                            <th>Location</th>
+                            <th>Hours</th>
+                            <th>Fee</th>
+                            <th>Status</th>
+                            <th>Reserved By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="d in _rvReportList track by $index">
+                            <td>{{$index+1}}</td>
+                            <td>{{d.Title}}</td>
+                            <td style="line-height: 1.2;">
+                                <div>{{d.StationName}}</div>
+                                <div class="info fs-11">{{(d.FeePerThirtyMinutes * 2) | currency}} /hr</div>
+                            </td>
+                            <td style="line-height: 1.2;">
+                                <div>{{d.StartDate | date: 'MMM dd, yyyy' : 'UTC'}}</div>
+                                <div class="info fs-12">{{d.StartDate | date: 'h:mm a': 'UTC'}} - {{d.EndDate | date: 'h:mm a': 'UTC'}}</div>
+                            </td>
+                            <td>{{d.StationTypeName}}</td>
+                            <td>{{d.LocationName}}</td>
+                            <td>{{d.Hours}}</td>
+                            <td>{{d.TotalAmount | currency}}</td>
+                            <td>
+                                <span ng-if="!d.Cancelled">
+                                    <span class="fs-11" ng-if="d.IsPaid">Paid</span>
+                                    <span class="fs-11" ng-if="!d.IsPaid">Not paid</span>
+                                </span>
+                                <span class="fs-11" ng-if="d.Cancelled">Cancelled</span>
+                            </td>
+                            <td>{{d.ReservedBy}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="clearfix"></div>
+
+        </div>
+    </div>
+
+</div>

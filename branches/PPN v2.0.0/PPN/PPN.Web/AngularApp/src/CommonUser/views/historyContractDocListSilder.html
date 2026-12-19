@@ -1,0 +1,62 @@
+﻿
+<div id="historyContractDocListSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="historyContractDocListSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Contract History Doc Files</div>
+                <div class="pull-right">
+
+                    <span class="expandcompress" id="historyContractDocListSliderCompExp" ng-click="historyContractDocListSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="historyContractDocListSliderCloseBtn" ng-click="historyContractDocListSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="historyContractDocListSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="table-responsive">
+                    <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table">
+                    
+                        <thead>
+                            <tr>
+                                <th>Send By</th>
+                                <th>Sent Notes</th>
+                                <th>Sent File</th>
+                                <th>Send On</th>
+                                <th>Received On</th>
+                                <th>Received Notes</th>
+                                <th>Received File</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in contractHistoryDocList track by $index">
+                                <td>{{item.SentBy}}</td>
+                                <td>{{item.Notes}}</td>
+                                <th><i class="fa fa-eye" ng-click="viewDocHistoryFileInEditView(item.ContractDocCode)"> View </i></th>
+                                <td>
+                                    <span ng-if="item.SentOn!=null && item.SentOn.length>0">
+                                        {{item.SentOn | date: 'MMM dd, yyyy' : 'UTC'}}
+                                    </span>
+                                </td>
+                                <th>{{item.SignedOn | date: 'MMM dd, yyyy' : 'UTC'}}</th>
+                                <td class="ab-td-230">{{item.SignedNotes}}</td>
+                                <td class="ab-td-230">
+                                    <!--<a href="javascript:void(0)" ng-click="viewDocHistoryFileInEditView(item.ContractDocCode)">View</a>-->
+                                    <i class="fa fa-eye" ng-click="viewdocFileSendByPlayer(item.SignedContractDocCode)"> View </i>
+
+                                </td>
+                            </tr>
+                            <tr ng-show="contractHistoryDocList.length==0">
+                                <td colspan="7">doc history not found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 contractSliderFoot"></div>
+    </div>
+</div>

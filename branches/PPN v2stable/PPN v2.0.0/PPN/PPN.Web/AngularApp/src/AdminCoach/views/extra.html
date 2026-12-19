@@ -1,0 +1,157 @@
+﻿
+<div class="main-content">
+
+    <div class='r-below-header row paddingAllBig '>
+        <div class='col-xs-offset-2 col-xs-6 col-md-offset-3 col-md-6 margin-bottom-20 noPrint'>
+            <div class="r-page-title">
+                <h1>Player Injury Reports</h1>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix">
+        <div class="col-xs-12">
+            <div class="margin-right-35 pull-left" style="width:200px;">
+                <select class="form-control" name="org"><option value="" class="">Select organization</option><option value="0" label="U20 - Summer">U20 - Summer</option><option value="1" label="Test Team">Test Team</option><option value="2" label="122">122</option></select>
+            </div>
+            <div class="pull-left" style="width:200px;">
+                <select class="form-control" name="chart" id="selectChart"><option value="compositeBar" class="">Select chart</option><option value="compositeBar" label="Composite Bar">Composite Bar</option><option value="stackedLine" label="Stacked line">Stacked line</option></select>
+            </div>
+        </div>
+        <div class="col-xs-12">
+            <div class="chart-tab" id="compositeBar">
+                <div class="demo-section k-content wide">
+                    <div id="barChart"></div>
+                </div>
+            </div>
+            <div class="chart-tab" id="stackedLine" style="display:none">
+                <div class="demo-section k-content wide">
+                    <div id="lineChart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('#selectChart').change(function () {
+            //console.log($(this).val());
+            $('.chart-tab').hide();
+            var target = '#'+$(this).val();
+            $(target).show();
+
+
+            $(document).ready(createBarChart);
+            $(document).bind("kendo:skinChange", createBarChart);
+
+            $(document).ready(createLineChart);
+            $(document).bind("kendo:skinChange", createLineChart);
+        });
+    });
+    function createBarChart() {
+        $("#barChart").kendoChart({
+            title: {
+                text: "2017 Weekly number of players available"
+            },
+            legend: {
+                position: "bottom",
+                visible: true
+            },
+            seriesDefaults: {
+                type: "column",
+                stack: true
+            },
+            series: [{
+                name: "Available",
+                data: [40, 32, 34, 36, 45, 33, 34, 83, 36, 37, 44, 37, 35, 36, 46],
+                color: "#3e93c9"
+            }, {
+                name: "*On Loan",
+                data: [19, 25, 21, 26, 28, 31, 35, 60, 31, 34, 32, 24, 40, 38, 29],
+                color: "#9ccdec"
+            }, {
+                name: "Unavailable",
+                data: [17, 17, 16, 28, 34, 30, 25, 30, 27, 37, 25, 33, 26, 36, 29],
+                color: "#c07945"
+            }],
+            valueAxis: {
+                max: 180,
+                line: {
+                    visible: false
+                },
+                minorGridLines: {
+                    visible: false
+                }
+            },
+            categoryAxis: {
+                categories: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+                majorGridLines: {
+                    visible: false
+                }
+            },
+            tooltip: {
+                visible: true,
+                template: "#= series.name #: #= value #"
+            }
+        });
+    }
+
+    $(document).ready(createBarChart);
+    $(document).bind("kendo:skinChange", createBarChart);
+
+
+
+    function createLineChart() {
+        $("#lineChart").kendoChart({
+            title: {
+                text: "Player Available Status"
+            },
+            legend: {
+                position: "bottom",
+                visible: true
+            },
+            seriesDefaults: {
+                type: "line"
+                //style: "smooth"
+            },
+            series: [{
+                name: "2017 %Available",
+                data: [40, 32, 34, 36, 45, 33, 34, 11, 83, 36, 37, 44, 37, 35, 36, 46, 46, 23, 16, 26, 9],
+                color: "#f3ac32"
+            }, {
+                name: "2016 %Available",
+                data: [19, 25, 21, 26, 28, 31, 35, 22, 30, 31, 34, 32, 24, 40, 38, 29, 35, 23, 26, 16, 2],
+                color: "#bb6e36"
+            }, {
+                name: "2015 %Available",
+                data: [17, 17, 16, 28, 34, 30, 25, 15, 30, 27, 37, 25, 33, 26, 36, 29, 15, 13, 6, 26, 9],
+                color: "#42f46e"
+            }, {
+                name: "2014 %Available",
+                data: [10, 15, 16, 22, 15, 6, 25, 11, 30, 27, 37, 25, 33, 26, 36, 29, 25, 33, 26, 36, 29],
+                color: "#4177f4"
+            }],
+            valueAxis: {
+                format: "{0}%",
+                line: {
+                    visible: false
+                },
+                minorGridLines: {
+                    visible: false
+                }
+            },
+            categoryAxis: {
+                categories: [1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43],
+                majorGridLines: {
+                    visible: false
+                }
+            },
+            tooltip: {
+                visible: true,
+                template: "#= series.name #: #= value #"
+            }
+        });
+    }
+
+    //$(document).ready(createLineChart);
+    //$(document).bind("kendo:skinChange", createLineChart);
+</script>

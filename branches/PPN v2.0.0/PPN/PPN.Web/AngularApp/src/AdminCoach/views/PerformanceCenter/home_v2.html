@@ -1,0 +1,690 @@
+﻿<link href="Content/scheduler.css" rel="stylesheet" />
+<link href="Content/assets/js/weather/weatherNew.css" rel="stylesheet" />
+<style>
+    .profile-general-info ul li .labelTagPC + div {
+        width: 65%;
+    }
+
+    .ppn-tab-panel {
+        border: none;
+    }
+
+    .profile-general-info ul li .labelTagPC {
+        /*max-width: 115px;*/
+    }
+
+    .pc-profile-info > ul {
+        -webkit-column-count: 2; /* Chrome, Safari, Opera */
+        -moz-column-count: 2; /* Firefox */
+        column-count: 2;
+    }
+    /*.flex-div {
+        display: -webkit-flex;
+        display: -webkit-box;
+        display: -moz-flex;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }*/
+    .flex-div .highlight-div.gray-background {
+        height: 100%;
+    }
+
+    .pc-user-name {
+        color: #77b4e8;
+    }
+
+    .pc-user-role {
+        color: #94c0e6;
+    }
+
+    .pc-seperator-line {
+        border-bottom: 1px solid #e2e2e2;
+        position: relative;
+    }
+
+        .pc-seperator-line:after {
+            position: absolute;
+            content: '';
+            width: 100%;
+            border-top: 1px solid #ffffff;
+            left: 0;
+            bottom: -2px;
+        }
+
+    @media screen and (max-width:767px) {
+        .profile-general-info ul li .labelTagPC + div {
+            width: 100%;
+        }
+
+        .my-agenda .km-pane-wrapper {
+            position: relative;
+        }
+    }
+    /*for scheduler*/
+    .my-agenda .k-scheduler, .my-agenda .k-header.k-scheduler-toolbar, .my-agenda .k-header.k-scheduler-toolbar, .my-agenda .k-scheduler .k-header li, .my-agenda .k-scheduler .k-header.k-nav-today, .my-agenda .k-scheduler .k-header .k-link {
+        background-color: #F7F7F7 !important;
+        border-color: transparent !important;
+    }
+
+    /*Leader Board kendo multiple selection*/
+    .leader-board-content .k-list .k-item {
+        position: relative;
+    }
+
+    .leader-board-content .k-item input {
+        position: absolute;
+        right: 0;
+    }
+
+    .leader-board-content button.k-button {
+        border: 1px solid #007aff !important;
+        margin-top: 10px;
+        float: right;
+    }
+
+        .leader-board-content button.k-button:hover {
+            color: #007aff !important;
+        }
+
+    /**/
+    /**/
+    .chart {
+        margin: 0 auto;
+        position: relative;
+        width: 75px;
+        /*height: 70px;*/
+        text-align: center;
+    }
+
+        .chart canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+    .percent {
+        display: inline-block;
+        line-height: 110px;
+        z-index: 2;
+    }
+
+        .percent:after {
+            content: '%';
+            margin-left: 0.1em;
+            font-size: .8em;
+        }
+
+    .angular {
+        margin-top: 100px;
+    }
+
+        .angular .chart {
+            margin-top: 0;
+        }
+
+    .chart span {
+        margin-top: -19px;
+        font-size: 18px;
+        color: #34AADC;
+        font-family: 'Roboto', 'sans-serif';
+        font-weight: 700;
+    }
+
+    .percent:after {
+        content: '%';
+        margin-left: 0.1em;
+        color: #34AADC;
+        font-family: 'Roboto', 'sans-serif';
+        font-weight: 700;
+    }
+
+    .chart sup {
+        font-size: 18px;
+        color: #34AADC;
+        font-family: 'Roboto', 'sans-serif';
+        font-weight: 700;
+        top: 0px !important;
+        left: 0px !important;
+        margin-left: 1px;
+    }
+
+    @media screen and (max-width: 991px) {
+        .customEditorTemplateWrap {
+            width: 100%;
+        }
+    }
+</style>
+<div class="main-content noPadding performance-center-wrap" ng-controller="PerformanceCenterCtrl" ng-cloak>
+    <div class="container-fluid">
+        <!--overview start-->
+        <div class="row state-overview-wrap">
+            <div class="r-below-header">
+                <div class="col-md-12 r-page-title">
+                    <h1>Performance Center</h1>
+                    <!--<span class="btn btn-primary pull-right externalFBLogin" ng-if="!_connectedProviders.Facebook" ng-click="externalLogin('Facebook')"><i class="fa fa-facebook"></i> Connect</span>-->
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <!--user profile info start-->
+                <section class="panel">
+                    <div class="profile-widget profile-widget-info">
+                        <div class="panel-body">
+                            <div class="col-lg-3 col-sm-3 profile-widget-name">
+                                <h4 class="fs-14">{{_userInfo.FirstName}} {{_userInfo.LastName}}</h4>
+                                <div class="follow-ava">
+                                    <img ng-src="{{_userInfo.UserProfileImage ? _userInfo.UserProfileImage : 'Content/assets/images/avatar.png'}}" alt="avatar">
+                                </div>
+                                <h6 class="fs-13">{{_userInfo.CoachTitle}}</h6>
+
+                                <div class="twt-category">
+                                    <div ng-click="AvailableChange()" class="available-status">
+                                        <div>
+                                            <span class="text-left" ng-if="_userInfo.AvailableState !=''"><a href="#" data-title='{{_userInfo.UnAvailabilityNote}}' bs-tooltip="StateNotes" class="info fs-11 available-status__text available-status__text--bold available-status__text--blue">{{_userInfo.AvailableState}}</a></span>
+
+                                            <span ng-style="{'background-color': _userInfo.UserUnavailable.InjuredStatusColor};" class="available-status__text available-status__text--bold  available-status__text--underline text-right fs-12  margin-right-5" style="position: relative; top: -2px;">{{mode}}</span><br />
+                                        </div>
+
+                                        <div ng-if="ReturnEndDate !=''" class="available-status__text available-status__text--bold fs-11 margin-top-5 info">{{ReturnEndDate}}</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-9 col-sm-9 follow-info">
+                                <p class="fs-16">Welcome back {{_userInfo.FirstName}} {{_userInfo.LastName}}, </p>
+                                <div class="profile-general-info  pc-profile-info">
+                                    <ul>
+                                        <li class="col-md-4 col-sm-4 col-xs-4"><label class="labelTagPC fs-14">Born</label> <div class="prf-teams fs-12">{{_userInfo.DateOfBirth}} ({{_userInfo.DateOfBirth | date:'MM/dd/yyyy':'UTC' | age }} yrs)</div></li>
+                                        <li class="col-md-4 col-sm-4 col-xs-4">
+                                            <label class="labelTagPC fs-14">Height </label>
+                                            <div class="prf-teams fs-12">
+                                                <span ng-show="_userInfo.HeightFeet && _userInfo.HeightFeet !='0'">{{_userInfo.HeightFeet}}'</span>
+                                                <span ng-show="_userInfo.HeightInch && _userInfo.HeightInch !='0'"> {{_userInfo.HeightInch}}"</span>
+                                            </div>
+                                        </li>
+                                        <!--<div class="clearfix"></div>-->
+                                        <li class="col-md-4 col-sm-4 col-xs-4"><label class="labelTagPC fs-14">Weight</label> <div class="prf-teams fs-12" ng-show="_userInfo.Weight && _userInfo.Weight !='0'">{{_userInfo.Weight}}  {{_userInfo.WeightUnitShortName}}</div></li>
+                                        <li class="col-md-12 col-sm-12 col-xs-12">
+                                            <label class="labelTagPC fs-14">Teams </label>
+                                            <div class="prf-teams team-list fs-12">
+                                                <span ng-repeat="item in LstOfSeasionlistName">
+                                                    {{item}}<span ng-if="!$last">, </span>
+                                                </span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                        <!--<footer class="profile-widget-foot">
+                            <div class="follow-task">
+                                <span>
+                                    <a href="" title="My Mail">
+                                        <i class="fa fa-envelope-o tooltips" data-original-title="My Mail"></i>
+                                        <span class="badge bg-important">4</span>
+                                    </a>
+                                </span>
+                                <span>
+                                    <a href="" title="My Profile">
+                                        <i class="fa fa-user tooltips" data-original-title="My Profile"></i>
+                                    </a>
+                                </span>
+                                <span>
+                                <a href="">
+                                    <i class="icon_heart_alt tooltips" data-original-title="Favorits"></i>
+                                    <span class="badge bg-important">2</span>
+                                </a>
+                                </span>
+                                <span>
+                                    <a href="" title="Send Message">
+                                        <i class="fa fa-comments-o tooltips" data-original-title="Send Message"></i>
+                                        <span class="badge bg-important">6</span>
+                                    </a>
+                                </span>
+                                <span>
+                                <a href="">
+                                    <i class="icon_lightbulb_alt tooltips" data-original-title="Suggesation"></i>
+                                    <span class="badge bg-important">6</span>
+                                </a>
+                                </span>
+                                <span>
+                                    <a href="" title="Reports">
+                                        <i class="fa fa-pie-chart tooltips" data-original-title="Reports"></i>
+                                    </a>
+                                </span>
+
+                            </div>
+                        </footer>-->
+                    </div>
+                </section>
+                <div class="col-md-12">
+                    <!--Team Stats slider-->
+                    <div class="performanceCenterMyAgenda">
+                        <div class="my-agenda-weather-wrapper" ng-controller="MyAgendaCtrl">
+                            <div class="my-agenda-wrapper customEditorTemplateWrap">
+                                <header class="panel-heading">
+                                    <span>My Agenda</span>
+                                </header>
+                                <div class="my-agenda">
+                                    <div kendo-scheduler="scheduler" k-options="schedulerOptions" id="scheduler">
+                                        <div k-event-template class='custom-event1' ng-click="schedulerOptions.editEvent($event, dataItem,$event.isRecurrenceHead())">
+                                            <span class="k-scheduler-mark" style="background-color:{{dataItem.color}}">&nbsp;&nbsp;</span>
+                                            <span>{{dataItem.eventStatusId == 3 ?'[Cancelled]':''}}{{dataItem.eventStatusId == 2 ?'[Completed]':''}}&emsp;{{dataItem.title}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <script type="text/x-kendo-template" id="customEditorTemplate" class="editEventModal">
+                                <ng-include-partial src='AngularApp/src/CommonUser/views/coachEventTemplate.html'></ng-include-partial>
+                            </script>
+
+                            <ng-include-partial src='AngularApp/src/CommonUser/views/coachReadOnlyTemplateSlider.html'></ng-include-partial>
+
+                            <ng-include-partial src='AngularApp/src/CommonUser/views/PBTemplateForScheduler.html'></ng-include-partial>
+                            <ng-include-partial src='AngularApp/src/CommonUser/views/inviteesListForScheduler.html'></ng-include-partial>
+                            <!--Coach Public Profile Section-->
+                            <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+                            <!-- player public profile section-->
+                            <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+                            <ng-include-partial src="AngularApp/src/AdminCoach/views/Discount/discountListSlider.html"></ng-include-partial>
+                            <!--Survey report-->
+                            <div class="col-xs-12">
+                                <ng-include-partial src='AngularApp/src/CommonUser/views/SurveyReportSlider.html'></ng-include-partial>
+                            </div>
+                            <!--Location-->
+                            <div class="col-xs-12">
+                                <ng-include-partial src='AngularApp/src/CommonUser/views/saveLocationSlider.html'></ng-include-partial>
+                            </div>
+                            <!--end Location-->
+                            <div class="col-xs-12" ng-controller="ProgramRegistrantCtrl">
+                                <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/registrantPageSlider.html'></ng-include-partial>
+                            </div>
+                            <div>
+                                <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/openAttendenceContractOfferSlider.html'></ng-include-partial>
+                            </div>
+                            <div class="col-xs-12" ng-controller="PlayerEvaluationCtrl">
+                                <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/evaluationPageSlider.html'></ng-include-partial>
+                                <ng-include src="'AngularApp/src/CommonUser/views/activityDetailView_tpl.html'"></ng-include>
+                            </div>
+
+                            <div ng-if="_eventDetail.EventType=='Program'||_eventDetail.EventType=='program'">
+                                <ng-include-partial src='AngularApp/src/AdminCoach/views/Program/ProgramExecuteCoachSlider.html'></ng-include-partial>
+                            </div>
+                            <div class="col-xs-12" ng-if="_eventDetail.EventType=='HitterHandicap'||_eventDetail.EventType=='hitterhandicap'">
+                                <ng-include-partial src='AngularApp/src/CommonUser/views/HitterHandicap/hitterHandicapEntry.html'></ng-include-partial>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12" style="margin-bottom:20px;">
+                    <div class="weather-wrapper-wrap" ng-controller="MyAgendaCtrl">
+                        <div class="">
+                            <!--<div class="weather-wrapper">
+                                <div class="weather-header">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <span class="nTitle listOrgTab select-tab pull-left">Weather</span>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <span class="weather-org-name pull-right"><i class="fa fa-angle-double-right"></i> {{organizationName}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="weather-content highlight-div" id="weatherId" style="display:none;">
+                                    <div class="row">
+                                        <div class="coach weather">
+                                                <div class="col-md-3">
+                                                    <div class="row">
+                                                        <i class="icon-{{weather.code}}"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="col-md-12" style="border-bottom:1px solid #ffffff; text-align:center;">
+                                                        <div class="temp-c"><span>{{weather.temp}}</span><span class="degr">&deg;</span>{{weather.units.temp}}</div> <div class="temp-state" title="{{weather.currently}}"> {{weather.currently}}</div>
+                                                    </div>
+                                                <div class="col-md-12">
+                                                    <div class="weather-location" title="{{weather.city}}, {{ weather.region}}">{{weather.city}}, {{ weather.region}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>-->
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- statics start -->
+            <div class="state col-lg-7">
+
+                <div class="row state-overview">
+
+                    <div class="col-md-4">
+                        <section class="panel">
+                            <div class="symbol symbol-effect">
+                                <i class="fa fa-calendar-check-o"></i>
+                            </div>
+                            <div class="value">
+                                <strong>{{_pcStats.EventCompletedCnt}}</strong>
+                                <p>Events Completed</p>
+                            </div>
+                            <div class="hint">
+                                <a href="javascript:void(0)" kendo-tooltip k-content="'Completed events'" k-position="'top'">
+                                    <i class="fa fa-question-circle"></i>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-md-4">
+                        <section class="panel">
+                            <div class="symbol symbol-effect">
+                                <i class="fa fa-file-text-o"></i>
+                            </div>
+                            <div class="value">
+                                <strong>{{_pcStats.SurveyCompletedUserCnt}}</strong>
+                                <p>Survey Completed</p>
+                            </div>
+                            <div class="hint">
+                                <a href="javascript:void(0)" kendo-tooltip k-content="'Completed surveys'" k-position="'top'">
+                                    <i class="fa fa-question-circle"></i>
+                                </a>
+                            </div>
+                        </section>
+
+                    </div>
+                    <div class="col-md-4">
+                        <section class="panel">
+                            <div class="symbol symbol-effect">
+                                <i class="fa fa-calendar-times-o"></i>
+                            </div>
+                            <div class="value">
+                                <strong>{{_pcStats.EventCancelledCnt}}</strong>
+                                <p>Cancelled Events</p>
+                            </div>
+                            <div class="hint">
+                                <a href="javascript:void(0)" kendo-tooltip k-content="'Cancelled events'" k-position="'top'">
+                                    <i class="fa fa-question-circle"></i>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-md-4">
+                        <section class="panel panel-link" ng-click="gotoRelatedPage('allplayers')">
+                            <div class="symbol symbol-effect">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <div class="value">
+                                <strong>{{_pcStats.ActiveUserCnt}}</strong>
+                                <p class="yes-teacher-student">Active Players</p>
+                            </div>
+                            <div class="hint">
+                                <a href="javascript:void(0)" kendo-tooltip k-content="'Active players'" k-position="'top'">
+                                    <i class="fa fa-question-circle"></i>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-md-4">
+                        <section class="panel panel-link" ng-click="gotoRelatedPage('allplayers')">
+                            <div class="symbol symbol-effect">
+                                <i class="fa fa-user-plus"></i>
+                            </div>
+                            <div class="value">
+                                <strong>{{_pcStats.NewUserCnt}}</strong>
+                                <p class="yes-teacher-student">New Players</p>
+                            </div>
+                            <div class="hint">
+                                <a href="javascript:void(0)" kendo-tooltip k-content="'New players'" k-position="'top'">
+                                    <i class="fa fa-question-circle"></i>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-md-4">
+                        <section class="panel panel-link" ng-click="gotoRelatedPage('allplayers')">
+                            <div class="symbol symbol-effect">
+                                <i class="fa fa-user-o"></i>
+                            </div>
+                            <div class="value">
+                                <strong>{{_pcStats.ReleasedUserCnt}}</strong>
+                                <p class="yes-teacher-student">Retired Players</p>
+                            </div>
+                            <div class="hint">
+                                <a href="javascript:void(0)" kendo-tooltip k-content="'Retired players'" k-position="'top'">
+                                    <i class="fa fa-question-circle"></i>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-md-4">
+                        <section class="panel panel-link" ng-click="gotoRelatedPage('team')">
+                            <div class="symbol symbol-effect">
+                                <i class="fa fa-group"></i>
+                            </div>
+                            <div class="value">
+                                <strong>{{_pcStats.TeamCnt}}</strong>
+                                <p>Teams</p>
+                            </div>
+                            <div class="hint">
+                                <a href="javascript:void(0)" kendo-tooltip k-content="'Team count'" k-position="'top'">
+                                    <i class="fa fa-question-circle"></i>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="row knob-charts">
+                            <div class="col-lg-12">
+                                <div class="panel">
+                                    <div class="panel-body">
+                                        <ul class="summary-list">
+                                            <li>
+                                                <div id="progress-pie-1" class="progress-pie">
+                                                    <p>Program Compliance</p>
+                                                    <knob knob-data="_pcStats.ProgramCompliance" knob-options="knobOptions" class="progressPieData"></knob>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div id="progress-pie-2" class="progress-pie">
+                                                    <p>Survey Compliance</p>
+                                                    <knob knob-data="_pcStats.SurveyCompliance" knob-options="knobOptions" class="progressPieData"></knob>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12" style="margin-bottom:45px;">
+                    <!--Leader Board start-->
+                    <section class="panel leader-board-wrap">
+                        <header class="panel-heading">
+                            <span><i class="fa fa-check"></i> Leader Board</span>
+                            <a href="javascript:void(0)" class="leaderboard-edit pull-right" ng-click="leaderboardEditSliderOpen()" title="Board" data-placement="top" data-toggle="modal"><i class="fa fa-edit"></i></a>
+                        </header>
+
+                        <div class="leader-board">
+                            <!-- Nav tabs -->
+                            <ul class="nav nav-tabs" role="tablist">
+                                <li role="presentation" ng-class="$index==0?'active':''" ng-repeat="t in _leaderboardTabs track by $index" ng-click="getLeaderboardData(t)">
+                                    <a href="javascript:void(0)" role="tab" data-toggle="tab">{{t.ItemName}}</a>
+                                </li>
+                            </ul>
+
+                            <!-- Tab panes -->
+                            <div class="tab-content">
+                                <div role="tabpanel" class="tab-pane active">
+                                    <table class="table table-hover personal-task">
+                                        <tbody>
+                                            <tr ng-if="!_leaderboardData || !_leaderboardData.length">
+                                                <td>No record found.</td>
+                                            </tr>
+                                            <tr ng-repeat="d in _leaderboardData track by $index">
+                                                <td>
+                                                    <span class="profile-ava">{{$index+1}}</span>
+                                                </td>
+                                                <td>
+                                                    <span class="profile-ava">
+                                                        <img alt="" class="simple" ng-src="{{d.ProfileImage?d.ProfileImage:defaultPic}}">
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <p class="profile-name hover-link" ng-click="getPlayerPublicProfile(d.UserId)">{{d.PlayerName}}</p>
+                                                    <p class="profile-occupation">{{d.TeamName}}</p>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-info">{{d.MeasuredValue}}</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                    <!-- Leader Boards end-->
+                    <ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/teamStatsCoachPC.html"></ng-include-partial>
+                </div>
+            </div>
+            <!-- statics end -->
+        </div>
+        <!--overview end-->
+
+        <div class="row">
+
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="ticker-wrap">
+                <ul ng-controller="TickerCtrl" class="ticker">
+                    <li ng-repeat="item in TickerNotificationList" class="pull-left"><span>{{item.StartDate | date:'MM/dd/yyyy'}}</span><a href="#">{{item.TickerData | date:'MM/dd/yyyy'}}</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <!--event image uploader-->
+    <div id="uploadEventImageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="uploadEventImageSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Upload Event Image</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="uploadEventImage()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                        </span>
+                        <span class="expandcompress" id="uploadEventImageSliderCompExp" ng-click="uploadEventImageSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="uploadEventImageSliderCloseBtn" ng-click="uploadEventImageSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="uploadEventImageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class='col-xs-12 upload-message'>
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <span class="btn btn-primary btn-file">
+                                    Choose File <input type="file" id="eventImageUploadField" class="profileFile" accept="image/x-png, image/jpeg">
+                                </span>
+                            </span>
+                            <input type="text" class="form-control" readonly>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 margin-top-15">
+                        <div class="cropArea">
+                            <img-crop image="selectedEventImg" result-image="croppedEventImg.EventImg" result-image-size="{w:1170,h:400}" area-type="rectangle" style="width:100%;height:187px;"></img-crop>
+                        </div>
+                    </div>
+                    <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                    <div class="col-xs-12 margin-top-15 text-center">
+                        <div style="width: 100%; height: 210px; border: 2px dotted #ccc;">
+                            <img ng-src="{{croppedEventImg.EventImg}}" style="width:100%;" />
+                        </div>
+                        <span class="info"><label>Note :</label> An image of size, about 1600 X 553 px is better.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Change Available Status-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/PerformanceCenter/CoachChangeAvailableStatusSlider.html'></ng-include-partial>
+
+    <!--scheduler slider hack-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/schedulerSliderPartial.html'></ng-include-partial>
+
+
+    <!--Leaderboard edit-->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/PerformanceCenter/leaderboardLookupEditSlider.html'></ng-include-partial>
+</div>
+
+<script src="Content/assets/js/weather/jquery.simpleWeather.min.js"></script>
+<script src="Content/assets/js/bootstrap/tab.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $(document).on("click", ".statsPITCHINGTAB", function (e) {
+            $(this).closest('div').find('.thisTab').hide();
+            // $(".thisTab").hide();
+            $(".statsPITCHING").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+        $(document).on("click", ".statsBATINGTAB", function (e) {
+            // $(this).closest('.thisTab').hide();
+            $(this).closest('div').find('.thisTab').hide();
+            $(".statsBATING").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+        $(document).on("click", ".statsFIELDINGTAB", function (e) {
+            // $(this).closest('.thisTab').hide();
+            $(this).closest('div').find('.thisTab').hide();
+            $(".statsFIELDING").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+        $('#agendas').slimScroll({
+            height: '200px'
+        });
+        $('#news').slimScroll({
+            height: '200px'
+        });
+    });
+
+</script>

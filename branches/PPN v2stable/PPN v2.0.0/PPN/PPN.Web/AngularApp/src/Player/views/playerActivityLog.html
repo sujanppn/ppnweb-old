@@ -1,0 +1,304 @@
+﻿<style>
+    .k-list-container ul {
+        padding: 0px;
+    }
+
+    .white-tile {
+        background: #fff;
+        padding: 10px;
+        /*border: 1px solid #E2E7EF;*/
+        box-shadow: 0px 0px 4px #d2d4d6;
+        line-height: 17px;
+        cursor: pointer;
+    }
+
+    .white-tile__img-wrapper {
+        width: 27%;
+        max-width: 60px;
+    }
+
+    .white-tile__img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .white-tile__img--round {
+        border-radius: 100%;
+    }
+
+    .white-tile__player-detail {
+        width: 73%;
+    }
+
+    .white-tile__text {
+        color: #8a8a8a;
+    }
+
+    .white-tile__text--bold {
+        font-weight: 500;
+    }
+
+    .do-text-hover {
+        opacity: 0.8;
+    }
+
+        .do-text-hover:hover {
+            opacity: 1;
+        }
+
+    .white-tile__input--text {
+        border: none;
+        height: 35px;
+        width: 70%;
+    }
+
+    .white-tile:not(.white-tile-head):not(.notThisClass):hover {
+        background-color: #f7f7f7;
+    }
+
+    .white-tile:hover .do-text-hover {
+        opacity: 1 !important;
+    }
+
+    .white-tile__input--text:focus, .white-tile__input--text:active, .white-tile__input--text:hover {
+        outline: none;
+    }
+
+    .white-tile__search-btn {
+        width: 50px;
+        line-height: 35px;
+    }
+
+    .white-tile-head {
+        height: 55px;
+    }
+
+    .flex-container {
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: space-around;
+    }
+    /*.flex-container > div {
+        box-shadow: 0px 0px 4px #d2d4d6;
+    }*/
+    .white-tile__nav-wrapper {
+        padding: 20px;
+    }
+
+    .white-tile__nav {
+        width: 25px;
+        height: 25px;
+        border-radius: 100%;
+        border: 2px solid #d2d4d6;
+        line-height: 23px;
+        text-align: center;
+        color: #d2d4d6;
+        /*background-color: #d2d4d6;*/
+    }
+
+        .white-tile__nav > i {
+            width: 22px;
+        }
+
+        .white-tile__nav:hover {
+            border-color: #bdbebf;
+        }
+
+            .white-tile__nav:hover > i {
+                color: #bdbebf;
+            }
+
+    .weekly-activity-body > div:first-child {
+        width: 20%;
+        padding: 5px;
+    }
+
+    .weekly-activity-body > div:last-child {
+        width: 80%;
+        border-left: 1px solid #eeeeef;
+    }
+
+    .weekly-activity-body {
+        border: 1px solid #eeeeef;
+        border-bottom: none;
+        font-size: 13px;
+        color: #868686;
+    }
+
+        .weekly-activity-body:last-child {
+            border-bottom: 1px solid #eeeeef;
+        }
+
+        .weekly-activity-body .week-activity-list {
+            padding: 5px;
+        }
+
+    .week-activity-list:nth-child(even) {
+        background-color: #f7f7f7;
+    }
+
+    .activeTile {
+        background-color: #f7f7f7;
+    }
+</style>
+<div class="main-content noPadding orgPlayerMainDiv" ng-controller="playerActivityLogCtrl">
+    <div class='r-below-header'>
+        <div class='col-xs-12 r-page-title margin-bottom-15'>
+            <h1>Activity Log Report</h1>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-xs-12 margin-bottom-10">
+        <a class="btn btn-add pull-right margin-right-10" href="/user-p#/activitylogentry">Add Activity</a>
+    </div>
+    <div class="col-xs-12">
+        <div class="clearfix flex-container">
+
+            <div class="col-xs-12 col-sm-12">
+                <div class="row">
+                    <div class="white-tile white-tile-head clearfix">
+                        <div class="pull-right">
+                            <a class="btn k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="_printActivityLogData()">
+                                <i class="fa fa-print"> </i> View & Print Report
+                            </a>
+                        </div>
+                        <div class="pull-right clearfix   margin-right-35">
+                            <label class="margin-right-15 margin-top-10 pull-left">Organization</label>
+                            <div class="width-150 pull-left">
+                                <select ng-model='_selectedOrg' ng-options="item.OrganizationId as item.OrganizationName for item in listOfOrg" class="form-control" ng-change="_orgChange(item)">
+                                    <option value='' ng-show="!listOfOrg.length">Select..</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="pull-right clearfix   margin-right-35">
+
+                            <div class="width-150 pull-left">
+                                <input kendo-date-picker
+                                       ng-model="dateString"
+                                       k-ng-model="dateObject"
+                                       k-options="weekSelectorOptions"
+                                       ng-change='startChange()'
+                                       style="width: 100%;" ng-show="_selectedFilter !='1'" />
+
+                                <input kendo-date-picker
+                                       ng-model="dateMonthString"
+                                       k-options="monthSelectorOptions"
+                                       k-format="'MMMM yyyy'"
+                                       ng-change="getChangedMonth(dateMonthString)"
+                                       style="width: 100%;" ng-show="_selectedFilter=='1'" />
+                            </div>
+
+                        </div>
+                        <div class="pull-right  margin-right-35">
+                            <div class="width-150 pull-left">
+                                <select class="form-control" ng-model="_selectedFilter" ng-change="_filterChange(_selectedFilter)">
+                                    <option value="1">Month</option>
+                                    <option value="2">Week</option>
+                                    <option value="3">Day</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="white-tile notThisClass white-tile--height-fix">
+                        <div class="nTitle fs-16 margin-bottom-15" id="activityLogPlayerName"><label>{{_currentPlayerInfo.PlayerName}}</label></div>
+                        <div class="weekly-activity-wrapper margin-bottom-15" ng-repeat="(key, value) in (_playerActivityLogData | groupBy: 'Week')">
+                            <div class="week-number margin-bottom-5 nTitle fs-14" ng-if="_selectedFilter!=3 && _selectedFilter!=2 "><label>Week {{key}}</label></div>
+                            <div class="weekly-activity-body clearfix flex-div" ng-repeat="(key1, value1) in (value | groupBy: 'Day')">
+                                <div class="pull-left">
+                                    <div>{{key1}}</div>
+                                </div>
+                                <div class="pull-left">
+                                    <div class="week-activity-list clearfix" ng-repeat="a in value1">
+
+                                        <div class="col-xs-6">
+                                            <strong>{{a.ActivityName}}</strong>
+                                            <div class="week-activity-list-ActivityDuration margin-bottom-5" ng-if="a.PBActivityId && a.ActivityDuration">
+                                                <sec-to-hr-min-sec seconds="{{a.ActivityDuration}}"></sec-to-hr-min-sec>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-6" ng-if="a.MeasurementUnitShortName||a.MeasurementUnitShortName2||a.MeasurementUnitShortName3">
+                                            <div ng-if="a.PBActivityId==0" class="margin-bottom-5 pull-left margin-right-15">
+                                                <span>{{a.MeasurementReps}}</span>
+                                            </div>
+                                            <div ng-if="a.MeasuredValue!=='' && a.MeasuredValue!==null" class="margin-bottom-5  pull-left  margin-right-15">
+                                                <div ng-if="a.MeasurementUnitShortName != 'Yes/No'">
+                                                    <span>{{a.MeasurementTypeName}} : </span>
+                                                    <span>{{a.MeasuredValue}}</span>
+                                                    <span>{{a.MeasurementUnitShortName}}</span>
+                                                </div>
+                                                <div ng-if="a.MeasurementUnitShortName == 'Yes/No'">
+                                                    <span>{{a.MeasurementTypeName}} : </span>
+                                                    <span>{{a.MeasuredValue|yesNo}}</span>
+                                                </div>
+                                            </div>
+
+                                            <div ng-if="a.MeasuredValue2!=='' && a.MeasuredValue2!==null" class="margin-bottom-5  pull-left margin-right-15">
+                                                <div ng-if="a.MeasurementUnitShortName2 != 'Yes/No'">
+                                                    <span>{{a.MeasurementTypeName2}} : </span>
+                                                    <span>{{a.MeasuredValue2}}</span>
+                                                    <span>{{a.MeasurementUnitShortName2}}</span>
+                                                </div>
+                                                <div ng-if="a.MeasurementUnitShortName2 == 'Yes/No'">
+                                                    <span>{{a.MeasurementTypeName2}} : </span>
+                                                    <span>{{a.MeasuredValue2|yesNo}}</span>
+                                                </div>
+                                            </div>
+
+                                            <div ng-if="a.MeasuredValue3!=='' && a.MeasuredValue3!==null" class="margin-bottom-5  pull-left">
+                                                <div ng-if="a.MeasurementUnitShortName3 != 'Yes/No'">
+                                                    <span>{{a.MeasurementTypeName3}} : </span>
+                                                    <span>{{a.MeasuredValue3}}</span>
+                                                    <span>{{a.MeasurementUnitShortName3}}</span>
+                                                </div>
+                                                <div ng-if="a.MeasurementUnitShortName3 == 'Yes/No'">
+                                                    <span>{{a.MeasurementTypeName3}} : </span>
+                                                    <span>{{a.MeasuredValue3|yesNo}}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-6" ng-if="!a.PBActivityId &&a.MeasurementReps">
+                                            <div class="margin-bottom-5">
+                                                {{a.MeasurementReps}}
+                                            </div>
+                                        </div>
+                                        <!-- <div class="col-xs-6" ng-if="a.PBActivityId && a.ActivityDuration">
+                                            <div class="margin-bottom-5">
+
+
+                                                <sec-to-hr-min-sec seconds="{{a.ActivityDuration}}"></sec-to-hr-min-sec>
+                                            </div>
+                                        </div> -->
+
+                                        <!--<div class="col-xs-3">
+                                            {{a.ActivityCompleteStatus}}
+                                        </div>-->
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="weekly-activity-body clearfix flex-div" ng-show="_totalDuration>0">
+
+                            <div class="pull-left">
+                                <b> Total Duration</b>
+                            </div>
+
+                            <div class="pull-left" id="totalDurationAppend" style="padding-left:20px;padding-top:6px;">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>

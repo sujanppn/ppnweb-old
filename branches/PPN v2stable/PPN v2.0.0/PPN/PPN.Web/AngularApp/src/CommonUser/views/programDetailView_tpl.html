@@ -1,0 +1,139 @@
+﻿<style>
+    .fancybox-overlay {
+        z-index: 100003 !important;
+    }
+
+    .fancybox-opened, #fancybox-thumbs {
+        z-index: 100004 !important;
+    }
+</style>
+
+<!--Programs Detail View Slider-->
+<div ng-controller="ProgramPreviewCtrl">
+
+    <div class="popupSlide boxWrapper paddingAll" id="previewPrograms" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="previewProgramsTitleBar">
+                <div class="row">
+                    <div class="pull-left">Programs Detail</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="previewProgramsCompExp" ng-click="previewProgramsCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="previewProgramsCloseBtn" ng-click="previewProgramsCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 popupSlideBody" id="previewProgramsBody">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <span class="pTitle">{{_program.PBTemplateName}}</span>
+                    </div>
+                    <div class="clearfix"></div>
+
+                    <div class="profile-main-info profile-general-info col-xs-12">
+                        <div class="clearfix">
+                            <ul class="col-xs-12 col-sm-6">
+                                <li class="clearfix"><label class="labelTagPC">Category</label><span>{{_program.PBTemplateCategoryName}}</span></li>
+                                <li class="clearfix" ng-show="isPBSports"><label class="labelTagPC">Sport</label><span>{{_program.PBTemplateSportsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Activity Groups </label><span>{{_program.ActivityGroupName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Security</label><span>{{_program.SecurityTypeFullName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Publish</label><span>{{_program.IsPublished==true?'Yes':'No'}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Program Notes</label><span>{{_program.Notes}}</span></li>
+                            </ul>
+                            <ul class="col-xs-12 col-sm-6">
+                                <li class="clearfix"><label class="labelTagPC">Program Type</label><span>{{_program.ProgramTypeName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Age Level</label><span>{{_program.AgeGroupsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Skill Level</label><span>{{_program.SkillLevelName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Minimum Age</label><span>{{_program.MinimumAge}} years</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Use score</label><span>{{_program.UseScore==true?'Yes':'No'}}</span></li>
+                            </ul>
+                            <ul class="col-xs-12">
+                                <li class="clearfix"><label class="labelTagPC pdescLabel">Program Description</label><span>{{_program.Description}}</span></li>
+                            </ul>
+                            <div class="clearfix"></div>
+                        </div>
+
+                    </div>
+                    <div class="clearfix"></div>
+                    <br />
+                    <br />
+
+                    <div class="clearfix"></div>
+
+                    <!--Dynamic Activity group tabs-->
+                    <div class="col-xs-12 form-group" ng-if="tabs.length>0" id="dynamicTabSection">
+                        <ul class="tabs nav nav-pills">
+                            <li ng-repeat="tab in tabs track by $index" ng-click="onTabClickFromPBDetail(tab.ActivityGroupId)">
+                                <a href="" class="act-tab-detail text-capitalize" ng-class="$first?current:''" id="tabs_{{tab.ActivityGroupId}}">{{tab.ActivityGroupName}}</a>
+                            </li>
+                        </ul>
+
+                        <div class="col-xs-12  profile-general-info">
+                            <div class="row">
+                                <div class="col-xs-12  prg-controlles-detail">
+                                    <div class="pull-right">
+                                        <div class="pull-left"><label>Sections : </label><span> {{activeTab.SituationCount}}</span></div>
+                                        <div class="pull-left"><label>Activities : </label><span> {{activeTab.ActivityCount}}</span></div>
+                                        <div class="pull-left"><label>Total duration (mins) : </label><span> {{activeTab.Duration || 0}}</span></div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <!--Activity container for DND acc. to activity group tab-->
+                                    <div ng-if="activeTab!=null">
+                                        <div ng-repeat="s in activeTab.Situation track by $index" class="table-responsive  prgDetailTable">
+                                            <div class="activity-sec-name">{{s.SituationName}}</div>
+                                            <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table-bordered table" ng-if="s.Activity.length>0">
+                                                <thead>
+                                                    <tr>
+                                                        <th title="Activity Number" style="min-width: 30px; width:5%" >A.N.</th>
+                                                        <th style="min-width: 220px; width:30%">Activity</th>
+                                                        <th style="min-width: 100px; width:10%">Duration</th>
+                                                        <th style="min-width: 240px; width:25%">Measurements</th>
+                                                        <th style="min-width: 150px; width:15%">Sets &amp; Reps</th>
+                                                        <!--<th>Score</th>-->
+                                                        <!--<th>Accuracy</th>-->
+                                                        <th style="min-width: 120px; width:10%">Media</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-repeat="a in s.Activity track by $index" ng-if="a.length>0">
+                                                        <td>{{$index+1}}</td>
+                                                        <td>{{a[0].ActivityName}}</td>
+                                                        <td>{{a[0].SuggestedDuration}} mins</td>
+                                                        <td>
+                                                            <span ng-if="a[0].MeasurementTypeId>0">{{getMeasurementUnitById(a[0].MeasurementUnitId)}}&nbsp;({{getMeasurementTypeById(a[0].MeasurementTypeId)}})</span>
+                                                            <span ng-if="a[0].MeasurementTypeId2>0">, {{getMeasurementUnitById(a[0].MeasurementUnitId2)}}&nbsp;({{getMeasurementTypeById(a[0].MeasurementTypeId2)}})</span>
+                                                            <span ng-if="a[0].MeasurementTypeId3>0">, {{getMeasurementUnitById(a[0].MeasurementUnitId3)}}&nbsp;({{getMeasurementTypeById(a[0].MeasurementTypeId3)}})</span>
+                                                        </td>
+                                                        <td><span ng-if="a[0].UseSet==true">Sets: {{a[0].TotalSets}} &nbsp;&nbsp; Reps: {{a[0].TotalReps}}</span></td>
+                                                        <!--<td>{{a[0].IsEvaluationRequired}}</td>-->
+                                                        <!--<td>{{a[0].IsAccuracyRequired}}</td>-->
+                                                        <td>
+                                                            <!--<i class="fa fa-fw fa-film" title="Preview video" ng-click="loadVideo(a[0].VideoPath)" ng-if="a[0].VideoPath && a[0].VideoPath.length"></i>-->
+                                                            <i class="fa fa-fw fa-film" title="Preview video" ng-click="loadVideo(a[0].VideoPath)" ng-if="a[0].VideoPath && a[0].VideoPath.length && a[0].VideoPath[0].IsUrl!=true"></i>
+                                                            <i class="fa fa-fw fa-film" title="Preview video" ng-click="openVideoPlayer(a[0].VideoPath[0].FileUrl)" ng-if="a[0].VideoPath && a[0].VideoPath.length && a[0].VideoPath[0].IsUrl==true"></i>
+                                                            <i class="fa fa-camera" title="Preview images" ng-click="previewImages(a[0].ImagePath)" ng-if="a[0].ImagePath && a[0].ImagePath.length"></i>
+                                                            <i class="fa fa-file-pdf-o" title="Download file" ng-click="downloadPDF(a[0].InstructionFilePath)" ng-if="a[0].InstructionFilePath && a[0].InstructionFilePath.length"></i>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+
+                </div>
+            </div>
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+</div>

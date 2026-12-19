@@ -1,0 +1,173 @@
+﻿<style>
+    .add-new-station, .add-station-search {
+        margin-top: 45px;
+    }
+    @media screen and (max-width:767px) {
+        .add-new-station, .add-station-search {
+            margin-top: 0px;
+        }    
+    }
+    .my-reservations table {
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 40px;
+    }
+    .my-reservations thead {
+        background: #3e94c9;
+        color: #fff;
+    }
+    .my-reservations thead tr th {
+        line-height: 28px !important;
+    }
+    .my-reservation__stadium-name {
+        margin-right: 40px;
+    }
+    .my-reservations tbody tr td {
+        vertical-align: middle;
+    }
+    .my-reservations__text {
+        font-size: 14px;
+        color: #4a4a4a;
+    }
+    .my-reservations__text--secondary {
+        color: #989898 !important;
+    }
+    .my-reservations__text--primary {
+        color: #f0ad4e !important;
+    }
+    .my-reservations__checkbox--correction label {
+        width: 15px;
+        height: 15px;
+        padding: 0;
+        margin-bottom: 0;
+    }
+</style>
+<div ng-controller="OrgStationCtrl">
+    <div id="stationListSlider" class="popupSlide" style="display:none;margin-right:0px !important; min-height: 999px">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar noPrint" id="stationListSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Activity Areas</div>
+                    <div class="pull-right">
+                        <span class="callSlide" id="stationListSliderCloseBtn" ng-click="stationListSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="stationListSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-top:15px;">
+                <div class="clearfix">
+                    <div class="clearfix">
+                        <div class="col-xs-12 col-sm-7 col-lg-6 col-lg-offset-1 col-sm-push-3">
+                            <div class="row">
+                                <div class="col-xs-4 col-xxs-12 margin-bottom-10 col-xxs-push-0  col-xs-push-8">
+                                    <!--<button class="btn btn-add pull-left xs-pull-right" style="margin-bottom:0px;" ng-click="addLocation()"><i class="fa fa-plus"></i>Add Location</button>-->
+                                </div>
+                                <div class="col-xs-8 col-xxs-12 margin-bottom-10 col-xxs-pull-0  col-xs-pull-4">
+                                    <select class="form-control" ng-model="_filterByLocationId" ng-change="_stationSearch()"
+                                            ng-options="t.LocationId as t.DisplayLocationName for t in _locationList | filter:{ AllowStation : true }">
+                                        <option value="">All Location..</option>
+                                    </select>
+                                </div>
+                                <div class="col-xs-12 col-sm-11 margin-bottom-10">
+                                    <span class="info fs-13">
+                                        <span ng-show="_selectedLocation.OpeningHour">{{_selectedLocation.OpeningHour}} - {{_selectedLocation.ClosingHour}}</span>
+                                        <span ng-show="_selectedLocation.TimeZone">({{_selectedLocation.TimeZone}})</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-xxs-12 col-sm-2 col-xxs-push-0 col-xs-push-8 col-sm-push-3 margin-bottom-10 add-new-station">
+                            <button class="btn btn-add pull-right" style="margin-bottom:0px;" ng-click="_addEditOrgStation(0, _filterByLocationId)"><i class="fa fa-plus"></i>Add Activity Area</button>
+                        </div>
+                        <div class="col-xs-8 col-xxs-12 col-sm-3 col-xxs-pull-0 col-xs-pull-4 col-sm-pull-9 margin-bottom-10 add-station-search">
+                            <div class="search-all input-group pro-info-field pull-left" style="width:100%;">
+                                <input class="form-control" ng-model="_searchStation" placeholder="Search Activity Area" style="width:100% !important;" ng-enter="_stationSearch()">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-submit mero-bttn" type="button" ng-click="_stationSearch()"><i class="fa fa-search"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                        <div class="col-xs-12  pro-info-field">
+                            <div class="gridTable">
+                                <div class="maingrid"
+                                     id="orgStationGrid"
+                                     options="orgStationGrid_kOptions"
+                                     kendo-grid="orgStationGrid"
+                                     k-ng-delay="orgStationGrid_kOptions.dataSource"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- row template for station grid-->
+    <script type="text/x-kendo-template" id="orgStationGrid_RowTemplate">
+        <tr>
+            <td>{{dataItem.StationName}}</td>
+            <td width="200">{{dataItem.StationTypeName}}</td>
+            <td>{{dataItem.OpeningHour}} - {{dataItem.ClosingHour}}</td>
+            <td>{{dataItem.FeePerThirtyMinutes | currency}}</td>
+            <td>{{dataItem.Location}}</td>
+            <td>{{dataItem.IsActive==true?'Yes':'No'}}</td>
+            <td style="text-align:center;" class=" fs-12">
+                <i class="fa fa-pencil" ng-click="_addEditOrgStation(dataItem.StationId)" title="Edit" style="min-width:72px"> Edit</i>
+                <i class="fa fa-trash" ng-click="_deleteOrgStation(dataItem.StationId)" title="Delete" style="min-width:72px"> Delete</i>
+            </td>
+        </tr>
+    </script>
+    <!--station image uploader-->
+    <div id="uploadStationImageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="uploadStationImageSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Upload Activity Area Image</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="uploadStationImage()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                        </span>
+                        <span class="expandcompress" id="uploadStationImageSliderCompExp" ng-click="uploadStationImageSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="uploadStationImageSliderCloseBtn" ng-click="uploadStationImageSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="uploadStationImageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class='col-xs-12 upload-message'>
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <span class="btn btn-primary btn-file">
+                                    Choose File <input type="file" id="StationImageUploadField" class="profileFile" accept="image/x-png, image/jpeg">
+                                </span>
+                            </span>
+                            <input type="text" class="form-control" readonly>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 margin-top-15">
+                        <div class="cropArea">
+                            <!--<img-crop image="selectedStationImg" result-image="croppedStationImg.StationImg" area-type="rectangle" aspect-ratio="1.7" area-min-size="50" result-image-size="200"></img-crop>-->
+                            <img-crop image="selectedStationImg" area-type="square" result-image="croppedStationImg.StationImg" area-min-size="50" ></img-crop>
+
+                            
+                        </div>
+                    </div>
+                    <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                    <div class="col-xs-12 margin-top-15">
+                        <div style="width:200px;height:200px;border:1px dotted #ccc">
+                            <img ng-src="{{croppedStationImg.StationImg}}" style="width:100%;height:100%" />
+                        </div>
+                        <span class="info margin-top-10"><label>Note : </label> Best fit within the box ( of size 200 X 200 px ).</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/OrgStation/orgStation_AddEditSlider.html"></ng-include-partial>
+    <ng-include-partial src='AngularApp/src/CommonUser/views/saveLocationSlider.html'></ng-include-partial>
+</div>

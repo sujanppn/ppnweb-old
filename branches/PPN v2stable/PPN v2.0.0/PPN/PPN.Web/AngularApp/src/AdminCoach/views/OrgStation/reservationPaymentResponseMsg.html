@@ -1,0 +1,120 @@
+﻿<div id="revPaymentMsgSlider" class="popupSlide" style="display: none; margin-right: 0px !important;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="revPaymentMsgSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Reservation Successful</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="revPaymentMsgSliderCompExp" ng-click="revPaymentMsgSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="revPaymentMsgSliderCloseBtn" ng-click="revPaymentMsgSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="revPaymentMsgSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix profile-general-info">
+                <div class="col-xs-12 col-sm-10 col-sm-offset-1">
+                    <div class="clearfix">
+                        <div class="col-xs-12 text-center">
+                            <div><img ng-src="{{_revPayResponse.OrganizationLogo || PPNlogo}}" alt="org logo" style="max-width:85px; max-height:35px;" /></div>
+                            <div class="alert alert-warning fade in" style="width: 100%; text-align: left; margin-top: 10px; margin-bottom:5px;font-size: 12px;">
+                                <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">×</a>
+                                <div class="clearfix">
+                                    <span>Thank you for your reservation.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <hr />
+                        </div>
+                        <div ng-show="_revPayResponse != null">
+
+                            <ul class="col-xs-12 form-group" ng-if="_revPayResponse.IsPaid || !reservationParams.userMustPayReservation">
+                                <li class="nTitle"><label>Payment Detail</label></li>
+                                <li class="clearfix">
+                                    <label class="labelTagPC">Amount <span ng-show="_revPayResponse.IsPaid">paid</span></label>
+                                    <span class="pull-left"><b>{{_revPayResponse.ReservationPaymentTotalResponse.TotalAmount | currency}}</b></span>
+                                </li>
+                                <li class="clearfix">
+                                    <label class="labelTagPC">Card #</label>
+                                    <span class="pull-left">{{_revPayResponse.ReservationPaymentTotalResponse.MaskedCreditCardNumber}}</span>
+                                </li>
+                                <li class="clearfix">
+                                    <label class="labelTagPC">Card type</label>
+                                    <span class="pull-left">{{_revPayResponse.ReservationPaymentTotalResponse.CardType}}</span>
+                                </li>
+                                <li class="clearfix" ng-show="_revPayResponse.IsPaid">
+                                    <label class="labelTagPC">Confirmation #</label>
+                                    <span class="pull-left">{{_revPayResponse.ReservationPaymentTotalResponse.ConfirmationCode}}</span>
+                                </li>
+                            </ul>
+                            <div class="col-xs-12" ng-if="_revPayResponse.IsPaid || !reservationParams.userMustPayReservation">
+                                <hr />
+                            </div>
+                            <ul class="col-xs-12 form-group" ng-if="_revPayResponse.ReservationDetailResponse && _revPayResponse.ReservationDetailResponse.length==1">
+                                <li><label class="nTitle">Reservation Detail</label></li>
+                                <li class="clearfix">
+                                    <label class="labelTagPC">Activity Area</label>
+                                    <span class="pull-left">{{_revPayResponse.ReservationDetailResponse[0].StationName}}</span>
+                                </li>
+                                <li class="clearfix">
+                                    <label class="labelTagPC">Title</label>
+                                    <span class="pull-left">{{_revPayResponse.ReservationDetailResponse[0].Title}}</span>
+                                </li>
+                                <li class="clearfix">
+                                    <label class="labelTagPC">Date</label>
+                                    <span class="pull-left" style="width:56%;">{{_revPayResponse.ReservationDetailResponse[0].StartDate | date: 'EEE MMM dd, yyyy':'UTC'}}</span>
+                                </li>
+                                <li class="clearfix">
+                                    <label class="labelTagPC">Time</label>
+                                    <span class="pull-left" style="width:56%;">
+                                        <span>{{_revPayResponse.ReservationDetailResponse[0].StartDate | date: 'hh:mm a':'UTC'}}</span>
+                                        <span> - </span>
+                                        <span>{{_revPayResponse.ReservationDetailResponse[0].EndDate | date: 'hh:mm a':'UTC'}}</span>
+                                        <span> {{_revPayResponse.ReservationDetailResponse[0].TimezoneShortName}}</span>
+                                    </span>
+                                </li>
+                            </ul>
+                            <div class="col-xs-12 form-group" ng-if="_revPayResponse.ReservationDetailResponse && _revPayResponse.ReservationDetailResponse.length>1">
+                                <label class="nTitle">Reservation Detail</label>
+                            </div>
+                            <table class="table table-bordered" ng-if="_revPayResponse.ReservationDetailResponse && _revPayResponse.ReservationDetailResponse.length>1">
+                                <thead>
+                                    <tr>
+                                        <th>Activity Area</th>
+                                        <th>Title</th>
+                                        <th>Date/Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="st in _revPayResponse.ReservationDetailResponse track by $index">
+                                        <td>{{st.StationName}}</td>
+                                        <td>{{st.Title}}</td>
+                                        <td>
+                                            <span>{{st.StartDate | date: 'EEE MMM dd, yyyy':'UTC'}}</span>
+                                            <span>{{st.StartDate | date: 'hh:mm a':'UTC'}}</span>
+                                            <span> - </span>
+                                            <span>{{st.EndDate | date: 'hh:mm a':'UTC'}}</span>
+                                            <span> ({{st.TimezoneShortName}})</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="col-xs-12">
+                                <hr />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <span class="info"><b>For more info, please check your email. <!--<a href="javascript:void(0)" class="hover-link">link to the reservation</a>--></b></span>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <button class="btn btn-cancel pull-right" ng-click="revPaymentMsgSliderCloseBtn()">CLOSE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

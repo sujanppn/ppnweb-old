@@ -1,0 +1,93 @@
+﻿
+<div id="contractTypeSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="contractTypeSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Add/Edit Contract Type</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveContractType()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="contractTypeSliderCompExp" ng-click="minMaxContractSlider()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="contractTypeSliderCloseBtn" ng-click="closeContractSlider()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="contractTypeSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="modal-body pro-info-field">
+                    <div class="row">
+                        <div class="col-xs-12 add-new-items-hitter multiselct form-group">
+                            <label>Contract Type Name <span style="color:red">*</span></label>
+                            <input type="text" class="form-control" ng-model="_newContractType.ContractName" />
+                        </div>
+                        <div class="col-xs-12 form-group">
+                            <label>Cost</label><br />
+                            <input class="kendo-multiselect-fixes-under-panelbar" kendo-numeric-text-box k-min="0" k-ng-model="_newContractType.Cost" k-format="'c'" style="width: 120px;" />
+                        </div>
+                        <div class="col-xs-12 form-group">
+                            <label>Active</label><br/>
+                            <div class="btn-group" ng-model="_newContractType.IsActive" bs-radio-group>
+                                <label class="btn btn-default"><input type="radio" class="btn btn-default" value="true"> YES</label>
+                                <label class="btn btn-default"><input type="radio" class="btn btn-default" value="false"> NO</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 form-group">
+                            <label>Contract Document (pdf only)</label>
+                            <div class='upload-message'>
+                                <div class="input-group">
+                                    <span class="input-group-btn">
+                                        <span class="btn btn-primary btn-file" style="height:32px;">
+                                            Choose File <input type="file" id="uploadFile" ng-file-select="onFileSelect($files)" onchange="onFileChange()">
+                                        </span>
+                                    </span>
+                                    <input type="text" class="form-control" id="txtContractDoc" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 contractTypeSliderFoot"></div>
+    </div>
+</div>
+
+<script>
+    function onFileChange() {
+        var fileName = '';
+        var files = document.getElementById("uploadFile").files;
+        for (var i = 0; i < files.length; i++)
+            fileName = (files[i].name);
+        var scope = angular.element($("#contract_content")).scope();
+        scope.$apply(function () {
+            scope._newContractType.ContractFile = fileName;
+        });
+    };
+
+    $(document).on('change', '.btn-file :file', function () {
+        var input = $(this),
+            numFiles = input.get(0).files ? input.get(0).files.length : 1,
+            label = input.val().replace(/\\/g, '/').replace(/.*\//, '');
+        input.trigger('fileselect', [numFiles, label]);
+    });
+
+    $(document).ready(function () {
+        $('.btn-file :file').on('fileselect', function (event, numFiles, label) {
+            var input = $(this).parents('.input-group').find(':text'),
+                log = numFiles > 1 ? numFiles + ' files selected' : label;
+
+            if (input.length) {
+                input.val(log);
+            } else {
+                if (log) alert(log);
+            }
+
+        });
+    });
+</script>

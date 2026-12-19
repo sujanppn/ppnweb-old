@@ -1,0 +1,251 @@
+﻿
+<style>
+    .active-list {
+        background-color: #ebf1f5 !important;
+    }
+
+    .VideoListURLWrap {
+        height: 500px;
+        overflow-y: scroll;
+    }
+</style>
+<div ng-controller="PlayerProfileVideoUploadCtrl">
+    <div id="UploadProfileVideo" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="UploadProfileVideoTitleBar">
+                <div class="row">
+                    <div class="pull-left">Profile Video</div>
+                    <div class="pull-right">
+                        <!--<span class="save-edit" ng-click="SaveaURl()">
+                            Save
+                        </span>-->
+                        <span class="expandcompress" id="UploadProfileVideoCompExp" ng-click="UploadProfileVideoCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="UploadProfileVideoCloseBtn" ng-click="UploadProfileVideoCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="UploadProfileVideoBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-sm-push-6 xs-margin-top-15">
+                        <div class="row">
+                            <div class="col-xs-12 margin-bottom-15"><span class="nTitleU">Video Preview</span></div>
+                            <div class="col-xs-12" ng-show="isUploadPreviewSection">
+                                <div id="videoPreviewId" style="width: 100%;height: 410px;" class="videoPreview">
+                                </div>
+                            </div>
+                            <div class="col-xs-12" ng-show="isUrlPreviewSection && listOfURL.length">
+                                <div id="videoPreviewIdURL">
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12" ng-show="!isUrlPreviewSection && !isUploadPreviewSection && listOfURL.length">
+                                <div style="width: 100%; height: 410px; color: #fff; line-height: 410px;background-color:#000;text-align:center;" class="videoPreview">
+                                    <h3 class="inline-block">No preview available !</h3>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12">
+                                <h4>{{currentPlayVideoTitle}}</h4>
+                                <p>{{description}}</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-12 visible-xs">
+                        <hr class="margin-top-10 margin-bottom-10" />
+                    </div>
+
+                    <div class="col-xs-12 col-sm-6 col-sm-pull-6">
+                        <div class="row" style="background-color: white;" id="myModalLabel">
+                            <div class="col-xs-12" ng-show="isUploadVideoSection">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="nTitle pull-left">Upload Video</div>
+                                        <label class="pull-right top5">Copy URL From <span class="a-type-span open-mld bio-title" ng-click="enableSectionVideoURL()"> Web </span> </label>
+                                    </div>
+                                    <div class="col-sm-4 margin-bottom-10">
+                                        <select ng-model='videoCategory.CategoryId'
+                                                ng-options="item.FileCategoryId as item.FileCategoryName for item in videoCategory.VideoCategoryList"
+                                                class="form-control SelectFilter" ng-change="_videoCategoryChange(videoCategory.CategoryId);"></select>
+                                    </div>
+                                    <div class="col-xs-12 form-group media-section">
+
+                                        <input class="form-control margin-bottom-5 ppn-require" type="text" data-ng-model="uploadVideoTitle" placeholder="* Title" />
+                                        <textarea class="form-control margin-bottom-5 notThisClass" rows="2" type="text" data-ng-model="uploadVideoDescription" placeholder="Description"></textarea>
+                                        <input name="video"
+                                               type="file"
+                                               kendo-upload="video"
+                                               k-options="_videoConfig"
+                                               accept="video/*" />
+                                        <span style="color:red;">* Video upload size limit is 25MB.</span><br />
+                                        <!-- <br /><span>*Maximum 10 videos can be uploaded.</span>-->
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <!--<div class="pull-left"> <label style="margin-right:7px;">Copy URL From </label> <span class="a-type-span open-mld bio-title" ng-click="enableSectionVideoURL()"> Web </span></div>-->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12" ng-show="isUrlVideosSection">
+                                <div class="new-playlist-wrapper">
+                                    <div class="clearfix margin-bottom-10">
+                                        <div class="nTitle pull-left">URL</div>
+                                        <div class="pull-right top5"><a href="javaScript:void(0);" ng-click="enableSectionUploadVideo()" class="btn btn-add"><i class="fa fa-plus"></i> <span>Upload Video</span></a></div>
+                                    </div>
+                                    <div class="new-playlist not-this-class">
+                                        <div class="clearfix  video-upload-section">
+                                            <div class="col-xs-12 form-group">
+
+                                                <div class="row">
+                                                    <div class="col-xxs-12 col-xs-4 xs-margin-bottom-15">
+                                                        <select ng-model='videoCategory.CategoryId'
+                                                                ng-options="item.FileCategoryId as item.FileCategoryName for item in videoCategory.VideoCategoryList"
+                                                                class="form-control" ng-change="_videoCategoryChange(videoCategory.CategoryId);"></select>
+                                                    </div>
+                                                    <div class="col-xxs-12 col-xs-4  xs-margin-bottom-15 new-playlist-url">
+                                                        <input type="text" class="form-control ppn-require" placeholder="* http://" ng-model="urlModel.FileUrl" /><!--<p style="color:red;">*</p>-->
+                                                    </div>
+                                                    <div class="col-xxs-12 col-xs-4 new-playlist-caption">
+                                                        <input class="form-control ppn-require" type="text" placeholder="* Title" ng-model="urlModel.FileTitle" /><!--<p style="color:red;">*</p>-->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xxs-12 col-xs-10 col-sm-12 col-md-10">
+                                                        <textarea class="form-control notThisClass" rows="2" placeholder="Description" ng-model="urlModel.Description"></textarea>
+                                                    </div>
+                                                    <div class="col-xxs-12 col-xs-2 col-xs-12 col-sm-12 col-md-2 top5">
+                                                        <button type="button" class="btn btn-primary btn-sm pull-right" ng-click="saveVideoURL(urlModel)">Save</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                </div>
+                            </div>
+                            <div class="col-xs-12 VideoListURLWrap" ng-if="listOfURL && listOfURL.length">
+                                <div class="clearfix new-playlist" ng-repeat="item in listOfURL track by $index" ng-class="$index == 0?'active-list':''">
+                                    <div class="pull-left new-playlist-sn text-right" style="width:23px;">{{$index+1}}. </div>
+                                    <div class="pull-left new-playlist-input row padding-left-6" style="width:91%">
+                                        <div class="col-xxs-12 col-xs-7">
+                                            <span class="text-capitalize"> {{item.FileTitle}}</span>
+                                        </div>
+                                        <div class="col-xxs-12 col-xs-5 text-left  make-default padding-left-0 xxs-margin-left-15" ng-class="item.IsPrimary == true?'default-video':''" ng-click="makePrimaryVideo(item)"><span class="label label-success cursorPointer"><span ng-show="!item.IsPrimary">Make</span>  Default</span><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                        <span class="video-delete-sec cursorPointer" ng-click="deleteLibraryFiles(item)"><i class="fa fa-fw fa-trash fs-14 margin-0 notThisClass"></i></span>
+                                        <!--<span ng-click="makeDefault(item)"><button type="button" class="btn btn-primary btn-xs">Make Default</button></span>-->
+                                        <span class="video-play-sec" ng-click="videoPreview(item,$event)"><i class="fa fa-fw fa-play-circle-o fs-25 margin-0"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+
+    <div id="EditProfileVideo" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="EditProfileVideoTitleBar">
+                <div class="row">
+                    <div class="pull-left">Profile Video</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="EditProfileVideoCompExp" ng-click="EditProfileVideoCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="EditProfileVideoCloseBtn" ng-click="EditProfileVideoCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                    <div class="pull-right">
+                        <button type="button" class="btn btn-save margin-top-5" ng-click="saveEditedVideo()">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="EditProfileVideoBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-sm-push-6 xs-margin-top-15">
+                        <div class="row">
+                            <div class="col-xs-12 margin-bottom-15"><span class="nTitleU">Video Preview</span></div>
+                            <div class="col-xs-12" ng-show="isUploadPreviewSection">
+                                <div id="videoPreviewEditId" style="width: 100%;height: 410px;" class="videoPreview">
+                                </div>
+                            </div>
+                            <div class="col-xs-12" ng-show="isUrlPreviewSection">
+                                <div id="videoPreviewEditIdURL">
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12" ng-show="!isUrlPreviewSection && !isUploadPreviewSection">
+                                <div style="width: 100%; height: 410px; color: #fff; line-height: 410px;background-color:#000;text-align:center;" class="videoPreview">
+                                    <h3 class="inline-block">No preview available !</h3>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12">
+                                <h4>{{currentPlayVideoTitle}}</h4>
+                                <p>{{description}}</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-12 visible-xs">
+                        <hr class="margin-top-10 margin-bottom-10" />
+                    </div>
+
+                    <div class="col-xs-12 col-sm-6 col-sm-pull-6">
+                        <div class="row" style="background-color: white;" id="myModalLabel">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="col-xs-12 form-group media-section">
+                                        <div class="clearfix">
+                                            <div class="col-sm-3">
+                                                <label>Category</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <select  ng-model='videoCategory.CategoryId'
+                                                        ng-options="item.FileCategoryId as item.FileCategoryName for item in videoCategory.VideoCategoryList"
+                                                        class="form-control margin-bottom-5 notThisClass" ng-change="_videoCategoryChange(videoCategory.CategoryId);"></select>
+                                            </div>
+
+                                        </div>
+                                        <div class="clearfix">
+                                            <div class="col-sm-3">
+                                                <label>Title</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <input class="form-control margin-bottom-5 ppn-require" type="text" data-ng-model="uploadVideoTitle" placeholder="* Title" />
+                                            </div>
+                                        </div>
+                                        <div class="clearfix">
+                                            <div class="col-sm-3">
+                                                <label>Description</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <textarea class="form-control margin-bottom-5 notThisClass" rows="2" type="text" data-ng-model="uploadVideoDescription" placeholder="Description"></textarea>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+
+</div>

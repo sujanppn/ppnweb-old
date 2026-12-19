@@ -1,0 +1,57 @@
+﻿@using PPN.API.ViewModel.License
+@model OrgTrialLicenseExtendViewModel
+@{
+    ViewBag.Title = "ExtendTrial";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+<style type="text/css">
+    .validation-summary-errors {
+        color: #b94a48;
+        background-color: #f2dede;
+        border-color: #eed3d7;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid transparent;
+    }
+
+        .validation-summary-errors ul, .validation-summary-errors ol {
+            list-style: none;
+            color: red;
+        }
+</style>
+
+
+
+<h4>Extend Trial</h4>
+<hr />
+
+
+@using (Html.BeginForm("ExtendTrial", "License", FormMethod.Post))
+{
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.LicenseId)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ExtendTillDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.ExtendTillDate,"{0: MM/dd/yyyy}" ,new { @class = "form-control"})
+                @Html.ValidationMessageFor(model => model.ExtendTillDate)
+            </div>
+            <div class="col-md-5">
+                <input type="submit" value="Update" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+@Html.ActionLink("Back To List", "OrgLicenseList")
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#ExtendTillDate").datepicker();
+    });
+</script>

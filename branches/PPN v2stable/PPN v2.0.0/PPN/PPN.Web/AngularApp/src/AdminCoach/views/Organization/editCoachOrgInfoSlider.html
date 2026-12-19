@@ -1,0 +1,109 @@
+﻿<div id="EditCoachOrgInfoSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="EditCoachOrgInfoSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Edit Coach Information</div>
+                <div class="pull-right">
+
+                    <span class="save-edit" ng-if="isOwnerToChangeOwnership" style="float:left;" ng-click="_getIsOwnerValue();">
+                        <i class="fa fa-floppy-o pull-left" ></i><span>Make this user as owner</span>
+                    </span>
+
+                    <span class="save-edit" ng-click="saveOrcCoach()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="EditCoachOrgInfoSliderCompExp" ng-click="EditCoachOrgInfoSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="EditCoachOrgInfoSliderCloseBtn" ng-click="EditCoachOrgInfoSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="EditCoachOrgInfoSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="row form-group">
+                    <div class="col-sm-12">
+                        <img class="thumbnail pull-left margin-bottom-0 margin-right-10" style="width:40px;height:40px;padding:1px" ng-src="{{_orgCoach.UserProfileImage?_orgCoach.UserProfileImage:dummyPhotoURL}}" alt="coach image" />
+                        <!--<label class="pull-left top5 margin-right-15">Coach Name :</label>-->
+                        <div class="nTitle pull-left top10">{{_orgCoach.FullName}}</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 add-new-items-hitter multiselct form-group">
+                        <label>Title</label>
+                        <select class="form-control" ng-model="_orgCoach.CoachTitleId" ng-options="t.Id as t.Value for t in TitleList"></select>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <label>Role</label>
+                        <select class="form-control" ng-model="_orgCoach.UserRoleId" ng-options="t.Id as t.Value for t in CoachRolesList"></select>
+                    </div>
+                    <div class="col-xs-12 add-new-items-hitter multiselct  form-group">
+                        <label>Coaching Level</label>
+                        <multi-select ng-model="_orgCoach.PlayingCategoryIdList"
+                                        input-model="PlayingCategoryList"
+                                        button-label="Value"
+                                        item-label="Value"
+                                        tick-property="IsChecked">
+                        </multi-select>
+                    </div>
+                    <div class="col-xs-12  form-group">
+                        <label>Status</label>
+                        <select class="form-control" ng-options="s.Id as s.Value for s in userStatusLookup" ng-model="_orgCoach.UserStatusId">
+                            <option value="">Select status..</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-12  form-group">
+                        <label>Available Status</label>
+                        <select class="form-control" ng-model="_orgCoach.AvailableId" ng-options="t.Id as t.Value for t in AvailableList"></select>
+                    </div>
+                    <div class="col-xs-12 add-new-items-hitter multiselct  form-group">
+                        <label>Specialty</label>
+                        <multi-select ng-model="_orgCoach.SpecialtyIdList"
+                                        input-model="CoachSpecialityList"
+                                        button-label="Value"
+                                        item-label="Value"
+                                        tick-property="IsChecked">
+                        </multi-select>
+                           
+                    </div>
+                    <!--<div class="col-xs-12 form-group yesNoTab" ng-if="isOwnerToChangeOwnership">
+                        <label>Make this user as owner  </label><span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                        <input type="checkbox" kendo-mobile-switch ng-model="_orgCoach.IsOwner"
+                                k-on-label="'YES'" k-off-label="'NO'">
+                    </div>-->
+                    <div class="col-xs-12 form-group">
+                        <label>Note</label>
+                        <textarea rows="5" class="form-control" ng-model="_orgCoach.Notes"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+
+    <!-- Verify Password Modal -->
+    <div class="modal fade" id="verify-password-editCoach" tabindex="-1" role="dialog" aria-labelledby="verifyPwdModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button aria-hidden='true' class='close' data-dismiss='modal' type='button'>×</button>
+                    <h4 class="modal-title" id="verifyPwdModalLabel">Please enter your password to proceed</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label>Password</label>
+                            <input type='password' class='form-control' id="verPwd" placeholder='Password' ng-model="verify.Password" ng-enter="_verifyPassword()" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-save" ng-click="_verifyPassword()">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

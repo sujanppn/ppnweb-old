@@ -1,0 +1,47 @@
+﻿
+
+<div class="main-content noPadding" ng-controller="LicenseAssignToPlayerCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title margin-bottom-15'>
+            <h1>Player License</h1>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row paddingAllBig bodyCont clearfix  margin-top-15" >
+        <a href="javascript:void(0);" ng-click="addLicenseToPlayer();" class="btn btn-add pull-right"><i class="fa fa-plus"></i> Add New</a>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="clearfix margin-top-15">
+                    <div class="table-responsive" style="display:block;">
+                        <div class="gridTable">
+                            <div class="maingrid" id="playerLicenseGrid"
+                                 options="playerLicenseList_kOptions"
+                                 kendo-grid="playerLicenseListId"
+                                 k-ng-delay="playerLicenseList_kOptions.dataSource"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="text/x-kendo-template" id="playerLicenseListTemplate">
+        <tr>
+           <!-- <td class='k-hierarchy-cell kendo-row-count text-center'><img class='img-thumbnail' width='100%' ng-src='{{dataItem.UserProfileImage?dataItem.UserProfileImage:defaultUserImage}}' alt='' style="margin-left:-5px;" /></td>-->
+            <td class="align-left">
+                <span class='hover-link pull-left' ng-click='getPlayerPublicProfile(dataItem.UserId)'>{{dataItem['PlayerName']}}</span>
+            </td>
+            <td class="fs-12">{{dataItem.DOB | date:'MM/dd/yyyy':'UTC' }} ({{dataItem.DOB | date:'MM/dd/yyyy':'UTC' | age }} yrs)</td>
+            <td class="fs-12"> <span ng-show="dataItem.GraduationYear">{{dataItem.GraduationYear}}</span></td>
+            <td class="fs-12">{{dataItem.LicenseType}}</td>
+        </tr>
+    </script>
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/License/playerListForAssignLicenseSlider.html"></ng-include-partial>
+
+    <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+
+</div>
+

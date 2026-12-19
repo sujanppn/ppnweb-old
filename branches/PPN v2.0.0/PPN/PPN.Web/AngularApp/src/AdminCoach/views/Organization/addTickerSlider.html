@@ -1,0 +1,55 @@
+﻿
+
+
+<div id="AddTickerSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="SAddTickerSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{TitleName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="tickerSubmit()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="AddTickerSliderCompExp" ng-click="AddTickerSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="AddTickerSliderCloseBtn" ng-click="AddTickerSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="AddTickerSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div>
+
+                    <div class="row form-group">
+                        <div class="col-md-12">
+                            <label>Ticker Information</label>
+                            <textarea rows="8" class="form-control" ng-model="_OrgTicker.TickerData" placeholder="Add Ticker Information"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row form-group">
+                        <div class="col-xs-6" id="dob">
+                            <label for="fname">Start Date (MM/DD/YYYY)</label>
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_OrgTicker.StartDate" style="width:100%;" class="dateFormat" />
+
+                        </div>
+
+                        <div class="col-xs-6" id="dob">
+                            <label for="fname">Valid(MM/DD/YYYY)</label>
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_OrgTicker.ValidUpto" style="width:100%;" class="dateFormat" />
+                            <span class="k-invalid-msg" data-for="datetimepicker"></span>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

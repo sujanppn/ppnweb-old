@@ -1,0 +1,81 @@
+﻿
+<div id="licenseBillPaymentSuccessSlider" class="popupSlide" style="display: none; margin-right: 0px !important;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">Payment Successed</div>
+                <div class="pull-right">
+                    <!--<span class="expandcompress" id="LicensePaymentSuccessSliderCompExp" ng-click="LicensePaymentSuccessSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="licenseBillPaymentSuccessSliderCloseBtn" ng-click="licenseBillPaymentSuccessSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="licenseBillPaymentSuccessSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix profile-general-info">
+                <div class="col-xs-12 col-sm-10 col-sm-offset-1">
+                    <div class="clearfix">
+                        <div class="col-xs-12 text-center">
+                            <div class="alert alert-warning fade in" style="width: 100%; text-align: left; margin-top: 10px; margin-bottom:5px;font-size: 12px;">
+                                <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">×</a>
+                                <div class="clearfix">
+                                    <span>Thank you for your payment.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <hr />
+                        </div>
+                        <ul class="col-xs-12 form-group">
+                            <li class="nTitle"><label>Payment Detail</label></li>
+                            <li class="clearfix">
+                                <label class="labelTagPC">Amount paid</label>
+                                <span class="pull-left"><b>{{_licenseBillPaymentSuccess.PaidAmount}}</b></span>
+                            </li>
+                            <li class="clearfix">
+                                <label class="labelTagPC">Date</label>
+                                <span class="pull-left"><b>{{_licenseBillPaymentSuccess.PaidDateString}}</b></span>
+                            </li>
+
+                            <li class="clearfix">
+                                <label class="labelTagPC">Card #</label>
+                                <span class="pull-left">{{_licenseBillPaymentSuccess.MaskedCreditCardNumber}}</span>
+                            </li>
+                            <li class="clearfix">
+                                <label class="labelTagPC">Card type</label>
+                                <span class="pull-left">{{_licenseBillPaymentSuccess.CardType}}</span>
+                            </li>
+                            <li class="clearfix">
+                                <label class="labelTagPC">Confirmation #</label>
+                                <span class="pull-left">{{_licenseBillPaymentSuccess.ConfirmationNumber}}</span>
+                            </li>
+                        </ul>
+                        <div class="col-xs-12">
+                            <hr />
+                        </div>
+                        <!--<ul class="col-xs-12 form-group">
+                            <li><label class="nTitle">License Detail</label></li>
+                            <li class="clearfix">
+                                <label class="labelTagPC">License Type</label>
+                                <span class="pull-left">{{_licenseBillPaymentSuccess.LicenseType}}</span>
+                            </li>
+                        </ul>-->
+                        <div class="col-xs-12">
+                            <hr />
+                        </div>
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <span class="info"><b>For more info, please check your email. <!--<a href="javascript:void(0)" class="hover-link">link to the event</a>--></b></span>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 form-group">
+                            <button class="btn btn-cancel pull-right" ng-click="licenseBillPaymentSuccessSliderCloseBtn()">CLOSE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

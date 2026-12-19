@@ -1,0 +1,113 @@
+﻿
+
+<div id="orgPlayerLicenseSlider" class="popupSlide" style="display:none;margin-right:0px !important" ng-controller="OrgLicenseMapCtrl">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="orgPlayerLicenseSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Manage Player License</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveOrgPlayerLicenseMap()">
+                        <i class="fa fa-floppy-o pull-left"></i>
+                        <span ng-show="_activeTabMapOrgPlayers=='assign'">Issue</span>
+                        <span ng-show="_activeTabMapOrgPlayers=='terminate'">Terminate</span>
+                    </span>
+                    <span class="expandcompress" id="orgPlayerLicenseSliderCompExp" ng-click="orgPlayerLicenseSliderCompExp()">
+                        <i class="fa fa-compress"></i>
+                    </span>
+                    <span class="callSlide" id="orgPlayerLicenseSliderCloseBtn" ng-click="orgPlayerLicenseSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="orgPlayerLicenseSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class='r-below-header row'>
+                <div class="col-xs-12">
+                    <div class="search-all input-group pro-info-field pull-right">
+                        <input class="form-control" type="text" ng-model="_searchPlayerName" placeholder="Player Name" ng-enter="reloadOrgPlayerLicenseMapList()" />
+                        <span class="input-group-btn">
+                            <button class="btn btn-submit mero-bttn" ng-click="reloadOrgPlayerLicenseMapList()"><i class="fa fa-search"></i></button>
+                        </span>
+                    </div>
+
+                    <h4 class="pull-left">{{activeOrgLicense.LicenseTypeName}} ({{activeOrgLicense.LicenseSubTypeName}})</h4>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+
+            <div class="row paddingAllBig bodyCont">
+
+                <ul class="tabs nav nav-pills">
+                    <li ng-click="clickhereTabAssign()"><a href="" class="clickhereTabAssign current">Assign</a></li>
+                    <li ng-click="clickhereTabTerminate()"><a href="" class="clickhereTabTerminate">Terminate</a></li>
+                </ul>
+
+                <!--Assign license tab-->
+                <div class="thisTab clickhereTabAssignCont top10" style="display:block;">
+                    <div class="table-responsive">
+                        <div class="gridTable" id="orgPlayerLicenseMapGridWrap">
+                            <!--kendo grid here-->
+                        </div>
+                    </div>
+                </div>
+
+                <!--Terminate licesnse tab-->
+                <div class="thisTab clickhereTabTerminateCont top10" style="display:none;">
+                    <div class="table-responsive">
+                        <div class="gridTable" id="orgPlayerLicenseTerminateGridWrap">
+                            <!--kendo grid here-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-12 orgPlayerLicenseSliderFoot"></div>
+    </div>
+
+    <script type="text/x-kendo-template" id="orgPlayerLicenseMapGrid_RowTemplate">
+        <tr>
+            <td>
+                <span ng-show="!dataItem.EffectiveFromDate || dataItem.EffectiveToDate">
+                    <input type="checkbox" class="k-checkbox" id="ap_{{dataItem.UserId}}" ng-click="onClickAssignPlayerCheckbox(dataItem,isAssignChecked)" ng-model="isAssignChecked" />
+                    <label class="k-checkbox-label" for="ap_{{dataItem.UserId}}"></label>
+                </span>
+            </td>
+            <td>{{dataItem.PlayerName}}</td>
+            <td>{{dataItem.EffectiveFromDate | date:'MM/dd/yyyy':'UTC'}}</td>
+            <td>{{dataItem.EffectiveToDate | date:'MM/dd/yyyy':'UTC'}}</td>
+            <td>
+                <span ng-if="isAssignChecked!=true">{{dataItem.Remarks}}</span>
+                <span ng-if="isAssignChecked==true">
+                    <textarea class="form-control" ng-model="dataItem.Remarks" rows="2" ng-blur="setRemarksForPlayer(dataItem)"></textarea>
+                </span>
+            </td>
+        </tr>
+    </script>
+
+    <script type="text/x-kendo-template" id="orgPlayerLicenseTerminateGrid_RowTemplate">
+        <tr>
+            <td>
+                <span>
+                    <input type="checkbox" class="k-checkbox" id="tp_{{dataItem.UserId}}" ng-click="onClickTerminatePlayerCheckbox(dataItem,isTerminateChecked)" ng-model="isTerminateChecked" />
+                    <label class="k-checkbox-label" for="tp_{{dataItem.UserId}}"></label>
+                </span>
+            </td>
+            <td>{{dataItem.PlayerName}}</td>
+            <td>{{dataItem.EffectiveFromDate | date:'MM/dd/yyyy':'UTC'}}</td>
+            <td>{{dataItem.EffectiveToDate | date:'MM/dd/yyyy':'UTC'}}</td>
+            <td>
+                <span ng-if="isTerminateChecked!=true">{{dataItem.Remarks}}</span>
+                <span ng-if="isTerminateChecked==true">
+                    <textarea class="form-control" ng-model="dataItem.Remarks" rows="2"></textarea>
+                </span>
+            </td>
+        </tr>
+    </script>
+</div>
+
+<script>
+    
+</script>

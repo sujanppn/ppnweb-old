@@ -1,0 +1,87 @@
+﻿<style>
+    .alertError {
+        padding: 4px;
+        margin-bottom: 5px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+    }
+
+    button.save-edit[disabled] {
+        background: #95b0c3;
+    }
+
+        button.save-edit[disabled]:hover {
+            background: #95b0c3;
+        }
+
+    #AddMultiPlayerSliderBody .deleteIcon i.fa {
+        background: red;
+        color: #fff;
+        padding: 3px;
+        border-radius: 100%;
+        width: 20px;
+        height: 20px;
+    }
+</style>
+<div>
+    <div id="UnverifiedPlayerListSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="UnverifiedPlayerListSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Unverified Players</div>
+                    <div class="pull-right">
+
+                        <span class="expandcompress" id="UnverifiedPlayerListSliderCompExp" ng-click="UnverifiedPlayerListSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="UnverifiedPlayerListSliderCloseBtn" ng-click="UnverifiedPlayerListSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="UnverifiedPlayerListSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="row">
+                <div class="col-xs-12 ">
+                    <table class="table table-bordered" style="width:100%;">
+                        <tr>
+                            <th>
+                                First Name
+                            </th>
+                            <th>
+                                User Name
+                            </th>
+                            <th>
+                                Created Date
+                            </th>
+                            <!--<th>
+                                Action
+                            </th>-->
+                        </tr>
+                        <tbody ng-repeat="unverifiedplayers in _unverifiedPlayerList">
+                            <tr>
+                                <td>
+                                    {{unverifiedplayers.FirstName}}
+                                </td>
+                                <td>
+                                    {{unverifiedplayers.UserName}}
+                                </td>
+                                <td>
+                                    {{unverifiedplayers.CreatedDate |date:'MM/dd/yyyy':'UTC'}}
+                                </td>
+
+                                <!--<td width="100">
+                                    <i class="fa fa-trash" ng-click="_unregisteredPlayerDelete(unverifiedplayers.UnverifiedplayerId);" title="Delete" style="min-width:72px"> Delete</i>
+                                </td>-->
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+ </div>

@@ -1,0 +1,168 @@
+﻿@{
+    Layout = null;
+    var rootUrl = Url.Content("~/");
+    var baseUrl = System.Web.Configuration.WebConfigurationManager.AppSettings["baseURL"];
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Mobile-View</title>
+    <base href="@rootUrl" />
+    @Styles.Render("~/bundles/mobileWebViewCss")
+
+
+</head>
+<body>
+
+    <script>
+
+
+        window.localStorage = window.localStorage || {};
+        var host = window.location.hostname.toString().toLowerCase();
+        var apiBaseURL = '@System.Web.Configuration.WebConfigurationManager.AppSettings["apiBaseURL"]';
+        window.apiBaseURL = apiBaseURL;
+        if (host.indexOf("localhost") != -1) {
+            window.baseURL = '@Request.Url.GetLeftPart(UriPartial.Authority)';
+        } else {
+            window.baseURL = '@baseUrl';
+        }
+        window.apiURL = apiBaseURL + '/api';
+        window.tokenURL = apiBaseURL + '/Token';
+        window.GlbTokenValue = '@ViewBag.Token';
+        if ('@ViewBag.Token') {
+            window.GlbTokenValue = '@ViewBag.Token';
+        } else {
+            window.GlbTokenValue = 'bearer ' + localStorage._Token; //when open with web browser.
+        }
+        if ('@ViewBag.UserType') {
+            window.GlbUserType = '@ViewBag.UserType';
+        } else {
+            window.GlbUserType = localStorage._UserType; //when open with web browser.
+        }
+        //Time Zone off set
+        if ('@ViewBag.UserTimeZoneOffSet') {
+            var timeZoneOffSet = '@ViewBag.UserTimeZoneOffSet';
+            try {
+                var hourMin = '';
+                var timeZoneSign = 1;
+                if (timeZoneOffSet.indexOf("+") > -1) {
+                    hourMin = timeZoneOffSet.replace("+", "");
+                } else if (timeZoneOffSet.indexOf("-") > -1) {
+                    hourMin = timeZoneOffSet.replace("-", "");
+                    timeZoneSign = -1;
+                } else {
+                    hourMin = timeZoneOffSet;
+                }
+                var min = parseInt(hourMin.substring(2, 4));
+                var hour = parseInt((hourMin.substring(0, 2)));
+                var timeZoneOffSetInMin = (hour * 60) + min;
+
+                if (!isNaN(timeZoneOffSetInMin)) {
+                    window.GlbUserTimeZoneOffSet = timeZoneOffSetInMin * timeZoneSign;
+                }
+                else {
+                    window.GlbUserTimeZoneOffSet = '';
+                }
+            } catch (e) {
+                window.GlbUserTimeZoneOffSet = '';
+            }
+        } else {
+            var tzBrowser = (new Date().getTimezoneOffset() * (-1));// browser
+            if (!isNaN(tzBrowser)) {
+                window.GlbUserTimeZoneOffSet = tzBrowser;
+            }
+            else {
+                window.GlbUserTimeZoneOffSet = '';
+            }
+        }
+        //End Time Zone off set
+        //Start Date and End Date for recurrence event
+        if ('@ViewBag.EventStartDate') {
+            window.GlbEventStartDate = '@ViewBag.EventStartDate';
+        } else {
+            window.GlbEventStartDate = '';
+        }
+        if ('@ViewBag.EventEndDate') {
+            window.GlbEventEndDate = '@ViewBag.EventEndDate';
+        } else {
+            window.GlbEventEndDate = '';
+        }
+        // End Start Date and End Date for recurrence event
+        if ('@ViewBag.CoachRole') {
+            window.GlbCoachRole = '@ViewBag.CoachRole';
+        } else {
+            window.GlbCoachRole = '';
+        }
+        //Player Sports Id
+        if ('@ViewBag.SportsId' && '@ViewBag.SportsId' !== "0") {
+            window.SportsId = '@ViewBag.SportsId';
+        }
+
+        //Coach Organization Id
+        if ('@ViewBag.OrganizationId' && '@ViewBag.OrganizationId' !== "0") {
+            window.GlbOrganizationId = '@ViewBag.OrganizationId';
+        }
+
+        if ('@ViewBag.OrgName') {
+            window.GlbOrganizationName = '@ViewBag.OrgName';
+        }
+        if ('@ViewBag.OrgLogo') {
+            window.GlbOrganizationLogo = '@ViewBag.OrgLogo';
+        }
+        if ('@ViewBag.SeasonName') {
+            window.GlbSeasonName = '@ViewBag.SeasonName';
+        }
+    </script>
+
+    <div ng-app="MobileViewModule">
+
+        <div id="loadingDiv" ng-hide="!layout.loading"><div></div></div>
+
+        <div id="loadingDivEvtDetail" style="display:none;"><div></div></div>
+
+        <div id="alertMszId" style="display:none;">
+            <div class="alert alert-success" id="success-alert">
+                <strong id="msgTextId"></strong>
+            </div>
+
+            <div class="alert alert-danger" id="danger-alert">
+                <strong id="dangerTextId"></strong>
+            </div>
+
+        </div>
+
+        <div ng-view></div>
+    </div>
+
+    @Scripts.Render("~/bundles/mobileWebViewJs")
+
+    @*<script src="~/Content/jquery-imagemapster/jquery.imagemapster.min.js"></script>*@
+
+
+    <script>
+        var initSlider = (function (e) {
+            var targetSlider = '';
+            var sliderInQueue = [];
+            function sliderOn(tgtSlider) {
+                targetSlider = tgtSlider;
+                $(targetSlider).css({ 'width': '100%' });
+                sliderInQueue.push(targetSlider);
+            }
+            function closeLastSlider() {
+                var lastSlider = sliderInQueue[sliderInQueue.length - 1];
+                $(lastSlider).css({ 'width': '0px' });
+                sliderInQueue.pop();
+            }
+            return {
+                callSlider: sliderOn,
+                closeSlider: closeLastSlider
+            }
+        })();
+        $(document).ready(function () {
+            $("#success-alert").hide();
+            $("#danger-alert").hide();
+        });
+    </script>
+</body>
+</html>

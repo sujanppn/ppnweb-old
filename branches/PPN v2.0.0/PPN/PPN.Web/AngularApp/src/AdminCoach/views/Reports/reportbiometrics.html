@@ -1,0 +1,68 @@
+﻿
+<div class="main-content" ng-controller="ReportRankingBiometricCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-xs-12 r-page-title'>
+            <i class="fa fa-print btn-media pull-right" style=" padding-top: 20px; margin: -5px;" ng-click="printReport()"></i>
+
+            <h1>Player Ranking Report(Biometric)</h1>
+            <br /><br />
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="col-xs-12">
+        <div class="form-group pro-info-field row">
+            <div class="col-xs-5 col-sm-4">
+                <label>Season</label>
+                <select style="height: initial !important;" class="form-control" ng-options="s.SeasonId as s.SeasonName for s in _lookupSeasonList" ng-model="seasonId" ng-change="changeSeasion(seasonId)">
+                    <option value="">All Season </option>
+                </select>
+            </div>
+            <div class="col-xs-5  col-sm-4" ng-if="seasonId>0">
+                <label>Season Team</label>
+                <select style="height: initial !important;" class="form-control" ng-options="st.SeasonTeamId as st.SeasonTeamName for st in _lookupSeasonTeamList" ng-model="seasonTeamId" ng-change="changeSeasionTeam(seasonTeamId)">
+                    <option value="">All Team</option>
+                </select>
+            </div>
+
+            <!--<div class="col-xs-2 col-sm-4 print-wrapper text-right">
+                <i class="fa fa-print btn-media" ng-click="printReport()"></i>
+            </div>-->
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="col-xs-12">
+        <div class="table-responsive">
+            <div class="gridTable">
+                <div class="maingrid"
+                     options="rptPLRankingBiometricGridOptions"
+                     kendo-grid="rptPLRankingBiometricGrid"
+                     k-ng-delay="rptPLRankingBiometricGridOptions.dataSource"></div>
+            </div>
+        </div>
+    </div>
+
+    <!--Row template for org players-->
+    <script type="text/x-kendo-template" id="rptPLRankingBiometricRowTemplate">
+        <tr>
+            <td>{{dataItem.PlayerName}}</td>
+            <td>{{dataItem.Wingspan}}</td>
+            <td>{{dataItem.BodyFatPercentage}}</td>
+            <td>{{dataItem.HeartRate}}</td>
+
+            <!--<td>{{dataItem.BirthDate | date:'MM/dd/yyyy':'UTC' }} ({{dataItem.BirthDate | date:'MM/dd/yyyy':'UTC' | age }} yrs)</td>
+            <td>{{dataItem.GraduationYear}}</td>
+            <td>{{dataItem.Evaluation}}</td>-->
+
+        </tr>
+    </script>
+
+
+
+</div>

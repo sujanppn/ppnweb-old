@@ -1,0 +1,56 @@
+﻿
+<div id="copyCoachToAnotherOrgSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="copyCoachToAnotherOrgSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Copy To Another Organization</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="copyCoachToAnotherOrgSliderCompExp" ng-click="copyCoachToAnotherOrgSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="copyCoachToAnotherOrgSliderCloseBtn" ng-click="copyCoachToAnotherOrgSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="copyCoachToAnotherOrgSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="block-box">
+                    <div class="content-box">
+                        <div class="clearfix">
+                            <div class="col-sm-3 namecompany" style="line-height:30px">
+                                <label>To Organization</label>
+                            </div>
+                            <div class="col-sm-6 namecompany">
+                                <select ng-options="c.Id as c.Value for c in adminOrgList" ng-model="_selectedAdminOrgId" ng-change="onAdminOrgChange(_selectedAdminOrgId)" class="form-control"></select>
+                            </div>
+                            <div class="col-sm-3 optsubun text-right"><a class="btn btn-add" href="javascript:void(0)" ng-click="copyCoachToAnotherOrg()">Copy</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Title</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="c in selectedUsersShowInSlider track by $index">
+                            <td>{{c.FullName}}</td>
+                            <td>{{c.UserRoleName}}</td>
+                            <td>{{c.CoachTitle}}</td>
+                            <td>{{c.UserStatusName}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

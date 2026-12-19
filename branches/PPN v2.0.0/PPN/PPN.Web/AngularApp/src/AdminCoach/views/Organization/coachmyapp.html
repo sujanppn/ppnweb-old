@@ -1,0 +1,60 @@
+﻿
+<div class="main-content">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>
+              My APP
+            </h1>
+        </div>
+    </div>
+
+    <div class="clearfix">
+        <div class="col-xs-12">
+            <div style="padding-right:14px;">
+                <button class="btn btn-add pull-right" ng-click="addEditCoachMyAPP()"><i class="fa fa-plus"></i> Add New</button>
+            </div>
+            <div class="clearfix"></div>
+            <div class="table-responsive">
+
+                <div class="col-xs-12">                 
+
+                    <div class="clearfix"></div>
+                    <table class="footable table table-striped table-bordered report-footable-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Name</th>
+                                <th>URL</th>
+                                <!--<th>Image URL</th>-->
+                                <th>Action</th>
+                            </tr>
+                            <tr></tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in _CoachMyAppList track by $index">
+                                <td>{{$index+1}}</td>
+                                <td>{{ item.Name }}</td>
+                                <td>{{ item.URL }}</td>
+                                <td>
+                                    <i class="fa fa-pencil" ng-click="addEditCoachMyAPP(item.CoachAppId)" title="edit"> Edit</i>
+                                    <i class="fa fa-trash" ng-click="deleteCoachMyApp(item.CoachAppId)" title="Delete"> Delete</i>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                        <tfoot ng-if="_CoachMyAppList.length<=0 ||_CoachMyAppList.length==null ">
+                            <tr style=" background: #f9f9f9;"> <th align=LEFT colspan=10>Data not found.</th>  </tr>
+                        </tfoot>
+                    </table>
+                    <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/coachMyAppAddEditSlider.html'></ng-include-partial>
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+</div>

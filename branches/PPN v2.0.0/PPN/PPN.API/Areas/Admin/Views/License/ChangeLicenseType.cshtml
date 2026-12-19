@@ -1,0 +1,557 @@
+﻿@using PPN.Entities.StoredProcedures.Models.License
+@model OrgLicenseWithPackageGetModel
+
+@{
+    ViewBag.Title = "Change License";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style type="text/css">
+
+    #overlay {
+        background: #ffffff;
+        color: #666666;
+        position: fixed;
+        height: 100%;
+        width: 100%;
+        z-index: 5000;
+        top: 0;
+        left: 0;
+        float: left;
+        text-align: center;
+        padding-top: 25%;
+        opacity: .80;
+    }
+
+    button {
+        margin: 40px;
+        padding: 5px 20px;
+        cursor: pointer;
+    }
+
+    .spinner {
+        margin: 0 auto;
+        height: 64px;
+        width: 64px;
+        animation: rotate 0.8s infinite linear;
+        border: 5px solid firebrick;
+        border-right-color: transparent;
+        border-radius: 50%;
+    }
+
+    @@keyframes rotate {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+
+
+    .validation-summary-errors {
+        color: #b94a48;
+        background-color: #f2dede;
+        border-color: #eed3d7;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid transparent;
+    }
+
+        .validation-summary-errors ul, .validation-summary-errors ol {
+            list-style: none;
+            color: red;
+        }
+
+
+    table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 5px;
+        text-align: left;
+    }
+</style>
+
+@helper CalculateDate(string frequency)
+{
+
+    if (frequency == "Monthly")
+    {
+        @DateTime.UtcNow.AddMonths(1).ToShortDateString();
+    }
+    else
+    {
+        @DateTime.UtcNow.AddYears(1).ToShortDateString();
+    }
+}
+
+<h4>@ViewBag.Title</h4>
+
+<div id="overlay" style="display:none;">
+    <div class="spinner"></div>
+    <br />
+    Loading...
+</div>
+
+<div class="col-md-12">
+
+    <div class="col-md-10">
+        @if (Model.OrgAdvLicenseDtlModel != null && Model.OrgAdvLicenseDtlModel.OrgLicenseAdvanceId > 0)
+        {
+
+            if (Model.OrgAdvLicenseDtlModel.PaymentFrequency == "Monthly")
+            {
+                <div class="alert alert-info">
+                    <strong>You have already setup license bill for following date (@Convert.ToDateTime(Model.OrgAdvLicenseDtlModel.EffectiveDate).ToShortDateString() - @Convert.ToDateTime(@Model.OrgAdvLicenseDtlModel.EffectiveDate).AddMonths(1).ToShortDateString()). <a id="clickHereId"><u> Click here</u></a> to view details</strong>
+                </div>
+            }
+
+            if (Model.OrgAdvLicenseDtlModel.PaymentFrequency == "Yearly")
+            {
+                <div class="alert alert-info">
+                    <strong>You have already setup license bill for following date (@Convert.ToDateTime(Model.OrgAdvLicenseDtlModel.EffectiveDate).ToShortDateString() - @Convert.ToDateTime(@Model.OrgAdvLicenseDtlModel.EffectiveDate).AddYears(1).ToShortDateString()). <a id="clickHereId"><u> Click here</u></a> to view details</strong>
+                </div>
+            }
+
+
+
+            <table style="width:100%;display:none;" id="advLicenseDtlId">
+                <tr>
+                    <td colspan="2">
+                        <b>Advance License Details</b>
+                        <p style="float:right;" id="advLicenseDtlIdTableId"><a><u>close</u></a></p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Effective Date</td>
+                    <td>@Convert.ToDateTime(Model.OrgAdvLicenseDtlModel.EffectiveDate).ToShortDateString()</td>
+                </tr>
+                <tr>
+                    <td>Type</td>
+                    <td>@ViewBag.LicenseTypeAdvName</td>
+                </tr>
+
+                <tr>
+                    <td>License Price</td>
+                    <td>@Model.OrgAdvLicenseDtlModel.LicensePrice</td>
+                </tr>
+                <tr>
+                    <td>Number of player</td>
+                    <td>@Model.OrgAdvLicenseDtlModel.NumberOfPlayers</td>
+                </tr>
+            </table>
+        }
+    </div>
+
+    <div class="col-md-2">
+
+        @if (Model.OrgAdvLicenseDtlModel == null || Model.OrgAdvLicenseDtlModel.OrgLicenseAdvanceId <= 0)
+        {
+            @Html.ActionLink("Add Advance License", "AddAdvanceLicense", new { orgId = Model.OrgLicense.OrganizationId }, new { @class = "btn btn-primary", @style = "float:right;" })
+        }
+        else
+        {
+            @Html.ActionLink("Update Advance License", "AddAdvanceLicense", new { orgId = Model.OrgLicense.OrganizationId }, new { @class = "btn btn-primary", @style = "float:right;" })
+        }
+    </div>
+
+</div>
+
+
+
+
+@using (Html.BeginForm("ChangeLicenseType", "License", FormMethod.Post))
+{
+
+    <div class="form-horizontal">
+
+        <div class="col-md-12">
+            <div class="col-md-8">
+                <hr />
+                @Html.ValidationSummary(true)
+                <div class="form-group">
+                    <div class="col-md-4">
+                        @Html.HiddenFor(model => model.OrgLicense.OrganizationId)
+                        @Html.HiddenFor(model => model.OrgLicense.OrgLicenseId)
+                        @Html.HiddenFor(model => model.OrgLicense.SelectedPackageIds)
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrgLicense.LicenseTypeId, new { @class = "control-label col-md-3" })
+                    <div class="col-md-6">
+                        @Html.DropDownListFor(model => model.OrgLicense.LicenseTypeId, new SelectList(ViewBag.LicenseTypeList, "LicensceTypeId", "LicensceTypeName", Model.OrgLicense.LicenseTypeId), new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.OrgLicense.LicenseTypeId)
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrgLicense.NumberOfPlayers, new { @class = "control-label col-md-3" })
+                    <div class="col-md-6">
+                        @Html.TextBoxFor(model => model.OrgLicense.NumberOfPlayers, new { @class = "form-control", onchange = "CalculateAmount();" })
+                        @Html.ValidationMessageFor(model => model.OrgLicense.NumberOfPlayers)
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrgLicense.PaymentFrequency, new { @class = "control-label col-md-3" })
+                    <div class="col-md-6">
+                        @Html.DropDownListFor(model => model.OrgLicense.PaymentFrequency, new SelectList(ViewBag.PaymentFrequencyList, "Value", "Text"), new { @class = "form-control", onchange = "CalculateAmount();" })
+                        @*@Html.TextBoxFor(model => model.PaymentFrequency, new { @class = "form-control" })*@
+                        @Html.ValidationMessageFor(model => model.OrgLicense.PaymentFrequency)
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrgLicense.PaymentThroughPPN, new { @class = "control-label col-md-3" })
+                    <div class="col-md-6">
+                        @Html.EditorFor(model => model.OrgLicense.PaymentThroughPPN, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.OrgLicense.PaymentThroughPPN)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrgLicense.ChargePerPlayer, new { @class = "control-label col-md-3" })
+                    <div class="col-md-6">
+                        @Html.CheckBoxFor(model => model.OrgLicense.ChargePerPlayer, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrgLicense.WithUnlimitedStorage, new { @class = "control-label col-md-3" })
+                    <div class="col-md-6">
+                        @Html.CheckBoxFor(model => model.OrgLicense.WithUnlimitedStorage, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                @*<div class="form-group">
+                        @Html.LabelFor(model => model.OrgLicense.HasTrialUsed, new { @class = "control-label col-md-3" })
+                        <div class="col-md-7">
+                            @Html.EditorFor(model => model.OrgLicense.HasTrialUsed, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.OrgLicense.HasTrialUsed)
+                        </div>
+                    </div>*@
+                <div id="LicensePriceHide">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.OrgLicense.NumberOfPlayerLicense, new { @class = "control-label col-md-3" })
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(model => model.OrgLicense.NumberOfPlayerLicense, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.OrgLicense.NumberOfPlayerLicense)
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OrgLicense.LicensePrice, new { @class = "control-label col-md-3" })
+                    <div class="col-md-6">
+                        @Html.TextBoxFor(model => model.OrgLicense.LicensePrice, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+
+
+
+                @foreach (var item in (List<PPN.Entities.StoredProcedures.Models.PPNPackage>)ViewBag.PPNPackages)
+                {
+                    var match = Model.PPNPackageList.FirstOrDefault(x => x.PPNPackageId == item.PPNPackageId);
+                    <div class="form-group">
+                        @if (match != null)
+                        {
+                            <input name="pkgCls" type="checkbox" value="@item.PPNPackageId" data-val-monthly="@item.MonthlyFee" data-val-yearly="@item.YearlyFee" class="ppnPackages" checked onclick="CalculateAmount();" />
+                        }
+                        else
+                        {
+                            <input name="pkgCls" type="checkbox" value="@item.PPNPackageId" data-val-monthly="@item.MonthlyFee" data-val-yearly="@item.YearlyFee" class="ppnPackages" onclick="CalculateAmount();" />
+                        }
+                        <div class="col-md-6">
+                            @Html.DisplayTextFor(model => item.PackageName)
+                        </div>
+                    </div>
+                }
+
+
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="divInfo" class="alert alert-warning">
+                            Upon clicking on <strong>Update</strong> button, will generate Bill from <strong>@DateTime.UtcNow.ToShortDateString()</strong> date to
+                            <strong><span id="spanToDate">@CalculateDate(Model.OrgLicense.PaymentFrequency)</span></strong> date.
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <input type="submit" value="Update" name="licenseUpdate" class="btn btn-default" onclick="return confirm('Are you sure you want to continue?');" />
+                    </div>
+                    <div class="col-md-4">
+                        <input type="submit" value="Update and Generate Bill" name="licenseUpdate" class="btn btn-default" onclick="return confirm('Are you sure you want to continue?');" />
+                    </div>
+                    <div class="col-md-offset-4 col-md-2">
+                        @Html.ActionLink("Back to List", "OrgLicenseList")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+<script type="text/javascript">
+    var prevLicenseType = "";
+
+    $(document).ready(function () {
+
+        $('.datepicker').val("");
+        $(".datepicker").datepicker();
+        var text = $("#OrgLicense_LicenseTypeId option:selected").text();
+        if (text != "Enterprise") {
+            $("#LicensePriceHide").hide();
+        } else {
+            $("#OrgLicense_LicensePrice").removeAttr("readonly");
+        }
+        $("#OrgLicense_LicenseTypeId").on("change", function () {
+            var text2 = $("#OrgLicense_LicenseTypeId option:selected").text();
+            if (text2 == "Enterprise") {
+                $("#OrgLicense_LicensePrice").removeAttr("readonly");
+                $("#LicensePriceHide").show();
+            }
+            else {
+                $("#OrgLicense_LicensePrice").attr("readonly", "readonly");
+                $("#LicensePriceHide").hide();
+                CalculateAmount();
+            }
+        });
+
+        $("#isWantToChangeDate").on("change", function () {
+            if ($(this).prop("checked") == true) {
+                $('#LicenseStartDateId').show();
+            }
+            else if ($(this).prop("checked") == false) {
+                $('#LicenseStartDateId').hide();
+                $('.datepicker').val("");
+            }
+        });
+
+
+        $("#clickHereId").click(function () {
+            $("#advLicenseDtlId").show(500);
+
+            //setTimeout(function () {
+            //    $("#advLicenseDtlId").hide(60000);
+            //},500);
+        });
+
+        $("#advLicenseDtlIdTableId").click(function () {
+            $("#advLicenseDtlId").hide(500);
+        });
+
+        setTimeout(function () {
+
+            prevLicenseType = $("#OrgLicense_LicenseTypeId option:selected").text();
+
+            var paymentFrequency = $("#OrgLicense_PaymentFrequency").val();
+            var dt = new Date();
+            var date = "";
+            if (paymentFrequency == "Monthly") {
+
+                var month = dt.getMonth() + 2;   // get month starting from 0 i.e. 0--jan
+
+                date = month+ "/" + dt.getDate() + "/" + dt.getFullYear();
+            } else {
+                var year = dt.getFullYear() + 1;
+                date = dt.getMonth() + "/" + dt.getDate() + "/" + year;
+            }
+
+            $("#spanToDate").text('').text(date);
+        }, 500);
+
+    });
+
+        @*var packages = [];
+        function AddPackage(obj, value) {
+            var paymentFrequency = $("#OrgLicense_PaymentFrequency").val();
+            var total = $("#OrgLicense_LicensePrice").val();
+            var monthly = 0;
+            var yearly = 0;
+            if ($(obj).prop("checked")) {
+                packages.push(value);
+                if (paymentFrequency == "Monthly") {
+                    monthly = $(obj).attr("data-val-monthly");
+                }
+                if (paymentFrequency == "Yearly") {
+                    yearly = $(obj).attr("data-val-yearly")
+                }
+                total = parseFloat(total) + parseFloat(monthly) + parseFloat(yearly);
+            } else {
+                packages.pop(value);
+                if (paymentFrequency == "Monthly") {
+                    monthly = $(obj).attr("data-val-monthly");
+                }
+                if (paymentFrequency == "Yearly") {
+                    yearly = $(obj).attr("data-val-yearly")
+                }
+                total = parseFloat(total) - parseFloat(monthly) - parseFloat(yearly);
+            }
+
+            $("#PackageIds").val("");
+            $(packages).each(function () {
+                $("#PackageIds").val(packages.join(", "));
+            });
+            $("#OrgLicense_LicensePrice").val(total);
+
+            console.log(monthly);
+
+        }
+
+        function CalculateAmount() {
+            var dt = new Date();
+
+            var licenseTypeId = $("#OrgLicense_LicenseTypeId").val();
+            var paymentFrequency = $("#OrgLicense_PaymentFrequency").val();
+            var numOfPlayers = $("#OrgLicense_NumberOfPlayers").val();
+            var date = "";
+
+            if (paymentFrequency == "Monthly") {
+                var month = dt.getMonth() + 1;
+                date = month + "/" + dt.getDate() + "/" + dt.getFullYear();
+            } else {
+                var year = dt.getFullYear() + 1;
+                date = dt.getMonth() + "/" + dt.getDate() + "/" + year;
+            }
+
+            $("#spanToDate").text('').text(date);
+
+            $.ajax({
+                url: '@Url.Action("GetLicenseType", "License")',
+                method: "GET",
+                data: { licenseTypeId: licenseTypeId, paymentFrequency: paymentFrequency, numOfPlayers: numOfPlayers },
+                dataType: "json",
+                success: function (data) {
+                    if (numOfPlayers > 0) {
+                        if (data.data.IsIntroductory == true) {
+                            if (paymentFrequency == "Monthly") {
+                                $("#OrgLicense_LicensePrice").val(data.data.IntroductoryMonthlyFee);
+                            } else {
+                                $("#OrgLicense_LicensePrice").val(data.data.IntroductoryYearlyFee);
+                            }
+                        } else {
+                            if (paymentFrequency == "Monthly") {
+                                $("#OrgLicense_LicensePrice").val(data.data.MonthlyFeePerPlayer * numOfPlayers);
+                            } else {
+                                $("#OrgLicense_LicensePrice").val(data.data.YearlyFeePerPlayer * numOfPlayers);
+                            }
+                        }
+                    } else {
+                        $("#OrgLicense_LicensePrice").val(0);
+                    }
+                }
+            });
+        }
+    function ManipulatePackage(obj, v) {
+        var checked = $(obj).prop("checked");
+        var array = $("#OrgLicense_SelectedPackageIds").val().split(',');
+        if (checked === true) {
+            array.push(v);
+        } else {
+            array = $.grep(array, function (value) {
+                return value != v;
+            });
+        }
+        $("#OrgLicense_SelectedPackageIds").val(array);
+        }*@
+
+    function CalculateAmount() {
+
+        var licenseTypeId = $("#OrgLicense_LicenseTypeId").val();
+        var paymentFrequency = $("#OrgLicense_PaymentFrequency").val();
+        var numOfPlayers = $("#OrgLicense_NumberOfPlayers").val();
+
+        var dt = new Date();
+        var date = "";
+        if (paymentFrequency == "Monthly") {
+            var month = dt.getMonth() + 2;
+            date = month + "/" + dt.getDate() + "/" + dt.getFullYear();
+        } else {
+            var year = dt.getFullYear() + 1;
+            date = dt.getMonth() + "/" + dt.getDate() + "/" + year;
+        }
+        $("#spanToDate").text('').text(date);
+
+
+
+        var pkgTotal = 0;
+            var packages = [];
+            $('.ppnPackages').each(function () {
+                var that = this;
+                if ($(that).prop("checked")) {
+                    packages.push($(that).val());
+                    if (paymentFrequency == "Monthly") {
+                        pkgTotal += parseFloat( $(that).attr("data-val-monthly"));
+                    }
+                    if (paymentFrequency == "Yearly") {
+                        pkgTotal += parseFloat($(that).attr("data-val-yearly"));
+                    }
+                }
+            });
+
+            $("#OrgLicense_SelectedPackageIds").val(packages.toString());
+
+            if ($("#OrgLicense_LicenseTypeId option:selected").text() == 'Enterprise') {
+                return;
+        }
+
+        if (numOfPlayers > 0) {
+            var isIntroductoryPlan = "@Model.OrgLicense.HasIntroductoryPlan";
+            $('#overlay').fadeIn();//.delay(2000).fadeOut();
+            $.ajax({
+                url: '@Url.Action("GetLicenseType", "License")',
+                method: "GET",
+                data: { licenseTypeId: licenseTypeId, paymentFrequency: paymentFrequency, numOfPlayers: numOfPlayers },
+                dataType: "json",
+                success: function (data) {
+
+                    var newLicenseType = $("#OrgLicense_LicenseTypeId option:selected").text();
+
+                    if (prevLicenseType == 'Enterprise' && newLicenseType == "Professional") {
+
+                        if (data.data.IsIntroductory == true) {
+                            if (paymentFrequency == "Monthly") {
+                                pkgTotal += parseFloat(data.data.IntroductoryMonthlyFee);
+                            } else {
+                                pkgTotal += parseFloat(data.data.IntroductoryYearlyFee);
+                            }
+                        } else {
+                            if (paymentFrequency == "Monthly") {
+                                pkgTotal += parseFloat(data.data.MonthlyFeePerPlayer * numOfPlayers);
+                            } else {
+                                pkgTotal += parseFloat(data.data.YearlyFeePerPlayer * numOfPlayers);
+                            }
+                        }
+
+                    } else {
+
+                        if (isIntroductoryPlan == true || isIntroductoryPlan == 'True' ) {
+                            if (paymentFrequency == "Monthly") {
+                                pkgTotal += parseFloat(data.data.IntroductoryMonthlyFee);
+                            } else {
+                                pkgTotal += parseFloat(data.data.IntroductoryYearlyFee);
+                            }
+                        } else {
+                            if (paymentFrequency == "Monthly") {
+                                pkgTotal += parseFloat(data.data.MonthlyFeePerPlayer * numOfPlayers);
+                            } else {
+                                pkgTotal += parseFloat(data.data.YearlyFeePerPlayer * numOfPlayers);
+                            }
+                        }
+                     }
+
+                    $("#OrgLicense_LicensePrice").val(pkgTotal.toFixed(2));
+                    $('#overlay').fadeIn().delay(0).fadeOut();
+                }});
+            } else {
+            $("#OrgLicense_LicensePrice").val(pkgTotal.toFixed(2));
+            }
+        }
+</script>

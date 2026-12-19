@@ -1,0 +1,83 @@
+﻿
+<div>
+
+    <div id="SelectEventListSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="AddEditDiscountSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Events</span></div>
+                    <div class="pull-right">
+                      
+                        <span class="save-edit" ng-click="saveSelectedEvents()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+
+                        <span class="expandcompress" id="SelectEventListSliderCompExp" ng-click="SelectEventListSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="SelectEventListSliderCloseBtn" ng-click="SelectEventListSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+
+                    </div>
+
+                </div>
+            </div>
+            <div id="SelectEventListSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="row">
+                            <div class="form-group tryoutreppage clearfix">
+                                <div class="col-xs-2 top5">
+                                    Select
+                                </div>
+                                <div class="col-xs-3 col-sm-4 col-md-3">
+                                    <select ng-model='dateModel.Month' month-options class="form-control" ng-change="setStartDateAndEndDate()"></select>
+                                </div>
+                                <div class="col-xs-3 col-sm-4 col-md-3">
+                                    <select ng-model='dateModel.Year' ng-options="item.Value as item.DisplayValue for item in listOfYear" class="form-control" ng-change="setStartDateAndEndDate()"></select>
+                                </div>
+                                <div class="col-xs-2 col-md-3">
+                                    <button class="btn btn-submit SearchBtn" type="button" ng-click="reloadpaymentEventGrid()"><i class="fa fa-search"></i> Search</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 yesPrint" id="paymentEventReportId">
+                        <div class="clearfix">
+                            <div class="table-responsive">
+                                <div class="gridTable">
+                                    <div class="maingrid" id="paymentEventGridId"
+                                         k-options="paymentEventGridOptions"
+                                         kendo-grid="paymentEventGridName"
+                                         k-ng-delay="paymentEventGridOptions.dataSource"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Row template for event list-->
+                    <script type="text/x-kendo-template" id="paymentReportGridOptionsRowTemplate">
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="k-checkbox" id="event{{dataItem.EventMetaId}}"
+                                       ng-checked="{{dataItem.IsChecked}}" ng-click="checkboxCheckedMember(dataItem,isTrue)" ng-model="isTrue" />
+                                <label class="k-checkbox-label" for="event{{dataItem.EventMetaId}}"></label>
+                            </td>
+                            <td>
+                                <a href="javascript:void(0);" class="block cursorPointer">{{dataItem.EventTitle}}</a>
+                            </td>
+                            <td>{{dataItem.StartDate|date:'MM/dd/yyyy hh:mm a':'UTC'}}</td>                          
+                            <td> <p>{{dataItem.Location}}</p></td>
+                            <!--<td class="text-center"> <a href="javascript:void(0);" ng-show="dataItem.SignedUp>0" ng-click='getPlayerList(dataItem,"SignedUp")' class="block cursorPointer"><u>{{dataItem.SignedUp}}</u></a> </td>
+                            <td>{{dataItem.ScheduledBy}}</td>                         
+                            <td> {{dataItem.CollectedAmount}}</td>-->
+                        </tr>
+                    </script>
+
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+</div>

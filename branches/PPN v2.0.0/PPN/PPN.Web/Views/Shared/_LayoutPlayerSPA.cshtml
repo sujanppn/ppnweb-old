@@ -1,0 +1,476 @@
+﻿@{
+    var rootUrl = Url.Content("~/");
+    var hubURL = System.Web.Configuration.WebConfigurationManager.AppSettings["apiBaseURL"].ToString() + "/signalr/hubs";
+    bool useBundle = true;
+    string currentUserType = "";
+    try
+    {
+        useBundle = bool.Parse(System.Web.Configuration.WebConfigurationManager.AppSettings["UseBundle"]);
+        currentUserType = HttpContext.Current.Session["CurrentUserType"].ToString();
+    }
+    catch (Exception)
+    {
+
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta charset="utf-8" />
+    <title></title>
+    <base href="@rootUrl" />
+    <meta name="description" content="overview &amp; stats" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <link rel="shortcut icon" href="~/WebContent/assets/images/ico/ppn.ico">
+    <link href="~/Content/assets/apple-touch-icon.png" rel="apple-touch-icon">
+    @Styles.Render("~/bundles/playerLayoutCss")
+    @*for print control*@
+    <style media="screen">
+        .noPrint {
+            display: block;
+        }
+
+        .yesPrint {
+            display: block !important;
+        }
+    </style>
+    <style media="print">
+        .noPrint {
+            display: none;
+        }
+
+        .yesPrint {
+            display: block !important;
+        }
+    </style>
+</head>
+<body class="glossed nooverflow">
+    <div class="slider-overlay"></div>
+    @Html.Partial("_AppArea")
+    @Scripts.Render("~/bundles/commonPlayerJs")
+    <script src="@hubURL"></script>
+    <script>
+        var isTab = "@PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true)";
+        var isMobile = "@Request.Browser.IsMobileDevice";
+        window.global.isTabOrMobile = isTab == "True" || isMobile == "True";
+        // Check login
+        if (localStorage._Token == undefined || localStorage._Token == null) {
+            global.clearLocalStorage();
+            location.assign(baseURL + '/Web/Home');
+        }
+        if (localStorage._UserType !== "Player") {
+            //location.assign(baseURL + '/admin-c#/home');
+            if (localStorage['_UserType'] !== 'Parent') {
+                global.clearLocalStorage();
+                if (location.pathname == 'Web/Home') {
+                    location.reload();
+                }
+                else {
+                    location.assign(baseURL + '/Web/Home');
+                }
+            }
+        }
+    </script>
+    <div class="all-wrapper fixed-header hide-side-menu">
+        <!--Header bar fixed-->
+        <div class="page-header noPrint" id="black-barOrgBarPlayer" ng-cloak block-ui="commonBlockUI" ng-controller="PlayerAndParentCtrl">
+            <div inform class="inform-fixed inform-animate inform-shadow" style="top: 60px;"></div>
+
+            <div class="header-links clearfix full-width-header-links">
+                <a class="current logo notThisClas" href="@(rootUrl + "user-p#/playerhome")"><img class='dash-logo' src='~/Content/assets/images/ppn/logo-invert.png'></a>
+                <ul class="nav ace-nav not-smart-menu notThisClass ">
+                    <!--Invitation dropdown-->
+                    <li>
+                        <div ng-controller="InvitationRequestCtrl">
+                            <a data-toggle="dropdown" class="dropdown-toggle" href="" ng-click="getRequestList()">
+                                <i class="ace-icon fa fa-user-plus"></i>
+                                <span class="badge badge-grey" ng-if="_inviteReq.invitationCount!=0">{{_inviteReq.invitationCount}}</span>
+                            </a>
+                            <ul class="dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close some-custom-hai">
+                                <li>
+                                    <a href="javascript:void(0)">
+                                        Invitation
+                                    </a>
+                                </li>
+                                <li ng-repeat="req in InviteRequestList">
+                                    <a href="javascript:void(0)" class="clearfix">
+                                        <div class="for-tauko">
+                                            <img class="img-thumbnail" ng-src="{{req.ProfilePhoto}}" alt="img" />
+                                        </div>
+                                        <div class="for-noti">
+                                            <span class="for-noti1" title="{{req.OrganizationName}}">{{req.OrganizationName}}</span>
+                                            <span class="for-noti2">invited as {{req.JoinType}}</span>
+                                        </div>
+                                        <div class="for-btn">
+                                            <button class="btn btn-close" ng-click="denyRequest(req.InvitationGuid)">Deny</button>
+                                            <button class="btn btn-submit" ng-click="acceptRequest(req.InvitationGuid)">Accept</button>
+                                        </div>
+                                    </a>
+                                </li>
+
+                                <li style="display:none;">
+                                    <a href="javascript:void(0)">
+                                        <span>No Invitation</span>
+                                    </a>
+                                </li>
+                                <li style="display:none;">
+                                    <a href="javascript:void(0)" ng-click="seeAllInvitationList()">
+                                        See all invitation...
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <!--Message dropdown-->
+                    <li ng-controller="MsgNotificationCtrl">
+                        <a href="javascript:void(0)" data-toggle="dropdown" class="dropdown-toggle" ng-click="getInboxMsg()">
+                            <i class="ace-icon fa fa-envelope"></i>
+                            <span class="badge badge-important" ng-show="unreadMsgCount">{{unreadMsgCount}}</span>
+                        </a>
+                        <ul class="dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close some-custom-hai">
+                            <li>
+                                <a href="javascript:void(0)">
+                                    Messages
+                                </a>
+                            </li>
+                            <li ng-repeat="msg in _inboxMsg track by $index">
+                                <a href="javascript:void(0)" ng-click="gotoMsgDetail(msg.GUID)" class="clearfix">
+                                    <span class="header-name">{{msg.AuthorName}}</span>
+                                    <span class="header-msg" ng-bind-html="msg.Message"></span>
+                                    <span class="header-time" am-time-ago="msg.SentOnUtc"><i class="fa fa-clock-o"></i></span>
+                                </a>
+                            </li>
+                            <li ng-show="_inboxMsg.length==0">
+                                <a href="javascript:void(0)">
+                                    <span>No Messages</span>
+                                </a>
+                            </li>
+                            <li ng-click="_gotoMessages()">
+                                <a href="javascript:void(0)">
+                                    See all messages...
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!--Chat-->
+                    @*<li>
+                        <a href="@(rootUrl + "user-p#/chat")">
+                            <i class="ace-icon fa fa-comments"></i>
+                        </a> 
+                    </li>*@
+                    <!--Notification dropdown-->
+                    <li ng-controller="PlayerNotificationCtrl" id="plnotiftionctrlId">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="" ng-click="getNotificationList()">
+                            <i class="ace-icon fa fa-bell icon-animated-bell"></i>
+                            <span class="badge badge-important" ng-if="_notif.NotifCount!=0">{{_notif.NotifCount}}</span>
+                        </a>
+                        <ul class="dropdown-menu-right dropdown-navbar navbar-pink dropdown-menu dropdown-caret dropdown-close some-custom-hai">
+                            <li>
+                                <a href="javascript:void(0)">
+                                    Notifications
+                                </a>
+                            </li>
+                            <li class="dropdown-header notificationdrop" ng-repeat="item in shortNotificationList">
+                                <a href="javascript:void(0)">
+                                    <i class="fa fa-times" ng-click="deleteNotifiction(item.NotificationId)"></i>
+                                    <div ng-if="item.Seen ===true" ng-click="ReadDetailsNotification(item.NotificationId)">
+                                        <span class="header-msg">{{item.ShortMessage}}</span>
+                                        <span class="header-time" am-time-ago="item.CreatedDate"><i class="fa fa-clock-o"></i></span>
+                                    </div>
+
+                                    <div ng-if="item.Seen === false" class="unread" ng-click="ReadDetailsNotification(item.NotificationId)">
+                                        <span class="header-msg">{{item.ShortMessage}}</span>
+                                        <span class="header-time" am-time-ago="item.CreatedDate"><i class="fa fa-clock-o"></i></span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li style="display:none;">
+                                <a href="javascript:void(0)">
+                                    <span>No Notification</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@(rootUrl+"user-p#/allnotificationplayer")" ng-if="shortNotificationList.length > 0">
+                                    See all notifications...
+                                </a>
+
+                            </li>
+                        </ul>
+                        @Html.Partial("_PartialNotificationDetailPlayer")
+                    </li>
+                    <!--User menu -->
+                    <li>
+                        <a data-toggle="dropdown" href="#" class="dropdown-toggle">
+                            <div class="hidden-sm hidden-xs">
+                                <img class="nav-user-photo" src="" alt="" id="nav-user-photo" />
+                                <span class="user-info" id="user-info"></span>
+                                <i class="ace-icon fa fa-caret-down"></i>
+                            </div>
+                            <div class="visible-xs visible-sm">
+                                <i class=" fa fa-info-circle"></i>
+                                <i class="ace-icon fa fa-caret-down"></i>
+                            </div>
+                        </a>
+                        <ul class="user-menu dropdown-menu-right dropdown-menu dropdown-yellow dropdown-caret dropdown-close">
+                            <li data-toggle="modal" data-target="#change-password" id="change-passwordtrigger">
+                                <a href="javascript:void(0)">
+                                    @*<i class="ace-icon fa fa-exchange"></i>Change Password  @currentUserType*@
+
+                                    <i class="ace-icon fa fa-exchange"></i>Change Password
+
+                                </a>
+                            </li>
+                            <li>
+
+                                @if (currentUserType == "Parent")
+                                {
+                                    <a href="@(rootUrl + "user-pr#/playerprofile")">
+                                        <i class="ace-icon fa fa-user"></i>Profile
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@(rootUrl + "user-p#/playerprofile")">
+                                        <i class="ace-icon fa fa-user"></i>Profile
+                                    </a>
+                                }
+
+                            </li>
+                            <li data-toggle="modal" data-target="#verify-password">
+                                <a href="javascript:void(0)">
+                                    <i class="ace-icon fa fa-key"></i>Security Question
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@(rootUrl + "user-p#/setting")">
+                                    <i class="ace-icon fa fa-cogs"></i>Setting
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@(rootUrl + "user-p#/setting")">
+                                    <i class="ace-icon fa fa-cog"></i>Account Access
+                                </a>
+                            </li>
+                            @*<li id="accountOpenDialog">
+                                <a href="javaScript:void(0);">
+                                    <i class="ace-icon fa fa-cog"></i>Delete My Account
+                                </a>
+                            </li>*@
+
+                            <li class="divider"></li>
+                            <li ng-controller="LogoutCtrl" ng-click="logout()">
+                                <a href="javascript:void(0)">
+                                    <i class="ace-icon fa fa-power-off"></i>Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="visible-xs clearfix"></div>
+
+
+                <div ng-if="userType=='Player'">
+                    <div class="smart-cstm-menu-wrapper notThisClass clearfix" ng-controller="PlayerSportsBarCtrl">
+                        <ul class="nav navbar-nav smart-cstm-menu player-smrt-menu">
+                            <li ng-if="(_sportsList.length > 0)">
+                                <a href="javascript:void(0)" style="padding-bottom:10px;" class="clearfix">
+                                    <i class="fa fa-soccer-ball-o pull-left" style="color: #e6e7e8; margin-top: 2px;"></i>
+                                    <label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Sport</label>
+                                    <span style="color:#fff;" class="org-season-label-wrapper pull-left">{{_selectedSports.SportsName}}</span>
+                                    <span class="caret pull-left" style="color:#fff;margin-top:9px;margin-left:5px"></span>
+                                </a>
+                                <ul class="dropdown-menu notThisClass">
+                                    <li ng-repeat="s in _sportsList track by $index">
+                                        <a href="javascript:void(0)" ng-click="handleSportsChange(s)">
+                                            {{s.SportsName}}
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li ng-if="(_sportsList.length == 0 && _selectedSports != null)">
+                                <a href="javascript:void(0)" class="clearfix" style="padding-bottom:10px;">
+                                    <i class="fa fa-trophy pull-left" style="color: #e6e7e8; margin-top: 2px;"></i>
+                                    <label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Sport</label>
+                                    <span style="color:#fff;" class="org-season-label-wrapper pull-left">{{_selectedSports.SportsName}}</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div ng-if="userType=='Parent'">
+                    <div ng-controller="PlayerParentCtrl">
+                        <div class="smart-cstm-menu-wrapper notThisClass clearfix">
+                            <ul class="nav navbar-nav smart-cstm-menu player-smrt-menu">
+                                <li ng-if="(_sportsList.length > 0)">
+                                    <a href="javascript:void(0)" style="padding-bottom:10px;" class="clearfix">
+                                        <i class="fa fa-soccer-ball-o pull-left" style="color: #e6e7e8; margin-top: 2px;"></i>
+                                        <label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Sport</label>
+                                        <span style="color:#fff;" class="org-season-label-wrapper pull-left">{{_selectedSports.SportsName}}</span>
+                                        <span class="caret pull-left" style="color:#fff;margin-top:9px;margin-left:5px"></span>
+                                    </a>
+                                    <ul class="dropdown-menu notThisClass">
+                                        <li ng-repeat="s in _sportsList track by $index">
+                                            <a href="javascript:void(0)" ng-click="handleSportsChange(s)">
+                                                {{s.SportsName}}
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li ng-if="(_sportsList.length == 0 && _selectedSports != null)">
+                                    <a href="javascript:void(0)" class="clearfix" style="padding-bottom:10px;">
+                                        <i class="fa fa-trophy pull-left" style="color: #e6e7e8; margin-top: 2px;"></i>
+                                        <label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Sport</label>
+                                        <span style="color:#fff;" class="org-season-label-wrapper pull-left">{{_selectedSports.SportsName}}</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+
+                        <div class="smart-cstm-menu-wrapper notThisClass clearfix">
+                            <ul class="nav navbar-nav smart-cstm-menu player-smrt-menu">
+                                <li ng-if="(_childList.length > 0)">
+                                    <a href="javascript:void(0)" style="padding-bottom:10px;" class="clearfix">
+                                        <i class="fa fa-soccer-ball-o pull-left" style="color: #e6e7e8; margin-top: 2px;"></i>
+                                        <label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Child</label>
+                                        <span style="color:#fff;" class="org-season-label-wrapper pull-left">{{_selectedChildName}}</span>
+                                        <span class="caret pull-left" style="color:#fff;margin-top:9px;margin-left:5px"></span>
+                                    </a>
+                                    <ul class="dropdown-menu notThisClass">
+                                        <li ng-repeat="s in _childList track by $index">
+                                            <a href="javascript:void(0)" ng-click="handleChildChange(s)">
+                                                {{s.PlayerFullName}}
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li ng-if="(_childList.length == 0)">
+                                    <a href="javascript:void(0)" class="clearfix" style="padding-bottom:10px;">
+                                        <i class="fa fa-trophy pull-left" style="color: #e6e7e8; margin-top: 2px;"></i>
+                                        <label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Child</label>
+                                        <span style="color:#fff;" class="org-season-label-wrapper pull-left">{{_selectedChildName}}</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- left sidebar menus -->
+        <div class="menu-wrapper clear noPrint">
+            @if (currentUserType == "Parent")
+            {
+                @Html.Partial("_ParentMenu");
+            }
+            else
+            {
+                @Html.Partial("_PlayerMenu");
+            }
+        </div>
+    </div>
+    @RenderBody()
+    @*<div class="trial-noti visible-sm visible-xs"><span><i class="fa fa-exclamation-triangle"></i><span id="trialDays"></span> days trial left</span></div>*@
+    <div id="black-barCommonView">
+        <div inform class="inform-fixed inform-animate inform-shadow"></div>
+        @Html.Partial("_PartialCommonView")
+    </div>
+    <script type="text/javascript">
+        $('#cssmenu').enscroll({
+            showOnHover: true,
+            verticalTrackClass: 'track',
+            verticalHandleClass: 'handle'
+        });
+        $(document).ready(function () {
+            setTimeout(function () {
+                (function scrollDetect() {
+                    var scrollValue = $(window).scrollTop();
+                    $(window).scroll(function () {
+                        if ($(window).width() < 768) {
+                            if (!$('.smart-cstm-menu-wrapper >ul.smart-cstm-menu >li:first-child').hasClass('open')) {
+                                if (scrollValue < $(window).scrollTop()) {
+                                    $('.smart-cstm-menu-wrapper').stop().fadeOut(400, function () {
+                                        $('.mybtn, #cssmenu').css({
+                                            'top': -49
+                                        });
+                                    });
+                                    scrollValue = $(window).scrollTop();
+                                } else {
+                                    $('.smart-cstm-menu-wrapper').stop().fadeIn(400, function () {
+                                        $('.mybtn, #cssmenu').css({
+                                            'top': 0
+                                        });
+                                    });
+                                    scrollValue = $(window).scrollTop() + 15;
+                                }
+                                //scrollValue = $(window).scrollTop();
+                            } else {
+                                var winHeight = $(window).height();
+                                $('.smart-cstm-menu-wrapper >ul.smart-cstm-menu >li:first-child >ul.dropdown-menu').css({ 'max-height': winHeight - 100, 'overflow-y': 'scroll', 'overflow-x': 'hidden' })
+                            }
+                        }
+                    });
+                })();
+            }, 500);
+
+
+            $('.modal').appendTo("body");
+            $("#nav-user-photo").attr("src", localStorage._ProfileImage + "?dt=" + (new Date).getTime().toString());
+            //$('#trialDays').html(localStorage._DaysLeft);
+            $("#verticalMenu").kendoMenu({ orientation: "vertical" });
+            $('.ppn-menu-toggler').click(toggleMenu);
+        });
+        function toggleMenu(e) {
+            if ($('.sidebar-wrapper').is(":visible")) {
+                $(".sidebar-wrapper").stop(true, true).animate({ "left": "-100px" }, 300);
+                $(".sidebar-wrapper").hide(400);
+                $('.main-content').animate({ 'padding-left': "0px" }, 300);
+            } else {
+                $(".sidebar-wrapper").show();
+                $(".sidebar-wrapper").stop(true, true).animate({ "left": "0px" }, 300);
+                $('.main-content').animate({ 'padding-left': "90px" }, 300);
+            }
+        }
+        $('#accountOpenDialog').click(function () {
+            $('#account-setting').modal({
+                show: true
+            });
+            var scope = angular.element($("#account-setting")).scope();
+            console.dir(scope);
+            scope.fromOuterScope();
+        });
+        $(window).load(function () {
+            setTimeout(function () {
+                $('.verify-account-div').slideDown(400);
+            }, 1000);
+        });
+
+        $(window).focus(function (e) {
+            if (localStorage._Token == undefined || localStorage._Token == null) {
+                global.clearLocalStorage();
+                location.assign(baseURL + '/account/#/login');
+            }
+        });
+
+    </script>
+    @Scripts.Render("~/bundles/playerJs")
+    <link href='https://fonts.googleapis.com/css?family=Roboto:100,100italic,300,300italic,400,400italic,500,500italic,700,700italic,900,900italic|family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+
+    <script>
+        $(document).ready(function () {
+            //setTimeout(function () {
+            //    //document.body.innerHTML = document.body.innerHTML.replace(/Physical/g, 'ABIN');
+            //}, 4999);
+
+        });
+    </script>
+
+</body>
+</html>

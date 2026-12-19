@@ -1,0 +1,486 @@
+﻿<style>
+    .activity-section__header {
+        background-color: #399CE3;
+        color: #fff;
+    }
+    .activity-section__list {
+        border: 1px solid #e2e2e2;
+        box-shadow: 0px 0px 7px -1px rgba(204, 204, 204, 0.58);
+    }
+    .activity-section__list-info-name {
+        color: #2FB0EB;
+    }
+    .activity-section__list-info-set-rep {
+        color: #a2a2a2;
+    }
+    .activity-section__list-info {
+        background-color: #F3F3F3;
+    }
+    .activity-section__list-info-status {
+        color: #2FB0EB;
+    }
+    .activity-section-evaluation {
+        border-bottom: 1px solid #f3f3f3;
+    }
+    .ppn-tab {
+        border: 1px solid #f3f3f3;
+    }
+    .ppn-tab .triggerPanel.active {
+        background-color: #f5f5f5;
+        color: #5c5c5c;
+        opacity: 1 !important;
+    }
+    .ppn-tab .triggerPanel {
+        padding: 5px;
+        text-align: center;
+        font-weight: 600;
+    }
+    .ppn-tab .triggerPanel:not(.active) {
+        border-right: 1px solid #f3f3f3;
+    }
+    .ppn-tab .triggerPanel:last-child {
+        border-right: none;
+    }
+    .ppn-panel {
+        background-color: rgba(245, 245, 245, 0.39);
+    }
+    .prg-exe-activity-set__measurement {
+        min-width: 170px;
+        max-width: 285px;
+    }
+    .prg-exe-activity-set__measurement-input-wrapper {
+        width: 100px;
+    }
+    .prg-exe-activity-set__measurement label {
+        width: 100px;
+    }
+    .prg-exe-activity-set__measurement-unit {
+        min-width: 60px;
+    }
+    .prg-exe-activity-set__measurement-list table .fa-times-circle {
+        color: #EB3941;
+    }
+    .prg-exe-activity-set__measurement-list .table > thead > tr > th {
+        color: #a5a5a5;
+    }
+    .prg-exe-activity-set__measurement-list table td {
+        font-size: 13px;
+    }
+    .border-top {
+        border-top: 1px solid #f2f3f3;
+    }
+    .border-bottom {
+        border-bottom: 1px solid #f2f3f3;
+    }
+    td.sn {
+        color: #a5a5a5;
+    }
+    .prg-exe-activity-description {
+        color: #a2a2a2;
+    }
+    .prg-exe-user-info-sec {
+        background-color: #fbfbfb;
+    }
+    .prg-exe-user-info-sec-small__user-image {
+        max-width: 50px;
+    }
+    .prg-exe-user-info-sec-small__user-name {
+        width: 100%;
+    }
+    .prg-exe-user-info-sec-small__user-eval {
+        line-height: 40px;
+        text-align: center;
+    }
+    .prg-exe-user-info-sec-small__user-eval > div {
+        width: 35px;
+        height: 35px;
+        border: 2px solid #61b0e9;
+        border-radius: 100%;
+        text-align: center;
+        line-height: 34px;
+        color: #fff;
+        background-color: #61b0e9;
+    }
+    .prg-exe-user-info-sec-small__user-detail label {
+        margin-right:5px;
+        font-size: 12px;
+    }
+    .prg-exe-user-info-sec-small__user-detail label+span {
+        font-size: 12px;
+    }
+    .border-right {
+        border-right: 1px solid #e3e3e3;
+    }
+    .fa-edit {
+        color: #f0ad4e;
+    }
+</style>
+
+<div class="main-content">
+    <div class="highlight-div margin-bottom-10" style="background: rgba(97, 176, 233, 0.77); color: #fff; padding: 15px 15px 5px;">
+        <div class="container">
+            <div class="clearfix">
+                <div class="col-xs-12 col-sm-6 col-sm-push-3 text-center margin-bottom-10">
+                    <div class="nTitle text-uppercase">activity name</div>
+                    <div class="clearfix inline-block fs-13">
+                        <span class="pull-left margin-right-15">3 sets</span>
+                        <span class="pull-left margin-right-20">10 Reps</span>
+                        <span class="pull-left">Rest 90 sec</span>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-3 col-sm-pull-6 margin-bottom-10">
+                    <div class="nTitle text-uppercase fs-15">Biometric</div>
+                    <div class="text-uppercase fs-13">Section Name</div>
+                </div>
+                
+                <div class="col-xs-6 col-sm-3 margin-bottom-10">
+                    <span class="pull-right do-hover">
+                        <i class="fa fa-picture-o fs-20"></i>
+                    </span>
+                    <span class="pull-right margin-right-15 do-hover">
+                        <i class="fa fa-film fs-20"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-sm-3 col-xs-4">
+        <div class="clearfix padding-left-0">
+            <div class="playerEvalPlayerDetail">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <button class="btn btn-add" style="width:100%"> ADD A PLAYER </button>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="row search-wrap">
+                        <div class="search-all input-group pro-info-field" style="width:100%">
+                            <input class="form-control" type="text" placeholder="Player Name" style="width:100% !important;border-radius:4px 4px 0px 0px !important;" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="row">
+                        <ul id="listScroll">
+                            <li><a class="clearfix"><span><b>PLAYERS</b></span></a></li>
+                            <li class="pl-list">
+                                <a class="clearfix">
+                                    <span class="EvalPlayerName">Michael Jordan</span>
+                                </a>
+                            </li>
+                            <li class="pl-list">
+                                <a class="clearfix">
+                                    <span class="EvalPlayerName">Michael Jordan</span>
+                                </a>
+                            </li>
+                            <li class="pl-list">
+                                <a class="clearfix">
+                                    <span class="EvalPlayerName">Michael Jordan</span>
+                                </a>
+                            </li>
+                            <li class="pl-list">
+                                <a class="clearfix">
+                                    <span class="EvalPlayerName">Michael Jordan</span>
+                                </a>
+                            </li>
+                            <li class="pl-list">
+                                <a class="clearfix">
+                                    <span class="EvalPlayerName">Michael Jordan</span>
+                                </a>
+                            </li>
+                            <li class="pl-list">
+                                <a class="clearfix">
+                                    <span class="EvalPlayerName">Michael Jordan</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-9 col-xs-8 padding-left-0">
+        <div class="clearfix">
+            <div class="prg-exe-user-info-sec highlight-div padding-0 margin-top-0">
+                <div class="prg-exe-user-info-sec-small clearfix padding-top-10  padding-bottom-10 padding-right-0 padding-left-0">
+                    <!--<div class="pull-left prg-exe-user-info-sec-small__user-image">
+                        <img src="../../../../Content/assets/images/avatar.png" alt="" class="img-responsive">
+                    </div>-->
+                    <div class="pull-left prg-exe-user-info-sec-small__user-name clearfix">
+                        <div class="prg-exe-user-info-sec-small__user-detail clearfix margin-top-5">
+                            <div class="col-xs-12  col-md-6 border-right">
+                                <div class="clearfix">
+                                    <div class="pull-left prg-exe-user-info-sec-small__user-image margin-right-5">
+                                        <img src="../../../../Content/assets/images/avatar.png" alt="" class="img-responsive">
+                                    </div>
+                                    <div class="pull-left">
+                                        <div class="nTitle pull-left margin-right-10">4 Micheal Jordan</div>
+                                        <div class="info fs-14 pull-left" style="margin-top:4px;">( Left Field )</div>
+                                        <div class="clearfix"></div>
+                                        <span class="pull-left fs-13">May 3, 2006 (Age: 10)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12  col-md-3 padding-top-5 padding-bottom-5 border-right">
+                                <div class="clearfix">
+                                    <span class="pull-left fs-13">5 ft. 10 inch. / </span>
+                                    <span class="pull-left fs-13"> 149 lbs</span>
+                                </div>
+                                <div class="clearfix">
+                                    <div class="pull-left">
+                                        <label class="pull-left fs-13 margin-bottom-0">Bats : </label>
+                                        <span class="pull-left fs-13">R / </span>
+                                    </div>
+                                    <div class="pull-left">
+                                        <label class="pull-left fs-13 margin-bottom-0"> Throws : </label>
+                                        <span class="pull-left fs-13">L</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-3 padding-top-5 padding-bottom-5">
+                                <div class="pull-left">
+                                    <label class="pull-left fs-13">Graduation : </label>
+                                    <span class="pull-left fs-13">2020</span>
+                                </div>
+                                <div class="pull-right">
+                                    <div class="prg-exe-user-info-sec-small__user-eval prg-exe-user-info-sec-small__user-eval--blue">
+                                        <div class="inline-block">
+                                            <b>5</b>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xs-12 margin-top-10">
+                <div class="row">
+                    <section class="activity-section margin-bottom-20">
+                        <div class="activity-section__panel clearfix">
+                            <div class="activity-section__list">
+                                <div class="activity-section__list-detail clearfix">
+                                    <div class="padding-left-15 padding-right-15" style="padding-top:30px; padding-bottom:30px">
+                                        <!--selected activity use set true case-->
+                                        <div class="prg-exe-activity-set">
+                                            <div class="col-xs-12">
+                                                <div class="clearfix">
+                                                    <div class="pull-left" style="width:200px;">&nbsp; </div>
+
+                                                    <div class="prg-exe-activity-set__measurement pull-left margin-right-20 margin-bottom-5">
+                                                        <label class="pull-left  margin-right-15 top5 text-right" style="width:50px;">Reps</label>
+                                                        <div class="prg-exe-activity-set__measurement-input-wrapper pull-right">
+                                                            <input type="number" name="" id="" class="form-control" min="0" max="10000">
+                                                        </div>
+                                                    </div>
+                                                    <div class="pull-left">
+                                                        <div class="pull-left">
+
+                                                            <div class="prg-exe-activity-set__measurement clearfix">
+                                                                <label class="pull-left  margin-right-15 top5 text-right">measurement 1</label>
+                                                                <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                    <input type="number" name="" id="" class="form-control" min="0" max="10000">
+                                                                </div>
+                                                                <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13">
+                                                                    unit
+                                                                </div>
+                                                            </div>
+                                                            <div class="prg-exe-activity-set__measurement  clearfix top5">
+                                                                <label class="pull-left  margin-right-15 top5 text-right">measurement 2</label>
+                                                                <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                    <input type="number" name="" id="" class="form-control" min="0" max="10000">
+                                                                </div>
+                                                                <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13">
+                                                                    unit
+                                                                </div>
+                                                            </div>
+                                                            <div class="prg-exe-activity-set__measurement  clearfix top5">
+                                                                <label class="pull-left  margin-right-15 top5 text-right">measurement 3</label>
+                                                                <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                    <input type="number" name="" id="" class="form-control" min="0" max="10000">
+                                                                </div>
+                                                                <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13">
+                                                                    unit
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="pull-left" style="width:200px;">&nbsp; </div>
+
+                                                    </div>
+
+                                                    <div class="col-xs-12 padding-15 margin-top-20">
+                                                        <div class="prg-exe-activity-set__btn-group">
+                                                            <button class="btn btn-add pull-right">SUBMIT LOG</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="prg-exe-activity-set__measurement-list margin-top-30 clearfix">
+                                                <div class="ppn-tab-panel-wrapper">
+                                                    <div class="ppn-tab margin-bottom-10 clearfix">
+                                                        <div class="col-xs-4  triggerPanel do-hover active" targetpanel="#currentLog">Current Logs</div>
+                                                        <div class="col-xs-4  triggerPanel do-hover" targetpanel="#pastLog">Past Logs</div>
+                                                    </div>
+                                                    <div class="ppn-panel-wrapper">
+                                                        <div class="ppn-panel" id="currentLog">
+                                                            <div class="clearfix padding-left-5 padding-right-5 border-bottom padding-top-5 padding-bottom-5">
+                                                                <div class="pull-left">
+                                                                    <span class="info"><i class="fa fa-calendar" aria-hidden="true"></i> Thu June 15, 2017</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="table-responsive">
+                                                                <table class="table table-striped">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th></th>
+                                                                            <th><span>Reps</span></th>
+                                                                            <th><span>Measurement 1</span></th>
+                                                                            <th><span>Measurement 2</span></th>
+                                                                            <th><span>Measurement 3</span></th>
+                                                                            <th></th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td class="sn">1.</td>
+                                                                            <td>2</td>
+                                                                            <td><span>50 M</span></td>
+                                                                            <td><span>20 Sec</span></td>
+                                                                            <td><span>2 Nos</span></td>
+                                                                            <td class="text-center">
+                                                                                <span><i class="fa fa-fw fa-edit notThisClass fs-18 do-hover"></i></span>
+                                                                                <span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover"></i></span>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="sn">2.</td>
+                                                                            <td>3</td>
+                                                                            <td><span>50 M</span></td>
+                                                                            <td><span>20 Sec</span></td>
+                                                                            <td><span>2 Nos</span></td>
+                                                                            <td class="text-center">
+                                                                                <span><i class="fa fa-fw fa-edit notThisClass fs-18 do-hover"></i></span>
+                                                                                <span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover"></i></span>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="sn">3.</td>
+                                                                            <td>4</td>
+                                                                            <td><span>50 M</span></td>
+                                                                            <td><span>20 Sec</span></td>
+                                                                            <td><span>2 Nos</span></td>
+                                                                            <td class="text-center">
+                                                                                <span><i class="fa fa-fw fa-edit notThisClass fs-18 do-hover"></i></span>
+                                                                                <span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover"></i></span>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="sn">4.</td>
+                                                                            <td>2</td>
+                                                                            <td><span>50 M</span></td>
+                                                                            <td><span>20 Sec</span></td>
+                                                                            <td><span>2 Nos</span></td>
+                                                                            <td class="text-center">
+                                                                                <span><i class="fa fa-fw fa-edit notThisClass fs-18 do-hover"></i></span>
+                                                                                <span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover"></i></span>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                        <div class="ppn-panel" id="pastLog" style="display:none;">
+                                                            <div class="prg-exe-activity-past-log">
+                                                                <div class="prg-exe-activity-set__measurement-list">
+                                                                    <div class="clearfix padding-left-5 padding-right-5 border-bottom padding-top-5 padding-bottom-5">
+                                                                        <div class="pull-left">
+                                                                            <span class="info"><i class="fa fa-calendar" aria-hidden="true"></i> Thu June 15, 2017</span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="table-responsive">
+                                                                        <table class="table table-striped">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th></th>
+                                                                                    <th><span>Reps</span></th>
+                                                                                    <th><span>Measurement 1</span></th>
+                                                                                    <th><span>Measurement 2</span></th>
+                                                                                    <th><span>Measurement 3</span></th>
+                                                                                    <th></th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td class="sn">1.</td>
+                                                                                    <td>2</td>
+                                                                                    <td><span>50 M</span></td>
+                                                                                    <td><span>20 Sec</span></td>
+                                                                                    <td><span>2 Nos</span></td>
+                                                                                    <td class="text-center"><span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover"></i></span></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td class="sn">2.</td>
+                                                                                    <td>3</td>
+                                                                                    <td><span>50 M</span></td>
+                                                                                    <td><span>20 Sec</span></td>
+                                                                                    <td><span>2 Nos</span></td>
+                                                                                    <td class="text-center"><span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover"></i></span></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td class="sn">3.</td>
+                                                                                    <td>4</td>
+                                                                                    <td><span>50 M</span></td>
+                                                                                    <td><span>20 Sec</span></td>
+                                                                                    <td><span>2 Nos</span></td>
+                                                                                    <td class="text-center"><span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover"></i></span></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td class="sn">4.</td>
+                                                                                    <td>2</td>
+                                                                                    <td><span>50 M</span></td>
+                                                                                    <td><span>20 Sec</span></td>
+                                                                                    <td><span>2 Nos</span></td>
+                                                                                    <td class="text-center"><span><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover"></i></span></td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="prg-exe-activity-set__detail-description margin-top-30">
+                                                <div class="nTitle fs-16 text-uppercase margin-bottom-20">Activity Description</div>
+                                                <pre style="color: #636262">
+                                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi consequat ex massa, sed scelerisque magna ornare in. In ac lacus at ligula sollicitudin consequat id in nibh. Phasellus elit lacus, tempus vitae facilisis nec, lacinia eu sem. Duis nec mi vitae odio sodales consectetur eu non nulla. Cras quis dolor ut nisi euismod consequat in et ipsum. In in mattis velit, non varius risus. Aliquam lobortis nunc id congue ultrices. Morbi et ante at ante convallis feugiat. Duis at dolor felis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Vivamus suscipit arcu tellus, eget tristique justo facilisis in. Maecenas sed tellus ut libero consectetur vulputate rutrum fermentum nibh. Proin nec dui rhoncus, convallis lorem sed, dignissim tortor. Nunc nec diam tellus.
+
+                                                Integer sapien mauris, ornare ut vulputate et, ullamcorper vel tortor. Curabitur in cursus quam. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vestibulum eget arcu risus. Aliquam erat volutpat. Integer id lacinia massa. Ut scelerisque dolor nec lorem rutrum ornare. Sed posuere tempor posuere. Nullam sodales lectus vitae lacus aliquam, et lacinia magna tempor. Quisque mattis, lorem mollis mattis fringilla, lacus augue lacinia nibh, at viverra neque felis et metus. Nunc feugiat egestas augue a porta. Maecenas egestas felis ac nibh lobortis porttitor. Phasellus consequat a nisi id convallis. Fusce aliquet gravida mi, et pellentesque odio suscipit vel. Donec et purus velit. Duis laoreet molestie nisl at dictum.
+                                                </pre>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('.triggerPanel').on('click', function () {
+        $(this).parents('.ppn-tab-panel-wrapper').find('.triggerPanel').removeClass('active');
+        $(this).addClass('active');
+        var targetPanel = $(this).attr('targetPanel');
+        $(this).parents('.ppn-tab-panel-wrapper').find('.ppn-panel').css({ 'display': 'none' });
+        $(this).parents('.ppn-tab-panel-wrapper').find(targetPanel).css({ 'display': 'block' });
+    });
+</script>

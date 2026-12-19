@@ -1,0 +1,116 @@
+﻿@using System.Web.Mvc.Html
+@using PPN.API.Helper
+@using PPN.Entities.StoredProcedures.Models.License
+@model PPN.Entities.StoredProcedures.Models.PaymentCommonEmailAndPushNotificationModel
+@{
+
+    OrgLicenseBillDetailResponseModel detail = null;
+    try
+    {
+        detail = (OrgLicenseBillDetailResponseModel)Model.Parms;
+    }
+    catch (Exception ex)
+    {
+
+    }
+}
+<div style="font-family: 'Open Sans', sans-serif; max-width: 800px; margin: 0 auto; padding-top: 20px">
+    @{
+        Html.RenderPartial("~/Views/EmailTemplates/Common/DoNotReply.cshtml");
+    }
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="text-align: left; padding: 15px 6% 0">
+                <div style="color: #0b9dd9; margin-bottom: 20px; margin-top: 0; text-align: center; text-transform: uppercase;">PPN License Payment Confirmation</div>
+                <p style="font-size: 13px; margin-top: 0px;">
+                    <b>Hi @Model.FullName</b>
+                    <br><br>
+
+                    Thank you for your PPN License payment of @Model.PaidAmount for @Model.OrganizationName. We have posted a payment to your account.
+                </p>
+                <div style="background-color: #0b9dd9; padding: 5px 6%;">
+                    <b style="color:#fff">PAYMENT DETAILS</b>
+                </div>
+                <div style="padding: 10px 6%; font-size: 13px; color: #404040; margin-bottom: 20px;">
+                    @if (detail != null)
+                    {
+                        <div style="margin-bottom: 5px;">
+                            <div style="float:left; width: 25%;">
+                                <strong>License</strong>
+                            </div>
+                            <div style="color: #6f6f6f; width: 75%; float: left">
+                                <span>PPN (Peak Performance Network)</span>   @detail.OrgLicenseBillDetail.LicenseTypeName <span>License</span>
+                                @{
+
+                                    if (detail.OrgLicensePackageList != null && detail.OrgLicensePackageList.Any())
+                                    {
+                                        <text>(</text>
+                                        int count = 0;
+                                        foreach (var item in detail.OrgLicensePackageList)
+                                        {
+                                            if (!string.IsNullOrEmpty(item.BillDescription))
+                                            {
+                                                if (count > 0)
+                                                {
+                                                    <span style="margin-right: 5px;">,</span>
+                                                }
+                                                <text>@item.BillDescription</text>
+                                                {
+                                                    count++;
+                                                }
+                                            }
+                                        }
+                                        <text>)</text>
+                                    }
+                                    <span>-@detail.OrgLicenseBillDetail.PaymentFrequency</span>
+                                }
+                            </div>
+                            <div style="clear:both"></div>
+                        </div>
+                    }
+                    <div style="margin-bottom: 5px;">
+                        <div style="float:left; width: 25%;">
+                            <strong>Card Number</strong>
+                        </div>
+                        <div style="color: #6f6f6f; width: 75%; float: left">@Model.MaskedCreditCardNumber</div>
+                        <div style="clear:both"></div>
+                    </div>
+                    @*<div style="margin-bottom: 5px;">
+                        <div style="float:left; width: 25%;">
+                            <strong>Card Type</strong>
+                        </div>
+                        <div style="color: #6f6f6f; width: 75%; float: left">@Model.CardType</div>
+                        <div style="clear:both"></div>
+                    </div>*@
+                    <div style="margin-bottom: 5px;">
+                        <div style="float:left; width: 25%;">
+                            <strong>Payment Amount</strong>
+                        </div>
+                        <div style="color: #6f6f6f; width: 75%; float: left"><b>@Model.PaidAmount</b>
+                        </div>
+                        <div style="clear:both"></div>
+                    </div>
+
+                    <div style="margin-bottom: 5px;">
+                        <div style="float:left; width: 25%;">
+                            <strong>Payment date</strong>
+                        </div>
+                        <div style="color: #6f6f6f; width: 75%; float: left">@Model.PaidDate</div>
+                        <div style="clear:both"></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <div style="float:left; width: 25%;">
+                            <strong>Confirmation number</strong>
+                        </div>
+                        <div style="color: #6f6f6f; width: 75%; float: left">@Model.ConfirmationCode</div>
+                        <div style="clear:both"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        @{
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+</div>

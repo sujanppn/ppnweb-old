@@ -1,0 +1,145 @@
+﻿
+<style>
+    .k-list-filter > .k-textbox {
+        width: 99%;
+        padding-right: 0px;
+    }
+
+
+</style>
+
+<div id="LogEntryAddUpdateSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="LogEntryAddUpdateSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Add/Update</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="addUpdateActivityLogEntry()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <!--<span class="expandcompress" id="AcademicInformationSliderCompExp" ng-click="AcademicInformationSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="LogEntryAddUpdateSliderCloseBtn" ng-click="LogEntryAddUpdateSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="LogEntryAddUpdateSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="clearfix">
+
+                <div class="modal-body pro-info-field">
+                    <div class="row">
+                        <div class="academic-popup-address">
+                            <div class="row">
+                                <div class="col-xs-12 form-group">
+                                    <label for="fname">Organization</label>
+                                    <select ng-model='viewAddUpdateModel.OrgId' 
+                                            ng-options="item.OrganizationId as item.OrganizationName for item in viewListModel.OrganizationList" 
+                                            class="form-control" ng-change="_orgChange(viewAddUpdateModel.OrgId,false,true)"></select>
+                                </div>
+
+                                <div class="col-xs-12 form-group">
+                                    <label for="fname">Date</label>
+                                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="viewAddUpdateModel.Date" style="width:100%;" />
+                                </div>
+
+                                <div class="col-xs-12 form-group" ng-show="pBActivityList.length">
+                                    <label for="fname">Activity</label>
+                                    <div>
+                                        <select kendo-drop-down-list id="pBActivityIdDDL" ng-model="viewAddUpdateModel.PBActivityId"
+                                                k-options="orgactivity_kOptions" style="width:100%;"
+                                                k-option-label="'Select from list or input your activity'"
+                                                ng-change="_currentPBActivityChange(viewAddUpdateModel.PBActivityId)"></select>
+                                    </div>
+                                </div>
+
+                                <div ng-if="pBActivityList.length && viewAddUpdateModel.PBActivityId">
+                                    <div class="col-xs-12" ng-if="currentActivity.MeasurementName1">
+                                        <label style="float:left; width:100%;">{{currentActivity.MeasurementName1}}</label>
+                                        <div style="float:left; width:100px; margin-top:5px;">
+                                            <input type="number" class="form-control" ng-model="viewAddUpdateModel.MeasuredValue1" ng-if="currentActivity.MeasurementUnitShortName1!='Yes/No'">
+                                            <input type="checkbox" ng-model="viewAddUpdateModel.MeasuredValue1"
+                                                   kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'"
+                                                  ng-show="currentActivity.MeasurementUnitShortName1=='Yes/No'" />
+                                        </div>
+                                        <div style="padding-top:8px !important; float:left; padding-left: 10px;" ng-show="currentActivity.MeasurementUnitShortName1!='Yes/No'">
+                                            {{currentActivity.MeasurementUnitShortName1}}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-12" style="margin-top:7px;" ng-if="currentActivity.MeasurementName2">
+                                        <label style="float:left; width:100%;">{{currentActivity.MeasurementName2}}</label>
+                                        <div style="float:left; width:100px; margin-top:5px;">
+                                            <input type="number" class="form-control" ng-model="viewAddUpdateModel.MeasuredValue2" ng-if="currentActivity.MeasurementUnitShortName2!='Yes/No'">
+                                            <input type="checkbox" ng-model="viewAddUpdateModel.MeasuredValue2"
+                                                   kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'"
+                                                  ng-show="currentActivity.MeasurementUnitShortName2=='Yes/No'" />
+                                        </div>
+                                        <div style="padding-top:8px !important; float:left; padding-left: 10px;" ng-show="currentActivity.MeasurementUnitShortName2!='Yes/No'">
+                                            {{currentActivity.MeasurementUnitShortName2}}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-12" style="margin-top:7px;" ng-if="currentActivity.MeasurementName3">
+                                        <label style="float:left; width:100%;">{{currentActivity.MeasurementName3}}</label>
+                                        <div style="float:left; width:100px; margin-top:5px;">
+                                            <input type="number" class="form-control" ng-model="viewAddUpdateModel.MeasuredValue3" ng-if="currentActivity.MeasurementUnitShortName3!='Yes/No'">
+                                            <input type="checkbox" ng-model="viewAddUpdateModel.MeasuredValue3"
+                                                   kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'"
+                                                   ng-show="currentActivity.MeasurementUnitShortName3=='Yes/No'" />
+                                        </div>
+                                        <div style="padding-top:8px !important; float:left; padding-left: 10px;" ng-show="currentActivity.MeasurementUnitShortName3!='Yes/No'">
+                                            {{currentActivity.MeasurementUnitShortName3}}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-12" style="margin-top:10px;" ng-if="!viewAddUpdateModel.PBActivityId">
+                                    <label for="fname">Activity Description<span style="color:red;">*</span> </label>
+                                    <div>
+                                        <input type="text" class="form-control" ng-model="viewAddUpdateModel.Description">
+                                    </div>
+
+                                    <!--<div ng-if="_showActivityDropdown">
+                                        <select kendo-drop-down-list ng-model="viewAddUpdateModel.Description" 
+                                                k-options="activityDesc_kOptions" style="width:100%;" 
+                                                k-option-label="'Select..'"
+                                                ng-change="onOtherClick(viewAddUpdateModel.Description)"></select>
+
+                                        <input type="text" class="form-control" ng-model="_activityDescriptionText.Value"
+                                               ng-show="showActivityDescriptionTextBox"
+                                               placeholder="Enter text here..">
+                                    </div>-->
+                                </div>
+
+                                <div class="col-xs-12 form-group"  style="margin-top:10px;" ng-if="!viewAddUpdateModel.PBActivityId">
+                                    <label for="fname">Duration/Measurement/Repetition</label>
+                                    <input type="text" class="form-control" ng-model="viewAddUpdateModel.MeasurementRep">
+                                    <!--<select class="form-control" ng-model="viewAddUpdateModel.MeasurementRep" ng-if="_showActivityDropdown">
+                                        <option value="">Select..</option>
+                                        <option value="5 minutes">5 minutes</option>
+                                        <option value="10 minutes">10 minutes</option>
+                                        <option value="15 minutes">15 minutes</option>
+                                        <option value="20 minutes">20 minutes</option>
+                                        <option value="25 minutes">25 minutes</option>
+                                        <option value="30 minutes">30 minutes</option>
+                                        <option value="35 minutes">35 minutes</option>
+                                        <option value="40 minutes">40 minutes</option>
+                                        <option value="45 minutes">45 minutes</option>
+                                        <option value="50 minutes">50 minutes</option>
+                                        <option value="55 minutes">55 minutes</option>
+                                        <option value="60 minutes">60 minutes</option>
+                                    </select>-->
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

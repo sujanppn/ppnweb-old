@@ -1,0 +1,729 @@
+﻿<style>
+    .k-widget.k-window {
+        z-index: 10009;
+    }
+    /*.k-editor .k-MessageTemplate:before {
+        font-family: FontAwesome;
+        content: "\f09e";
+        font-size: 16px;
+    }*/
+    #messageContent .r-below-header{
+        padding-bottom: 5px !important;
+    }
+
+    .attachedFileList span{
+        background: #ececec;
+        padding: 3px 0 3px 8px;
+        font-size: 13px;
+        margin-right:8px;
+        border-radius: 20px;
+    }
+    .attachedFileList span i{
+        font-size: 12px;
+    }
+
+    .attachedFileListItem {
+        float: left;
+        padding: 3px 10px;
+        background: #f3f3f3;
+        color: #333;
+        margin-right: 10px;
+        display: table;
+        /*height: 50px;*/
+        position: relative;
+        border:2px dashed #f3f3f3;
+        transition: all 0.3s ease-in;
+        -webkit-transition: all 0.3s ease-in;
+        -moz-transition: all 0.3s ease-in;
+        -o-transition: all 0.3s ease-in;
+    }
+    .attachedFileListItem span a{
+        color: #9a9a9a !important;
+        font-weight: normal;
+        font-size: 12px;
+    }
+    .attachedFileListItem:hover{
+        border-color: #3E94C9;
+    }
+    .attachedFileListItem:hover span a{
+        text-decoration: none !important;
+        color: #3E94C9 !important;
+    }
+    .attachedFileListItem span.info {
+        display: table-cell;
+        vertical-align: middle;
+        /* color: #333; */
+    }
+    .maxInfo{
+        display: table-cell;
+        vertical-align: middle;
+        padding-left: 15px;
+        font-size: 12px;
+    }
+    /*tabmenu*/
+    ul.tabs {
+        /*background: #f3f3f3;*/
+        display: inline-block;
+        /*border:1px solid #e6e6e6;*/
+    }
+    ul.tabs li:not(:first-child) {
+        float: left;
+        /*border-right:1px solid #e6e6e6;*/
+        background: #f3f3f3;
+    }
+    ul.tabs li{
+        padding: 0;
+        height: auto;
+        margin: 0;
+    }
+    .nav-pills > li > a {
+        margin: 0;
+        padding: 5px 15px !important;
+        min-width: auto !important;
+        border-top:none;
+        text-transform: capitalize;
+        font-size: 13px;
+        border: none;
+    }
+    ul.tabs li:not(:first-child) a{
+        line-height: 20px;
+    }
+    ul.tabs li:not(:first-child) a:hover{
+        background:#E6E7E8;
+    }
+    
+    .nav-pills > li > a:hover, .nav-pills > li > a.current, .nav-pills > li > a.current:hover, .nav-pills > li > a.current:focus, .nav-pills > li > a.currents, .nav-pills > li > a.currents:hover, .nav-pills > li > a.currents:focus, .nav-pills > li > a.currentPop, .nav-pills > li > a.currentPop:hover, .nav-pills > li > a.currentPop:focus{
+        border: none;
+    }
+    .mailComposeTab{
+        float: none !important;
+    }
+    .mailComposeTab a.clickhereCompose {
+        display: inline-block;
+        float: none;
+        background: #3e94c9 !important;
+        color: #fff !important;
+    }
+    .mailComposeTab a.clickhereCompose:hover, .mailComposeTab a.clickhereCompose.current:hover {
+        background: #256c98 !important;
+    }
+
+</style>
+
+<div class="main-content noPadding" id="messageContent" ng-controller="MessageCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Messages</h1><br />
+        </div>
+    </div>
+    <div class="col-md-12 msg-tabs-wrapper">
+        <div class="clearfix">
+            <div class="col-xs-12 col-sm-4 col-sm-push-8 padding-left-right-0 xs-margin-bottom-15">
+                <span class="pull-right" style="padding-right: 15px;">
+                    <!--<button class="btn btn-save" ng-click="openSignatureModal()">Signature Setting</button>-->
+                    <i class="fa fa-cog" aria-hidden="true" style="font-size:22px;margin: 10px;" ng-click="openSignatureModal()" title="Signature setting"></i>
+                </span>
+            </div>
+            <div class="col-xs-12 col-sm-8 col-sm-pull-4 padding-left-right-0">
+                <ul class="tabs nav nav-pills">
+                    <li class="mailComposeTab margin-bottom-5"><a href="" class="clickhereCompose text-capitalize" ng-click="setInitialStat()">Compose</a></li>
+
+                    <li><a href="" class="clickhereInbox current">Inbox </a></li>
+
+                    <li><a href="" class="clickhereSentMail text-capitalize">Sent Mail</a></li>
+                    <li><a href="" class="clickhereAllMail text-capitalize">Drafts <!--@*<span class="badge badge-important">5</span>*@--></a></li>
+
+
+                </ul>
+            </div>
+        </div>
+
+        <!--Inbox-->
+        <div class="clickhereInboxBox thisTab boxWrapper" style="display:block;" ng-hide="_showDetailFlag">
+            <div class="col-md-12 form-group cleckAllTop">
+
+                <div class="pull-left top10">
+                    <input type="checkbox" id="chkInboxAll" style="display:block;" ng-click="_handleInboxCheck('all', -1)" class="k-checkbox msg" />
+                    <label for="chkInboxAll" class="k-checkbox-label">All</label>
+                </div>
+
+                <div class="pull-right pagination-wrap top5">
+                    <div class="page-no-wrap">
+                        <span>{{(pagination.PageSize*(pagination.PageNumber-1))+1}}&nbsp;-&nbsp;</span>
+                        <span>{{pagination.PageSize*pagination.PageNumber}}&nbsp;of&nbsp;</span>
+                        <span>{{pagination.TotalRecords}}&nbsp;</span>
+                    </div>
+                    <div class="prev-next-parent">
+                        <span class="prev-wrap" ng-click="previousPage()">
+                            <i class="fa fa-angle-left"></i>
+                        </span>
+
+                        <span class="next-wrap" ng-click="nextPage()">
+                            <i class="fa fa-angle-right"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="pull-left top10" style="margin-left:20px;" ng-show="deleteInboxIds.length > 0"><i class="fa fa-trash" title="Delete" ng-click="_deleteInboxMsg()"> Delete </i></div>
+                <div class="clearfix"></div>
+            </div>
+
+            <div ng-repeat="msg in _inboxMsg track by $index">
+                <div class="col-xs-12">
+                    <div class="row mailBox" ng-class="msg.ReadOnUtc==null ? ' msgUnread' : ''">
+                        <div class="col-xs-12">
+                            <div class="row">
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="check  pull-left">
+                                        <input type="checkbox" id="chkInbox_{{$index}}" ng-click="_handleInboxCheck(msg.GUID, $index)" class="k-checkbox msg" />
+                                        <label class="k-checkbox-label" for="chkInbox_{{$index}}"></label>
+                                    </div>
+                                    <span class="mailBoxName" ng-click="_getMsgDetail(msg.GUID, 'inbox')">{{msg.AuthorName}}</span>
+                                </div>
+                                <div class="detail col-sm-7 col-xs-12" ng-click="_getMsgDetail(msg.GUID, 'inbox')">
+                                    <div class="clearfix">
+                                        <span class="subject" ng-class="msg.ReadOnUtc==null ? ' unread-blue' : 'read-black'">{{msg.Subject}} -</span> <span>{{msg.Message}}</span>
+
+                                        <!--<div class="col-xs-12 col-xs-12 subject" ng-class="msg.ReadOnUtc==null ? ' unread-blue' : ''">{{msg.Subject}}</div>
+                                    <div class="col-xs-12 message">{{msg.Message}}</div>-->
+                                    </div>
+                                </div>
+                                <div class="col-sm-2" title="{{msg.SentOnUtc | amDateFormat:'ddd, MMM Do YYYY, h:mm:ss a'}}" ng-click="_getMsgDetail(msg.GUID, 'inbox')">
+                                    <div class="clearfix">
+                                        <div class="pull-left" am-time-ago="msg.SentOnUtc"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+
+            <div class="no-message-box" ng-show="_inboxMsg.length == 0">
+                No messages.
+            </div>
+        </div>
+        <!--Compose-->
+        <div class="clickhereComposeBox thisTab boxWrapper clearfix padding-top-15" style="display:none;">
+            <!--<div class="col-xs-12" style="z-index:999;">
+            <button class="btn btn-add pull-right" ng-click="OpenAddRecipientSlider()" style="margin-bottom: 0px; width: 168px;"><i class="fa fa-plus"></i> Add Recipient</button>
+        </div>-->
+            <div class="clearfix xs-margin-bottom-15">
+                <div class="col-sm-1 top5">
+                    <label>To</label>
+                </div>
+                <div class="col-sm-4 col-lg-2 col-sm-push-7 col-lg-push-9 margin-bottom-15 clearfix">
+                    <!--<button class="btn btn-add pull-right" ng-click="OpenAddRecipientSlider()" style="margin-bottom: 0px; width: 165px;"><i class="fa fa-plus"></i> Add Recipient</button>-->
+                </div>
+                <div class="col-sm-7 col-lg-9 col-sm-pull-4 col-lg-pull-2 margin-bottom-15 xs-margin-bottom-0 clearfix">
+                    <div style="display:none;">
+                        <select kendo-multi-select="recipientsMultiselect"
+                                k-options="recipients_kOptions"
+                                k-ng-model="_newMsg.Recipients"></select>
+                    </div>
+
+                    <div class="clearfix"></div>
+                    <!--ng-mouseover="hoverIn()" ng-mouseleave="hoverOut()"-->
+                    <div id="firstpopup">
+                        <div class="col-xs-12">
+                            <div class="row">
+                                <div class="added-invities-wrapper" ng-click="OpenAddRecipientSlider()" style=" min-height: 34px; height: auto; margin-bottom: 0px;">
+                                    <div class="added-invities-section">
+                                        <div class="selected-items-wrap inline-block" ng-repeat="item in recipientListPush" ng-click="removeRecipient(item);$event.stopPropagation()">
+                                            <span class=" selected-items ng-binding ng-scope">
+                                                {{item.Value}}<span class="k-scheduler-mark"></span>
+                                                <i class="fa fa-times"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12">
+                            <span class="added-invities-section-toggle hover-link margin-bottom-15" style="top: -30px;right: -140px;">view All<i class="fa fa-chevron-circle-down"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clearfix xs-margin-bottom-15">
+                <div class="col-sm-1 form-group top5">
+                    <label>Subject</label>
+                </div>
+                <div class="col-sm-9 form-group">
+                    <input type="text" class="form-control" ng-model="_newMsg.Subject" />
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-sm-1 form-group top5">
+                    <label>Attach File</label>
+                </div>
+                <div class="col-sm-9 form-group">
+                    <div class="col-sm-5 form-group">
+                        <div class="input-group">
+                            <span class="input-group-btn choose-btn">
+                                <span class="btn btn-primary btn-file">
+                                    Choose File <input type="file" ng-file-select="onMsgFileSelect($files)" multiple="multiple">
+                                </span>
+
+                            </span>
+                            <span class="maxInfo margin-right-10">(Maximum upload 5 files)</span>
+                            <input type="text" ng-hide="msgFileName||!msgFileName" class="form-control" readonly id="msgFileName" style="height: 2.414em !important;">
+                        </div>
+                    </div>
+                    <div class="col-sm-12" ng-if="_msgDraftDetail.AttachedFile.length>0">
+                        <div class="attachedFileListSent inline-block">
+                            <div class="attachedFileListItem" ng-if="_msgDraftDetail.AttachedFile" ng-repeat="file in _msgDraftDetail.AttachedFile">
+                                <span class="info" ng-click="downloadPDF(file)"><b><a class="hover-link" href="javascript:void(0)" target="_blank"><i class="hoverDownloadICon fa fa-fw fa-download margin-left-0 fs-13" aria-hidden="true"></i>Download {{file.FileName}}</a></b> </span>
+                                <i class="fa fa-times" ng-click="removeDraftMsgFile(file)"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <!--<button class="btn btn-save pull-right" style="width:165px;" ng-click="openMsgSnippetListSlider()">Message Template</button>-->
+                    <!--<i class="fa fa-file-text-o fs-18 pull-right snippet-icon" aria-hidden="true" ng-click="openMsgSnippetListSlider()" title="Message Template"></i>-->
+                </div>
+
+                <div class="clearfix"></div>
+                <div class="col-sm-11 col-sm-offset-1 attachedFileList">
+
+                    <span class="margin-bottom-10 inline-block" ng-repeat="f in msgFiles">{{f.name}} <i class="fa fa-times" ng-click="removeMsgFile($index)"></i></span>
+                    {{f}}
+                </div>
+
+
+                <div class="clearfix"></div>
+                <div class="col-sm-11 col-sm-offset-1 for-editor-padding form-group">
+                    <textarea kendo-editor k-ng-model="_newMsg.Text" style="height:300px;" k-tools="kendoEditorTools"></textarea>
+                </div>
+            </div>
+
+            <div class="clearfix xs-margin-bottom-15">
+                <div class="col-sm-11 col-sm-offset-1 btns-groups">
+                    <div class="row">
+
+                        <div class="col-xs-12 col-sm-8 col-sm-push-4">
+                            <div class="pull-right xs-pull-left">
+                                <input type="button" value="Send Message" style="width: 197px; padding-left: 0; padding-right: 0;" class="btn btn-save" ng-click="_sendMessage('compose')" />
+                                <input type="button" value="Send Message And Email" style="width: 197px; padding-left: 0; padding-right: 0;" class="btn btn-save" ng-click="_sendMessage('mail')" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4 col-sm-pull-8">
+                            <div class="pull-left">
+                                <input type="button" value="Save As Draft" style="width: 197px; padding-left: 0; padding-right: 0;" class="btn btn-close" ng-click="_sendMessage('draft')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Sent Mail-->
+        <div class="clickhereSentMailBox thisTab boxWrapper" style="display:none;" ng-hide="_showDetailFlag">
+
+            <div class="col-md-12 form-group cleckAllTop">
+
+                <div class="pull-left top10">
+                    <input type="checkbox" id="chkSentAll" ng-click="_handleSentMsgCheck('all', -1)" class="k-checkbox msg">
+                    <label for="chkSentAll" class="k-checkbox-label">All</label>
+                </div>
+
+                <div class="pull-right pagination-wrap top5">
+                    <div class="page-no-wrap">
+                        <span>{{(pagination.PageSize*(pagination.PageNumber-1))+1}}&nbsp;-&nbsp;</span>
+                        <span>{{pagination.PageSize*pagination.PageNumber}}&nbsp;of&nbsp;</span>
+                        <span>{{pagination.TotalRecords}}&nbsp;</span>
+                    </div>
+                    <div class="prev-next-parent">
+                        <span class="prev-wrap" ng-click="previousPage()">
+                            <i class="fa fa-angle-left"></i>
+                        </span>
+                        <span class="next-wrap" ng-click="nextPage()">
+                            <i class="fa fa-angle-right"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="pull-left top10" style="margin-left:20px;" ng-show="deleteSentIds.length > 0"><i class="fa fa-trash" title="Delete" ng-click="_deletePrivateMsg('sent')"> Delete</i></div>
+                <div class="clearfix"></div>
+            </div>
+
+            <div ng-repeat="msg in _sentMsg track by $index">
+                <div class="col-xs-12">
+                    <div class="row mailBox">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="check pull-left">
+                                        <input type="checkbox" id="chkSent_{{$index}}" ng-click="_handleSentMsgCheck(msg.GUID, $index)" class="k-checkbox msg" />
+                                        <label class="k-checkbox-label" for="chkSent_{{$index}}"></label>
+                                    </div>
+                                    <span class="mailBoxName" ng-click="_getMsgDetail(msg.GUID, 'sent')">{{msg.InviteesList}}</span>
+                                </div>
+                                <div class="detail col-sm-7 col-xs-12" ng-click="_getMsgDetail(msg.GUID, 'sent')">
+                                    <div class="clearfix">
+                                        <span class="subject">{{msg.Subject}} -</span> <span>{{msg.Message}}</span>
+
+                                        <!--<div class="col-xs-12 subject">{{msg.Subject}}</div>
+                                    <div class="col-xs-12 message">{{msg.Message}}</div>-->
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 col-xs-12" title="{{msg.SentOnUtc | amDateFormat:'ddd, MMM Do YYYY, h:mm:ss a'}}" ng-click="_getMsgDetail(msg.GUID, 'sent')">
+                                    <div class="clearfix">
+                                        <div class="pull-left" am-time-ago="msg.SentOnUtc"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="no-message-box" ng-show="_sentMsg.length == 0">
+                No sent messages.
+            </div>
+        </div>
+        <!--Draft-->
+        <div class="clickhereAllMailBox thisTab boxWrapper" style="display:none;" ng-hide="_showDetailFlag">
+            <div class="col-md-12 form-group cleckAllTop">
+
+                <div class="pull-left top10">
+                    <input type="checkbox" id="chkDraftAll" ng-click="_handleDraftMsgCheck('all', -1)" class="k-checkbox msg">
+                    <label for="chkDraftAll" class="k-checkbox-label">All</label>
+                </div>
+
+                <div class="pull-right pagination-wrap top5">
+                    <div class="page-no-wrap">
+                        <span>{{(pagination.PageSize*(pagination.PageNumber-1))+1}}&nbsp;-&nbsp;</span>
+                        <span>{{pagination.PageSize*pagination.PageNumber}}&nbsp;of&nbsp;</span>
+                        <span>{{pagination.TotalRecords}}&nbsp;</span>
+                    </div>
+                    <div class="prev-next-parent">
+                        <span class="prev-wrap" ng-click="previousPage()">
+                            <i class="fa fa-angle-left"></i>
+                        </span>
+
+                        <span class="next-wrap" ng-click="nextPage()">
+                            <i class="fa fa-angle-right"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="pull-left top10" style="margin-left:20px;" ng-show="deleteDraftIds.length > 0"> <i class="fa fa-trash" title="Delete" ng-click="_deletePrivateMsg('draft')"> Delete </i> </div>
+                <div class="clearfix"></div>
+            </div>
+
+            <div ng-repeat="msg in _draftMsg track by $index">
+                <div class="col-xs-12">
+                    <div class="row mailBox">
+                        <div class="col-xs-12">
+                            <div class="row">
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="check pull-left">
+                                        <input type="checkbox" id="chkDraft_{{$index}}" ng-click="_handleDraftMsgCheck(msg.GUID, $index)" class="k-checkbox msg" />
+                                        <label class="k-checkbox-label" for="chkDraft_{{$index}}"></label>
+                                    </div>
+                                    <span class="mailBoxName" ng-click="_getDraftDetail(msg.GUID, 'draft')">{{msg.InviteesList}}</span>
+                                </div>
+                                <div class="detail col-sm-7 col-xs-12" ng-click="_getDraftDetail(msg.GUID, 'draft')">
+                                    <div class="clearfix">
+                                        <span class="subject">{{msg.Subject}} -</span> <span>{{msg.Message}}</span>
+
+                                        <!--<div class="col-xs-12 subject">{{msg.Subject}}</div>
+                                    <div class="col-xs-12 message">{{msg.Message}}</div>-->
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 col-xs-12" title="{{msg.SentOnUtc | amDateFormat:'ddd, MMM Do YYYY, h:mm:ss a'}}" ng-click="_getDraftDetail(msg.GUID, 'draft')">
+                                    <div class="clearfix">
+                                        <div class="pull-left" am-time-ago="msg.SentOnUtc"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+
+            <div class="no-message-box" ng-show="_draftMsg.length == 0">
+                No drafts.
+            </div>
+        </div>
+        <!--Message detail-->
+        <div class="detail-wrapper clearfix" id="msgDetail" ng-show="_showDetailFlag">
+            <div class="col-xs-12">
+                <div class="detail-section-wrap">
+                    <div class="col-xs-12">
+                        <div class="row" >
+                            <label ng-show="currentTab == 'inbox'" class="clickhereInbox" style="cursor:pointer; color:#3e94c9 !important; font-size:13px;">&laquo; Back to Inbox</label>
+                            <label ng-show="currentTab == 'sent'" class="clickhereSentMail" style="cursor:pointer; color:#3e94c9 !important; font-size:13px;">&laquo; Back to Sent Mail</label>
+                        </div>
+                        <div class="row">
+                            <span class="detail-subject">Subject</span> : {{_msgDetail.Subject}}
+                            <button class="btn btn-link pull-right" tabindex="0" ng-click="deleteMessageFromOpenState(guidForDelete)"><i class="fa fa-trash-o"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 detail-sender">
+                        <span style="width:40px;display:inline-block;">From</span>: {{_msgDetail.AuthorName}}<br />
+                        <!--To: <span ng-repeat="to in _msgDetail.InviteesList">{{to.InviteeName}}{{$last?'':', '}}</span><br />-->
+                        <span style="width: 40px;display:inline-block;">To</span>: <span ng-repeat="to in _msgDetail.InviteesList" ng-if="tab!='inbox'">{{to.InviteeName}}{{$last?'':', '}}</span>
+                        <span ng-show="tab=='inbox'">{{myFullName}}</span><br />
+                        <span style="width: 40px; display: inline-block;">Date</span>: <span>{{_msgDetail.SentOnUtc | amDateFormat:'dddd, MMMM Do YYYY, h:mm:ss a'}}</span>
+                        <!-- Amrit-->
+
+                        <div class="clearfix"></div>
+                        <div class="attachedFileListSent inline-block">
+                            <div class="attachedFileListItem" ng-if="_msgDetail.AttachedFile" ng-repeat="file in _msgDetail.AttachedFile">
+                                <span class="info" ng-click="downloadPDF(file)"><b><a class="hover-link" href="javascript:void(0)" target="_blank"><i class="hoverDownloadICon fa fa-fw fa-download margin-left-0 fs-13" aria-hidden="true"></i>Download {{file.FileName}}</a></b></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 detail-more" ng-bind-html="_msgDetail.Message"></div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="reply-section">
+                    Click here to <span ng-click="onReplyOrFwdClick('R')">Reply</span> or <span ng-click="onReplyOrFwdClick('F')">Forward</span>
+                </div>
+                <!--Reply or Forward section-->
+                <div class="clearfix reply-detail-section for-editor-padding" ng-show="tempMsgState == 'R' || tempMsgState == 'F'">
+                    <div class="reply-addr clearfix" contenteditable="false">
+                        <span class="left pull-left" style="width:10%;max-width:30px;">To:&nbsp;</span>
+                        <div ng-if="tab=='inbox'" class="pull-left" style="width:90%">
+                            <span ng-show="tempMsgState == 'R'">{{_msgDetail.AuthorName}}</span>
+                            <div class="inline-block" ng-show="tempMsgState == 'F'" style="width:100%">
+                                <span style="display:none;">
+                                    <select kendo-multi-select="recipientsMultiselect"
+                                            k-options="recipients_kOptions"
+                                            k-ng-model="_replyMsg.Recipients"
+                                            style="display:inline-block;width: 100% !important; float: left; margin: 4px;"></select>
+                                </span>
+                                <div id="thirdpopup">
+                                    <div class="added-invities-wrapper" ng-click="OpenAddRecipientSlider()" ng-mouseover="callAtoverBox()" style=" min-height: 34px; height: auto; margin-bottom: 0px;">
+                                        <div class="added-invities-section">
+                                            <div class="selected-items-wrap inline-block" ng-repeat="item in recipientListPush" ng-mouseover="callAtItemHover()" ng-click="removeRecipient(item);$event.stopPropagation()">
+                                                <span class=" selected-items ng-binding ng-scope">
+                                                    {{item.Value}}<span class="k-scheduler-mark"></span>
+                                                    <i class="fa fa-times"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <span class="added-invities-section-toggle hover-link" style="top: -30px;right: -110px;">view All <i class="fa fa-chevron-circle-down"></i></span>
+                                    </div>
+                                </div>
+                                <!--<button type="button" class="btn btn-save" ng-click="OpenAddRecipientSlider()" style="min-width:105px; float:right;">Add Recipients</button>-->
+
+                            </div>
+                        </div>
+                        <span ng-if="tab!='inbox'">
+                            <div style="display:none;">
+                                <select kendo-multi-select="recipientsMultiselect"
+                                        k-options="recipients_kOptions"
+                                        k-ng-model="_replyMsg.Recipients"
+                                        style="width: 95% !important; float: left; margin: 4px;"></select>
+                            </div>
+
+                            <div id="fourthpopup">
+                                <div class="added-invities-wrapper" ng-click="OpenAddRecipientSlider()" ng-mouseover="callAtoverBox()" style=" min-height: 34px; height: auto; margin-bottom: 0px;">
+                                    <div class="added-invities-section">
+                                        <div class="selected-items-wrap inline-block" ng-repeat="item in recipientListPush" ng-mouseover="callAtItemHover()" ng-click="removeRecipient(item);$event.stopPropagation()">
+                                            <span class=" selected-items ng-binding ng-scope">
+                                                {{item.Value}}<span class="k-scheduler-mark"></span>
+                                                <i class="fa fa-times"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12" style="height:40px;">
+                                    <span class="added-invities-section-toggle hover-link" style="top:6px;">view All <i class="fa fa-chevron-circle-down"></i></span>
+                                </div>
+                            </div>
+                            <!--<button type="button" class="btn btn-save" ng-click="OpenAddRecipientSlider()" style="min-width:105px; float:right;">Add Recipients</button>-->
+
+
+                        </span>
+                    </div>
+                    <textarea kendo-editor="replyTxtEditor" k-ng-model="_replyMsg.Text" style="height:300px;"
+                              k-tools="['formatting','bold','italic','underline','justifyleft', 'justifyCenter' ,'justifyRight' ,'justifyFull','insertUnorderedList','insertOrderedList','indent','outdent','insertHyperlink','insertImage','createTable','foreColor','backColor']"></textarea>
+                    <div class="reply-footer-wrap">
+                        <button class="btn btn-link pull-right notThisClass" tabindex="0" ng-click="closeReplyDialog()"><i class="fa fa-trash-o"></i></button>
+                        <button class="btn btn-save" ng-click="_resendMessage(tempMsgState)">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <!--Adhoc modal-->
+    <div class="modal fade" id="adHocModal" tabindex="-1" role="dialog" aria-labelledby="adHocModalLabel" ng-if="adhocVisible">
+        <div class="modal-dialog" role="document" style="width:90%;">
+            <div class="modal-content for-k-checkbox-label">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="adHocModalLabel">Ad-hoc</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+
+                        <div class="col-xs-12">
+                            <hr />
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="table-responsive">
+                                <div class="gridTable">
+                                    <div class="k-grid-header-wrap table-responsive" style=" min-height: 154px; overflow: auto; max-height: 250px;">
+                                        <table class="listofPlayer table" cellpadding="0" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr>
+                                                    <th style="padding-left: 6px !important;"><input type="checkbox" id="chkContractStatusAll" ng-click="_handleContractStatusCheck('all', -1)" />&nbsp;Select All</th>
+                                                    <th>Name</th>
+                                                    <th>Gender</th>
+                                                    <th>DOB</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="p in adhocPlayerList track by $index">
+                                                    <td><input type="checkbox" id="chkAdhocPlayer_{{$index}}" ng-click="_handleContractStatusCheck(p.UserId, $index)" /></td>
+                                                    <td>{{p.FullName}}</td>
+                                                    <td>{{p.Gender}}</td>
+                                                    <td>{{p.BirthDate}}</td>
+                                                    <td>{{p.StatusName}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" ng-if="filterByContractStatus">
+                    <div class="pull-left">({{adhocPlayerList!==null?adhocPlayerList.length:0}} Players)</div>
+                    <button type="button" class="btn btn-close" ng-click="excludeAdhocPlayers()">Cancel</button>
+                    <button type="button" class="btn btn-save" ng-click="includeAdhocPlayers()">Ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Signature modal-->
+    <div id="signatureSlider" class="popupSlide" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="signatureSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Signature Setting</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_saveSignatureSetting()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>SAVE</span>
+                        </span>
+                        <span class="expandcompress" id="signatureSliderCompExp">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="signatureSliderCloseBtn">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="signatureSliderBody" class="col-xs-12 popupSlideBody">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="col-sm-3 form-group"><label for="useSig">Use signature</label></div>
+                                    <div class="col-sm-9 form-group">
+                                        <input type="checkbox" class="k-checkbox" id="useSig" ng-model="setting.UseSignature" />
+                                        <label class="k-checkbox-label" for="useSig"></label>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                    <div class="col-sm-12 form-group">
+                                        <label>
+                                            Signature
+                                            <span class="info">(appended at the end of all outgoing messages)</span>
+                                        </label>
+                                    </div>
+                                    <div class="col-sm-12 form-group for-editor-padding">
+                                        <textarea kendo-editor k-ng-model="setting.Signature" style="height:400px !important"
+                                                  k-tools="['formatting','bold','italic','underline','justifyleft', 'justifyCenter' ,'justifyRight' ,'justifyFull','insertUnorderedList','insertOrderedList','indent','outdent','insertHyperlink','insertImage','createTable','foreColor','backColor']"></textarea>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-xs-12 signatureSliderFoot"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <ng-include src="'AngularApp/src/AdminCoach/views/CoachMessage/recipientInMessageSlider.html'"></ng-include>
+        <!--<ng-include src="'AngularApp/src/CommonUser/views/recipientInMessageSlider.html'"></ng-include>-->
+        <script type="text/x-kendo-template" id="recipientListTemplate">
+            <tr>
+                <td>
+                    <input type="checkbox" class="k-checkbox" id="recipient{{dataItem.Id | replacecolon}}"
+                           ng-checked="{{dataItem.IsChecked}}" ng-click="checkboxChecked(dataItem,isTrue)" ng-model="isTrue" /><label class="k-checkbox-label" for="recipient{{dataItem.Id | replacecolon}}"></label>
+                </td>
+                <td>
+                    <a href="javascript:void(0)">  <span ng-if="dataItem.UserType=='C'" ng-click="getCoachPublicProfile(dataItem.UserId)"> {{dataItem.FullName}}</span> </a>
+                    <a href="javascript:void(0)">  <span ng-if="dataItem.UserType=='P'" ng-click="getPlayerPublicProfile(dataItem.UserId)">{{dataItem.FullName}}</span></a>
+                    <span ng-if="dataItem.UserType=='T'"> {{dataItem.FullName}}</span>
+                    <a href="javascript:void(0)"> <span ng-if="dataItem.UserType=='G'" ng-click="getGroupMemberListView(dataItem)">{{dataItem.FullName}}</span></a>
+
+                </td>
+                <td>{{dataItem.BirthDate}}</td>
+                <td>{{dataItem.StatusName}}</td>
+                <td>{{dataItem.GraduationYear}}</td>
+                <td>
+
+                    <span ng-if="dataItem.UserType=='C'"><span>Coach</span></span>
+                    <span ng-if="dataItem.UserType=='P'"><span>Player</span></span>
+                    <span ng-if="dataItem.UserType=='T'"> <span>Team</span></span>
+                    <span ng-if="dataItem.UserType=='G'"><span>Group</span></span>
+
+                </td>
+                <!--<td>{{dataItem.PlayerPosition}}</td>-->
+
+            </tr>
+        </script>
+        <div>
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/CoachOrgGroup/membersViewSlider.html'></ng-include-partial>
+        </div>
+    </div>
+
+    <!-- Public profile for players-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+
+
+    <!--Coach Public Profile Section-->
+    <div>
+        <ng-include src="'AngularApp/src/CommonUser/views/coachPublicProfile.html'"></ng-include>
+    </div>
+
+    <!--msg snippet-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/CoachMessage/msgSnippetListSlider.html'"></ng-include>
+    <ng-include src="'AngularApp/src/AdminCoach/views/CoachMessage/addMsgSnippetSlider.html'" ng-if="rs_IsOrgAdmin==true"></ng-include>
+
+</div>
+
+<!--<script>
+    function readMsgFileName() {
+        var fileName = '';
+        var files = document.getElementById("msgFile").files;
+        //if (files && files.length) {
+        //    for (var i = 0; i < files.length; i++) {
+        //        fileName += files[i].name + ";";
+        //    }
+        //}
+       
+        $('#msgFileName').val(fileName);
+    }
+</script>-->

@@ -1,0 +1,375 @@
+﻿<style>
+    .btn {
+        width: 100% !important;
+        min-height: 34px;
+        margin-bottom: 15px;
+        background: #ff8c21 !important;
+        color: #fff;
+        text-transform: capitalize;
+        border: none !important;
+        display: table-cell;
+        vertical-align: middle;
+        white-space: normal;
+        line-height: 13px;
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    .linked-event-detail > .linked-event {
+        border-bottom: 1px solid #e7e7e7;
+        padding-bottom: 5px;
+        padding-top: 5px;
+        border-top: 2px solid #fff;
+    }
+
+        .linked-event-detail > .linked-event:last-child {
+            border-bottom: none !important;
+        }
+
+    .select-all-linked-event {
+        width: 100%;
+        padding-left: 0;
+    }
+    .mv-web-top-nav-title{
+        height: 40px;
+        overflow: hidden;
+        width: 70%;
+    }
+</style>
+<div ng-controller="MvPlayerEvaluationReportCtrl" class="web-view" ng-cloak>
+    <div class="col-xs-12 mv-web-top-nav">
+        <div class="row">
+            <div class="col-xs-4 padding-right-0 padding-left-5" ng-click="goToNetiveApp()">
+                <div class="pull-left closeSlider margin-right-10"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                <div class="pull-left mv-web-top-nav-title"><span class="fs-18"><b>Evaluation Report</b></span></div>
+            </div>
+        </div>
+
+    </div>
+    <div style="padding-top: 55px;">
+        <div class="ppn-mv-tab row">
+            <div class="col-xs-12">
+                <input type="text" class="form-control " placeholder="Event Name" ng-model="FilterModel.SearchText" />
+            </div>
+        </div>
+        <div class="col-xs-12 ppn-mv-tab-panel-wrapper" style="background: #e7e7e7;">
+            <div class="ppn-mv-panel-wrapper row">
+                <div class="ppn-mv-panel"  style="display:none;">
+                    <div class="text-center padding-top-10">
+                        <div class="clearfix injury-report-list__history-date-picker padding-left-5 padding-right-5 inline-block" style=" width: 300px;">
+                            <div class="pull-left">
+                                <select class="with-no-border month pull-left" ng-model="selectedMonthS" ng-change="getSelectedItemMonthS(selectedMonthS)">
+                                    <option ng-repeat="sm in _month">{{sm}}</option>
+                                </select>
+                                <select ng-model="selectedYearS" ng-options="sy.Value as sy.DisplayValue for sy in listOfYear" ng-change="getSelectedItemYearS(selectedYearS)" class="with-no-border year pull-left"></select>
+
+                            </div>
+                            <div class="pull-left margin-right-10 margin-left-10" style="line-height:27px;">---</div>
+                            <div class="pull-left">
+                                <select class="with-no-border month pull-left" ng-model="selectedMonthE" ng-change="getSelectedItemMonthE(selectedMonthE)">
+                                    <option ng-repeat="em in _month">{{em}}</option>
+                                </select>
+
+                                <select ng-model="selectedYearE" ng-options="ey.Value as ey.DisplayValue for ey in listOfYear" ng-change="getSelectedItemYearE(selectedYearE)" class="with-no-border year pull-left"></select>
+                            </div>
+                            <div class="pull-right">
+                                <span class="svg-img svg-search-img" style="margin-top:5px" aria-hidden="true" ng-click="getPlayerEvaluationReport()"></span>
+                            </div>
+                        </div>
+                    </div>  
+                    
+                    <div class="injury-report-list-panel">
+                        <div class="injury-report-list clearfix" ng-repeat="" ng-click="">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="clearfix">
+                                        <div class="col-xs-12">
+                                            <div class="row">
+                                                <div class="pull-left  fs-14 margin-right-5"><b>{{item.}}</b></div>
+                                                <div class="pull-left  fs-14 margin-right-5"><b>{{item.}}</b></div>
+                                                <div class="pull-left  fs-14 margin-right-5"><b>{{item.}}</b></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pull-left injury-report-list__next">
+                                <span class="svg-img svg-right-arrow-img"></span>
+                            </div>
+                        </div>
+                    </div>        
+                </div>
+            </div>
+
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="fluid-container">
+                        <table class="table table-bordered" style=" table-layout:auto;  overflow:scroll; height: 60%; margin-left:10px; margin-top:10px;">
+                            <thead>
+                            <th>Player</th>
+                            <th>Birth Date</th>
+                            <th>Grad Year</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>2nd to Home (sec)</th>
+                            <th>Rank</th>
+                            <th>Act</th>
+                            <th>Rank</th>
+                            <th>Allow Negative Value (Mm Hg)</th>
+                            <th>Rank</th>
+                            <th>Overall Rank</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Lotsa text here Lotsa text here Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+                                    <td>Lotsa text here</td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div> <!-- /container -->
+                </div>
+            </div> 
+        </div>
+    </div>
+</div>
+
+<script>
+    $('.activity-section-accr-header').on('click', function () {
+        $(this).find('i.fa').toggleClass('fa-chevron-down fa-chevron-up')
+        $(this).parents('.activity-section-accr').find('.activity-section-accr-body').slideToggle(400);
+    });
+    $('.triggerPanel').on('click', function () {
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.triggerPanel').removeClass('active');
+        $(this).addClass('active');
+        var targetPanel = $(this).attr('targetPanel');
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.ppn-mv-panel').css({ 'display': 'none' });
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find(targetPanel).css({ 'display': 'block' });
+    });
+    $(document).ready(function () {
+        $('.closeSlider').on('click', function () {
+            $(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+        });
+    });
+</script>
+<script>
+    $('.triggerPanel').on('click', function () {
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.triggerPanel').removeClass('active');
+        $(this).addClass('active');
+        var targetPanel = $(this).attr('targetPanel');
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.ppn-mv-panel').css({ 'display': 'none' });
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find(targetPanel).css({ 'display': 'block' });
+    });
+    $(window).ready(function () {
+        $('.closeSlider').on('click', function () {
+            initSlider.closeSlider();
+        });
+    });
+    $(document).ready(function () {
+        $('.trigger-dropdown').on('click', function (e) {
+            e.stopPropagation();
+            //$(this).parents('.ppn-dropdown').find('.p-d-options').css({ 'height': '220px', 'padding': '5px', 'top': '-75px', 'box-shadow': '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)', 'border': '1px solid #ccc', 'opacity': 1 });
+            $(this).parents('.ppn-dropdown').find('.p-d-options').css({ 'height': '220px', 'padding': '5px', 'top': '-75px', 'box-shadow': '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)', 'border': '1px solid #ccc', 'opacity': 1, 'display': 'block' });
+        });
+        $('.p-d-options >div').on('click', function (e) {
+            e.stopPropagation();
+            $(this).parents('.ppn-dropdown').find('.p-d-placeholder').html($(this).html());
+        });
+        $('body').on('click', function () {
+            setTimeout(function () {
+                //$('.p-d-options').css({ 'height': '0px', 'padding': '0px', 'top': '0px', 'box-shadow': 'none', 'border': 'none', 'opacity': 0 });
+                $('.p-d-options').css({ 'height': '0px', 'padding': '0px', 'top': '0px', 'box-shadow': 'none', 'border': 'none', 'opacity': 0, 'display': 'none' });
+            }, 100);
+        });
+    });
+</script>

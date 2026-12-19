@@ -1,0 +1,40 @@
+﻿@using System.Web.Mvc.Html
+@using PPN.API.Helper
+@model PPN.Entities.StoredProcedures.Models.License.OrgLicenseBillDetailResponseModel
+@{
+    var bill = Model.OrgLicenseBillDetail;
+    var package = Model.OrgLicensePackageList;
+}
+
+<div style="font-family: 'Open Sans', sans-serif; max-width: 800px; margin: 0 auto; padding-top: 20px">
+    @{
+        Html.RenderPartial("~/Views/EmailTemplates/Common/DoNotReply.cshtml");
+    }
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="text-align: left; padding: 15px 6% 0">
+                <div style="color: #0b9dd9; margin-bottom: 20px; margin-top: 0; text-align: center; text-transform: uppercase;">Bill available for your review</div>
+                <p style="font-size: 13px; margin-top: 0px;">
+                    <b>Hi @bill.FullName</b>
+                    <br><br>
+                    Your PPN license(@bill.OrganizationName)  bill in the amount of @CommonHelper.GetUsdAmount(@bill.TotalAmount) is available for your review. Please sign in to your <a href="@CommonHelper.GetWebRootUrl()">ppnsports.com</a> account to view your bill.
+                </p>
+            </div>
+
+        </div>
+        <div>
+            <h4>The details are as follows:</h4>
+
+
+            <p> License Start Date:</p>@Convert.ToDateTime(Model.OrgLicenseBillDetail.BillFromDate).ToShortDateString()
+            <p>License End Date </p>: @Convert.ToDateTime(Model.OrgLicenseBillDetail.BillToDate).ToShortDateString()
+            <p>Bill Amount: </p>: @CommonHelper.GetUsdAmount(Model.OrgLicenseBillDetail.TotalAmount)
+        </div>
+        @{
+
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+
+</div>
+

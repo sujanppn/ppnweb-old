@@ -1,0 +1,59 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.SalesAgent.SalesAgentDetailModel>
+
+@{
+    ViewBag.Title = "AgentOrganizations";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Agent Organizations</h2>
+
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.AgentName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.OrganizationName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.EffectiveFrom)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EffectiveTo)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.SalesAgentCommissionStr)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.AgentName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.OrganizationName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EffectiveFrom)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EffectiveTo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SalesAgentCommissionStr)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new {userId = item.UserId, agentId = @item.SalesAgentId}) |
+            @Html.ActionLink("Payment History", "PaymentHistory", "SalesAgent", new { userId = item.UserId, orgId = item.OrganizationId, agentName = item.AgentName, orgName = item.OrganizationName }, null) 
+          
+        </td>
+    </tr>
+}
+
+</table>

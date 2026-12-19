@@ -1,0 +1,481 @@
+﻿<style>
+body {
+    background: rgba(242, 243, 243, 0.22);
+}
+    .set-measurement label:first-child {
+        text-align: left !important;
+        margin-right: 5px;
+        min-width: 60px !important;
+    }
+
+    .search-control {
+        padding: 0px 0px;
+    }
+
+    .mv-web-top-nav {
+        background: #282b3c!important;
+    }
+
+    .switch {
+        position: relative;
+        display: block;
+        vertical-align: top;
+        width: 60px;
+        height: 30px !important;
+        padding: 3px !important;
+        margin: 0;
+        cursor: pointer;
+        box-sizing: content-box;
+    }
+
+    .switch-input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        box-sizing: content-box;
+    }
+
+    .switch-label {
+        position: relative;
+        display: block;
+        height: inherit;
+        font-size: 10px;
+        text-transform: uppercase;
+        background: #eceeef;
+        box-sizing: content-box;
+        -webkit-transition: all 0.2s linear;
+        -ms-transition: all 0.2s linear;
+        -moz-transition: all 0.2s linear;
+        transition: all 0.2s linear;
+    }
+
+        .switch-label:before, .switch-label:after {
+            position: absolute;
+            top: 50%;
+            margin-top: -.5em;
+            line-height: 1;
+            -webkit-transition: inherit;
+            -moz-transition: inherit;
+            -o-transition: inherit;
+            transition: inherit;
+            box-sizing: content-box;
+            font-size: 11px;
+        }
+
+        .switch-label:before {
+            content: attr(data-on);
+            left: 1px;
+            color: #fff;
+            opacity: 0;
+        }
+
+        .switch-label:after {
+            content: attr(data-off);
+            right: 6px;
+            color: #FFFFFF;
+            text-shadow: 0 1px rgba(0, 0, 0, 0.2);
+            opacity: 1;
+        }
+
+    .switch-input:checked ~ .switch-label:before {
+        opacity: 1;
+    }
+
+    .switch-input:checked ~ .switch-label:after {
+        opacity: 0;
+    }
+
+    .switch-handle {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 23px;
+        height: 28px;
+        box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+        .switch-handle:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 23px;
+            height: 30px;
+            box-shadow: inset 0 1px rgba(0, 0, 0, 0.02);
+        }
+
+    .switch-input:checked ~ .switch-handle {
+        left: 74px;
+        box-shadow: -1px 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch-flat {
+        padding: 0;
+        background: #FFF;
+        background-image: none;
+    }
+
+        .switch-flat .switch-label {
+            background: #ccc;
+            border: solid 2px #ccc !important;
+            box-shadow: none;
+        }
+
+            .switch-flat .switch-label:after {
+                color: #4a4a4a;
+            }
+
+        .switch-flat .switch-handle {
+            top: 5px;
+            left: 5px;
+            background: #dadada;
+            width: 23px;
+            height: 30px;
+            box-shadow: none;
+            -webkit-transition: all 0.2s linear;
+            -ms-transition: all 0.2s linear;
+            -moz-transition: all 0.2s linear;
+            transition: all 0.2s linear;
+        }
+
+            .switch-flat .switch-handle:before {
+                background: #ffffff;
+            }
+
+        .switch-flat .switch-input:checked ~ .switch-label {
+            background: #1072A3;
+            border-color: #1072A3 !important;
+        }
+
+        .switch-flat .switch-input:checked ~ .switch-handle {
+            left: 32px;
+            background: #1072a3;
+            box-shadow: none;
+        }
+
+    .btn-add {
+        background-color: #fff;
+        color: #757575;
+        margin-left: 0px !important;
+        border-radius: 4px;
+    }
+    .sameheight {
+        display: flex;
+    }
+    .btn.btn-save {
+        min-width: 100px;
+        color: #757575 !important;
+        font-weight: normal;
+        line-height: 20px;
+        padding-top: 6px;
+    }
+    input.form-control,select.form-control, textarea.form-control, .multiselct .multiSelect .button, .added-invities-wrapper, .addByEmails tags-input > div.host > .tags, tags-input .tags .input{
+        border: 1px solid rgb(214, 214, 214) !important;
+    }
+    .MvPlayerActivityLog-Wrap{
+        height: 1000px;
+        overflow-y: scroll;
+        padding-bottom: 100px;
+    }
+    @media screen and (max-width: 767px){
+        .btn-add{
+            float: none !important;
+        }
+    }
+
+    @media only screen and (max-width: 480px) {
+        /*.MvPlayerActivityLog-Wrap {
+            height: 700px !important;
+        }*/
+    }
+
+    @media only screen and (max-width: 375px) {
+        .MvPlayerActivityLog-Wrap {
+            height: 650px !important;
+        }
+    }
+
+    @media only screen and (max-width: 320px) {
+        .MvPlayerActivityLog-Wrap {
+            height: 550px !important;
+        }
+    }
+
+    /* ----------- iPhone 6+, 7+ and 8+ ----------- */
+    @media only screen 
+      and (min-device-width: 414px) 
+      and (max-device-width: 736px) 
+      and (-webkit-min-device-pixel-ratio: 3) { 
+        .MvPlayerActivityLog-Wrap {
+            height: 700px !important;
+        }
+    }
+
+    /* ----------- iPhone XS Max, XR----------- */
+
+    /* Portrait and Landscape */
+    @media only screen 
+      and (min-device-width: 414px) 
+      and (max-device-width: 896px) 
+      and (-webkit-min-device-pixel-ratio: 3) { 
+        .MvPlayerActivityLog-Wrap {
+            height: 800px !important;
+        }
+    }
+
+</style>
+
+
+<div class="web-view MvPlayerActivityLogViewWrap" ng-controller="MvPlayerActivityLogCtrl" ng-cloak>
+
+
+    <!-- Modal -->
+    <ng-include-partial src="MobileViewAngularAppV2/src/MobileView/views/MvConfirmDialogPartial.html?v=1.1"></ng-include-partial>
+
+    <div class="col-xs-12 mv-web-top-nav">
+        <div class="clearfix" ng-click="goToNetiveApp()">
+            <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+            <div class="pull-left mv-web-top-nav-title"><span class="fs-18"><b>Activity Log</b></span></div>
+        </div>
+    </div>
+
+    <div class="MvPlayerActivityLog-Wrap" style="padding-top:55px;">
+        <div class="white-tile white-tile-head clearfix">
+            <div class="container padding-top-10">
+
+                <div class="row padding-bottom-10">
+
+                    <div class="col-sm-6 col-xs-12 pull-left margin-bottom-10">
+                        <select ng-model='viewModel.SelectedOrgId' ng-options="item.OrganizationId as item.OrganizationName for item in viewListModel.OrganizationList" class="form-control" ng-change="_orgChange(viewModel.SelectedOrgId,true,true)"></select>
+                    </div>
+
+                    <!-- <div class="col-sm-4 col-xs-4">
+                        <input type="text" class="form-control pull-left" placeholder="Activity Description" ng-model="FilterModel.SearchText" style="margin-top: 5px;" /><span class="svg-img svg-search-img" style="margin-top:10px; margin-left: -25px;" aria-hidden="true" ng-click="_orgChange(viewModel.SelectedOrgId,true,true)"></span>
+                    </div> -->
+                    <div class="col-sm-6 col-xs-12 margin-bottom-10 text-center">
+                        <button class="btn btn-add pull-right" ng-click="openAddActivityLog(viewModel)">Add New Activity</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="groupByDate-wrapper col-xs-12" scrolly="showMore()">
+                        
+                        <div class="groupByDate-list clearfix margin-bottom-15 padding-bottom-15" ng-repeat="dt in _logDates" ng-if="_logDates.length;">
+                            <div class="groupByDate margin-bottom-5 margin-left-5">
+                                <i class="fa fa-calendar" aria-hidden="true"></i><span>{{dt |date:'MM/dd/yyyy'}}</span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 col-xs-12" ng-repeat="item in getDataByDate(dt)">
+                                    <div class="groupByDate-list-block inline-block margin-top-0 margin-bottom-0">
+                                        <div class="row">
+                                            <div class="col-xs-8">
+                                                <div class="fs-14 text-primary" ng-if="!item.PBActivityId">
+                                                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                                                    <span>{{item.Description}}</span>
+                                                </div>
+
+                                                <div class="fs-14 text-primary" ng-if="item.PBActivityId">
+                                                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                                                    <span>{{item.ActivityName}}</span>
+                                                </div>
+
+                                                <div class="fs-12 text-secondary" ng-if="!item.PBActivityId">
+                                                    <i class="fa fa-arrow-circle-o-right" aria-hidden="true"></i>
+                                                    <span>{{item.MeasurementRep}}</span>
+                                                </div>
+
+                                                <div class="fs-12 text-secondary" ng-if="item.PBActivityId">
+                                                    <i class="fa fa-arrow-circle-o-right pull-left" aria-hidden="true"></i>
+                                                    <div ng-if="item.MeasuredValue1!=='' && item.MeasuredValue1!==null" style="padding-left: 20px;">
+                                                        <div ng-if="item.MeasurementUnitShortName1 != 'Yes/No'">
+                                                            <span>{{item.MeasurementTypeName1}} : {{item.MeasuredValue1}} </span>
+                                                            <span>{{item.MeasurementUnitShortName1}}</span>
+                                                        </div>
+                                                        <div ng-if="item.MeasurementUnitShortName1 == 'Yes/No'">
+                                                            <span>{{item.MeasurementTypeName1}} : {{item.MeasuredValue1|yesNo}} </span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div ng-if="item.MeasuredValue2!=='' && item.MeasuredValue2!==null" style="padding-left: 20px;">
+
+                                                        <div ng-if="item.MeasurementUnitShortName2 != 'Yes/No'">
+                                                            <span>{{item.MeasurementTypeName2}} : {{item.MeasuredValue2}}</span>
+                                                            <span>{{item.MeasurementUnitShortName2}}</span>
+                                                        </div>
+                                                        <div ng-if="item.MeasurementUnitShortName2 == 'Yes/No'">
+                                                            <span>{{item.MeasurementTypeName2}} : {{item.MeasuredValue2|yesNo}}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div ng-if="item.MeasuredValue3!=='' && item.MeasuredValue3!==null" style="padding-left: 20px;">
+
+                                                        <div ng-if="item.MeasurementUnitShortName3 != 'Yes/No'">
+                                                            <span>{{item.MeasurementTypeName3}} : {{item.MeasuredValue3}}</span>
+                                                            <span>{{item.MeasurementUnitShortName3}}</span>
+                                                        </div>
+                                                        <div ng-if="item.MeasurementUnitShortName3 == 'Yes/No'">
+                                                            <span>{{item.MeasurementTypeName3}} : {{item.MeasuredValue3|yesNo}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-4">
+                                                <div class="groupByDate-list-action pull-right">
+                                                    <ul>
+                                                        <li class="btn btn-primary action-edit">
+                                                            <i class="fa fa-edit" ng-click="_updateActivityLogEntryes(item)"></i>
+                                                        </li>
+                                                        <li class="btn btn-danger action-delete">
+                                                            <i class="fa fa-trash" ng-click="_deletActivityLogEntryes(item)"></i>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ppnMbSlider" id="LogEntryAddUpdateSlider">
+        <div class="col-xs-12 mv-web-top-nav">
+            <div class="clearfix">
+                <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                <div class="pull-left mv-web-top-nav-title"><span class="fs-18"><b>Add Activity Log</b></span></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 activity-title margin-bottom-5" style="margin-top:55px;">
+                    <div class="row">
+                        <div class="form-group col-xs-12">
+                            <label for="fname">Organization</label>
+                            <div style="width:100%;">
+                                <select ng-model='viewAddUpdateModel.OrgId' ng-options="item.OrganizationId as item.OrganizationName for item in viewListModel.OrganizationList" class="form-control" ng-change="_orgChange(viewAddUpdateModel.OrgId,false,true)"></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-xs-12">
+                            <label for="fname">Date</label>
+                            <input type="date" class="form-control" ng-model="viewAddUpdateModel.Date" style="width:100%;" format-date />
+                        </div>
+                  
+                        <div class="form-group col-xs-12" ng-if="pBActivityList.length">
+                            <label for="fname">Activity</label>
+                            <div style="width:100%;">
+                                <!--<div ng-show="pBActivityList.length>=5">
+                                    <div class="input-group input-group-md search-control" style="margin-bottom:7px;">
+                                        <input type="text" class="form-control" placeholder="Search Activity " ng-model="searchActivity">
+                                        <span class="input-group-addon" style="border-color: rgb(214, 214, 214) !important;">
+                                            <i class="fa fa-search"></i>
+                                        </span>
+                                    </div>
+                                </div>-->
+                                <select class="form-control" ng-model="viewAddUpdateModel.PBActivityId" 
+                                        ng-options="item.PBActivityId as item.ActivityName for item in pBActivityList | filter:searchActivity"
+                                           
+                                        ng-change="_currentPBActivityChange(viewAddUpdateModel.PBActivityId)">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" ng-if="pBActivityList.length && viewAddUpdateModel.PBActivityId">
+                        <div class="form-group col-xs-12">
+                            <div class="clearfix set-measurement clearfix" ng-show="currentActivity.MeasurementName1">
+                                <label class="pull-left">{{currentActivity.MeasurementName1}}</label>
+                                <div style="display: inline-block; text-align: right;float:left;width:70px;">
+                                    <input type="number" class="form-control" min="" max="10000" ng-model="viewAddUpdateModel.MeasuredValue1" ng-if="currentActivity.MeasurementUnitShortName1!='Yes/No'" />
+                                </div>
+
+                                <div class="switchyesno" yesno-model="viewAddUpdateModel.MeasuredValue1" ng-show="currentActivity.MeasurementUnitShortName1=='Yes/No'"></div>
+                                <label class="pull-left margin-left-5" ng-show="currentActivity.MeasurementUnitShortName1!='Yes/No'">{{currentActivity.MeasurementUnitShortName1}}</label>
+                            </div>
+
+                            <div class="clearfix set-measurement  clearfix" ng-show="currentActivity.MeasurementName2">
+                                <label class="pull-left">{{currentActivity.MeasurementName2}}</label>
+                                <div style="display: inline-block; text-align: right;float:left;width:70px;">
+                                    <input type="number" class="form-control" min="" max="10000" ng-model="viewAddUpdateModel.MeasuredValue2" ng-if="currentActivity.MeasurementUnitShortName2!='Yes/No'" />
+                                </div>
+                                <div class="switchyesno" yesno-model="viewAddUpdateModel.MeasuredValue2" ng-show="currentActivity.MeasurementUnitShortName2=='Yes/No'"></div>
+                                <label class="pull-left margin-left-5" ng-show="currentActivity.MeasurementUnitShortName2!='Yes/No'">{{currentActivity.MeasurementUnitShortName2}}</label>
+                            </div>
+
+                            <div class="clearfix set-measurement  clearfix" ng-show="currentActivity.MeasurementName3">
+                                <label class="pull-left">{{currentActivity.MeasurementName3}}</label>
+                                <div style="width: 70px; display: inline-block; text-align: right;float:left;">
+                                    <input type="number" class="form-control" min="" max="10000" ng-model="viewAddUpdateModel.MeasuredValue3" ng-if="currentActivity.MeasurementUnitShortName3!='Yes/No'" />
+                                </div>
+                                <div class="switchyesno" yesno-model="viewAddUpdateModel.MeasuredValue3" ng-show="currentActivity.MeasurementUnitShortName3=='Yes/No'"></div>
+                                <label class="pull-left  margin-left-5" ng-show="currentActivity.MeasurementUnitShortName3!='Yes/No'">{{currentActivity.MeasurementUnitShortName3}}</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="form-group col-xs-12" ng-if="!viewAddUpdateModel.PBActivityId">
+                            <label for="fname">Activity Description<span style="color:red;">*</span> </label>
+                            <div>
+                                <input type="text" class="form-control" ng-model="viewAddUpdateModel.Description">
+                            </div>
+                            <!--<div ng-if="_showActivityDropdown">
+                                <select class="form-control" ng-model="viewAddUpdateModel.Description"
+                                        ng-options="activity.Description as activity.DisplayName group by activity.Group for activity in activityDescriptionJson" style="width:100%;"
+                                       ></select>{{viewAddUpdateModel.Description}}
+                            </div>-->
+                        </div>
+
+                        <div class="form-group col-xs-12" ng-if="!viewAddUpdateModel.PBActivityId">
+                            <label for="fname">Duration/Measurement/Repetition</label>
+                            <input type="text" class="form-control" ng-model="viewAddUpdateModel.MeasurementRep">
+                            <!--<select class="form-control" ng-model="viewAddUpdateModel.MeasurementRep" ng-if="_showActivityDropdown">
+                                <option value="">Select..</option>
+                                <option value="5 minutes">5 minutes</option>
+                                <option value="10 minutes">10 minutes</option>
+                                <option value="15 minutes">15 minutes</option>
+                                <option value="20 minutes">20 minutes</option>
+                                <option value="25 minutes">25 minutes</option>
+                                <option value="30 minutes">30 minutes</option>
+                                <option value="35 minutes">35 minutes</option>
+                                <option value="40 minutes">40 minutes</option>
+                                <option value="45 minutes">45 minutes</option>
+                                <option value="50 minutes">50 minutes</option>
+                                <option value="55 minutes">55 minutes</option>
+                                <option value="60 minutes">60 minutes</option>
+                            </select>-->
+                        </div>
+
+                        <div class="form-group col-xs-12 text-center" style="margin-top:20px;">
+                            <button class="btn btn-add btn-save closeSlider" ng-click="addUpdateActivityLogEntry()">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    $(window).ready(function () {
+        $('.closeSlider').on('click', function () {
+            //$(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+            initSlider.closeSlider();
+        });
+
+        setTimeout(function () {
+            $('.groupByDate-wrapper').height($(window).height() - 100);
+        }, 500);
+
+    });
+   
+</script>

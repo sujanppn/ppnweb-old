@@ -1,0 +1,284 @@
+﻿<style>
+.activity-section__header {
+    background-color: #399CE3;
+    color: #fff;
+}
+
+.activity-section__list {
+    border: 1px solid #e2e2e2;
+    box-shadow: 0px 0px 7px -1px rgba(204, 204, 204, 0.58);
+}
+
+.activity-section__list-info-name {
+    color: #2FB0EB;
+}
+
+.activity-section__list-info-set-rep {
+    color: #a2a2a2;
+}
+
+.activity-section__list-info {
+    background-color: #F3F3F3;
+}
+
+.activity-section__list-info-status {
+    color: #2FB0EB;
+}
+
+.activity-section-evaluation {
+    border-bottom: 1px solid #f3f3f3;
+}
+
+.ppn-tab {
+    border: 1px solid #f3f3f3;
+}
+
+.ppn-tab .triggerPanel.active {
+    background-color: #399CE3;
+    color: #fff;
+    opacity: 1 !important;
+}
+
+.ppn-tab .triggerPanel {
+    padding: 5px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.ppn-tab .triggerPanel:not(.active) {
+    border-right: 1px solid #f3f3f3;
+}
+
+.ppn-tab .triggerPanel:last-child {
+    border-right: none;
+}
+
+.ppn-panel {
+    background-color: rgba(245, 245, 245, 0.39);
+}
+
+.prg-exe-activity-set__measurement {
+    min-width: 170px;
+    max-width: 285px;
+}
+
+.prg-exe-activity-set__measurement-input-wrapper {
+    width: 100px;
+}
+
+.prg-exe-activity-set__measurement label {
+    width: 100px;
+}
+
+.prg-exe-activity-set__measurement-unit {
+    min-width: 60px;
+}
+
+.prg-exe-activity-set__measurement-list table .fa-times-circle {
+    color: #EB3941;
+}
+
+.prg-exe-activity-set__measurement-list .table > thead > tr > th {
+    color: #a5a5a5;
+}
+
+.prg-exe-activity-set__measurement-list table td {
+    font-size: 13px;
+}
+
+.border-top {
+    border-top: 1px solid #f2f3f3;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #f2f3f3;
+}
+
+td.sn {
+    color: #a5a5a5;
+}
+
+.prg-exe-activity-description {
+    color: #a2a2a2;
+}
+
+.prg-exe-user-info-sec {
+    background-color: #fbfbfb;
+}
+
+.prg-exe-user-info-sec-small__user-image {
+    width: 65px;
+    height: 65px;
+}
+
+.prg-exe-user-info-sec-small__user-name {
+    /*height: 95px;*/
+    width: 80%;
+}
+
+.prg-exe-user-info-sec-small__user-eval {
+    line-height: 74px;
+    text-align: center;
+}
+
+.prg-exe-user-info-sec-small__user-eval > div {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #61b0e9;
+    border-radius: 100%;
+    text-align: center;
+    line-height: 34px;
+    color: #61b0e9;
+}
+.prg-exe-user-info-sec-small__user-detail label {
+    width: 100px;
+    font-size: 12px;
+}
+.prg-exe-user-info-sec-small__user-detail label+span {
+    font-size: 12px;
+}
+.prg-exe-program-wrapper {
+    padding: 20px 40px;
+    background: #fbfbfb;
+}
+
+.prg-exe-program__logo-wrapper {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #fbfbfb;
+}
+
+.prg-exe-program__logo-wrapper > img {
+    width: 100%;
+    height: 100%;
+}
+
+.capsule-btn {
+    padding: 5px 10px 5px 10px !important;
+    font-size: 11px;
+    min-width: 64px;
+    height: 25px;
+}
+</style>
+
+<div class="main-content">
+    
+    <div class="col-xs-12 prg-exe-program-wrapper margin-top-20">
+        <div class="row">
+            <div class="col-xs-12 col-sm-7">
+                <div class="clearfix">
+                    <div class="pull-left prg-exe-program__logo-wrapper margin-right-10">
+                        <img src="#" alt="Alternate Text" />
+                    </div>
+                    <div class="pull-left prg-exe-program__info">
+                        <div class="nTitle text-uppercase margin-bottom-5">Program Name</div>
+                        <div class="fs-13"><i class="fa fa-fw fa-calendar margin-0 margin-right-5"></i><span>Jan 24, 2017 3:00 PM - 6:00 PM (CST)</span></div>
+                        <div class="fs-13"><i class="fa fa-fw fa-map-marker margin-0 margin-right-5"></i><span>Sodgers stadium, Southlake, TX</span></div>
+                        <div class="fs-13 margin-top-10"><i class="fa fa-fw fa-calendar-check-o margin-0 margin-right-5"></i><span>Scheduled by :</span> <span class="blueText">Coach name (214 - 489 - 7773)</span></div>
+                        <div class="clearfix margin-top-15">
+                            <button class="btn btn-save capsule-btn">View Attendees (101)</button>
+                            <button class="btn btn-add capsule-btn margin-bottom-0">Take Attendance</button>
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-5">
+                <div class="pull-right">
+                    <div class="clearfix margin-bottom-5">
+                        <label class="fs-13 margin-bottom-0">
+                            Current date / time
+                        </label><br/>
+                        <span class="fs-13"><strong>Jan 24, 2017 3:34 PM (CST)</strong></span>
+                    </div>
+                    <div class="clearfix">
+                        <label class="fs-13 margin-bottom-0">
+                            Event Coaches
+                        </label><br />
+                        <div class="fs-13">
+                            <div class="hover-link">Coach1 name (9806566980)</div>
+                            <div class="hover-link">Coach2 name (9806566980)</div>
+                            <div class="hover-link">Coach3 name (9806566980)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12 margin-top-10">
+        <div class="clearfix">
+            <ul class="tabs nav nav-pills">
+                <li>
+                    <a class="mytab text-capitalize current">BIOMETRIC</a>
+                </li>
+                <li>
+                    <a class="mytab text-capitalize ">AEROBIC TRAINING</a>
+                </li>
+                <li>
+                    <a class="mytab text-capitalize ">AGILITY TRAINING</a>
+                </li>
+            </ul>
+            <div class="col-xs-12 margin-top-10">
+                <div class="row">
+                    <section class="activity-section margin-bottom-20">
+                        <div class="activity-section__header do-hover padding-15 margin-bottom-5 clearfix" data-toggle="collapse" data-target="#list1">
+                            <div class="pull-left nTitle fs-16">
+                                Section name
+                            </div>
+                            <div class="pull-right">
+                                <i class="fa fa-fw fa-angle-down fs-20" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="activity-section__panel clearfix collapse in" id="list1">
+                            <div class="activity-section__list">
+                                <div class="activity-section__list-info do-hover padding-15 clearfix">
+                                    <div class="pull-left activity-section__list-info-img">
+                                        <i class="fa fa-fw fa-users fs-20" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="activity-section__list-info-name-set-rep pull-left">
+                                        <div class="activity-section__list-name">
+                                            Activity two
+                                        </div>
+                                        <div class="activity-section__list-info-set-rep fs-12 margin-top-5 clearfix">
+                                            <span class="pull-left margin-right-10">2 Sets</span>
+                                            <span class="pull-left">5 Reps</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-section__btn-sets clearfix pull-right margin-left-10">
+                                        <button class="btn btn-add capsule-btn margin-bottom-0 margin-right-5">execute</button>
+                                        <button class="btn btn-cancel capsule-btn">set as incomplete</button>
+                                    </div>
+                                    <div class="activity-section__list-info-media-group pull-right text-center">
+                                        <div class="activity-section__list-info-video pull-left margin-right-5">
+                                            <i class="fa fa-fw fa-film fs-18" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="activity-section__list-info-image pull-left">
+                                            <i class="fa fa-fw fa-picture-o fs-18" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="activity-section__list-info-status fs-13 margin-top-5">
+                                            <span>Completed</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script>
+    $('.triggerPanel').on('click', function () {
+        $(this).parents('.ppn-tab-panel-wrapper').find('.triggerPanel').removeClass('active');
+        $(this).addClass('active');
+        var targetPanel = $(this).attr('targetPanel');
+        $(this).parents('.ppn-tab-panel-wrapper').find('.ppn-panel').css({ 'display': 'none' });
+        $(this).parents('.ppn-tab-panel-wrapper').find(targetPanel).css({ 'display': 'block' });
+    });
+</script>

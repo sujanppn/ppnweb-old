@@ -1,0 +1,122 @@
+﻿<style>
+    span.multiSelect.inlineBlock .caret {
+        top: 15px;
+    }
+</style>
+
+
+<div id="SetKpmAndStatsPlayingCategorySlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="SetKpmAndStatsPlayingCategorySliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Set KPM and Statistics</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveKpmStatistics()" ng-if="statsticsCheck===true && BioChecklist===true">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="SetKpmAndStatsPlayingCategorySliderCompExp" ng-click="SetKpmAndStatsPlayingCategorySliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="SetKpmAndStatsPlayingCategorySliderCloseBtn" ng-click="SetKpmAndStatsPlayingCategorySliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="SetKpmAndStatsPlayingCategorySliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row">
+                <div class="checkboxalign">
+                    <div class="clearfix">
+                        <div class="form-group col-md-6">
+                            <div class="clearfix">
+                                <div class="col-md-4">
+                                    <label style="padding-top:7px;">Playing Category</label>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" ng-model="_setting.BioSettings.PlayingCategoryName" ng-readonly="true" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-6" style="padding-top:8px;padding-left:30px;" ng-if="statsticsCheck===true && BioChecklist===true">
+                            <!--<input type="checkbox" id="ApplySettings" class="k-checkbox" ng-model="_setting.ApplyTeamSettings">
+                            <label class="k-checkbox-label" for="ApplySettings">Apply This Settings for all Playing Categories</label>-->
+
+                            <label class="margin-right-15">Apply This Settings for all Playing Categories</label>
+                            <input type="checkbox" kendo-mobile-switch ng-model="_setting.ApplyTeamSettings"
+                                   k-on-label="'YES'" k-off-label="'NO'">
+
+                        </div>
+                        <div class="clearfix"></div>
+                        <hr />
+                        <div class="col-md-12" ng-if="BioChecklist!=false">
+                            <h4>Organization Biometric Standards</h4>
+                            <table cellpadding="0" cellspacing="0" width="100%" class="listTable">
+                                <tr ng-repeat="bio in BioMeasurementList">
+                                    <td class="clearfix">
+                                        <div class="col-xs-12 col-sm-4">
+                                            <input type="checkbox" ng-checked="{{bio.IsActive}}" id='orglist{{$index+1}}' ng-model="bio.IsActive" class="k-checkbox">
+                                            <label class="k-checkbox-label" for="orglist{{$index+1}}">{{bio.SubCategoryName}}</label>
+                                            <input type="hidden" class="form-control" ng-model="pCatagory" />
+                                        </div>
+                                        <div class="col-xs-12 col-sm-8 form-group">
+                                            <div class="blinput pull-left margin-right-15" style="min-width:150px;">
+                                                <!--@*<input type="text" class="form-control" ng-model="bio.TargetMeasure">*@-->
+                                                <input kendo-numeric-text-box k-min="2" k-max="100" k-ng-model="value" ng-model="bio.TargetMeasure" k-format="'0'" style="width:100%; ">
+                                            </div>
+                                            <div style="text-align:left;min-width:100px;" class="pro-info-field pull-left xs-margin-top-5">
+                                                <!--@*<select ng-options="m.Id as m.Value for m in bio.MeasurementUnits" ng-model="bio.Id" class="form-control" ng-init="bio.Id=(bio.MeasurementUnitId == 0)?bio.MeasurementUnits[0].Id:bio.MeasurementUnitId"></select>*@-->
+                                                <span ng-if="bio.MeasurementUnits.length > 1">
+                                                    <select ng-options="m.Id as m.Value for m in bio.MeasurementUnits" ng-model="bio.Id" class="form-control" ng-init="bio.Id=(bio.MeasurementUnitId == 0)?bio.MeasurementUnits[0].Id:bio.MeasurementUnitId"></select>
+                                                </span>
+                                                <span ng-if="bio.MeasurementUnits.length == 1" class="unit-section">
+                                                    <label>  {{bio.MeasurementUnits[0].Value}}</label>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="clearfix"></div>
+                        <br />
+                        <hr />
+                        <div class="col-md-12" ng-if="statsticsCheck!=false">
+                            <h4>Set the Team Statistics Measurements (Baseball)</h4>
+                            <table cellpadding="0" cellspacing="0" width="100%" class="listTable boxtable">
+                                <tr ng-repeat="st in StatisticList">
+                                    <td class="clearfix">
+                                        <div class="col-xs-12 col-sm-4">
+                                            <input type="checkbox" ng-checked="{{st.IsActive}}" id='mbph{{$index+1}}' ng-model="st.IsActive" class="k-checkbox">
+                                            <label class="k-checkbox-label" for="mbph{{$index+1}}">{{st.StatTypeName}}</label>
+                                        </div>
+
+                                        <div class="buttons-haru col-xs-12 col-sm-8 form-group">
+                                            <multi-select ng-model="test"
+                                                          input-model="st.GameStatistics"
+                                                          button-label="Value"
+                                                          item-label="Value"
+                                                          tick-property="IsChecked">
+                                            </multi-select>
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6" ng-if="statsticsCheck===false && BioChecklist===false">
+                            <table>
+                                <tr><td>{{StatisticList}}</td></tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+
+

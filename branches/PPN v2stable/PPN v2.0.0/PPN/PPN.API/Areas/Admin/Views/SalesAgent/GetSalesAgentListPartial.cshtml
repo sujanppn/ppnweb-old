@@ -1,0 +1,60 @@
+﻿@model PPN.Entities.StoredProcedures.Models.SalesAgent.OrgSalesAgentPagination
+
+<table class="table">
+    <tr>
+        <th>
+            Sales Agent Id
+        </th>
+        <th>
+            Name
+        </th>
+        <th>
+            Organization Name
+        </th>
+
+        <th>
+            EffectiveDate
+        </th>
+        <th>
+            EffectiveToDate
+        </th>
+        <th>
+            Commission
+        </th>
+       
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model.SalesAgents)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.SalesAgentId)
+            </td>
+           
+            <td>
+                @Html.DisplayFor(modelItem => item.UserFullName)
+            </td>
+          
+            <td>
+                @Html.DisplayFor(modelItem => item.OrganizationName)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.EffectiveDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EffectiveToDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SalesAgentCommissionStr)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "OrgSalesAgentUpdate", "SalesAgent", new { orgSalesAgentId = item.OrgSalesAgentId },null) ||
+                @Html.ActionLink("Payment History", "PaymentHistory", "SalesAgent", new { salesAgentId = item.SalesAgentId, orgId = item.OrganizationId, agentName = item.UserFullName, orgName = item.OrganizationName }, null) |
+                @Html.ActionLink("Pay", "Pay", "SalesAgent", new { orgId = item.OrganizationId, agentId = item.SalesAgentId }, null)
+            </td>
+        </tr>
+    }
+
+</table>

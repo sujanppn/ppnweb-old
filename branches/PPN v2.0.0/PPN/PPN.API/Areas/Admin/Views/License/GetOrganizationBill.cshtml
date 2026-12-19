@@ -1,0 +1,118 @@
+﻿@model IEnumerable<PPN.Entities.Models.Lookups.PPNBillOutput>
+@{
+    ViewBag.Title = "GetOrganizationBill";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var organizationName = ViewBag.OrgName;
+    var LicenseType = ViewBag.LicenseType!=null?ViewBag.LicenseType:"";
+}
+
+<h2>OrganizationBill Of @organizationName </h2>
+@if (Model.Any())
+{
+    @Html.ActionLink("Pay Bill", "BillPayment", new { organizationId = Model.First().OrganizationId })
+}
+<br>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.BillNumber)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.EffectiveFromDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EffectiveToDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BillDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BillBy)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Remarks)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.BillState)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Quantity)
+        </th>
+        @if (LicenseType.ToLower() != "enterprise")
+        {
+            <th>
+                @Html.DisplayNameFor(model => model.Rate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TotalMonth)
+            </th>
+        }
+        <th>
+            @Html.DisplayNameFor(model => model.TotalAmount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RemainingAmount)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.BillNumber)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.EffectiveFromDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EffectiveToDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BillDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BillBy)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.BillState)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Quantity)
+            </td>
+             @if (LicenseType.ToLower() != "enterprise")
+            {
+                <td>
+                    @Html.DisplayFor(modelItem => item.Rate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TotalMonth)
+                </td>
+            }
+            <td>
+                @Html.DisplayFor(modelItem => item.TotalAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RemainingAmount)
+            </td>
+            <td>
+                @if (item.BillState.ToLower() == "new")
+                {
+                    <span> @Html.ActionLink("Edit", "UpdateOrganizationBill", new { PPNBillId = item.PPNBillId, organizationId = item.OrganizationId })</span>
+                }
+            </td>
+        </tr>
+    }
+
+</table>
+<div>
+    @Html.ActionLink("Back to License List", "OrgLicenseList")
+</div>

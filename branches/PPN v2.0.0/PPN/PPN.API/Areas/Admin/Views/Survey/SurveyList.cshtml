@@ -1,0 +1,61 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.Survey.SurveyAdminSideModel>
+
+@{
+    ViewBag.Title = "SurveyList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Survey List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddSurvey") |
+    @Html.ActionLink("Copy Survey", "CopySurvey")
+   
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.OrganizationName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SurveyName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SurveyDescription)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+       
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.OrganizationName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SurveyName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SurveyDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+       
+        <td>
+            @Html.ActionLink("Survey Questions", "SurveyQuestionsList", new { id = item.SurveyId, allowEdit = !item.IsSurveyUsedInEvent })
+            @if (item.IsSurveyUsedInEvent == false)
+            {
+                @:|
+                @Html.ActionLink("Edit", "EditSurvey", new { id = item.SurveyId }) @:|
+                @Html.ActionLink("Delete", "DeleteSurvey", new { id = item.SurveyId }, new { onclick = "return confirm('Are you sure you want to delete?');" })
+            }
+
+        </td>
+    </tr>
+}
+
+</table>

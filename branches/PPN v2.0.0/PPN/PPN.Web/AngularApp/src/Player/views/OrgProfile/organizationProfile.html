@@ -1,0 +1,166 @@
+﻿<style>
+    .list-view-wrapper {
+        /*max-width: 80.666667%;*/
+        max-width: 800px;
+        margin: 0 auto;
+        padding-left: 3px;
+    }
+
+    .list-view {
+        background: #f2f6fa;
+    }
+
+    .list-view__image {
+        max-width: 51px;
+        max-height: 51px;
+    }
+
+        .list-view__image img {
+            width: 51px;
+            height: 51px;
+        }
+
+    .list-view__body, .list-view__tail {
+        padding: 5px 13px;
+        line-height: 41px;
+    }
+
+        .list-view__body > div > div:first-child {
+            width: 230px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .list-view__body > div > div:last-child {
+            width: 215px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+    .list-view__body---condensed {
+        line-height: 20px;
+    }
+
+    @media screen and (min-width:1199px) {
+        .list-view-wrapper {
+            max-width: 900px;
+        }
+    }
+
+    @media screen and (max-width:768px) {
+        .list-view-wrapper {
+            max-width: 95%;
+        }
+
+        .list-view__body, .list-view__tail {
+            line-height: 20px;
+        }
+
+        .list-view__tail {
+            line-height: 40px;
+        }
+
+        .list-view__body > div > div:first-child {
+            font-size: 13px !important;
+        }
+
+        .list-view__body > div > div:last-child > span {
+            font-size: 12px !important;
+        }
+
+        .list-view__body > div > div {
+            float: none !important;
+            margin-right: 0px;
+        }
+
+        .list-view__body, .list-view__tail {
+            padding: 5px 5px;
+        }
+    }
+
+    @media screen and (max-width:992px) {
+        .list-view-wrapper {
+            max-width: 85.666667%;
+        }
+    }
+
+    @media screen and (max-width:945px) {
+        .list-view__body, .list-view__tail {
+            line-height: 20px !important;
+        }
+
+            .list-view__body > div > div {
+                width: 100% !important;
+            }
+
+        .list-view__body---condensed br {
+            display: none;
+        }
+    }
+</style>
+<div class="main-content player-pro" ng-controller="OrganizationProfileCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Organization </h1>
+        </div>
+    </div>
+
+    <!--Player Org Membership-->
+    <div class="list-view-wrapper margin-top-5 margin-bottom-5"
+         style="background-color: {{m.OrganizationId? '#3ab54a': '#d9534f'}};"
+         ng-repeat="m in _playerOrgList track by $index">
+
+        <div class="list-view clearfix">
+            <div class="list-view__image col-xs-1 hidden-xs">
+                <div class="row">
+                    <img ng-src="{{m.ProfilePhoto?m.ProfilePhoto: 'Content/images/dummy-org-img.jpg'}}" alt="" />
+                </div>
+            </div>
+            <div class="list-view__body col-xs-10 col-sm-7 col-md-8">
+                <div class="clearfix">
+                    <div class="pull-left nTitle fs-15 margin-right-35 hover-link" style="min-width: 150px;" ng-click="getOrgPublicProfile(m.OrganizationId)">{{m.OrganizationName}}</div>
+                    <!--<div class="pull-left margin-right-10" ng-if="m.OrgMembershipRegistrationId" ng-click="getMyMembershipPlan(m.OrganizationId);" style="cursor:pointer;"><span class="info blueText">{{m.FeeCategoryName}} ( {{m.MembershipFee | currency}} {{m.MembershipTypeName}} )</span></div>-->
+                    <!--<div class="pull-left margin-right-10 list-view__body---condensed" ng-if="m.OrgMembershipRegistrationId" ng-click="getMyMembershipPlan(m.OrganizationId);" style="cursor:pointer;">
+                        <div class="info blueText"><strong>{{m.FeeCategoryName}}</strong></div><br />
+                        <div class="info">( {{m.MembershipFee | currency}} &nbsp; / &nbsp; {{m.MembershipTypeName}} )</div>
+                    </div>
+                    <div class="pull-left margin-right-10" ng-if="!m.OrgMembershipRegistrationId"><span class="info fs-14"><strong>No active membership</strong></span></div>-->
+                </div>
+            </div>
+            <div class="list-view__tail col-xs-2 col-sm-4 col-md-3">
+                <div class="clearfix">
+                    <button class="btn btn-save hidden-xs pull-right margin-top-5" ng-click="getOrgPublicProfile(m.OrganizationId)">
+                        View detail
+                    </button>
+                    <span class="visible-xs pull-right blueText padding-top-10" ng-click="getOrgPublicProfile(m.OrganizationId)" style="line-height:28px;"> <i class="fa fa-chevron-circle-right  do-hover fs-18"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="list-view-wrapper margin-top-5 margin-bottom-5"
+         style="background-color: #d9534f">
+
+        <div class="list-view clearfix">
+            <div class="list-view__image col-xs-1 hidden-xs">
+                <div class="row">
+                    <img ng-src="Content/assets/images/ppn/logo-invert.png" alt="" />
+                </div>
+            </div>
+            <div class="list-view__body col-xs-10 col-sm-8">
+                <div class="clearfix">
+                    <div class="pull-left nTitle fs-15 margin-right-35 blueText" style="min-width: 150px;">PEAK PERFORMANCE NETWORK</div>
+                    <div class="pull-left margin-right-10"><span class="info fs-14"><strong>No active membership</strong></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--org public profile-->
+    <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/orgPublicProfileSlider.html"></ng-include-partial>
+</div>
+

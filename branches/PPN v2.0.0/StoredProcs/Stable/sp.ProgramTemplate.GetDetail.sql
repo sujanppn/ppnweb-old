@@ -1,0 +1,193 @@
+
+/*THIS PROCEDURE IS USED TO GET THE ACTIVITY MEDIA
+Created by:      Manoj Kumar Shrestha
+Created Date:   05-OCT-2015
+
+Test:
+
+	EXEC [dbo].[sp.ProgramTemplate.GetDetail]
+	@PBTemplateId = 110
+	,@RequestingUserId = 3
+
+*/
+/*
+Updated By:
+Change Log Date: 
+Desc: 
+
+*/
+
+ALTER PROCEDURE [dbo].[sp.ProgramTemplate.GetDetail]
+(
+	@PBTemplateId	INT
+	,@RequestingUserId INT
+)
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from interfering with SELECT statements.
+	SET NOCOUNT ON;
+	
+	SELECT
+		(ROW_NUMBER() OVER(ORDER BY P.[PBTemplateId]))  AS RowNumber
+		,ISNULL(P.[PBTemplateId],0) AS PBTemplateId
+		,ISNULL(P.PBTemplateName,'') AS PBTemplateName
+		,ISNULL(P.Description,'') AS Description
+		,ISNULL(P.ProgramTypeId,0) AS ProgramTypeId
+		,ISNULL(PT.ProgramTypeName,'') AS ProgramTypeName
+		,ISNULL(PT.ProgramTypeCode,'') AS ProgramTypeCode
+		,ISNULL(PBSkillLevelId,0) AS PBSkillLevelId
+		,ISNULL((SELECT SkillLevelName FROM [dbo].[PBSkillLevel] WITH (NOLOCK) 
+			WHERE PBSkillLevelId = P.PBSkillLevelId AND DeletedDate IS NULL),'') AS SkillLevelName
+		,ISNULL(MinimumAge,0) As MinimumAge
+		,ISNULL(P.[SecurityType],'PR') AS SecurityType
+		,(CASE WHEN P.SecurityType = 'PU' THEN 'Public' WHEN P.SecurityType = 'OR' THEN 'Organization' 
+			ELSE 'Private' END) AS SecurityTypeFullName
+		,ISNULL(P.[Price],0.0) AS Price
+		,ISNULL(P.[CanMakeCopy],1) AS CanMakeCopy
+		,ISNULL(P.Notes,'') AS Notes
+		, ISNULL(P.UseScore,0) AS UseScore
+		,ISNULL(P.PBTemplateCategoryId,'') AS PBTemplateCategoryId
+		,ISNULL(P.OrganizationId,'') AS OrganizationId
+		,ISNULL(P.IsPublished,CAST(0 AS BIT)) AS IsPublished
+		,ISNULL((SELECT PBTemplateCategoryName FROM [dbo].[PBTemplateCategory] WITH (NOLOCK)
+				WHERE PBTemplateCategoryId = P.PBTemplateCategoryId AND DeletedDate IS NULL ),'') AS PBTemplateCategoryName
+		,ISNULL((SELECT STUFF((SELECT ', ' + CAST(SportsId AS VARCHAR(10)) FROM [dbo].[PBTemplateSports] WITH (NOLOCK) 
+			WHERE PBTemplateId = P.PBTemplateId
+			AND DeletedDate IS NULL FOR XML PATH ('')),1,2,'')),'') As SportsIds
+		,ISNULL((SELECT STUFF((SELECT ', ' + SportsName FROM [dbo].[PBTemplateSports] PAS WITH (NOLOCK)
+			INNER JOIN [dbo].[SportsType] ST WITH (NOLOCK) ON PAS.SportsId = ST.SportsId 
+			WHERE PAS.PBTemplateId = P.PBTemplateId AND ST.DeletedDate IS NULL
+			AND PAS.DeletedDate IS NULL FOR XML PATH ('')),1,2,'')),'') As PBTemplateSportsName
+		,ISNULL((SELECT STUFF((SELECT ', ' + CAST(ActivityGroupId AS VARCHAR(10)) FROM [dbo].[PBTemplateActivityGroup] WITH (NOLOCK) 
+			WHERE PBTemplateId = P.PBTemplateId
+			AND DeletedDate IS NULL FOR XML PATH ('')),1,2,'')),'') As ActivityGroupIds
+		,ISNULL((SELECT STUFF((SELECT ', ' + ActivityGroupName FROM [dbo].[PBTemplateActivityGroup] PAG WITH (NOLOCK)
+			INNER JOIN [dbo].[ActivityGroup] AG WITH (NOLOCK) ON PAG.ActivityGroupId = AG.ActivityGroupId 
+			WHERE PAG.PBTemplateId = P.PBTemplateId AND AG.DeletedDate IS NULL
+			AND PAG.DeletedDate IS NULL FOR XML PATH ('')),1,2,'')),'') As ActivityGroupName
+		,(SELECT STUFF((SELECT ', ' + CAST(AgeGroupId AS VARCHAR(10)) FROM [dbo].[PBTemplateAgeGroup] WITH (NOLOCK) 
+			WHERE PBTemplateId = P.PBTemplateId
+			AND DeletedDate IS NULL FOR XML PATH ('')),1,2,'')) As AgeGroupIds
+		,(SELECT STUFF((SELECT ', ' + GroupName FROM [dbo].[PBTemplateAgeGroup] PTA WITH (NOLOCK)
+			INNER JOIN [dbo].[AgeGroup] A WITH (NOLOCK) ON PTA.AgeGroupId = A.GroupId
+			WHERE PTA.PBTemplateId = P.PBTemplateId
+			AND PTA.DeletedDate IS NULL FOR XML PATH ('')),1,2,'')) As AgeGroupsName
+	INTO #Tmp_PBTemplate	
+	FROM
+		[dbo].[PBTemplate] P WITH(NOLOCK)
+	LEFT JOIN
+		[dbo].[ProgramType] PT WITH(NOLOCK) ON P.ProgramTypeId = PT.ProgramTypeId AND PT.DeletedDate IS NULL
+	WHERE
+		P.PBTemplateId = @PBTemplateId
+		AND P.DeletedDate IS NULL;
+		
+	ALTER TABLE #Tmp_PBTemplate ADD ActivitiesJson VARCHAR(MAX);
+	
+	UPDATE  #Tmp_PBTemplate 
+	SET ActivitiesJson =
+	(SELECT '[' +  ISNULL(STUFF((SELECT ', '+
+		'{"TemplateActivityGroupId":' + CAST(PAG.PBTemplateActivityGroupId AS VARCHAR(10)) + ','
+		+'"ActivityGroupId":' + CAST(PAG.ActivityGroupId AS VARCHAR(10)) + ','
+		+'"ActivityGroupName":' +'"'+ AG.ActivityGroupName + '",'
+		+'"Duration":'+ '' + CAST(PAG.Duration/60 AS VARCHAR(10)) + ','
+		--+'"Duration":'+ '"' + CAST(CAST(PAG.Duration/60.0 AS NUMERIC(6,2)) AS VARCHAR(10)) + '",'
+		+'"ActivityCount":' + CAST(PAG.ActivityCount AS VARCHAR(3)) + ','
+		+'"SituationCount":' + CAST(PAG.SituationCount AS VARCHAR(2)) + ','
+		+'"Situations":['+ 
+			ISNULL(STUFF((SELECT distinct ', ' + '{"SituationName":"'+ PTA1.SituationName + '","Activities":['
+				+ STUFF((SELECT ', ' + '{"ActivityId":' + CASE WHEN PTA.PBActivityId IS NULL THEN 'null' ELSE CAST(PTA.PBActivityId AS VARCHAR(10)) END + ','
+				+'"ActivityName":"'+ CASE WHEN PTA.PBActivityId IS NULL THEN 'Break' ELSE PA.ActivityName END + '",'
+				+'"DisplayOrder":'+ CAST(PTA.DisplayOrder AS VARCHAR(4)) + ','
+				+'"TotalSets":'+ CASE WHEN PTA.TotalSets IS NULL THEN 'null' ELSE CAST(PTA.TotalSets AS VARCHAR(4)) END + ','
+				+'"TotalReps":'+ CASE WHEN PTA.TotalReps IS NULL THEN 'null' ELSE CAST(PTA.TotalReps AS VARCHAR(4)) END + ','
+				+'"Tempo": "'+ CAST(ISNULL(PTA.Tempo,'') AS VARCHAR(10)) + '",'
+				+'"UseSet":'+ CASE WHEN (PTA.UseSet = 1) THEN 'true' ELSE 'false' END  + ','
+				+'"MeasurementTypeId":'+ ISNULL(CAST(ISNULL(PTA.MeasurementTypeId,PA.MeasurementTypeId) AS VARCHAR(4)),'0') + ','
+				/*+'"MeasurementType":"'
+					+ (SELECT MeasurementName FROM MeasurementType WITH (NOLOCK) 
+						WHERE TypeId = ISNULL(PTA.MeasurementTypeId,PA.MeasurementTypeId)
+						AND DeletedDate IS NULL) + '",'*/
+				+'"MeasurementUnitId":'+ ISNULL(CAST(ISNULL(PTA.MeasurementUnitId,PA.MeasurementUnitId) AS VARCHAR(4)),'0') + ','
+				/*+'"MeasurementUnit":"'+ (SELECT UnitName FROM MeasurementUnit WITH (NOLOCK)
+										WHERE MeasurementId = ISNULL(PTA.MeasurementUnitId,PA.MeasurementUnitId)
+										AND DeletedDate IS NULL) + '",'*/
+				+'"MeasurementTypeId2":'+ ISNULL(CAST(ISNULL(PTA.MeasurementTypeId2,PA.MeasurementTypeId2) AS VARCHAR(4)),'0') + ','
+				+'"MeasurementUnitId2":'+ ISNULL(CAST(ISNULL(PTA.MeasurementUnitId2,PA.MeasurementUnitId2) AS VARCHAR(4)),'0') + ','
+				
+				+'"MeasurementTypeId3":'+ ISNULL(CAST(ISNULL(PTA.MeasurementTypeId3,PA.MeasurementTypeId3) AS VARCHAR(4)),'0') + ','
+				+'"MeasurementUnitId3":'+ ISNULL(CAST(ISNULL(PTA.MeasurementUnitId3,PA.MeasurementUnitId3) AS VARCHAR(4)),'0') + ','
+				
+				+'"IsAccuracyRequired":'+ ( CASE WHEN ISNULL(PTA.IsAccuracyRequired,PA.IsAccuracyRequired) = 1 THEN 'true' ELSE 'false' END) + ','
+				+'"IsEvaluationRequired":'+ ( CASE WHEN (PTA.IsEvaluationRequired =1) THEN 'true' ELSE 'false' END)  + ','
+				+ '"VideoPath":[' + ISNULL((SELECT STUFF((SELECT ', ' 
+										+'{"ActivityFileId":' + CAST(PBActivityFileId AS VARCHAR(10)) /*+ ','
+										+'"FileName":' + '"' + FileName  + '" ,'
+										+'"FileType":' + '"' + FileType  + '" ,'
+										+'"FileExtension":' + '"' + FileExtension  + '" ,'
+										+'"MimeType":' + '"' + MimeType  + '" ,'
+										+'"FileSizeInBytes":' + ISNULL(CAST(FileSizeInBytes AS VARCHAR(10)),0) */ + '}'
+									FROM [dbo].[PBActivityFiles] WITH (NOLOCK) 
+									WHERE PBActivityId = PA.PBActivityId
+									AND FileType = 'V'
+									AND DeletedDate IS NULL FOR XML PATH ('')),1,2,'')),'') + ']'	+ ','							
+				+ '"ImagePath":[' + ISNULL((SELECT STUFF((SELECT ', ' 
+										+'{"ActivityFileId":' + CAST(PBActivityFileId AS VARCHAR(10)) /*+ ','
+										+'"FileName":' + '"' + FileName  + '" ,'
+										+'"FileType":' + '"' + FileType  + '" ,'
+										+'"FileExtension":' + '"' + FileExtension  + '" ,'
+										+'"MimeType":' + '"' + MimeType  + '" ,'
+										+'"FileSizeInBytes":' + ISNULL(CAST(FileSizeInBytes AS VARCHAR(10)),0) */+ '}'
+								FROM [dbo].[PBActivityFiles] WITH (NOLOCK) 
+								WHERE PBActivityId = PA.PBActivityId
+								AND FileType = 'I'
+								AND DeletedDate IS NULL FOR XML PATH ('')),1,2,'')),'')
+							+ ']' + ','
+				+ '"InstructionFilePath":[' + ISNULL((SELECT STUFF((SELECT ', ' 
+									+'{"ActivityFileId":' + CAST(PBActivityFileId AS VARCHAR(10)) /*+ ','
+									+'"FileName":' + '"' + FileName  + '" ,'
+									+'"FileType":' + '"' + FileType  + '" ,'
+									+'"FileExtension":' + '"' + FileExtension  + '" ,'
+									+'"MimeType":' + '"' + MimeType  + '" ,'
+									+'"FileSizeInBytes":' + ISNULL(CAST(FileSizeInBytes AS VARCHAR(10)),0)*/ + '}'
+							FROM [dbo].[PBActivityFiles] WITH (NOLOCK) 
+							WHERE PBActivityId = PA.PBActivityId
+							AND FileType = 'D'
+							AND DeletedDate IS NULL FOR XML PATH ('')),1,2,'')),'')
+						+ ']' + ','
+				+'"ActivityDuration":'+ CAST(PTA.Duration/60 AS VARCHAR(10)) + '}'
+				--+'"ActivityDuration":'+ CAST(CAST(PTA.Duration/60.0 AS NUMERIC(6,2)) AS VARCHAR(10)) + '}'
+			FROM [dbo].[PBTemplateActivity] PTA WITH (NOLOCK)
+				LEFT JOIN [dbo].[PBActivity] PA WITH (NOLOCK)
+				ON PTA.PBActivityId = PA.PBActivityId AND PA.DeletedDate IS NULL
+				LEFT JOIN
+				[dbo].[PBActivityType] PBAT  WITH(NOLOCK) 
+				ON PBAT.PBActivityTypeId = PA.PBActivityTypeId AND PBAT.DeletedDate IS NULL
+			WHERE
+				PTA.PBTemplateActivityGroupId = PAG.PBTemplateActivityGroupId
+				AND PTA.SituationName =PTA1.SituationName
+				AND PTA.DeletedDate IS NULL
+				--AND PAG.DeletedDate IS NULL
+				ORDER BY PTA.SituationName, PTA.DisplayOrder
+				FOR XML PATH('')),1,2,'') +']' +'}'
+			FROM [dbo].[PBTemplateActivity] PTA1 WITH (NOLOCK)
+			WHERE
+				PTA1.PBTemplateActivityGroupId = PAG.PBTemplateActivityGroupId
+				AND PTA1.DeletedDate IS NULL
+				FOR XML PATH('')),1,2,''),'') +']' +'}'
+		
+	FROM
+		[dbo].[PBTemplateActivityGroup] PAG WITH (NOLOCK)
+	INNER JOIN
+		[dbo].[ActivityGroup] AG WITH (NOLOCK)
+		ON PAG.ActivityGroupId = AG.ActivityGroupId
+	WHERE
+		PAG.PBTemplateId = @PBTemplateId
+		AND PAG.DeletedDate IS NULL
+		AND AG.DeletedDate IS NULL
+	FOR XML PATH ('')),1,2,''),'') +']')
+	
+
+	SELECT * FROM #Tmp_PBTemplate;
+
+	DROP TABLE #Tmp_PBTemplate;
+END;

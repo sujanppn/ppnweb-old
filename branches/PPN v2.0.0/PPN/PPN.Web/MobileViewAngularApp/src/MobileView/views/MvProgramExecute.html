@@ -1,0 +1,841 @@
+﻿<style>
+    .log-btn {
+        position: relative !important;
+        margin-top: 5px;
+        bottom: 0 !important;
+    }
+
+    .switch {
+        position: relative;
+        display: block;
+        vertical-align: top;
+        width: 60px;
+        height: 30px !important;
+        padding: 3px !important;
+        margin: 0;
+        cursor: pointer;
+        box-sizing: content-box;
+    }
+
+    .switch-input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        box-sizing: content-box;
+    }
+
+    .switch-label {
+        position: relative;
+        display: block;
+        height: inherit;
+        font-size: 10px;
+        text-transform: uppercase;
+        background: #eceeef;
+        box-sizing: content-box;
+        -webkit-transition: all 0.2s linear;
+        -ms-transition: all 0.2s linear;
+        -moz-transition: all 0.2s linear;
+        transition: all 0.2s linear;
+    }
+
+        .switch-label:before, .switch-label:after {
+            position: absolute;
+            top: 50%;
+            margin-top: -.5em;
+            line-height: 1;
+            -webkit-transition: inherit;
+            -moz-transition: inherit;
+            -o-transition: inherit;
+            transition: inherit;
+            box-sizing: content-box;
+            font-size: 11px;
+        }
+
+        .switch-label:before {
+            content: attr(data-on);
+            left: 1px;
+            color: #fff;
+            opacity: 0;
+        }
+
+        .switch-label:after {
+            content: attr(data-off);
+            right: 6px;
+            color: #FFFFFF;
+            text-shadow: 0 1px rgba(0, 0, 0, 0.2);
+            opacity: 1;
+        }
+
+    .switch-input:checked ~ .switch-label:before {
+        opacity: 1;
+    }
+
+    .switch-input:checked ~ .switch-label:after {
+        opacity: 0;
+    }
+
+    .switch-handle {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 23px;
+        height: 28px;
+        box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+        .switch-handle:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 23px;
+            height: 30px;
+            box-shadow: inset 0 1px rgba(0, 0, 0, 0.02);
+        }
+
+    .switch-input:checked ~ .switch-handle {
+        left: 74px;
+        box-shadow: -1px 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch-flat {
+        padding: 0;
+        background: #FFF;
+        background-image: none;
+    }
+
+        .switch-flat .switch-label {
+            background: #ccc;
+            border: solid 2px #ccc !important;
+            box-shadow: none;
+        }
+
+            .switch-flat .switch-label:after {
+                color: #4a4a4a;
+            }
+
+        .switch-flat .switch-handle {
+            top: 5px;
+            left: 5px;
+            background: #dadada;
+            width: 23px;
+            height: 30px;
+            box-shadow: none;
+            -webkit-transition: all 0.2s linear;
+            -ms-transition: all 0.2s linear;
+            -moz-transition: all 0.2s linear;
+            transition: all 0.2s linear;
+        }
+
+            .switch-flat .switch-handle:before {
+                background: #ffffff;
+            }
+
+        .switch-flat .switch-input:checked ~ .switch-label {
+            background: #1072A3;
+            border-color: #1072A3 !important;
+        }
+
+        .switch-flat .switch-input:checked ~ .switch-handle {
+            left: 32px;
+            background: #1072a3;
+            box-shadow: none;
+        }
+    .note-btn {
+        margin-bottom: 10px !important;
+        display: block;
+        box-shadow: none !important;
+    }
+    .aawaj_section {
+        border-radius: 5px;
+        background: #f5f5f5;
+        padding: 20px;
+        margin-bottom: 5px;
+        margin-top: 1px;
+        display: inline-block;
+        width: 100%;
+    }
+
+        .aawaj_section h4 {
+            text-transform: uppercase;
+            color: #777;
+            font-size: 15px;
+            margin-top: 0;
+        }
+
+        .aawaj_section .summation_data {
+            background: #fff !important;
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            font-size: 14px !important;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+    .summation_data_wrap strong {
+        color: #6b6b6b;
+        margin-bottom: 10px;
+        display: block;
+    }
+</style>
+<div class="container-fluid" ng-controller="MvProgramExecuteCtrl" id="MvProgramExecuteCtrl">
+    <div class="row">
+        <!--Program schedule page-->
+        <div class="col-xs-12">
+            <div class="row">
+                <div class="col-xs-12 mv-web-top-nav">
+                    <div class="clearfix" ng-click="goToEventDetailPage()">
+                        <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                        <div class="pull-left"><span class="fs-18"><b> {{_setHeaderProgramType}}</b></span></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 program-name-section-wrapper" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="col-xs-7 program-name-section">
+                            <div class="nTitle text-primary">{{_tryoutDetail.EventTitle}}</div>
+                        </div>
+                        <div class="col-xs-5 padding-left-6 text-center program-status-section" ng-if="_evtData.IsInvited || _evtData.EventAcceptedFlag">
+                            <div class="info fs-11 margin-bottom-5 text-green clearfix pull-right">
+                                <div class="pull-left hover-active-focus svg-img svg-info-img margin-right-5"></div>
+                                <div class="pull-left" ng-if="_tryoutDetail.IsProgramSkipped">Skipped</div>
+                                <div class="pull-left" ng-if="_tryoutDetail.IsEvaluationComplete">Completed</div>
+                                <div class="pull-left" ng-if="!_tryoutDetail.IsProgramSkipped && !_tryoutDetail.IsEvaluationComplete">
+                                    <span ng-if="_evtData.ProgramStatus=='N'">New</span>
+                                    <span ng-if="_evtData.ProgramStatus=='S'">Partially complete</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 program-address-section">
+                            <div class="info fs-12"><span class="text-secondary"> {{_tryoutDetail.OrganizationName}}</span></div><br />
+                            <div class="info fs-12"><i class="fa fa-fw fa-calendar-check-o margin-0 margin-right-5"></i><label>Scheduled by : </label> <span class="text-secondary"><b>{{_tryoutDetail.AssignedByName}}</b> </span></div>
+                            <div ng-if="_evtData.Location">
+                                <span class="info">
+                                    <a class="hover-link" ng-href="https://maps.google.com/maps/?q={{_evtData.Location}}" href="" target="_blank">
+                                        <span class="hover-active-focus svg-img svg-placeholder-img pull-left"></span><span class="pull-left"><b>{{_evtData.Location}}</b></span>
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="row" style=" margin-bottom: 80px;">
+                        <!--program tab slider-->
+                        <div class="program-execute-tab">
+                            <ul id="foo2" class="clearfix">
+                                <li class="pull-left text-center" ng-repeat="item in _tryoutDetail.ActivityGroup track by $index">
+                                    <b>{{item.Value}}</b>
+                                </li>
+                            </ul>
+                            <div class="clearfix"></div>
+                            <a id="prev2" class="prev" href="javaScript:void(0);" ng-click="prevActivityGroup(currentActivityGroupIndex)"><span class="hover-active-focus svg-img svg-prev-img"></span></a>
+                            <a id="next2" class="next" href="javaScript:void(0);" ng-click="nextActivityGroup(currentActivityGroupIndex)"><span class="hover-active-focus svg-img svg-next-img"></span></a>
+                        </div>
+                        <!--program activity section-->
+                        <div class="activity-section-accr-wrapper">
+                            <!--accordion start-->
+                            <div class="activity-section-accr" ng-repeat="d in _activityDetail.EvaluationGroups track by $index">
+                                <!--accordion header title-->
+                                <div class="activity-section-accr-header clearfix" id="activityDetailAccrHeader{{$index}}" ng-click="callAccordion('#activityDetailAccrHeader'+$index)">
+                                    <span class="pull-left">{{d.Value}}</span>
+                                    <div class="survey-info-section-next survey-info-section-down-up pull-right">
+                                        <span class="svg-img svg-down-arrow-w-img"></span>
+                                    </div>
+                                </div>
+                                <!--accordion body and lists-->
+                                <div class="activity-section-accr-body">
+                                    <div class="activity-section-list clearfix" ng-repeat="a in evalGroupActivities[$index] track by $index" ng-class="a.IsComplete? 'complete':''" ng-click="itemofevalgroupactivities(a)">
+                                        <div ng-click="itemOfEvalGroupActivities(a)" class="clearfix">
+                                            <span class="pull-left a-s-l-icon">
+                                                <!--<img class="hover-active-focus" src="MobileViewAngularApp/img/svg/user.svg">-->
+                                                <span class="svg-img svg-drill-img" ng-if="a.ActivityTypeName == 'Drill'"></span>
+                                                <span class="svg-img svg-exercise-img " ng-if="a.ActivityTypeName == 'Exercise'"></span>
+                                                <span class="svg-img svg-biometrics-img" ng-if="a.ActivityTypeName == 'Biometric'"></span>
+                                                <span class="svg-img svg-drill-img" ng-if="a.ActivityTypeName == 'Intangible'"></span>
+                                                <span class="svg-img svg-drill-img" ng-if="a.ActivityTypeName == 'Skill'"></span>
+                                            </span>
+                                            <div class="pull-left a-s-l-activity-name  yes-use-set">
+                                                <div class="nTitle fs-13">
+                                                    {{a.ActivityName}}
+                                                </div>
+                                                <div class="info clearfix block fs-12" ng-show="a.UseSet"><span class="pull-left margin-right-10">{{a.SetCount}} Sets</span> <span class="pull-left">&nbsp;&nbsp; {{a.RepCount}} Reps.</span></div>
+                                            </div>
+                                            <div class="pull-left a-s-l-activity-status">
+                                                <div class="pull-left a-s-l-activity-video margin-right-15" ng-style="{'visibility' : (a.VideoPath && a.VideoPath.length) ? 'visible' : 'hidden'}" ng-click=" $event.stopPropagation();showVideo(a.VideoPath);">
+                                                    <span class="svg-img svg-video-img  with-border"></span>
+                                                </div>
+                                                <div class="pull-left a-s-l-activity-photo">
+                                                    <span ng-if="(a.ImagePath && a.ImagePath.length) || (a.InstructionFilePath && a.InstructionFilePath.length)" class="svg-img svg-picture-img with-border" ng-click=" $event.stopPropagation();showImage(a.ImagePath);"></span>
+                                                </div>
+                                                
+                                                <div class="clearfix"></div>
+                                                <div class="" style="min-width:5px; display:table-cell !important; vertical-align:middle">
+                                                    <div class="fs-11 btn btn-danger btn-skipped-small" ng-if="a.IsSkipped">Skipped</div>
+                                                    <div class="fs-11 btn btn-success btn-completed-small" ng-if="a.IsComplete">Completed</div>
+                                                </div>
+                                            </div>
+                                            <div class="pull-right margin-left-5 right-nav">
+                                                <span class="svg-img svg-right-arrow-img"></span>
+                                            </div>
+                                            <div class="pull-right a-s-l-activity-eval" style="min-width:5px">
+                                                <div class="info fs-13 text-primary eval-score" ng-if="_tryoutDetail.UseScore && a.EvaluationPoint!=-1 && a.EvaluationPoint!=null && a.EvaluationPoint!='null'"><b>{{a.EvaluationPoint}}</b></div>
+                                                <!--<div class="info fs-13 text-primary eval-score"><b>5</b></div>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--accordion end-->
+                        </div>
+                    </div>
+                </div>
+                <!--Program wise set-->
+                <div class="col-xs-12 fixed-footer">
+                    <!--{{_evtData}}-->
+                    <div class="nTitle row">
+                        <div ng-if="!_tryoutDetail.IsProgramSkipped && _tryoutDetail.ProgramStatus=='N'">
+                            <span class="text-center" ng-click="_setProgramSkip()"><b>Skip</b></span>
+                            <span class="text-center" ng-click="itemOfEvalGroupActivities(evalGroupActivities[0][0])"><b>Start</b></span>
+                        </div>
+                        <div ng-if="_tryoutDetail.IsProgramSkipped">
+                            <span class="text-center" ng-click="_setUndoProgramSkip()"><b>Undo Skip</b></span>
+                        </div>
+                        <div>
+                            <span class="text-center btn btn-primary" ng-if="(!_tryoutDetail.IsEvaluationComplete && _evtData.ProgramStatus=='S'&& !_tryoutDetail.IsProgramSkipped)||_evtData.ProgramStatus=='N'"
+                                  ng-click="_markAsComplete(true)"><b>Set As Complete</b></span>
+                        </div>
+                        <div>
+                            <span class="text-center btn btn-primary" ng-if="_tryoutDetail.IsEvaluationComplete" ng-click="_markAsComplete(false)"><b>Undo Complete</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Execute slider part-->
+        <div class="ppnMbSlider" id="activityDetail">
+            <div class="clearfix">
+                <div class="col-xs-12 mv-web-top-nav">
+                    <div class="clearfix">
+                        <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                        <div class="pull-left"><span class="fs-18"><b>{{_setHeaderActivityType}}</b></span></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 activity-title margin-bottom-5" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="nTitle col-xs-8 padding-left-5 padding-right-5">
+                            <div class="row">
+                                <div class="col-xs-12 text-primary">{{_selectedActivity.ActivityName}}</div>
+                                <div class="col-xs-12" style="height:15px;">
+                                    <div class="info pull-left" ng-show="_selectedActivity.UseSet==true">
+                                        <span class="pull-left text-secondary">{{_selectedActivity.SetCount}} sets</span>
+                                        <span class="pull-left margin-left-10 text-secondary">{{_selectedActivity.RepCount}} reps</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix col-xs-4 padding-left-5 padding-right-5">
+
+                            <!--<button class="btn btn-add pull-right margin-bottom-0 note-btn" ng-click="openPlayerActivityNoteSlider()"><i class="fa fa-file"></i> Player Notes</button>-->
+
+                            <div class="pull-right video-picture-icon-set">
+                                <!--Instructuction File download-->
+                                <span class="pull-right" ng-show="_selectedActivity.ImagePath.length>0" ng-click="showImage(_selectedActivity.ImagePath)">
+                                    <span class="svg-img svg-picture-img  with-border"> </span>
+                                </span>
+                                <span class="pull-right margin-right-10" ng-show="_selectedActivity.VideoPath.length>0" ng-click="showVideo(_selectedActivity.VideoPath)">
+                                    <span class="svg-img svg-video-img  with-border"></span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12  padding-left-5 padding-right-5 file-download-section">
+                            <span class="pull-right" ng-show="_selectedActivity.InstructionFilePath && _selectedActivity.InstructionFilePath.length" ng-click="downloadInstructionFile(_selectedActivity.InstructionFilePath)">
+                                <span class="text-primary pull-left margin-right-5">{{_selectedActivity.ActivityName}} file</span><span class="pull-left svg-img svg-download-img"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 ppn-mv-tab-panel-wrapper">
+                    <div class="ppn-mv-tab row">
+                        <div class="col-xs-6  triggerPanel active" targetpanel="#activity" id="activityId" ng-show="_selectedActivity.MeasurementType || _selectedActivity.MeasurementType2 || _selectedActivity.MeasurementType3">Activity</div>
+                        <!--<div class="col-xs-4  triggerPanel" targetpanel="#description" ng-click="_previewActivity(_selectedActivity.ActivityId)">Description</div>-->
+                        <div class="col-xs-6  triggerPanel" targetpanel="#pastlogs" ng-click="pastLog()" ng-show="_selectedActivity.MeasurementType || _selectedActivity.MeasurementType2 || _selectedActivity.MeasurementType3">Past logs</div>
+                    </div>
+                    <div class="ppn-mv-panel-wrapper row">
+                        <div class="ppn-mv-panel" id="activity" style=" border-bottom: 1px solid #f2f3f3;">
+                            <div>
+                                <div class="clearfix"></div>
+                                <!--Selected activity-->
+                                <div ng-if="_selectedActivity.UseSet==true">
+                                    <div class="activity-set-detail-wraper" ng-show="!_selectedActivityData.IsComplete && !_selectedActivity.IsSkipped && !_tryoutDetail.IsEvaluationComplete" style="padding-bottom: 55px;">
+                                        <div class="activity-set-detail for-exercise clearfix padding-right-0">
+                                            <div class="row pull-left margin-bottom-10">
+                                                <div style="margin-left:27px;" ng-if="_isShowSetCounter">
+                                                    <div class="row">
+                                                        <ppn-counter value="setModel.CurrentSetVal"
+                                                                     min="0"
+                                                                     max="999">
+                                                        </ppn-counter>
+                                                    </div>
+                                                </div>
+
+                                                <div class="pull-left" style="margin-left:5px;" ng-if="!_selectedActivity.AllowMultiRepsMeasurement">
+                                                    <ppn-counter value="setModel.CurrentSetVal"
+                                                                 min="0"
+                                                                 max="999"
+                                                                 hidebtnplus="true"
+                                                                 hidebtnminus="true">
+                                                    </ppn-counter>
+                                                </div>
+
+                                            </div>
+                                            <div class="asd-body row measurement-body-control" style="width: 230px;">
+                                                <div class=" pull-left set-reps-wrapper" style="border-bottom: none;">
+                                                    <div class="set-measurement clearfix  margin-bottom-0">
+                                                        <label class="pull-left set-reps-wrapper__lebal-control">Reps</label>
+                                                        <div class="agi-input-wrapper" style="width: 80px; display: inline-block; text-align: right;float:left">
+                                                            <input type="number" class="form-control" min="0" max="10000" ng-model="_selectedActivity.Reps" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="agi-width-control pull-left">
+
+                                                    <div class="clearfix set-measurement" ng-show="_selectedActivity.MeasurementType">
+                                                        <label class="pull-left">{{_selectedActivity.MeasurementType}}</label>
+                                                        <div class="agi-input-wrapper" style="display: inline-block; text-align: right;float:left;width:80px;">
+                                                            <input type="number" class="form-control" max="10000" ng-model="_selectedActivity.MeasuredValue" ng-if="_selectedActivity.MeasurementUnit!='Yes/No'" /><span></span>
+                                                        </div>
+                                                        <div class="switchyesno" yesno-model="yesNo.isYesNoMeasuredValue" ng-if="_selectedActivity.MeasurementUnit=='Yes/No'"></div>
+                                                        <label class="pull-left margin-left-5" ng-if="_selectedActivity.MeasurementUnit!='Yes/No'">{{_selectedActivity.MeasurementUnit}}</label>
+                                                    </div>
+
+                                                    <div class="clearfix set-measurement" ng-show="_selectedActivity.MeasurementType2">
+                                                        <label class="pull-left">{{_selectedActivity.MeasurementType2}}</label>
+                                                        <div class="agi-input-wrapper" style="display: inline-block; text-align: right;float:left;width:80px;">
+                                                            <input type="number" class="form-control" max="10000" ng-model="_selectedActivity.MeasuredValue2" ng-if="_selectedActivity.MeasurementUnit2!='Yes/No'" />
+                                                        </div>
+
+                                                        <div class="switchyesno" yesno-model="yesNo.isYesNoMeasuredValue2" ng-if="_selectedActivity.MeasurementUnit2=='Yes/No'"></div>
+
+                                                        <label class="pull-left margin-left-5" ng-if="_selectedActivity.MeasurementUnit2!='Yes/No'">{{_selectedActivity.MeasurementUnit2}}</label>
+                                                    </div>
+
+                                                    <div class="clearfix set-measurement" ng-show="_selectedActivity.MeasurementType3">
+                                                        <label class="pull-left">{{_selectedActivity.MeasurementType3}}</label>
+                                                        <div class="agi-input-wrapper" style="display: inline-block; text-align: right;float:left;width:80px;">
+                                                            <input type="number" class="form-control" max="10000" ng-model="_selectedActivity.MeasuredValue3" ng-if="_selectedActivity.MeasurementUnit3!='Yes/No'" />
+                                                        </div>
+                                                        <div class="switchyesno" yesno-model="yesNo.isYesNoMeasuredValue3" ng-if="_selectedActivity.MeasurementUnit3=='Yes/No'"></div>
+                                                        <label class="pull-left  margin-left-5" ng-if="_selectedActivity.MeasurementUnit3!='Yes/No'">{{_selectedActivity.MeasurementUnit3}}</label>
+                                                    </div>
+
+                                                    <div class="log-btn" style="/*margin-left:133px;*/">
+                                                        <button class="btn btn-add pull-right" ng-click="_logActivityData()">SUBMIT LOG</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-measurement-list margin-top-10">
+                                        <div class="clearfix padding-left-5 padding-right-5">
+                                            <div class="pull-left">
+                                                <label>Current</label>
+                                            </div>
+
+                                        </div>
+                                        <div>
+                                            <table class="table table-striped margin-bottom-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>S.N</th>
+                                                        <th ng-if="_isShowSetCounter||!_selectedActivity.AllowMultiRepsMeasurement"><span class="info text-primary">Set</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivityData.UseSet==true">Reps</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivityData.MeasurementType">{{_selectedActivityData.MeasurementType}}</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivityData.MeasurementType2">{{_selectedActivityData.MeasurementType2}}</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivityData.MeasurementType3">{{_selectedActivityData.MeasurementType3}}</span></th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody ng-repeat="dt in _currentLogDates track by $index">
+                                                    <tr>
+                                                        <td colspan="6">
+                                                            <span class="svg-img svg-calendar2-img pull-left" style="margin-top:7px;" aria-hidden="true"></span>
+                                                            <span class="info attendee-list-filter pull-left">{{dt | date: 'EEE MMM dd, yyyy'}}</span>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="attendee-list-item" ng-repeat="item in getCurrentLogDataByDate(dt)| orderBy:'-ActivitySetId'">
+                                                        <td>{{$index+1}}.</td>
+                                                        <td ng-if="_isShowSetCounter||!_selectedActivity.AllowMultiRepsMeasurement">{{item.SetOrder}}</td>
+                                                        <td ng-if="_selectedActivityData.UseSet==true">{{item.Reps}}</td>
+                                                        <td>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit!='Yes/No'">
+                                                                <span ng-if="_selectedActivityData.MeasurementType && item.MeasuredValue">{{item.MeasuredValue}} </span>
+                                                                <span ng-if="_selectedActivityData.MeasurementType && item.MeasuredValue"> {{_selectedActivityData.MeasurementUnit}}</span>
+                                                            </span>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit=='Yes/No'">
+                                                                <span ng-show="_selectedActivityData.MeasurementType">{{item.MeasuredValue}} </span>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit2!='Yes/No'">
+                                                                <span ng-show="_selectedActivityData.MeasurementType2 && item.MeasuredValue2">{{item.MeasuredValue2}}</span>
+                                                                <span ng-if="_selectedActivityData.MeasurementType2 && item.MeasuredValue2">{{_selectedActivityData.MeasurementUnit2}}</span>
+                                                            </span>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit2=='Yes/No'">
+                                                                <span ng-if="_selectedActivityData.MeasurementType2">{{item.MeasuredValue2}}</span>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit3!='Yes/No'">
+                                                                <span ng-show="_selectedActivityData.MeasurementType3 && item.MeasuredValue3">{{item.MeasuredValue3}}</span>
+                                                                <span ng-if="_selectedActivityData.MeasurementType3 && item.MeasuredValue3">{{_selectedActivityData.MeasurementUnit3}}</span>
+                                                            </span>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit3=='Yes/No'">
+                                                                <span ng-show="_selectedActivityData.MeasurementType3">{{item.MeasuredValue3}}</span>
+                                                            </span>
+                                                        </td>
+                                                        <td><span class="svg-img svg-delete-img pull-right" ng-click="activityMeasurementDelete(item)" ng-if="!_selectedActivityData.IsComplete && !_tryoutDetail.IsEvaluationComplete"></span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div ng-if="_selectedActivity.UseSet!=true">
+                                    <div class="activity-set-detail-wraper">
+                                        <div class="activity-set-detail for-exercise clearfix padding-right-0">
+                                            <div class="asd-body row" ng-if="!_selectedActivityData.IsComplete">
+                                                <div class="agi-width-control pull-left">
+                                                    <div class="clearfix set-measurement" ng-show="_selectedActivity.MeasurementType">
+                                                        <label class="pull-left">{{_selectedActivity.MeasurementType}}</label>
+                                                        <div class="agi-input-wrapper">
+                                                            <input type="number" class="form-control" max="10000" ng-model="_selectedActivity.MeasuredValue" ng-if="_selectedActivity.MeasurementUnit!='Yes/No'" /><span></span>
+                                                        </div>
+                                                        <div class="switchyesno" yesno-model="yesNo.isYesNoMeasuredValue" ng-if="_selectedActivity.MeasurementUnit=='Yes/No'"></div>
+                                                        <label class="pull-left margin-left-5" ng-if="_selectedActivity.MeasurementUnit!='Yes/No'">{{_selectedActivity.MeasurementUnit}}</label>
+                                                    </div>
+                                                    <div class="clearfix set-measurement" ng-show="_selectedActivity.MeasurementType2">
+                                                        <label class="pull-left">{{_selectedActivity.MeasurementType2}}</label>
+                                                        <div class="agi-input-wrapper">
+                                                            <input type="number" class="form-control" max="10000" ng-model="_selectedActivity.MeasuredValue2" ng-if="_selectedActivity.MeasurementUnit2!='Yes/No'" />
+                                                        </div>
+                                                        <div class="switchyesno" yesno-model="yesNo.isYesNoMeasuredValue2" ng-if="_selectedActivity.MeasurementUnit2=='Yes/No'"></div>
+                                                        <label class="pull-left margin-left-5" ng-if="_selectedActivity.MeasurementUnit2!='Yes/No'">{{_selectedActivity.MeasurementUnit2}}</label>
+                                                    </div>
+                                                    <div class="clearfix set-measurement" ng-show="_selectedActivity.MeasurementType3">
+                                                        <label class="pull-left">{{_selectedActivity.MeasurementType3}}</label>
+                                                        <div class="agi-input-wrapper">
+                                                            <input type="number" class="form-control" max="10000" ng-model="_selectedActivity.MeasuredValue3" ng-if="_selectedActivity.MeasurementUnit3!='Yes/No'" />
+                                                        </div>
+                                                        <div class="switchyesno" yesno-model="yesNo.isYesNoMeasuredValue3" ng-if="_selectedActivity.MeasurementUnit3=='Yes/No'"></div>
+                                                        <label class="pull-left  margin-left-5" ng-if="_selectedActivity.MeasurementUnit3!='Yes/No'">{{_selectedActivity.MeasurementUnit3}}</label>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="log-btn" style="/*margin-left:129px;*/">
+                                                        <div ng-show="!_selectedActivityData.IsComplete && !_selectedActivity.IsSkipped && !_tryoutDetail.IsEvaluationComplete" class="clearfix">
+                                                            <button class="btn btn-add pull-left" ng-click="_logActivityData()" ng-show="_isSaveBtn">Save</button>
+                                                            <button class="btn btn-add pull-left" ng-click="_logActivityData()" ng-show="_isUpdateBtn">Update</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-measurement-list margin-top-10">
+                                        <div class="clearfix padding-left-5 padding-right-5">
+                                            <div class="pull-left">
+                                                <label>Current</label>
+                                            </div>
+                                            <div>
+
+                                                <span class="info pull-right">
+                                                    {{_selectedActivity.LoggedDate | date: 'EEE MMM dd, yyyy'}}
+                                                </span>
+                                                <span class="svg-img svg-calendar2-img pull-right margin-top-3 margin-right-4" aria-hidden="true"></span>
+
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <table class="table table-striped margin-bottom-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivity.MeasurementType">{{_selectedActivity.MeasurementType}}</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivity.MeasurementType2">{{_selectedActivity.MeasurementType2}}</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivity.MeasurementType3">{{_selectedActivity.MeasurementType3}}</span></th>
+                                                        <!--<th></th>-->
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+
+                                                        <td>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit!='Yes/No'">
+                                                                <span ng-show="_selectedActivity.MeasurementType && _selectedActivityData.MeasuredValue">{{_selectedActivityData.MeasuredValue}}</span>
+                                                                <span ng-if="_selectedActivity.MeasurementType && _selectedActivityData.MeasuredValue">{{_selectedActivity.MeasurementUnit}}</span>
+                                                            </span>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit=='Yes/No'">
+                                                                <span ng-show="_selectedActivity.MeasurementType">{{_selectedActivityData.MeasuredValue}}</span>
+                                                            </span>
+
+                                                        </td>
+                                                        <td>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit2!='Yes/No'">
+                                                                <span ng-show="_selectedActivity.MeasurementType2 && _selectedActivityData.MeasuredValue2">{{_selectedActivityData.MeasuredValue2}} </span>
+                                                                <span ng-if="_selectedActivity.MeasurementType2 && _selectedActivityData.MeasuredValue2">{{_selectedActivity.MeasurementUnit2}}</span>
+                                                            </span>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit2=='Yes/No'">
+                                                                <span ng-if="_selectedActivity.MeasurementType2">{{_selectedActivityData.MeasuredValue2}}</span>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit3!='Yes/No'">
+                                                                <span ng-show="_selectedActivity.MeasurementType3 && _selectedActivityData.MeasuredValue3 ">{{_selectedActivityData.MeasuredValue3}} </span>
+                                                                <span ng-if="_selectedActivity.MeasurementType3 && _selectedActivityData.MeasuredValue3">{{_selectedActivity.MeasurementUnit3}}</span>
+                                                            </span>
+                                                            <span ng-if="_selectedActivity.MeasurementUnit3=='Yes/No'">
+                                                                <span ng-show="_selectedActivity.MeasurementType3">{{_selectedActivityData.MeasuredValue3}} </span>
+                                                            </span>
+                                                        </td>
+                                                        <!--<td ng-if="_selectedActivity.MeasuredValue||_selectedActivity.MeasuredValue2||_selectedActivity.MeasuredValue3"><span class="svg-img svg-delete-img pull-right" ng-click="activityMeasurementDeleteUseSetFalseCase(_selectedActivity)"></span></td>-->
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="ppn-mv-panel padding-top-15" id="pastlogs" style="display:none">
+                            <div class="activity-measurement-list">
+                                <div>
+                                    <div class="attendees-list" ng-repeat="dt in _logDates" style=" border-bottom: 1px solid #f2f3f3;">
+                                        <div>
+                                            <div class="clearfix padding-left-5 padding-right-5  margin-top-10">
+
+                                                <div class="attendee-list-filter pull-right">
+                                                    <span class="info">{{dt | date: 'EEE MMM dd, yyyy'}}</span>
+                                                </div>
+                                                <span class="svg-img svg-calendar2-img pull-right margin-top-10" aria-hidden="true"></span>
+
+                                            </div>
+                                            <table class="table table-striped margin-bottom-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>S.N</th>
+                                                        <th ng-if="_isShowSetCounter||!_selectedActivity.AllowMultiRepsMeasurement"><span class="info text-primary">Set</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivity.UseSet==true">Reps</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivity.MeasurementType">{{_selectedActivityData.MeasurementType}}</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivity.MeasurementType2">{{_selectedActivityData.MeasurementType2}}</span></th>
+                                                        <th><span class="info text-primary" ng-if="_selectedActivity.MeasurementType3">{{_selectedActivityData.MeasurementType3}}</span></th>
+                                                        <!--<th></th>-->
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="attendee-list-item" ng-repeat="a in getLogDataByDate(dt) | orderBy:'-ActivitySetId' " ng-show="a.MeasuredValue||a.MeasuredValue2||a.MeasuredValue3">
+                                                        <td>{{$index+1}}.</td>
+                                                        <td ng-if="_isShowSetCounter||!_selectedActivity.AllowMultiRepsMeasurement">{{a.SetOrder}}</td>
+                                                        <td>{{a.Reps}}</td>
+                                                        <td><span ng-show="_selectedActivity.MeasurementType">{{a.MeasuredValue}} {{_selectedActivityData.MeasurementUnit}}</span></td>
+                                                        <td><span ng-show="_selectedActivity.MeasurementType2">{{a.MeasuredValue2}} {{_selectedActivityData.MeasurementUnit2}}</span></td>
+                                                        <td><span ng-show="_selectedActivity.MeasurementType3">{{a.MeasuredValue3}} {{_selectedActivityData.MeasurementUnit3}}</span></td>
+                                                        <!--<td><span class="svg-img svg-delete-img pull-right" ng-click="activityMeasurementDelete(a)"></span></td>-->
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="activity-measurement-list margin-top-10">
+                            <div class="clearfix padding-left-5 padding-right-5">
+                                <div class="pull-left">
+                                    <label>Description</label>
+                                </div>
+                            </div>
+                            <div class="mv-activity-description-wrapper padding-15 description-div">
+                                <div class="profile-main-info profile-general-info " ng-show="_selectedActivityData.ActivityDescription">
+                                    <span class="info not-this-class"><pre> {{_selectedActivityData.ActivityDescription}} </pre></span>
+                                </div>
+                            </div>
+                            
+                            <!--Coach summary-->
+                            <div class="aawaj_section">
+                                <div class="row">
+                                    <div class="col-md-12 col-sm-12 summation_wrap margin-top-20">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="summation_data_wrap">
+                                                    <strong>Strengths</strong>
+                                                    <p class="summation_data">{{pbTemplateStrength}}</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-12">
+                                                <div class="summation_data_wrap">
+                                                    <strong>Weaknesses</strong>
+                                                    <p class="summation_data">{{pbTemplateWeakness}}</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-12">
+                                                <div class="summation_data_wrap">
+                                                    <strong>Action Plan</strong>
+                                                    <p class="summation_data">{{pbTemplateActionPlan}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!--activity wise skip,MARK AS COMPLETE...-->
+            <div class="col-xs-12 fixed-footer">
+                <div class="nTitle row">
+                    <span class="text-center btn btn-success" ng-if="_selectedActivity.IsSkipped" ng-click="_undoSkippedCurrentActivity()"><b>Undo Skip</b></span>
+                </div>
+                <div class="nTitle row" ng-if="_selectedActivity.UseSet==true">
+                    <span class="text-center" ng-if="!_selectedActivity.IsSkipped && !_selectedActivityData.IsComplete && (!_selectedActivityData.ActivitySets || !_selectedActivityData.ActivitySets.length)"
+                          ng-click="_skipCurrentActivity()"><b>Skip</b></span>
+                    <span class="text-center btn btn-success" ng-if="!_selectedActivityData.IsComplete && !_selectedActivity.IsSkipped"
+                          ng-click="_setAsCompleteCurrentActivity()"><b>Set As Complete</b></span>
+                </div>
+                <div class="nTitle row" ng-if="_selectedActivity.UseSet!=true">
+                    <!--<div class="col-xs-6">-->
+                    <span ng-show="!_isUpdateBtn">
+                        <button class="text-center btn" ng-click="_skipCurrentActivity()" ng-if="!_selectedActivityData.IsSkipped && !_selectedActivityData.IsComplete"><b>Skip</b></button>
+                    </span>
+                    <!--</div>
+                    
+                    <div class="col-xs-6">-->
+                    <span>
+                        <button class="text-center btn btn-success" ng-click="_setAsCompleteCurrentActivity()" ng-if="!_selectedActivityData.IsComplete && !_selectedActivityData.IsSkipped"><b>Set As Complete</b></button>
+                    </span>
+                    <!--</div>-->
+                </div>
+                <div class="nTitle row">
+                    <span class="text-center btn btn-success" ng-if="_selectedActivityData.IsComplete" ng-click="_setAsIncompleteCurrentActivity()"><b>Undo Complete</b></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--video slider-->
+    <div class="ppnMbSlider" id="activityVideo">
+        <div class="clearfix">
+            <div class="col-xs-12 mv-web-top-nav">
+                <div class="clearfix">
+                    <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                    <div class="pull-left"><span class="fs-18"><b>Activity Video</b></span></div>
+                </div>
+            </div>
+            <div class="col-xs-12 activity-title margin-bottom-5" style="margin-top:50px;">
+                <div class="row">
+                    <div class="col-xs-12 margin-bottom-5">
+                        <div class="row show-video-wrapper">
+                            <center>
+                                <div id="videoPreview" width="100%" height="200" style="width:100%;">
+                                </div>
+                                <!--<video width="400" controls>
+                                    <source src="http://devapi.ppnsports.com/api/Library/PlayVideo/3d5c8678-bcfa-4ec4-a849-10e5fa5413b3?access_token=5hrBR4mBVsfQIUeZDiPbVD-dX5YcNauGt-gCMBWrJ7j4y82Fiqi89vYe0MsMGgDo2HsKPnbDgO-gPlgwRRyItSmB2dAdLhNgtRg0HIlzqA7buIJPEf8BWNY5_stcOus_okL1UWbOkAPySFFA8XisZEiPx66QcUG3I9kE0HcG4Cyu8e8Q2hRthnqW-jMiAaGVLTII_gLfRxSW3IwJDvUkWiccsr1_kN3IgLHm3eIumGxAut49L-effR_NHjqPPhEwkOZbK1WdOlzO1AUAF2Oa1vyRrQ8v9UKNppl8dj0tmaSsuXfjC4RfMnBkR8bEkoxuFkgJYTUgjq1S2IoFzjtaCynU12xvfo8dC2p_bDT3I8MT89UUvv_69r_T6w_6UYzDUqr4UHLPOX3AM3ri2ZwNYOq0rKZeCfmJalktvYgN7KQ&amp;t=439" type="video/mp4">
+                                </video>-->
+                            </center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--image slider-->
+    <div class="ppnMbSlider" id="activityImage">
+        <div class="clearfix">
+            <div class="col-xs-12 mv-web-top-nav">
+                <div class="clearfix">
+                    <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                    <div class="pull-left"><span class="fs-18"><b>Activity Image</b></span></div>
+                </div>
+            </div>
+            <div class="col-xs-12 activity-title margin-bottom-5" style="margin-top:50px;">
+                <div class="row">
+                    <div class="col-xs-12 margin-bottom-5">
+                        <div class="row show-video-wrapper">
+                            <center>
+                                <div id="imagePreview">
+                                    <img ng-src="{{_currentActivityImg}}" alt="Activity Image" />
+                                </div>
+                            </center>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="activity-image-slider">
+                            <ul class="clearfix">
+                                <li class="pull-left text-center" ng-repeat="item in imgs track by $index" ng-click="showSelectedImg(item)">
+                                    <img class="" ng-src="{{item}}">
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //$('.activity-section-accr-header').on('click', function () {
+    //    $(this).find('i.fa').toggleClass('fa-chevron-down fa-chevron-up');
+    //    $(this).parents('.activity-section-accr').find('.activity-section-accr-body').slideToggle(400);
+    //});
+    $('.triggerPanel').on('click', function () {
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.triggerPanel').removeClass('active');
+        $(this).addClass('active');
+        var targetPanel = $(this).attr('targetPanel');
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.ppn-mv-panel').css({ 'display': 'none' });
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find(targetPanel).css({ 'display': 'block' });
+    });
+    $(window).ready(function () {
+        $('.closeSlider').on('click', function () {
+            //$(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+            initSlider.closeSlider();
+        });
+    });
+    $(document).ready(function () {
+        $('.fa-fw.fa-film').on('click', function (e) {
+            e.stopPropagation();
+            initSlider.callSlider('#activityVideo');
+        });
+        $('.fa-picture-o').on('click', function (e) {
+            e.stopPropagation();
+            initSlider.callSlider('#activityImage');
+        });
+        $('.see-who-is-attending').on('click', function () {
+            initSlider.callSlider('#activityAttendee');
+        });
+        $('.closeSlider').on('click', function () {
+            $(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+        });
+        //ppn-dropdown
+        $('.trigger-dropdown').on('click', function (e) {
+            e.stopPropagation();
+            $(this).parents('.ppn-dropdown').find('.p-d-options').slideToggle(200);
+        });
+        $('.p-d-options >div').on('click', function (e) {
+            e.stopPropagation();
+            $(this).parents('.p-d-options').slideUp(100);
+            $(this).parents('.ppn-dropdown').find('.p-d-placeholder').html($(this).html());
+        });
+        $('body').on('click', function () {
+            setTimeout(function () {
+                $('.p-d-options').slideUp(100);
+            }, 100);
+        });
+    });
+</script>

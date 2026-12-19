@@ -1,0 +1,158 @@
+﻿<script src="Content/assets/js/plugins/jquery-ui.min.js"></script>
+<link href="Content/css/primitives.latest.css" rel="stylesheet" />
+<script src="Content/js/primitives.min.js?a=12"></script>
+<style>
+    .dd-disabled {
+        background-color: #F1F1F1 !important;
+    }
+    hr {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    canvas {
+        margin-left: 0px !important;
+    }
+    .bp-item bp-corner-all bt-item-frame {
+        height: 100px;
+    }
+    .bp-title-frame {
+        background: #0a7cb5;
+    }
+    .k-pager-wrap.k-grid-pager.k-widget.k-floatwrap {
+        display: none !important;
+    }
+</style>
+<div class="main-content noPadding" ng-controller="OrganizationSubOrgCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>{{Title}}</h1>
+        </div>
+    </div>
+    <div>
+        <center>
+            <div class="noPrint col-xs-12">
+                <div class="clearfix text-center">
+                    <div style="display:inline-block">
+                        <label class="pull-left top10">Select View</label>
+                        <div style="width:130px;float:left;margin-left:15px;">
+                            <select class="form-control" ng-model="viewModel" ng-change="setView(viewStyle)" ng-options="item for item in viewStyle"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </center>
+        <div class="margin-bottom-15">
+            <div class="clearfix margin-bottom-15" style="padding-right:15px;" ng-if="isHideAddButton">
+                <button class="btn btn-add pull-right" ng-click="addSubOrgSlider()"><i class="fa fa-plus"></i>Add Child Organization</button>
+                <div class="clearfix"></div>
+            </div>
+            <div class="clearfix" ng-show="viewModel=='List'">
+                <div class="col-xs-12">
+                    <div class="table-responsive">
+                        <div class="gridTable">
+                            <div class="maingrid"
+                                 options="childOrgGridOptions"
+                                 kendo-grid="childOrgGrid"
+                                 k-ng-delay="childOrgGridOptions.dataSource"></div>
+                        </div>
+                    </div>
+                </div>
+                <!--Row template for org players-->
+                <script type="text/x-kendo-template" id="childOrgGridRowTemplate">
+                    <tr>
+                        <td>{{dataItem.OrganizationName}}</td>
+                        <td>{{dataItem.ParentOrgHierarchy}}</td>
+                        <td>{{dataItem.PhoneNumber|phoneNumber}}</td>
+                        <td>{{dataItem.City}}</td>
+                        <td>{{dataItem.EmailAddress}}</td>
+                        <!--<td>{{dataItem.SportsName}}</td>-->
+                        <td>{{dataItem.Website}}</td>
+                        <td>
+                            <span ng-if="isHideAddButton"><i class="fa fa-pencil" ng-click="editOrganizationSubOrg(dataItem)" title="edit"> Edit</i></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+            <div>
+                <div><ng-include-partial src='AngularApp/src/AdminCoach/views/Organization/organizationAddEditSubOrgSlider.html'></ng-include-partial></div>
+                <div><ng-include-partial src='AngularApp/src/AdminCoach/views/Organization/subOrgSetupWizard.html'></ng-include-partial></div>
+
+            </div>
+            <div>
+                <div id="organizationImageLogoInSubOrgSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+                    <div class="row">
+                        <div class="col-xs-12 popUpTitleBar" id="organizationImageLogoInSubOrgSliderTitleBar">
+                            <div class="row">
+                                <div class="pull-left">Organization Logo</div>
+                                <div class="pull-right">
+                                    <span class="save-edit" ng-click="uploadImage()">
+                                        <i class="fa fa-floppy-o pull-left"></i><span>OK</span>
+                                    </span>
+                                    <span class="expandcompress" id="organizationImageLogoInSubOrgSliderCompExp" ng-click="organizationImageLogoInSubOrgSliderCompExp()">
+                                        <i class="fa fa-expand"></i>
+                                    </span>
+                                    <span class="callSlide" id="organizationImageLogoInSubOrgSliderCloseBtn" ng-click="organizationImageLogoInSubOrgSliderCloseBtn()">
+                                        <i class="fa fa-times"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="organizationImageLogoInSubOrgSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                            <div class="clearfix">
+                                <div class='col-xs-12 upload-message'>
+                                    <div class="input-group">
+                                        <span class="input-group-btn">
+                                            <span class="btn btn-primary btn-file">
+                                                Choose File <input type="file" id="fileInput" class="profileFile" accept="image/x-png, image/jpeg">
+                                            </span>
+                                        </span>
+                                        <input type="text" class="form-control" readonly>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 margin-top-15">
+                                    <div class="cropArea">
+                                        <img-crop image="orgLogoModel.Img" result-image="orgLogoModel.CroppedImage" area-type="square"></img-crop>
+                                    </div>
+                                </div>
+                                <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                                <div class="col-xs-12 margin-top-15 text-center">
+                                    <img ng-src="{{orgLogoModel.CroppedImage}}" style=" border: 1px solid #ccc; margin:0 auto">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 addProgramFoot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix" ng-show="viewModel=='Hierarchy'">
+            <div class="col-xs-12">
+                <div id="centerpanel" style="padding: 0px; margin: 0px; border: 0px;">
+                    <div bp-org-diagram data-options="myOptions" data-on-highlight-changed="onMyHighlightChanged()" style="border-style: none; border-width: 0px; width: 1280px; height: 1024px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $("input[type='image']").click(function () {
+        $("input[id='my_file']").click();
+    });
+    $(document).on('change', '.btn-file :file', function () {
+        var input = $(this),
+            numFiles = input.get(0).files ? input.get(0).files.length : 1,
+            label = input.val().replace(/\\/g, '/').replace(/.*\//, '');
+        input.trigger('fileselect', [numFiles, label]);
+    });
+    $(document).ready(function () {
+        $('.btn-file :file').on('fileselect', function (event, numFiles, label) {
+            var input = $(this).parents('.input-group').find(':text'),
+                log = numFiles > 1 ? numFiles + ' files selected' : label;
+            if (input.length) {
+                input.val(log);
+            } else {
+                if (log) alert(log);
+            }
+        });
+    });
+</script>

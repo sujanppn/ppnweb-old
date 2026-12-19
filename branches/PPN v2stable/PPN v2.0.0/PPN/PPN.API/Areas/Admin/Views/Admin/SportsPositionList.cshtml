@@ -1,0 +1,138 @@
+﻿@model IEnumerable<PPN.Entities.Models.Lookups.Position>
+
+@{
+    ViewBag.Title = "SportsPosition";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Sports Position</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddSportsPosition")
+</p>
+<div class="form-group">
+    @Html.Label( "SportsId", new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.DropDownList("SportsId", String.Empty)
+        @*@Html.ValidationMessageFor(model => model.SportsId)*@
+    </div>
+</div>
+<br>
+<br>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.PositionName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.CreatedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeletedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeletedDate)
+        </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.ShortName)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.SportsId)
+        </th>*@
+
+        <th>
+            @Html.DisplayNameFor(model=>model.SportsType.SportsName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PositionColor)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PositionIcon)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.PositionName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.CreatedBy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CreatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UpdatedBy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UpdatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DeletedBy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DeletedDate)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.ShortName)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.SportsId)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.SportsType.SportsName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PositionColor)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PositionIcon)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "EditSportsPosition", new { id = item.PositionId }) |
+          
+            @Html.ActionLink("Delete", "DeleteSportsPosition", new { id = item.PositionId }, new { onclick = "return confirm('Are you sure you wish to delete?');" })
+        </td>
+    </tr>
+}
+
+</table>
+
+<script type="text/javascript">
+
+    $(function () {
+        var val1=null, val2=null;
+        var subItems="";
+
+        $("#SportsId").change(function () {
+            val1 = $(this).val()
+            LoadSportsPostionList(val1);
+
+        });
+
+    });
+
+   function LoadSportsPostionList(val1)
+    {
+       var url = '@Url.Action("SportsPositionList", "Admin", new { id = "__param__" })';
+       window.location.href = url.replace('__param__', encodeURIComponent(val1));
+    }
+
+</script>

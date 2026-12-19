@@ -1,0 +1,171 @@
+﻿@model PPN.Entities.Models.User.InsertImportedPlayerFinal
+
+@{
+    ViewBag.Title = "InsertPlayerList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>InsertPlayerList</h2>
+
+@{
+    var Errorcount = ViewBag.ErrorCount ?? string.Empty;
+    var message = ViewBag.Message ?? string.Empty;
+    var MessageForCheckbox = ViewBag.MessageForChecking ?? string.Empty;
+}
+
+@using (Html.BeginForm())
+{
+    <div class="form-horizontal">
+        <h4>Insert Players </h4>
+        <hr />
+        @Html.ValidationSummary(true)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ImportNumber, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ImportNumber)
+                @Html.ValidationMessageFor(model => model.ImportNumber)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrganizationId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("OrganizationId", String.Empty)
+                @Html.ValidationMessageFor(model => model.OrganizationId)
+            </div>
+        </div>
+        <div id="SeasonDiv">
+            <div class="form-group">
+                @Html.LabelFor(model => model.SeasonId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownList("SeasonId", String.Empty)
+                    @*@Html.ValidationMessageFor(model => model.SeasonId)*@
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PlayerImport, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.PlayerImport)
+                @Html.ValidationMessageFor(model => model.PlayerImport)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CoachImport, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CoachImport)
+                @Html.ValidationMessageFor(model => model.CoachImport)
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Insert" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+<div>
+    @Html.ActionLink("Back to List", "ImportPlayerList")
+</div>
+
+<div id="ErrorLogTable" hidden="hidden">
+    <h5>ErrorLog for the records</h5>
+    <table class="table">
+        <tr>
+            <th>
+                Serial Number
+            </th>
+            <th>
+                ImportNumber
+            </th>
+            <th>
+                ErrorNumber
+            </th>
+            <th>
+                ErrorMessage
+            </th>
+            <th>
+                TableName
+            </th>
+            <th>
+                ErrorDate
+            </th>
+            <th>
+                ManualError
+            </th>
+
+        </tr>
+
+        @foreach (var item in Model.importErrorLogList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SerialNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ImportNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ErrorNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ErrorMessage)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TableName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ErrorDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ManualError)
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>
+<script type="text/javascript">
+    $(function () {
+        $('#PlayerImport').on('change', function () {
+            $('#CoachImport').prop('checked', false);
+            $("#SeasonDiv").show();
+        });
+        $('#CoachImport').on('change', function () {
+            $('#PlayerImport').prop('checked', false);
+            $("#SeasonDiv").hide();
+        });
+        $("#OrganizationId").change(function () {
+            val1 = $(this).val();
+
+            subitemsSeasonId = "<option value='" + null + "'>--select Season--</option>";
+            $.getJSON("@Url.Action("GetSeasonId", "Admin")", { organizationId: val1 }, function (data) {
+                $.each(data, function (index, item) {
+                    subitemsSeasonId += "<option value='" + item.SeasonId + "'>" + item.SeasonName + "</option>"
+                });
+                $("#SeasonId").html(subitemsSeasonId)
+            });
+        });
+
+    });
+    var message = '@message';
+    var ErrorCount = '@Errorcount';
+    var messageforCheckbox = '@MessageForCheckbox';
+    if (message == "post") {
+        if (ErrorCount > 0) {
+            $("#ErrorLogTable").show();
+        }
+        else {
+            if (!messageforCheckbox) {
+                alert("Records successfully Inserted in Respective Tables");
+            }
+            else {
+                alert(messageforCheckbox);
+            }
+        }
+    }
+    @{ViewBag.AlertMessage = string.Empty;}
+</script>

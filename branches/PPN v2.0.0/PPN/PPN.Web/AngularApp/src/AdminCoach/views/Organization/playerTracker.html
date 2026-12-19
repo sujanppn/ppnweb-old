@@ -1,0 +1,342 @@
+﻿<!--@{
+    ViewBag.Title = "PlayerTracker";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+}-->
+<style>
+    .k-grid-content {
+        height:auto !important;
+    }
+    /*.k-widget.k-window {
+        z-index: 100090 !important;
+    }*/
+</style>
+<div class="main-content noPadding" ng-controller="PlayerTrackerCtrl" block-ui="downloadBlockUI">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>
+                Player Tracker
+            </h1>
+            <div class="pt-select-wrap sm-margin-bottom-15">
+                <select class="clearfix pt-select" kendo-drop-down-list
+                        ng-model="_search.SeasonTeamId"
+                        k-options="seasonTeamOptions"
+                        ng-change="OnSeasonTeamChange('clear')"></select>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+
+        <div class="col-xs-12 clearfix search-wrap">
+            <div class="search-all input-group pro-info-field">
+                <input class="form-control" type="text" ng-model="_search.PlayerName" placeholder="First Name or Last Name" ng-enter="OnSeasonTeamChange('search')" autocomplete="on" />
+                <span class="input-group-btn">
+                    <button class="btn btn-submit mero-bttn" type="button" ng-click="OnSeasonTeamChange('search')"><i class="fa fa-search"></i></button>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+
+    <div class="row paddingAllBig bodyCont">
+
+        <ul class="tabs nav nav-pills">
+            <li><a href="" class="clickhereTabRoster current">Players</a></li>
+            <li><a href="" class="clickhereTabEligibility" ng-click="getEligibilityList()">Eligibility</a></li>
+        </ul>
+
+        <!--Roster player tracker tab-->
+        <div class="thisTab clickhereTabRosterCont top10" style="display:block;" ng-show="_search.SeasonTeamId">
+            <div class="table-responsive">
+                <div class="gridTable">
+                    <div class="maingrid"
+                         options="playerTrackerGridOptions"
+                         kendo-grid="trackerGrid"
+                         k-ng-delay="playerTrackerGridOptions.dataSource"></div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div id="SetJerseyNumber" class="popupSlide" style="display:none;margin-right:0px !important">
+                <div class="row">
+                    <div class="col-xs-12 popUpTitleBar" id="SetJerseyNumberTitleBar">
+                        <div class="row">
+                            <div class="pull-left">Set Jersey Number</div>
+                            <div class="pull-right">
+                                <span class="save-edit" ng-click="_saveJerseyNumber()">
+                                    <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                                </span>
+
+                                <span class="expandcompress" id="SetJerseyNumberCompExp" ng-click="SetJerseyNumberCompExp()">
+                                    <i class="fa fa-expand"></i>
+                                </span>
+                                <span class="callSlide" id="SetJerseyNumberCloseBtn" ng-click="SetJerseyNumberCloseBtn()">
+                                    <i class="fa fa-times"></i>
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div id="SetJerseyNumberBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+                        <div>
+                            <div class="profile-main-info profile-general-info">
+                                <ul class="mTeam-accor-div">
+
+                                    <li class="clearfix"><label class="labelTagPC">Team</label><span> {{TeamName}}</span></li>
+                                    <li class="clearfix"><label class="labelTagPC">Player</label><span> {{PlayerName}} </span></li>
+                                    <li class="clearfix">
+                                        <label class="labelTagPC">Jersey Number</label>
+                                        <span>
+                                            <input kendo-numeric-text-box
+                                                   k-format="'#'"
+                                                   k-min="0"
+                                                   k-max="99"
+                                                   ng-model="JerseyNumber" />
+                                        </span>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-12 addProgramFoot"></div>
+                </div>
+            </div>
+        </div>
+
+        <!--Eligibility tab-->
+        <div class="thisTab clickhereTabEligibilityCont top10" style="display:none;" ng-show="_search.SeasonTeamId">
+            <div class="table-responsive">
+                <div class="gridTable">
+                    <div class="maingrid"
+                         options="eligibilityGridOptions"
+                         kendo-grid="eligibilityGrid"
+                         k-ng-delay="eligibilityGridOptions.dataSource">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!--Slider Edit for Player tracker roster-->
+    <div id="EditPlayerInfoInPlayerTracker" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="EditPlayerInfoInPlayerTrackerTitleBar">
+                <div class="row">
+                    <div class="pull-left">Edit Player Information</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_savePlayerTracker()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+                        <span class="expandcompress" id="EditPlayerInfoInPlayerTrackerCompExp" ng-click="EditPlayerInfoInPlayerTrackerCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="EditPlayerInfoInPlayerTrackerCloseBtn" ng-click="EditPlayerInfoInPlayerTrackerCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+            <div id="EditPlayerInfoInPlayerTrackerBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class="pro-info-field">
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                <div class="nTitle"><i class="fa fa-fw fa-user margin-0"></i>{{_newPlayer.PlayerName}}</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                <label>Last Evaluation Score</label><br />
+                                {{_newPlayer.Evaluation | number : 2}}
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-12 add-new-items-hitter multiselct">
+                                <label>Eligible teams</label>
+                                <!--<select kendo-multi-select="eligibleMultiselect" k-options="selectOptions.EligibleTeamList" k-ng-model="_newPlayer.EligibleTeamIds"></select>-->
+
+                                <multi-select ng-model="selectdData"
+                                              input-model="EligibleTeamListMultiSelect"
+                                              button-label="Value"
+                                              item-label="Value"
+                                              tick-property="IsChecked">
+                                </multi-select>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-12 add-new-items-hitter multiselct">
+                                <label>Preferred positions</label>
+                                <!--<select kendo-multi-select="positionMultiselect" k-options="selectOptions.PreferredPositionList" k-ng-model="_newPlayer.PreferredPositionIds"></select>-->
+
+                                <multi-select ng-model="selectdData"
+                                              input-model="PreferredPositionListMultiSelect"
+                                              button-label="Value"
+                                              item-label="Value"
+                                              tick-property="IsChecked">
+                                </multi-select>
+
+                            </div>
+                        </div>
+                        <div class="row form-group" ng-show="_sportsName =='baseball' || _sportsName =='Baseball'">
+                            <div class="col-md-12 add-new-items-hitter multiselct">
+                                <label>Hitter type</label>
+                                <!--<select kendo-multi-select="hitterTypeMultiselect" k-options="selectOptions.HitterTypeList" k-ng-model="_newPlayer.HitterTypeIds"></select>-->
+
+                                <multi-select ng-model="selectdData"
+                                              input-model="HitterTypeListMultiSelect"
+                                              button-label="Value"
+                                              item-label="Value"
+                                              tick-property="IsChecked">
+                                </multi-select>
+
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-6 form-group">
+                                <label>Highest Age Level (eligible to play)</label><br />
+                                <select class="form-control" ng-options="s.Id as s.Value for s in ageLevelLookup" ng-model="_newPlayer.MaxAgeGroupId">
+                                    <option value="">Select highest age level..</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <!--rank popup-->
+    <div id="setRank" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="setRankTitleBar">
+                <div class="row">
+                    <div class="pull-left">Set Rank</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_savePlayerRank()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+
+                        <span class="expandcompress" id="setRankCompExp" ng-click="setRankCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="setRankCloseBtn" ng-click="setRankCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+            <div id="setRankBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+                <div>
+                    <div class="profile-main-info profile-general-info">
+                        <ul class="mTeam-accor-div">
+                            <li class="clearfix">
+                                <label class="labelTagPC">Rank</label>
+                                <span>
+                                    <input kendo-numeric-text-box
+                                           k-format="'#'"
+                                           k-min="1"
+                                           k-max="1000"
+                                           ng-model="playerRank" />
+                                </span>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+
+    <!-- Slider for notes-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/organization/playerTrackerNoteSlider.html?a=12.4'"></ng-include>
+
+    <!--Slider  for User Documents-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/organization/userDocInPlayerTracker.html'"></ng-include>
+
+    <!--Slider Image Preview-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/organization/documentPreviewPlayerTracker.html'"></ng-include>
+
+    <div class="clearfix"></div>
+
+    <!-- player public profile section-->
+    <!--<ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>- this include already in orgMemberRegistrationFormSlider-> 
+
+    <!-- Slider for Player contract -->
+    <ng-include src="'AngularApp/src/CommonUser/views/playerContractSlider.html'"></ng-include>
+
+    <!--User status slider-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/organization/userStatusPlayerSlider.html'"></ng-include>
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/organization/OrgMembershipFee/orgMemberRegistrationFormSlider.html"></ng-include-partial>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var windowheight = $(window).height();
+        if (windowheight > 450) {
+            var calendarHeight = windowheight - 380;
+        } else {
+            var calendarHeight = 300;
+        }
+        setTimeout(function () {
+            $('.k-grid-content').css('height', calendarHeight);
+        }, 800);
+        $("#user-info").html(localStorage._Username);
+    });
+    $(".clickhereTabRoster").click(function () {
+        $(this).parents('.bodyCont').find(".thisTab").hide();
+        $(".clickhereTabRosterCont").show();
+        $(this).parents('ul').find('li a').removeClass('current');
+        $(this).addClass('current');
+    });
+    $(".clickhereTabEligibility").click(function () {
+        $(this).parents('.bodyCont').find(".thisTab").hide();
+        $(".clickhereTabEligibilityCont").show();
+
+        $(this).parents('ul').find('li a').removeClass('current');
+        $(this).addClass('current');
+    });
+    function setTitle(selector) {
+        var x = 'a.' + selector;
+        setTimeout(function () {
+            var selector = $(x.toString());
+            $.each(selector, function () {
+                $(this).attr('title', $(this).text());
+            });
+        }, 4000);
+    }
+    setTitle('k-link');
+    $('#agendas').slimScroll({
+        height: '300px'
+    });
+    function parentHeight(childId, parentId) {
+        var childId = childId,
+            parentId = parentId,
+            parentHeight = $(parentId).height();
+        var childHeight = $(childId).height(parentHeight);
+    }
+    setTimeout(function () {
+        $('.result-list-wraper .result-list').first().addClass('selectedOne');
+    }, 1000);
+    $('.result-list-wraper').enscroll({
+        showOnHover: true,
+        verticalTrackClass: 'track',
+        verticalHandleClass: 'handle'
+    });
+    $(document).on('click', '.result-list', function () {
+        $('.result-list').removeClass('selectedOne');
+        $(this).addClass('selectedOne');
+    });
+</script>

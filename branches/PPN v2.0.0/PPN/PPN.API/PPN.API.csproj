@@ -1,0 +1,1415 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{91399635-AFB5-4594-A988-25EFEA5F79AD}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PPN.API</RootNamespace>
+    <AssemblyName>PPN.API</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\PPN.API.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr3.Runtime.3.5.1\lib\net40-client\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="AuthorizeNet, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AuthorizeNet.1.9.7\lib\AuthorizeNet.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper">
+      <HintPath>..\packages\AutoMapper.3.3.0\lib\net40\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper.Net4">
+      <HintPath>..\packages\AutoMapper.3.3.0\lib\net40\AutoMapper.Net4.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML, Version=0.94.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.0.94.2\lib\net40\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML.Extensions.WebApi, Version=0.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.Extensions.WebApi.0.2.1\lib\net45\ClosedXML.Extensions.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging, Version=3.4.1.0, Culture=neutral, PublicKeyToken=af08829b84f0328e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Common.Logging.3.4.1\lib\net40\Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging.Core, Version=3.4.1.0, Culture=neutral, PublicKeyToken=af08829b84f0328e, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Common.Logging.Core.3.4.1\lib\net40\Common.Logging.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.7.2.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.7.2\lib\net40\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="Elmah, Version=1.2.14706.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\elmah.corelibrary.1.2.2\lib\Elmah.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.0.3.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelNumberFormat.1.0.3\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="ExpressiveAnnotations">
+      <HintPath>..\packages\ExpressiveAnnotations.dll.2.7.1\lib\net45\ExpressiveAnnotations.dll</HintPath>
+    </Reference>
+    <Reference Include="FastMember, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FastMember.1.3.0\lib\net45\FastMember.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentValidation, Version=5.6.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentValidation.5.6.2.0\lib\Net45\FluentValidation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.0.0\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.1.0\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.1.0\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Client, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Client.2.2.0\lib\net45\Microsoft.AspNet.SignalR.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.2.0\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Owin.1.2.2\lib\net45\Microsoft.AspNet.SignalR.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Data.Edm, Version=5.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Data.Edm.5.6.1\lib\net40\Microsoft.Data.Edm.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.OData, Version=5.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Data.OData.5.6.1\lib\net40\Microsoft.Data.OData.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.3.1.0\lib\net45\Microsoft.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Cors, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Cors.3.1.0\lib\net45\Microsoft.Owin.Cors.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.1.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.3.1.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.1.0\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.1.0\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.1.0\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.1.0\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CommonServiceLocator.1.2\lib\portable-windows8+net40+sl5+windowsphone8\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity">
+      <HintPath>..\packages\Unity.3.5.1404.0\lib\win8\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Unity.3.5.1404.0\lib\net45\Microsoft.Practices.Unity.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Mvc, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Unity.Mvc.3.5.1404.0\lib\net45\Microsoft.Practices.Unity.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.RegistrationByConvention">
+      <HintPath>..\packages\Unity.3.5.1404.0\lib\net45\Microsoft.Practices.Unity.RegistrationByConvention.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.WebApi">
+      <HintPath>..\packages\Unity.AspNet.WebApi.3.5.1404.0\lib\net45\Microsoft.Practices.Unity.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Newtonsoft.Json.6.0.5\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NReco.PdfGenerator">
+      <HintPath>..\packages\NReco.PdfGenerator.1.1.15\lib\net20\NReco.PdfGenerator.dll</HintPath>
+    </Reference>
+    <Reference Include="NReco.VideoConverter, Version=1.1.3.0, Culture=neutral, PublicKeyToken=395ccb334978a0cd, processorArchitecture=MSIL">
+      <HintPath>..\packages\NReco.VideoConverter.1.1.3\lib\net20\NReco.VideoConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz, Version=2.3.1.0, Culture=neutral, PublicKeyToken=f6b8c98a402cc8a4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Quartz.2.3.1\lib\net40\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz.Unity.45">
+      <HintPath>..\packages\Quartz.Unity.1.3.1\lib\net45\Quartz.Unity.45.dll</HintPath>
+    </Reference>
+    <Reference Include="Simple.ImageResizer">
+      <HintPath>..\packages\Simple.ImageResizer.2.0.1\lib\net40\Simple.ImageResizer.dll</HintPath>
+    </Reference>
+    <Reference Include="Simple.ImageResizer.MvcExtensions">
+      <HintPath>..\packages\Simple.ImageResizer.MvcExtensions.1.0.0\lib\net45\Simple.ImageResizer.MvcExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.Core">
+      <HintPath>..\packages\Swashbuckle.Core.5.3.2\lib\net40\Swashbuckle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.Net.Http.Extensions">
+      <HintPath>..\packages\Microsoft.Net.Http.2.2.28\lib\net45\System.Net.Http.Extensions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Primitives">
+      <HintPath>..\packages\Microsoft.Net.Http.2.2.28\lib\net45\System.Net.Http.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Spatial, Version=5.6.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\System.Spatial.5.6.1\lib\net40\System.Spatial.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Cors">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.0.0\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.3\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.OData, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.OData.5.2.0\lib\net45\System.Web.Http.OData.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http.Owin, Version=5.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Owin.5.2.2\lib\net45\System.Web.Http.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.0.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.1\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.0.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.WebApi">
+      <HintPath>..\packages\Unity.WebAPI.5.1\lib\net45\Unity.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="WebActivatorEx">
+      <HintPath>..\packages\WebActivatorEx.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+    <Reference Include="WebApi.OutputCache.Core, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Strathweb.CacheOutput.WebApi2.0.10.0\lib\net45\WebApi.OutputCache.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="WebApi.OutputCache.V2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Strathweb.CacheOutput.WebApi2.0.10.0\lib\net45\WebApi.OutputCache.V2.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="App_QueuedEmailException\" />
+    <Folder Include="Areas\Admin\Views\EmailQueue\" />
+    <Folder Include="Properties\PublishProfiles\" />
+    <Folder Include="UploadedFiles\" />
+    <Folder Include="UserDocuments\" />
+    <Folder Include="UserMedia\" />
+    <Folder Include="UserProfile\" />
+    <Folder Include="Views\Location\" />
+    <Folder Include="Views\Parent\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\ODataConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\SwaggerConfig.cs" />
+    <Compile Include="App_Start\UnityConfig.cs" />
+    <Compile Include="App_Start\UnityJobFactory.cs" />
+    <Compile Include="App_Start\UnityMvcActivator.cs" />
+    <Compile Include="App_Start\UnityWebApiActivator.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Controllers\AdminController.cs" />
+    <Compile Include="Areas\Admin\Controllers\EmailQueueController.cs" />
+    <Compile Include="Areas\Admin\Controllers\FormValueRequiredAttribute.cs" />
+    <Compile Include="Areas\Admin\Controllers\HelpManagerController.cs" />
+    <Compile Include="Areas\Admin\Controllers\LicenseController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ModulePermissionController.cs" />
+    <Compile Include="Areas\Admin\Controllers\NotificationController.cs" />
+    <Compile Include="Areas\Admin\Controllers\OrganizationUsesController.cs" />
+    <Compile Include="Areas\Admin\Controllers\OrgPaymentController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ParameterBasedOnFormNameAndValueAttribute.cs" />
+    <Compile Include="Areas\Admin\Controllers\ParameterBasedOnFormNameAttribute.cs" />
+    <Compile Include="Areas\Admin\Controllers\ProgramBuilderController.cs" />
+    <Compile Include="Areas\Admin\Controllers\QueuedEmailController.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Areas\Admin\Controllers\ReservationController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SalesAgentController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SportsPositionController.cs" />
+    <Compile Include="Areas\Admin\Controllers\StationController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SurveyController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserManagerController.cs" />
+    <Compile Include="Areas\Admin\Models\AppUpdateNotifyModel.cs" />
+    <Compile Include="Areas\Admin\Models\PPNTransactionFeeViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SportsPositionViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UpdateOrgBillModel.cs" />
+    <Compile Include="Areas\Admin\ViewModelServices\AppReleaseNotificationByAdminViewModelService.cs" />
+    <Compile Include="Areas\HelpPage\ApiDescriptionExtensions.cs" />
+    <Compile Include="Areas\HelpPage\App_Start\HelpPageConfig.cs" />
+    <Compile Include="Areas\HelpPage\Controllers\HelpController.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageAreaRegistration.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageConfigurationExtensions.cs" />
+    <Compile Include="Areas\HelpPage\Models\HelpPageApiModel.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleKey.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ImageSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\InvalidSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ObjectGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\SampleDirection.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
+    <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
+    <Compile Include="CodeGen.aspx.cs">
+      <DependentUpon>CodeGen.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CodeGen.aspx.designer.cs">
+      <DependentUpon>CodeGen.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ActivityBuilderController.cs" />
+    <Compile Include="Controllers\BaseApiController.cs" />
+    <Compile Include="Controllers\ChatController.cs" />
+    <Compile Include="Controllers\CoachProfileController.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\DiscountController.cs" />
+    <Compile Include="Controllers\GameManagementController.cs" />
+    <Compile Include="Controllers\HitterHandicapController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\HubController.cs" />
+    <Compile Include="Controllers\ImageCropController.cs" />
+    <Compile Include="Controllers\InvitationController.cs" />
+    <Compile Include="Controllers\JoinController.cs" />
+    <Compile Include="Controllers\KpmController.cs" />
+    <Compile Include="Controllers\LibraryController.cs" />
+    <Compile Include="Controllers\LicenseController.cs" />
+    <Compile Include="Controllers\LocationController.cs" />
+    <Compile Include="Controllers\Lookups\DdlController.cs" />
+    <Compile Include="Controllers\Lookups\AvailableStateController.cs" />
+    <Compile Include="Controllers\Lookups\CoachSpeciallityController.cs" />
+    <Compile Include="Controllers\Lookups\CommonLookupController.cs" />
+    <Compile Include="Controllers\Lookups\DocTypeController.cs" />
+    <Compile Include="Controllers\Lookups\EventTypeController.cs" />
+    <Compile Include="Controllers\Lookups\HitterTypeController.cs" />
+    <Compile Include="Controllers\Lookups\MeasurementController.cs" />
+    <Compile Include="Controllers\Lookups\OrganizationLookupController.cs" />
+    <Compile Include="Controllers\Lookups\SportsTypeController.cs" />
+    <Compile Include="Controllers\OrgOccasionController.cs" />
+    <Compile Include="Controllers\OrgPublicAccessController.cs" />
+    <Compile Include="Controllers\ParentController.cs" />
+    <Compile Include="Controllers\PermissionGroupController.cs" />
+    <Compile Include="Controllers\SalesAgentController.cs" />
+    <Compile Include="Controllers\TeamsController.cs" />
+    <Compile Include="Controllers\MessageController.cs" />
+    <Compile Include="Controllers\NotificationController.cs" />
+    <Compile Include="Controllers\OrganizationController.cs" />
+    <Compile Include="Controllers\OrgMembershipController.cs" />
+    <Compile Include="Controllers\OrgPlayerController.cs" />
+    <Compile Include="Controllers\OrgPublicController.cs" />
+    <Compile Include="Controllers\OrgSettingsController.cs" />
+    <Compile Include="Controllers\Payment\PaymentAuthorizeNetController.cs" />
+    <Compile Include="Controllers\PlayerSettingsController.cs" />
+    <Compile Include="Controllers\ProfileController.cs" />
+    <Compile Include="Controllers\ProgramBuilderController.cs" />
+    <Compile Include="Controllers\RegisterController.cs" />
+    <Compile Include="Controllers\Lookups\RelationController.cs" />
+    <Compile Include="Controllers\ReportController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
+    <Compile Include="Controllers\ReservationController.cs" />
+    <Compile Include="Controllers\SchedulerController.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\SettingsController.cs" />
+    <Compile Include="Controllers\StationController.cs" />
+    <Compile Include="Controllers\SurveyController.cs" />
+    <Compile Include="Controllers\TickerController.cs" />
+    <Compile Include="Controllers\UserInfoController.cs" />
+    <Compile Include="Controllers\ValuesController.cs" />
+    <Compile Include="ExceptionHandling\ElmahExceptionLogger.cs" />
+    <Compile Include="ExceptionHandling\GenericExceptionHandler.cs" />
+    <Compile Include="ExceptionHandling\InternalServerErrorResult.cs" />
+    <Compile Include="Extensions\DateTimeExtensions.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\AutoMapperExtensions.cs" />
+    <Compile Include="Helper\Common.cs" />
+    <Compile Include="Helper\CreditCardUtility.cs" />
+    <Compile Include="Helper\DateTimeHelper.cs" />
+    <Compile Include="Helper\EncryptionHelper.cs" />
+    <Compile Include="Helper\ImageCropHelper.cs" />
+    <Compile Include="Helper\LogWriter.cs" />
+    <Compile Include="Helper\ModelConversionHelper.cs" />
+    <Compile Include="Helper\MultipartProviderHelper.cs" />
+    <Compile Include="Helper\UtilityHelpers.cs" />
+    <Compile Include="Helper\YahooWeatherHelper.cs" />
+    <Compile Include="HtmlExtensions.cs" />
+    <Compile Include="Hubs\ProcessStatusNotifyHub.cs" />
+    <Compile Include="Infrastructure\CollectionEditingHtmlExtensions.cs" />
+    <Compile Include="Infrastructure\FormResponseData.cs" />
+    <Compile Include="Infrastructure\JsonHtmlExtensions.cs" />
+    <Compile Include="Job\EventMetaReminderJob.cs" />
+    <Compile Include="Job\LicensePaymentJob.cs" />
+    <Compile Include="Job\OrgLicenseJob.cs" />
+    <Compile Include="Job\OrgMembershipJob.cs" />
+    <Compile Include="Job\ReservationJob.cs" />
+    <Compile Include="Job\SurveyJob.cs" />
+    <Compile Include="Models\CoachProfileModel.cs" />
+    <Compile Include="Models\Coach\CoachModel.cs" />
+    <Compile Include="Models\EmailHelper.cs" />
+    <Compile Include="Models\EventTypeModel.cs" />
+    <Compile Include="Models\Kendoui\DataSourceRequest.cs" />
+    <Compile Include="Models\Kendoui\DataSourceResult.cs" />
+    <Compile Include="Models\Kendoui\Dynamic.cs" />
+    <Compile Include="Models\Kendoui\Filter.cs" />
+    <Compile Include="Models\Kendoui\ModelStateExtensions.cs" />
+    <Compile Include="Models\Kendoui\QueryableExtensions.cs" />
+    <Compile Include="Models\Kendoui\Recurrence.cs" />
+    <Compile Include="Models\Kendoui\Sort.cs" />
+    <Compile Include="Models\MemberInfoModel.cs" />
+    <Compile Include="Models\Messages\MessageModel.cs" />
+    <Compile Include="Models\Messages\QueuedEmailListModel.cs" />
+    <Compile Include="Models\Messages\QueuedEmailModel.cs" />
+    <Compile Include="Models\Notifications\AndroidPushNotificationModel.cs" />
+    <Compile Include="Models\Notifications\iOSPushNotificationModel.cs" />
+    <Compile Include="Models\Notifications\NotificationModel.cs" />
+    <Compile Include="Models\Organization\OrganizationInfoModel.cs" />
+    <Compile Include="Models\Organization\OrganizationManagement.cs" />
+    <Compile Include="Models\Organization\OrgRulesSettingsModel.cs" />
+    <Compile Include="Models\Organization\OrgInvitationModel.cs" />
+    <Compile Include="Models\Organization\OrgSeasonModel.cs" />
+    <Compile Include="Models\Organization\OrgSeasonTeamModel.cs" />
+    <Compile Include="Models\Organization\OrgSponsorModel.cs" />
+    <Compile Include="Models\Organization\OrgTeamModel.cs" />
+    <Compile Include="Models\Organization\RecruitingCoachModel.cs" />
+    <Compile Include="Models\Organization\SaveSeasonTeamRoster.cs" />
+    <Compile Include="Models\PaginationModel.cs" />
+    <Compile Include="Models\PlayerSettingsModel.cs" />
+    <Compile Include="Models\AccountModel.cs" />
+    <Compile Include="Models\ProgramBuilder\ProgramBuilderParamModel.cs" />
+    <Compile Include="obj\Debug\TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs" />
+    <Compile Include="obj\Debug\TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs" />
+    <Compile Include="obj\Debug\TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs" />
+    <Compile Include="Plugins\Payments.AuthorizeNet\AuthorizeNetPaymentProcessorV2.cs" />
+    <Compile Include="Plugins\Payments.AuthorizeNet\AuthorizeNetPaymentProcessor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Plugins\Payments.AuthorizeNet\AuthorizeNetPaymentSettings.cs" />
+    <Compile Include="Plugins\Payments.AuthorizeNet\ConfigurationModel.cs" />
+    <Compile Include="Plugins\Payments.AuthorizeNet\PaymentInfoModel.cs" />
+    <Compile Include="Plugins\Payments.AuthorizeNet\ProcessPaymentRequest.cs" />
+    <Compile Include="Plugins\Payments.AuthorizeNet\TransactMode.cs" />
+    <Compile Include="Plugins\Payments.AuthorizeNet\Validators\PaymentInfoValidator.cs" />
+    <Compile Include="Providers\CustomAuthenticationManager.cs" />
+    <Compile Include="Providers\FacebookAuthProvider.cs" />
+    <Compile Include="Providers\FileUploadProvider.cs" />
+    <Compile Include="Providers\GoogleAuthProvider.cs" />
+    <Compile Include="Providers\RecurrenceParseProvider.cs" />
+    <Compile Include="Results\ChallengeResult.cs" />
+    <Compile Include="Validators\AgeRangeAttribute.cs" />
+    <Compile Include="Validators\BaseNopValidator.cs" />
+    <Compile Include="Validators\CreditCardPropertyValidator.cs" />
+    <Compile Include="Validators\ValidatorExtensions .cs" />
+    <Compile Include="ViewModelService\AutoPaymentViewModelService.cs" />
+    <Compile Include="ViewModelService\BillPaymentViewModelService.cs" />
+    <Compile Include="ViewModelService\Chat\ChatViewModelService.cs" />
+    <Compile Include="ViewModelService\CoachViewModelService.cs" />
+    <Compile Include="ViewModelService\DiscountViewModelService.cs" />
+    <Compile Include="ViewModelService\EvaluationViewModelService.cs" />
+    <Compile Include="ViewModelService\EventMetaReminderViewModelService.cs" />
+    <Compile Include="ViewModelService\GameManagementViewModelService.cs" />
+    <Compile Include="ViewModelService\GeneralFileViewModelService.cs" />
+    <Compile Include="ViewModelService\GuardianViewModelService.cs" />
+    <Compile Include="ViewModelService\ExternalLoginViewModelService.cs" />
+    <Compile Include="ViewModelService\HitterHandicap\HitterHandicapViewModelService.cs" />
+    <Compile Include="ViewModelService\KpmViewModelService.cs" />
+    <Compile Include="ViewModelService\LicenseViewModelService.cs" />
+    <Compile Include="ViewModelService\LocationViewModelService.cs" />
+    <Compile Include="ViewModelService\ModulePermission\ModulePermissionViewModelService.cs" />
+    <Compile Include="ViewModelService\Notification\ContractNotificationViewModelService.cs" />
+    <Compile Include="ViewModelService\Notification\EventNotificationViewModelService.cs" />
+    <Compile Include="ViewModelService\Notification\LicenseNotificationViewModelService.cs" />
+    <Compile Include="ViewModelService\Notification\OrgMembershipNotificationViewModelService.cs" />
+    <Compile Include="ViewModelService\OrganizationSetupViewModel.cs" />
+    <Compile Include="ViewModelService\OrganizationUsesViewModelServices.cs" />
+    <Compile Include="ViewModelService\OrgGroupViewModelService.cs" />
+    <Compile Include="ViewModelService\OrgLeaderBoardViewModelService.cs" />
+    <Compile Include="ViewModelService\OrgMembershipViewModelService.cs" />
+    <Compile Include="ViewModelService\OrgPaymentSettingViewModelService.cs" />
+    <Compile Include="ViewModelService\Parent\ParentViewModelServices.cs" />
+    <Compile Include="ViewModelService\ProfileViewModelService.cs" />
+    <Compile Include="ViewModelService\OrgPlayerViewModelService.cs" />
+    <Compile Include="ViewModelService\OrgPublicViewModelService.cs" />
+    <Compile Include="ViewModelService\PaymentReportViewModelService.cs" />
+    <Compile Include="ViewModelService\PlayerContractViewModelService.cs" />
+    <Compile Include="ViewModelService\QueuedEmailViewModelService.cs" />
+    <Compile Include="ViewModelService\ReportViewModelService.cs" />
+    <Compile Include="ViewModelService\PBActivityViewModelService.cs" />
+    <Compile Include="ViewModelService\PlayerSettingViewModelService.cs" />
+    <Compile Include="ViewModelService\PPNUserStore.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\ProfileModel.cs" />
+    <Compile Include="Models\RegisterModel.cs" />
+    <Compile Include="Models\SchedulerModel.cs" />
+    <Compile Include="Models\SelectModel.cs" />
+    <Compile Include="Models\SettingsModel.cs" />
+    <Compile Include="Job\SendQueueEmailJob.cs" />
+    <Compile Include="Models\TaskModel.cs" />
+    <Compile Include="Models\TeamAndPlayer.cs" />
+    <Compile Include="ViewModelService\ProgramBuilderViewModelService.cs" />
+    <Compile Include="ViewModelService\PushNotificationViewModelService.cs" />
+    <Compile Include="ViewModelService\OrgOccasionViewModelService.cs" />
+    <Compile Include="ViewModelService\ReservationViewModelService.cs" />
+    <Compile Include="ViewModelService\SalesAgentViewModelService.cs" />
+    <Compile Include="ViewModelService\SchedulerDeviceViewModelService.cs" />
+    <Compile Include="ViewModelService\SchedulerHelper.cs" />
+    <Compile Include="ViewModelService\SchedulerViewModelService.cs" />
+    <Compile Include="ViewModelService\SeasonExpireReminderViewModelService.cs" />
+    <Compile Include="ViewModelService\Setting\SettingViewModelService.cs" />
+    <Compile Include="ViewModelService\StationViewModelService.cs" />
+    <Compile Include="ViewModelService\SurveyViewModelService.cs" />
+    <Compile Include="ViewModelService\UserLibraryViewModelService.cs" />
+    <Compile Include="ViewModelService\UserManager.cs" />
+    <Compile Include="ModelValidation\ProfileValidation.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Providers\ApplicationOAuthProvider.cs" />
+    <Compile Include="Providers\CustomUserTokenProvider.cs" />
+    <Compile Include="Providers\NotificationProvider.cs" />
+    <Compile Include="Providers\RefreshTokenProvider.cs" />
+    <Compile Include="Startup.cs" />
+    <Compile Include="ViewModelService\NotificationViewModelService.cs" />
+    <Compile Include="ViewModelService\OrganizationViewModelService.cs" />
+    <Compile Include="ViewModelService\NotificationViewService.cs" />
+    <Compile Include="ViewModel\BankAccountViewModel.cs" />
+    <Compile Include="ViewModel\BhagMilestoneViewModel.cs" />
+    <Compile Include="ViewModel\BillPaymentViewModel.cs" />
+    <Compile Include="ViewModel\BiometricInformationViewModel.cs" />
+    <Compile Include="ViewModel\Chat\ChatViewModel.cs" />
+    <Compile Include="ViewModel\Coach\EventCoachCalendarViewModel.cs" />
+    <Compile Include="ViewModel\CommonModel.cs" />
+    <Compile Include="ViewModel\CommonPagingViewModel.cs" />
+    <Compile Include="ViewModel\DiscountViewModel.cs" />
+    <Compile Include="ViewModel\EventSchedule\UnscheduleReservationViewModel.cs" />
+    <Compile Include="ViewModel\ExternalLoginModels.cs" />
+    <Compile Include="ViewModel\GameManagementViewModel.cs" />
+    <Compile Include="ViewModel\HitterHandicap\HitterHandicapViewModel.cs" />
+    <Compile Include="ViewModel\InsertPlayerByCoachViewModel.cs" />
+    <Compile Include="ViewModel\KpmViewModel.cs" />
+    <Compile Include="ViewModel\License\OrgLicenseForPlayerIssueViewModel.cs" />
+    <Compile Include="ViewModel\License\OrgLicenseViewModel.cs" />
+    <Compile Include="ViewModel\LocationViewModel.cs" />
+    <Compile Include="ViewModel\MessageViewModel.cs" />
+    <Compile Include="ViewModel\ModulePermission\ModulePermissionViewModel.cs" />
+    <Compile Include="ViewModel\OrganizationViewModel.cs" />
+    <Compile Include="ViewModel\Organization\OrgLeaderBoardViewModel.cs" />
+    <Compile Include="ViewModel\Organization\OrgSharedFileViewModel.cs" />
+    <Compile Include="ViewModel\OrgContractTypeViewModel.cs" />
+    <Compile Include="ViewModel\OrgMembershipViewModel.cs" />
+    <Compile Include="ViewModel\OrgOccasion\OrgOccasionViewModel.cs" />
+    <Compile Include="ViewModel\OrgPlayerInputViewModel.cs" />
+    <Compile Include="ViewModel\OrgPublicViewModel.cs" />
+    <Compile Include="ViewModel\Parent\ParentViewModel.cs" />
+    <Compile Include="ViewModel\PBActivityViewModel.cs" />
+    <Compile Include="ViewModel\PlayerContractViewModel.cs" />
+    <Compile Include="ViewModel\PlayerDailyActivityLogViewModel.cs" />
+    <Compile Include="ViewModel\PlayerRankingViewModel.cs" />
+    <Compile Include="ViewModel\ProgramTemplateViewModel.cs" />
+    <Compile Include="ViewModel\ReportViewModel.cs" />
+    <Compile Include="ViewModel\Reservation\ReservationTypeInputViewModel.cs" />
+    <Compile Include="ViewModel\Reservation\ReservationViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ViewModel\Reservation\StationViewModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ViewModel\SalesAgent\SalesAgentViewModel.cs" />
+    <Compile Include="ViewModel\SchedulerDeviceViewModel.cs" />
+    <Compile Include="ViewModel\Setting\SettingViewModel.cs" />
+    <Compile Include="ViewModel\SurveyViewModel.cs" />
+    <Compile Include="ViewModel\UserLibraryViewModel.cs" />
+    <Compile Include="ViewModel\UserRegistrationService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Readme\Elmah.txt" />
+    <Content Include="Areas\HelpPage\HelpPage.css" />
+    <Content Include="bin\Antlr3.Runtime.dll" />
+    <Content Include="bin\AutoMapper.dll" />
+    <Content Include="bin\AutoMapper.Net4.dll" />
+    <Content Include="bin\CodeFirstStoredProcs.dll" />
+    <Content Include="bin\Common.Logging.Core.dll" />
+    <Content Include="bin\Common.Logging.dll" />
+    <Content Include="bin\Elmah.dll" />
+    <Content Include="bin\EntityFramework.dll" />
+    <Content Include="bin\EntityFramework.SqlServer.dll" />
+    <Content Include="bin\FluentValidation.dll" />
+    <Content Include="bin\LinqKit.dll" />
+    <Content Include="bin\Microsoft.AspNet.Identity.Core.dll" />
+    <Content Include="bin\Microsoft.AspNet.Identity.EntityFramework.dll" />
+    <Content Include="bin\Microsoft.AspNet.SignalR.Client.dll" />
+    <Content Include="bin\Microsoft.AspNet.SignalR.Core.dll" />
+    <Content Include="bin\Microsoft.Data.Edm.dll" />
+    <Content Include="bin\Microsoft.Data.OData.dll" />
+    <Content Include="bin\Microsoft.Practices.ServiceLocation.dll" />
+    <Content Include="bin\Microsoft.Practices.Unity.Configuration.dll" />
+    <Content Include="bin\Microsoft.Practices.Unity.dll" />
+    <Content Include="bin\Microsoft.Practices.Unity.Mvc.dll" />
+    <Content Include="bin\Microsoft.Practices.Unity.RegistrationByConvention.dll" />
+    <Content Include="bin\Microsoft.Practices.Unity.WebApi.dll" />
+    <Content Include="bin\Microsoft.Web.Infrastructure.dll" />
+    <Content Include="bin\Newtonsoft.Json.dll" />
+    <Content Include="bin\Owin.dll" />
+    <Content Include="bin\PPN.API.dll" />
+    <Content Include="bin\PPN.API.pdb" />
+    <Content Include="bin\PPN.API.XML">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="bin\PPN.Entities.dll" />
+    <Content Include="bin\PPN.Entities.pdb" />
+    <Content Include="bin\PPN.Service.dll" />
+    <Content Include="bin\PPN.Service.pdb" />
+    <Content Include="bin\PushSharp.Android.dll" />
+    <Content Include="bin\PushSharp.Android.pdb" />
+    <Content Include="bin\PushSharp.Apple.dll" />
+    <Content Include="bin\PushSharp.Apple.pdb" />
+    <Content Include="bin\PushSharp.Core.dll" />
+    <Content Include="bin\PushSharp.Core.pdb" />
+    <Content Include="bin\Quartz.dll" />
+    <Content Include="bin\Quartz.Unity.45.dll" />
+    <Content Include="bin\Repository.Pattern.dll" />
+    <Content Include="bin\Repository.Pattern.Ef6.dll" />
+    <Content Include="bin\Repository.Pattern.Ef6.pdb" />
+    <Content Include="bin\Repository.Pattern.pdb" />
+    <Content Include="bin\Service.Pattern.dll" />
+    <Content Include="bin\Service.Pattern.pdb" />
+    <Content Include="bin\Swashbuckle.Core.dll" />
+    <Content Include="bin\System.Net.Http.Extensions.dll" />
+    <Content Include="bin\System.Net.Http.Formatting.dll" />
+    <Content Include="bin\System.Net.Http.Primitives.dll" />
+    <Content Include="bin\System.Spatial.dll" />
+    <Content Include="bin\System.Web.Cors.dll" />
+    <Content Include="bin\System.Web.Helpers.dll" />
+    <Content Include="bin\System.Web.Http.dll" />
+    <Content Include="bin\System.Web.Http.OData.dll" />
+    <Content Include="bin\System.Web.Mvc.dll" />
+    <Content Include="bin\System.Web.Optimization.dll" />
+    <Content Include="bin\System.Web.Razor.dll" />
+    <Content Include="bin\System.Web.WebPages.Deployment.dll" />
+    <Content Include="bin\System.Web.WebPages.dll" />
+    <Content Include="bin\System.Web.WebPages.Razor.dll" />
+    <Content Include="bin\Unity.WebApi.dll" />
+    <Content Include="bin\WebActivatorEx.dll" />
+    <Content Include="bin\WebGrease.dll" />
+    <Content Include="CodeGen.aspx" />
+    <Content Include="Content\bootstrap-dtp\bootstrap-datepicker.min.css" />
+    <Content Include="Content\bootstrap-dtp\bootstrap-datepicker.min.js" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\images\doc.png" />
+    <Content Include="Content\images\pdf.png" />
+    <Content Include="Content\images\vid.png" />
+    <EmbeddedResource Include="CustomContent\BearerToken.js" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Areas\HelpPage\Views\Web.config" />
+    <Content Include="Areas\HelpPage\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Index.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\TextSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Samples.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Parameters.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\InvalidSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ImageSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\HelpPageApiModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ApiGroup.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Api.cshtml" />
+    <Content Include="Areas\Admin\Views\web.config" />
+    <Content Include="Areas\Admin\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddEmailAccount.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EmailAccountList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditEmailAccount.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\MessageTemplateList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddMessageTemplate.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditMessageTemplate.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\HitterTypeList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditHitterType.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddHitterType.cshtml" />
+    <Content Include="Areas\Admin\Views\SportsPosition\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\SportsPosition\_sportsWisePositions.cshtml" />
+    <Content Include="Areas\Admin\Views\SportsPosition\AddSportPosition.cshtml" />
+    <Content Include="Areas\Admin\Views\QueuedEmail\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\QueuedEmail\List.cshtml" />
+    <Content Include="Areas\Admin\Views\QueuedEmail\_CreateOrUpdate.cshtml" />
+    <Content Include="Areas\Admin\Views\UserManager\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UserManager\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UserManager\List.cshtml" />
+    <Content Include="Areas\Admin\Views\UserManager\_CreateOrUpdate.cshtml" />
+    <Content Include="Scripts\ckeditor\CHANGES.md" />
+    <Content Include="Scripts\ckeditor\LICENSE.md" />
+    <Content Include="Scripts\ckeditor\plugins\scayt\LICENSE.md" />
+    <Content Include="Scripts\ckeditor\plugins\scayt\README.md" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\LICENSE.md" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\README.md" />
+    <Content Include="Scripts\ckeditor\README.md" />
+    <Content Include="Scripts\ckeditor\skins\moono\readme.md" />
+    <Content Include="Areas\Admin\Views\HelpManager\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\HelpManager\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\HelpManager\List.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\SportsTypeList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddSportType.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditSportType.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\SportsPositionList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddSportsPosition.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditSportsPosition.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\UniformsList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddUniforms.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditUniforms.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\UserQuestionsList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddUserQuestion.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditUserQuestion.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\ActivityGroupList.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\AddActivityGroup.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\EditActivityGroup.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\PbTemplateCategoryList.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\AddPbTemplateCategory.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\EditPbTemplateCategory.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\ActivityTypeList.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\AddActivityType.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\EditActivityType.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\ActivityCategoryList.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\AddActivityCategory.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\EditActivityCategory.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\SkillLevelList.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\AddSkillLevel.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\EditSkillLevel.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EthnicityList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddEthnicity.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditEthnicity.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\CoachTitleList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddCoachTitle.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditCoachTitle.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\SurveyList.cshtml" />
+    <Content Include="Areas\Admin\Views\SurveyQuestions\SurveyQuestionsList.cshtml" />
+    <Content Include="Areas\Admin\Views\SurveyQuestions\_SurveyQuestionsList.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\_SurveyQuestionsList.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\SurveyQuestionsList.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\AddSurveyQuestions.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\AddSurvey.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\EditSurvey.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\CopySurvey.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\EditSurveyQuestions.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\QuestionOptionsList.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\AddSurveyQuestionOptions.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\_QuestionOptionsList.cshtml" />
+    <Content Include="Areas\Admin\Views\Survey\EditQuestionOptions.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\ActivityTypeCategoryList.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\AddActivityTypeCategory.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\View1.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\EditActivityTypeCategory.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\PBActivitySystemTypeList.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\AddPBactivitySystemType.cshtml" />
+    <Content Include="Areas\Admin\Views\ProgramBuilder\EditPBActivitySystemType.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\ImportPlayerList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\InsertImportedPlayerList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditImportedPlayer.cshtml" />
+    <Content Include="Areas\Admin\Views\License\GetOrganizationBill.cshtml" />
+    <Content Include="Areas\Admin\Views\License\UpdateOrganizationBill.cshtml" />
+    <Content Include="Areas\Admin\Views\License\BillPayment.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\CoachSpecialityList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PPNTransactionFeeList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddPPNTransactionFee.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditPPNTransactionFee.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\GetOrgPaymentEnableList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditOrgPaymentEnable.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PPNtoOrgPaymentList.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\List.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\AddOrgPayment.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_PartialKendoUI.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\OrgPaymentList.cshtml" />
+    <Content Include="Areas\Admin\Views\License\GetLicenseFeeRangeList.cshtml" />
+    <Content Include="Areas\Admin\Views\License\EditLicenseFeeRange.cshtml" />
+    <Content Include="Areas\Admin\Views\License\AddLicenseFeeRange.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\EditPPNtoOrgPayment.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\GetEventCollectedAmountList.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\PPNtoOrgPaymentList.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\PPNTransactionFeeList.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\SavePPNtoOrgPayment.cshtml" />
+    <Content Include="bin\PPN.API.dll.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Areas\Admin\Views\OrgPayment\OrgPaymentDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\AddOrgMembershipPayment.cshtml" />
+    <Content Include="Areas\Admin\Views\Station\StationTypeList.cshtml" />
+    <Content Include="Areas\Admin\Views\Station\StationTypeUpdate.cshtml" />
+    <Content Include="Areas\Admin\Views\Reservation\ReservationTypeList.cshtml" />
+    <Content Include="Areas\Admin\Views\Reservation\ReservationTypeUpdate.cshtml" />
+    <Content Include="Areas\Admin\Views\Reservation\Delete.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\GetSalesAgentListPartial.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddSalesAgents.cshtml" />
+    <Content Include="App_Settings\imageSize.json" />
+    <Content Include="App_Settings\menu.json" />
+    <Content Include="Areas\Admin\Views\License\AddLicense.cshtml" />
+    <Content Include="Areas\Admin\Views\License\OrgLicenseList.cshtml" />
+    <Content Include="Areas\Admin\Views\License\ViewLicenseHistory.cshtml" />
+    <Content Include="Areas\Admin\Views\License\GetLicenseFee.cshtml" />
+    <Content Include="Areas\Admin\Views\License\_LicenseFee.cshtml" />
+    <Content Include="Areas\Admin\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Admin\Views\License\UpdateLicenseFee.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\Error.cshtml" />
+    <Content Include="Areas\Admin\Views\Reservation\AddReservationPayment.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\PaymentHistory.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\Pay.cshtml" />
+    <Content Include="Areas\Admin\Views\License\ChangeLicenseType.cshtml" />
+    <Content Include="Areas\Admin\Views\License\GetLicensePendingBills.cshtml" />
+    <Content Include="App_Settings\ppnResources.json" />
+    <Content Include="Areas\Admin\Views\ModulePermission\ModuleListing.cshtml" />
+    <Content Include="Areas\Admin\Views\ModulePermission\CreateModule.cshtml" />
+    <Content Include="Areas\Admin\Views\License\LicensePaidBills.cshtml" />
+    <Content Include="Areas\Admin\Views\License\UpdatePaidBill.cshtml" />
+    <Content Include="Areas\Admin\Views\License\PayAPendingBill.cshtml" />
+    <Content Include="Areas\Admin\Views\License\ExtendTrial.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\AgentCommission.cshtml" />
+    <Content Include="Areas\Admin\Views\ModulePermission\UpdateModule.cshtml" />
+    <Content Include="Areas\Admin\Views\ModulePermission\DeleteModule.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\OrganizationUses\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\_AgentCommissionDetailPDF.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\_PartialCommissionType.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\AgentOrganizations.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\OrgSalesAgent.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\OrgSalesAgentUpdate.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\OrgSalesAgentCreate.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\AccountingReportByMonth.cshtml" />
+    <Content Include="Areas\Admin\Views\HelpManager\PressReleaseList.cshtml" />
+    <Content Include="Areas\Admin\Views\HelpManager\PressReleaseEdit.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\PPNIncomeOrganizationwise.cshtml" />
+    <Content Include="Areas\Admin\Views\OrgPayment\PPNIncomeOrganizationwiseDetail.cshtml" />
+    <Content Include="Areas\Admin\Views\SalesAgent\GetSalesAgentListPartial.cshtml" />
+    <Content Include="Areas\Admin\Views\Notification\AppUpdateNotification.cshtml" />
+    <Content Include="Areas\Admin\Views\License\AddAdvanceLicense.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddPartner.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditPartner.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PartnerReport.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PartnerReportByPartner.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PartnerReportOverall.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\PartnerReportList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\MobileAppUpdatesList.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\AddMobileAppUpdates.cshtml" />
+    <Content Include="Areas\Admin\Views\Admin\EditMobileAppUpdates.cshtml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\ckeditor\adapters\jquery.js" />
+    <Content Include="Scripts\ckeditor\build-config.js" />
+    <Content Include="Scripts\ckeditor\ckeditor.js" />
+    <Content Include="Scripts\ckeditor\config.js" />
+    <Content Include="Scripts\ckeditor\contents.css" />
+    <Content Include="Scripts\ckeditor\lang\af.js" />
+    <Content Include="Scripts\ckeditor\lang\ar.js" />
+    <Content Include="Scripts\ckeditor\lang\bg.js" />
+    <Content Include="Scripts\ckeditor\lang\bn.js" />
+    <Content Include="Scripts\ckeditor\lang\bs.js" />
+    <Content Include="Scripts\ckeditor\lang\ca.js" />
+    <Content Include="Scripts\ckeditor\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\lang\da.js" />
+    <Content Include="Scripts\ckeditor\lang\de.js" />
+    <Content Include="Scripts\ckeditor\lang\el.js" />
+    <Content Include="Scripts\ckeditor\lang\en-au.js" />
+    <Content Include="Scripts\ckeditor\lang\en-ca.js" />
+    <Content Include="Scripts\ckeditor\lang\en-gb.js" />
+    <Content Include="Scripts\ckeditor\lang\en.js" />
+    <Content Include="Scripts\ckeditor\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\lang\es.js" />
+    <Content Include="Scripts\ckeditor\lang\et.js" />
+    <Content Include="Scripts\ckeditor\lang\eu.js" />
+    <Content Include="Scripts\ckeditor\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\lang\fo.js" />
+    <Content Include="Scripts\ckeditor\lang\fr-ca.js" />
+    <Content Include="Scripts\ckeditor\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\lang\gl.js" />
+    <Content Include="Scripts\ckeditor\lang\gu.js" />
+    <Content Include="Scripts\ckeditor\lang\he.js" />
+    <Content Include="Scripts\ckeditor\lang\hi.js" />
+    <Content Include="Scripts\ckeditor\lang\hr.js" />
+    <Content Include="Scripts\ckeditor\lang\hu.js" />
+    <Content Include="Scripts\ckeditor\lang\id.js" />
+    <Content Include="Scripts\ckeditor\lang\is.js" />
+    <Content Include="Scripts\ckeditor\lang\it.js" />
+    <Content Include="Scripts\ckeditor\lang\ja.js" />
+    <Content Include="Scripts\ckeditor\lang\ka.js" />
+    <Content Include="Scripts\ckeditor\lang\km.js" />
+    <Content Include="Scripts\ckeditor\lang\ko.js" />
+    <Content Include="Scripts\ckeditor\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\lang\lt.js" />
+    <Content Include="Scripts\ckeditor\lang\lv.js" />
+    <Content Include="Scripts\ckeditor\lang\mk.js" />
+    <Content Include="Scripts\ckeditor\lang\mn.js" />
+    <Content Include="Scripts\ckeditor\lang\ms.js" />
+    <Content Include="Scripts\ckeditor\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\lang\no.js" />
+    <Content Include="Scripts\ckeditor\lang\pl.js" />
+    <Content Include="Scripts\ckeditor\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\lang\pt.js" />
+    <Content Include="Scripts\ckeditor\lang\ro.js" />
+    <Content Include="Scripts\ckeditor\lang\ru.js" />
+    <Content Include="Scripts\ckeditor\lang\si.js" />
+    <Content Include="Scripts\ckeditor\lang\sk.js" />
+    <Content Include="Scripts\ckeditor\lang\sl.js" />
+    <Content Include="Scripts\ckeditor\lang\sq.js" />
+    <Content Include="Scripts\ckeditor\lang\sr-latn.js" />
+    <Content Include="Scripts\ckeditor\lang\sr.js" />
+    <Content Include="Scripts\ckeditor\lang\sv.js" />
+    <Content Include="Scripts\ckeditor\lang\th.js" />
+    <Content Include="Scripts\ckeditor\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\lang\tt.js" />
+    <Content Include="Scripts\ckeditor\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\lang\uk.js" />
+    <Content Include="Scripts\ckeditor\lang\vi.js" />
+    <Content Include="Scripts\ckeditor\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\lang\zh.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\a11yhelp.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\af.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\ar.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\bg.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\ca.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\da.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\de.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\el.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\en-gb.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\en.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\es.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\et.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\fr-ca.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\gl.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\gu.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\he.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\hi.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\hr.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\hu.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\id.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\it.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\ja.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\km.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\ko.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\lt.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\lv.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\mk.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\mn.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\no.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\pl.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\pt.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\ro.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\ru.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\si.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\sk.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\sl.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\sq.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\sr-latn.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\sr.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\sv.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\th.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\tt.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\uk.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\vi.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\zh.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckeditor\plugins\about\dialogs\about.js" />
+    <Content Include="Scripts\ckeditor\plugins\about\dialogs\hidpi\logo_ckeditor.png" />
+    <Content Include="Scripts\ckeditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="Scripts\ckeditor\plugins\clipboard\dialogs\paste.js" />
+    <Content Include="Scripts\ckeditor\plugins\colordialog\dialogs\colordialog.js" />
+    <Content Include="Scripts\ckeditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="Scripts\ckeditor\plugins\div\dialogs\div.js" />
+    <Content Include="Scripts\ckeditor\plugins\find\dialogs\find.js" />
+    <Content Include="Scripts\ckeditor\plugins\flash\dialogs\flash.js" />
+    <Content Include="Scripts\ckeditor\plugins\flash\images\placeholder.png" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\button.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\checkbox.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\form.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\hiddenfield.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\radio.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\select.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\textarea.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\textfield.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\images\hiddenfield.gif" />
+    <Content Include="Scripts\ckeditor\plugins\icons.png" />
+    <Content Include="Scripts\ckeditor\plugins\icons_hidpi.png" />
+    <Content Include="Scripts\ckeditor\plugins\iframe\dialogs\iframe.js" />
+    <Content Include="Scripts\ckeditor\plugins\iframe\images\placeholder.png" />
+    <Content Include="Scripts\ckeditor\plugins\image\dialogs\image.js" />
+    <Content Include="Scripts\ckeditor\plugins\image\images\noimage.png" />
+    <Content Include="Scripts\ckeditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="Scripts\ckeditor\plugins\link\dialogs\link.js" />
+    <Content Include="Scripts\ckeditor\plugins\link\images\anchor.png" />
+    <Content Include="Scripts\ckeditor\plugins\link\images\hidpi\anchor.png" />
+    <Content Include="Scripts\ckeditor\plugins\liststyle\dialogs\liststyle.js" />
+    <Content Include="Scripts\ckeditor\plugins\magicline\images\hidpi\icon-rtl.png" />
+    <Content Include="Scripts\ckeditor\plugins\magicline\images\hidpi\icon.png" />
+    <Content Include="Scripts\ckeditor\plugins\magicline\images\icon-rtl.png" />
+    <Content Include="Scripts\ckeditor\plugins\magicline\images\icon.png" />
+    <Content Include="Scripts\ckeditor\plugins\pagebreak\images\pagebreak.gif" />
+    <Content Include="Scripts\ckeditor\plugins\pastefromword\filter\default.js" />
+    <Content Include="Scripts\ckeditor\plugins\preview\preview.html" />
+    <Content Include="Scripts\ckeditor\plugins\scayt\dialogs\options.js" />
+    <Content Include="Scripts\ckeditor\plugins\scayt\dialogs\toolbar.css" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_address.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_blockquote.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_div.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h1.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h2.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h3.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h4.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h5.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h6.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_p.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_pre.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\dialogs\smiley.js" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\angel_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\angel_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\angry_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\angry_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\broken_heart.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\broken_heart.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\confused_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\confused_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\cry_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\cry_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\devil_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\devil_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\embaressed_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\embarrassed_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\embarrassed_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\envelope.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\envelope.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\heart.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\heart.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\kiss.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\kiss.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\lightbulb.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\lightbulb.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\omg_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\omg_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\regular_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\regular_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\sad_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\sad_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\shades_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\shades_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\teeth_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\teeth_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\thumbs_down.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\thumbs_down.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\thumbs_up.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\thumbs_up.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\tongue_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\tongue_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\tounge_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\wink_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\wink_smile.png" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\af.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\ar.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\bg.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\ca.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\da.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\de.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\el.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\en-gb.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\en.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\es.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\et.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\fr-ca.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\gl.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\he.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\hr.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\hu.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\id.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\it.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\ja.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\km.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\lt.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\lv.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\no.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\pl.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\pt.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\ru.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\si.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\sk.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\sl.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\sq.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\sv.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\th.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\tt.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\uk.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\vi.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\zh.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\specialchar.js" />
+    <Content Include="Scripts\ckeditor\plugins\tabletools\dialogs\tableCell.js" />
+    <Content Include="Scripts\ckeditor\plugins\table\dialogs\table.js" />
+    <Content Include="Scripts\ckeditor\plugins\templates\dialogs\templates.css" />
+    <Content Include="Scripts\ckeditor\plugins\templates\dialogs\templates.js" />
+    <Content Include="Scripts\ckeditor\plugins\templates\templates\default.js" />
+    <Content Include="Scripts\ckeditor\plugins\templates\templates\images\template1.gif" />
+    <Content Include="Scripts\ckeditor\plugins\templates\templates\images\template2.gif" />
+    <Content Include="Scripts\ckeditor\plugins\templates\templates\images\template3.gif" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\ciframe.html" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\tmpFrameset.html" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\wsc.css" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\wsc.js" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\wsc_ie.js" />
+    <Content Include="Scripts\ckeditor\skins\moono\dialog.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\dialog_ie.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\dialog_ie7.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\dialog_ie8.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\dialog_iequirks.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\editor.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\editor_gecko.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\editor_ie.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\editor_ie7.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\editor_ie8.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\editor_iequirks.css" />
+    <Content Include="Scripts\ckeditor\skins\moono\icons.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\icons_hidpi.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\arrow.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\close.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\hidpi\close.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\hidpi\lock-open.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\hidpi\lock.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\hidpi\refresh.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\lock-open.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\lock.png" />
+    <Content Include="Scripts\ckeditor\skins\moono\images\refresh.png" />
+    <Content Include="Scripts\ckeditor\styles.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Views\PdfTemplates\img\gray-logo.png" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Areas\HelpPage\Views\_ViewStart.cshtml" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+    <Content Include="Views\Home\Login.cshtml" />
+    <Content Include="Views\Home\ExcelToSql.cshtml" />
+    <Content Include="Views\EmailTemplates\Reservation\ReservationPaymentSuccess.cshtml" />
+    <Content Include="Views\EmailTemplates\Common\OrgAddressTemplate.cshtml" />
+    <Content Include="Views\EmailTemplates\Reservation\ReservationSuccess.cshtml" />
+    <Content Include="Views\EmailTemplates\Reservation\ReservationConfirmation26hr.cshtml" />
+    <Content Include="Views\EmailTemplates\Reservation\ReservationPaymentFailed.cshtml" />
+    <Content Include="Views\EmailTemplates\Reservation\ReservationRequestReceived.cshtml" />
+    <Content Include="Views\EmailTemplates\Reservation\ReservationCancel.cshtml" />
+    <Content Include="Views\EmailTemplates\Reservation\ReservationRequestApproval.cshtml" />
+    <Content Include="Views\EmailTemplates\Reservation\ReservationUpdated.cshtml" />
+    <Content Include="Views\EmailTemplates\Common\PoweredByTemplate.cshtml" />
+    <Content Include="Views\EmailTemplates\Common\RecruitingPlayersConnect.cshtml" />
+    <Content Include="Views\EmailTemplates\PlayerLicense\_LicensePaymentSuccess.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\OrgMembershipBillReady.cshtml" />
+    <Content Include="Views\EmailTemplates\Common\DoNotReply.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\OrgMembershipBillDueNotify.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\OrgMembershipPaymentFailure.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\BillDueNotify.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\BillReady.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\PaymentFailure.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\Success.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\OrgMemberShipCancelAdmin.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\Cancel.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\ToBeDowngrade.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\Downgraded.cshtml" />
+    <Content Include="Views\EmailTemplates\EventMeta\RefundNotifyAdmin.cshtml" />
+    <Content Include="Views\EmailTemplates\EventMeta\RefundNotifyUser.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\InvoicePdf.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\EmailTemplates\EventMeta\RefundNotifyAdmin - Copy.cshtml" />
+    <Content Include="Views\EmailTemplates\EventMeta\EventInvitation.cshtml" />
+    <Content Include="Views\EmailTemplates\EventMeta\EventUpdate.cshtml" />
+    <Content Include="Views\EmailTemplates\ParentPlayer\PlayerParentMapRequest.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgGroup\JoinGroupSuccess.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgGroup\JoinGroupSuccessAdmin.cshtml" />
+    <Content Include="Views\EmailTemplates\Common\PoweredByTemplateWithContactInfo.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\PaymentFailure.cshtml" />
+    <Content Include="Views\Home\TestPdfWithChart.cshtml" />
+    <Content Include="Views\PdfTemplates\ActivityPerformanceReport.cshtml" />
+    <Content Include="Views\PdfTemplates\PPNPoweredByFooter.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\OrgMembershipCashCheckPayment.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\OrgMembershipCashCheckPaymentByCoach.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\OrgMembershipBillUpdateByCoach.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgMembership\OrgMembershipRefundNotifyUser.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\RefundNotifyOrg.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\RefundNotifyAdmin.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\AdvanceLicenseBillReady.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgLicense\OrgLicenseAdvanceBillUpdated.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgContractUpdated.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgContract\OrgContractUpdated.cshtml" />
+    <Content Include="Views\EmailTemplates\OrgContract\OrgContractAcknowledged.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Project_Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Frameworks\PushSharp.Android\PushSharp.Google.csproj">
+      <Project>{71e27c37-fbbf-481b-934b-1f7dbde3c5d6}</Project>
+      <Name>PushSharp.Google</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Frameworks\PushSharp.Apple\PushSharp.Apple.csproj">
+      <Project>{83c67156-893d-4aff-9169-db34771989cb}</Project>
+      <Name>PushSharp.Apple</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Frameworks\PushSharp.Core\PushSharp.Core.csproj">
+      <Project>{836f225f-6cd9-48de-910c-70f8a7cf54aa}</Project>
+      <Name>PushSharp.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Frameworks\Repository.Pattern.Ef6\Repository.Pattern.Ef6.csproj">
+      <Project>{f68a1d19-93fb-47c1-a22b-42bea3e4fd8c}</Project>
+      <Name>Repository.Pattern.Ef6</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Frameworks\Repository.Pattern\Repository.Pattern.csproj">
+      <Project>{6e682a14-c872-4813-b620-76e108dea683}</Project>
+      <Name>Repository.Pattern</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Frameworks\Service.Pattern\Service.Pattern.csproj">
+      <Project>{86f86650-ee3c-4372-8fec-40c2fe015022}</Project>
+      <Name>Service.Pattern</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PPN.Entities\PPN.Entities.csproj">
+      <Project>{ff262f79-c781-4c1a-b96c-c45d12f89767}</Project>
+      <Name>PPN.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PPN.Service\PPN.Service.csproj">
+      <Project>{3bf257a0-6c40-41e9-ab7b-e9acf471f6b3}</Project>
+      <Name>PPN.Service</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>4017</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:1111/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <Import Project="..\packages\AutoMapper.3.3.0\tools\AutoMapper.targets" Condition="Exists('..\packages\AutoMapper.3.3.0\tools\AutoMapper.targets')" />
+  <Import Project="..\packages\Microsoft.Bcl.Build.1.0.14\tools\Microsoft.Bcl.Build.targets" Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.14\tools\Microsoft.Bcl.Build.targets')" />
+  <Target Name="EnsureBclBuildImported" BeforeTargets="BeforeBuild" Condition="'$(BclBuildImported)' == ''">
+    <Error Condition="!Exists('..\packages\Microsoft.Bcl.Build.1.0.14\tools\Microsoft.Bcl.Build.targets')" Text="This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=317567." HelpKeyword="BCLBUILD2001" />
+    <Error Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.14\tools\Microsoft.Bcl.Build.targets')" Text="The build restored NuGet packages. Build the project again to include these packages in the build. For more information, see http://go.microsoft.com/fwlink/?LinkID=317568." HelpKeyword="BCLBUILD2002" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

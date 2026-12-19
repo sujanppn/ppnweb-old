@@ -1,0 +1,44 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Error</title>
+    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+    <style>
+        .errPg {
+            padding: 10px 10px 30px 10px;
+            border: 1px solid #ECECEC;
+            margin: 0 auto 0;
+            width: 50%;
+        }
+    </style>
+</head>
+<body>
+    @Html.Partial("_AppArea")
+    <div class="errPg">
+        <hgroup style="text-align:center;">
+            <h1><i class="fa fa-exclamation-triangle"></i>&nbsp;Error..</h1>
+            <h2>An error occurred while processing your request..</h2>
+        </hgroup>
+        <p style="text-align:center;">
+            <button class="btn btn-primary" onclick="goBack()">Go Back</button>
+            <button class="btn btn-primary" onclick="goHome()">Goto Home</button>
+        </p>
+    </div>
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+        function goHome() {
+            try {
+                window.location.assign(baseURL);
+            } catch (e) {
+            }
+        }
+    </script>
+</body>
+</html>

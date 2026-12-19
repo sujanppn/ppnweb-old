@@ -1,0 +1,279 @@
+﻿@using PPN.API.Helper
+@model  PPN.Entities.StoredProcedures.Models.Message.RecruitingPlayersConnectEmailModel
+@{
+    var displayFields = Model.DisplayFields.Split(',').ToList();
+    var intcount = 1;
+    var colspan = displayFields.Count() - 2;
+    var url = "";
+    var defaultImgUrl = CommonHelper.GetWebRootUrl() + "/Content/images/dummy-profile-img.png";
+}
+
+<div style="font-family: 'Open Sans', sans-serif;max-width:1200px;margin:0 auto;padding-top:20px">
+
+    <span style="font-size: 11px;float:right;margin-bottom:10px;">Do not reply to this message. Your message will not be received.</span>
+    <div style="clear:both"></div>
+
+    <div>
+        @if (!string.IsNullOrEmpty(Model.MessageText))
+        {
+            <p style=" border-top: 1px solid #e9e9e9; padding-top: 10px;">
+                @Html.Raw(Model.MessageText)
+            </p>
+        }
+
+        @if (Model.Profile != null && Model.Profile.Count > 0)
+        {
+            var imageurl = "";
+            <table align="center" style="border: 1px solid #dedede; font-size: 11px; line-height: 22px;  font-family:Verdana;">
+                <tbody>
+
+                    @foreach (var item in Model.Profile)
+                    {
+                        url = CommonHelper.GetWebRootUrl() + "/playerprofile?id=" + item.UserGUID + "&orgid=" + Model.OrganizationId + "&sportsId=" + Model.OrgSportsId + "&sportsName=" + Model.OrgSportsName + "&orgtype=" + Model.OrganizationTypeLookupName + "&displayFields=" + Model.DisplayFields;
+                        <tr>
+                            @if (displayFields.Any(x => x == "isImage"))
+                            {
+                                imageurl = item.UserProfileImage;
+                                if (string.IsNullOrEmpty(imageurl))
+                                {
+                                    imageurl = defaultImgUrl;
+                                }
+                                <td style="vertical-align: top; padding: 10px; border-bottom: 2px solid #dedede;">
+                                    <img src="@item.UserProfileImage" style="width:90px; height:100px; background-color:#dedede;">
+                                </td>
+                            }
+                            <td style="width: 85%; padding: 10px; vertical-align: top; margin-bottom: 5px; border-bottom: 2px solid #dedede;">
+                                <div style=" padding-bottom: 10px;">
+                                    @if (displayFields.Any(x => x == "isPlayerName"))
+                                    {
+                                        <span style="font-size: 14px;">@item.FirstName @item.LastName</span>
+                                    }
+                                    @if (displayFields.Any(x => x == "isGraduation"))
+                                    {
+                                        <span style="font-size:12px;">-  @item.GraduationYear</span>
+                                    }
+                                    @if (displayFields.Any(x => x == "isPosition"))
+                                    {
+                                        <span style="font-size:12px;">   @item.Position</span>
+                                    }
+                                </div>
+                                @if (displayFields.Any(x => x == "isCommittedStatus"))
+                                {
+                                    <strong>High School:</strong> @item.CommittedCollegeUniversity
+                                }
+                                <table>
+                                    <tr>
+                                        @if (displayFields.Any(x => x == "isHeight"))
+                                        {
+                                            <td style="width:100px;">
+                                                <strong>Height:</strong>
+                                                @if (!string.IsNullOrEmpty(item.Height))
+                                                {
+                                                    <span>@item.Height</span>
+                                                }
+                                            </td>
+                                        }
+                                        @if (displayFields.Any(x => x == "isWeight"))
+                                        {
+                                            <td style="width:100px;">
+                                                <strong>Weight:</strong>
+                                                @if (!string.IsNullOrEmpty(item.Weight))
+                                                {
+                                                    <span>@item.Weight lbs</span>
+                                                }
+                                            </td>
+                                        }
+                                        @if (displayFields.Any(x => x == "isRating"))
+                                        {
+                                            <td style="width:150px;">
+                                                <strong>NCSA Rating:</strong> @item.Rating
+                                            </td>
+                                        }
+                                    </tr>
+                                    <tr>
+                                        @if (displayFields.Any(x => x == "isGpa"))
+                                        {
+                                            <td style="width:100px;">
+                                                <strong>GPA:</strong> @item.GPA
+                                            </td>
+                                        }
+                                        @if (displayFields.Any(x => x == "isAct"))
+                                        {
+                                            <td style="width:100px;">
+                                                <strong>ACT:</strong> @item.ACTScore
+                                            </td>
+                                        }
+                                        @if (displayFields.Any(x => x == "isSat"))
+                                        {
+                                            <td style="width:100px;">
+                                                <strong>SAT:</strong> @item.SATScore
+                                            </td>
+                                        }
+                                    </tr>
+                                </table>
+                                @if (displayFields.Any(x => x == "isEmail"))
+                                {
+                                    <div><strong>Email:</strong> <a href="#">@item.UserEmail</a></div>
+                                }
+                                @if (displayFields.Any(x => x == "isNotes") && !string.IsNullOrEmpty(item.Notes))
+                                {
+                                    @*<div style="width:400px; text-align: justify;">
+                                        <strong>Notes:</strong> @Html.Raw(item.Notes)
+                                    </div>*@
+                                }
+                                <div style="text-align: right; font-size: 14px; font-weight: bold;">
+                                    <a href="@url" style="text-decoration: none; color:#565d67 !important;"> View Profile</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+
+        @*@if (Model.Profile != null && Model.Profile.Count > 0)
+            {
+
+                <table cellpadding='10' style='border: 1px solid #e9e9e9'>
+                    <thead>
+                        <tr>
+                            <th width='20px;' align='left' style='background-color: #e9e9e9'>SN.</th>
+                            @if (displayFields.Any(x => x == "isImage"))
+                            {
+                                <th width='45px' align='left' style='background-color: #e9e9e9'></th>
+
+                            }
+                            @if (displayFields.Any(x => x == "isPlayerName"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Name</th>
+                            }
+
+                            @if (displayFields.Any(x => x == "isGender"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Gender</th>
+                            }
+                            @if (displayFields.Any(x => x == "isDob"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Date of Birth</th>
+                            }
+                            @if (displayFields.Any(x => x == "isGraduation"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Graduation Year</th>
+                            }
+                            @if (displayFields.Any(x => x == "isPosition"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Position</th>
+                            }
+                            @if (displayFields.Any(x => x == "isProfessionalExperience"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Professional Experience</th>
+                            }
+
+                            @if (displayFields.Any(x => x == "isPhone"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Phone</th>
+                            }
+                            @if (displayFields.Any(x => x == "isEmail"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Email</th>
+                            }
+                            @if (displayFields.Any(x => x == "isCommittedStatus"))
+                            {
+                                <th align='left' style='background-color: #e9e9e9'>Committed To</th>
+                            }
+                        </tr>
+                    </thead>
+                    
+                    <tbody>
+
+                        @foreach (var item in Model.Profile)
+                        {
+
+                            url = CommonHelper.GetWebRootUrl() + "/playerprofile?id=" + item.UserGUID + "&orgid=" + Model.OrganizationId + "&sportsId=" + Model.OrgSportsId + "&orgtype=" + Model.OrganizationTypeLookupName + "&displayFields=" + Model.DisplayFields;
+                            <tr>
+                                <td>@intcount</td>
+                                @if (displayFields.Any(x => x == "isImage"))
+                                {
+                                    var imageurl = item.UserProfileImage;
+                                    if (string.IsNullOrEmpty(imageurl))
+                                    {
+                                        imageurl = CommonHelper.GetWebRootUrl() + "/Content/images/dummy-profile-img.png";
+                                    }
+                                    <td>
+                                        <a target='_blank' href='@url'><img width='45' src='@imageurl' alt='@item.FirstName @item.LastName'/></a>
+
+                                    </td>
+
+                                }
+                                @if (displayFields.Any(x => x == "isPlayerName"))
+                                {
+                                    <td>
+                                        <a target='_blank' href='@url'>@item.FirstName @item.LastName</a>
+                                    </td>
+                                }
+
+                                @if (displayFields.Any(x => x == "isGender"))
+                                {
+                                    <td >@item.Gender</td>
+                                }
+                                @if (displayFields.Any(x => x == "isDob"))
+                                {
+                                    <td >@item.Birthdate</td>
+                                }
+                                @if (displayFields.Any(x => x == "isGraduation"))
+                                {
+                                    <td >@item.GraduationYear</td>
+                                }
+                                @if (displayFields.Any(x => x == "isPosition"))
+                                {
+                                    <td >@item.Position</td>
+                                }
+                                @if (displayFields.Any(x => x == "isProfessionalExperience"))
+                                {
+                                    <td >@item.ProfessionalExperience</td>
+                                }
+
+                                @if (displayFields.Any(x => x == "isPhone"))
+                                {
+                                    <td>@item.Phone</td>
+                                }
+                                @if (displayFields.Any(x => x == "isEmail"))
+                                {
+                                    <td>@item.UserEmail</td>
+                                }
+                                @if (displayFields.Any(x => x == "isCommittedStatus"))
+                                {
+                                    <td >@item.CommittedCollegeUniversity</td>
+                                }
+                            </tr>
+
+                                if (displayFields.Any(x => x == "isNotes") &&!string.IsNullOrEmpty(item.Notes))
+                                {
+
+                                    <tr>
+                                        <td colspan="2" valign="top"><br/>Coaches Note:</td>
+
+                                        <td colspan="@colspan" style="padding: 11px; background: #f8f8f8; color: #4a4a4a;">
+                                            @Html.Raw(item.Notes)
+
+                                        </td>
+                                    </tr>
+
+                                }
+
+                            intcount++;
+                        }
+                    </tbody>
+                </table>
+
+
+            }*@
+
+        @{
+            Html.RenderPartial("~/Views/EmailTemplates/Common/OrgAddressTemplate.cshtml", Model.OrganizationId);
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+
+</div>

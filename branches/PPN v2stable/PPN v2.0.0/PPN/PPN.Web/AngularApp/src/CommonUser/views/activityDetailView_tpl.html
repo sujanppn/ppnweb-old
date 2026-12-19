@@ -1,0 +1,173 @@
+﻿
+<style>
+    .fancybox-overlay {
+        z-index: 100003 !important;
+    }
+</style>
+
+<div ng-controller="ActivityPreviewCtrl">
+
+    <!--Activity Detail View-->
+    <div class="popupSlide boxWrapper paddingAll" id="previewActivity" style="display:none;z-index:100001">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="previewActivityTitleBar">
+                <div class="row">
+                    <div class="pull-left">
+                        Activity Detail
+                    </div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="previewActivityCompExp" ng-click="previewActivityCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="previewActivityCloseBtn" ng-click="previewActivityCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 popupSlideBody" id="previewActivityBody">
+                <div class="clearfix">
+                    <div class="col-xs-12">
+                        <span class="pTitle">{{_activity.ActivityName}}</span>
+                    </div>
+                    <div class="clearfix"></div>
+
+                    <div class="profile-main-info profile-general-info col-xs-12 col-lg-9">
+                        <div class="clearfix">
+                            <ul class="col-xs-12 col-sm-6">
+                                <li class="clearfix"><label class="labelTagPC">Category</label><span> {{_activity.PBTemplateCategoryName}}</span></li>
+                                <li class="clearfix" ng-if="_activity.PBTemplateCategoryName=='Sport'"><label class="labelTagPC">Sport</label><span> {{_activity.ActivitySportsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Activity Type </label><span> {{_activity.ActivityTypeName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Activity Category</label><span>  {{_activity.ActivityCategoryName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Type</label><span> {{_activity.MeasurementTypeName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Unit</label><span>  {{_activity.MeasurementUnitName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Type(2)</label><span> {{_activity.MeasurementTypeName2}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Unit(2)</label><span>  {{_activity.MeasurementUnitName2}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Type(3)</label><span> {{_activity.MeasurementTypeName3}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Unit(3)</label><span>  {{_activity.MeasurementUnitName3}}</span></li>
+                            </ul>
+                            <ul class="col-xs-12 col-sm-6">
+                                <li class="clearfix"><label class="labelTagPC">{{_activity.ActivityTypeName}} Type</label><span>   {{_activity.ActivitySubTypeName}}</span></li>
+                                <li class="clearfix" ng-show="isExercise"><label class="labelTagPC">Body Parts</label><span> {{_activity.ActivityBodyPartsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Age Level</label><span> {{_activity.ActivityAgeGroupsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Intensity</label><span> {{_activity.IntensityName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Skill Level</label><span> {{_activity.PBSkillLevelName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Minimum Age</label><span> {{_activity.MinimumAge}} years</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Duration Suggested</label><span> {{_activity.SuggestedDuration}} minutes</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Security</label><span> {{_activity.SecurityTypeFullName}}</span></li>
+                                <li class="clearfix" ng-if="_activity.UseSet==true"><label class="labelTagPC">Sets</label><span> {{_activity.TotalSets}}</span></li>
+                                <li class="clearfix" ng-if="_activity.UseSet==true"><label class="labelTagPC">Reps</label><span> {{_activity.TotalReps}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Tempo</label><span> {{_activity.Tempo}}</span></li>
+                                <!--<li class="clearfix"><label class="labelTagPC">Owner</label><span> {{_activity.ActivityOwner}}</span></li>-->
+                            </ul>
+                            <div class="clearfix"></div>
+                            <hr />
+                            <div class="clearfix"></div>
+                            <ul class="col-xs-12">
+                                <li class="clearfix"><label class="labelTagPC">Equipments</label><br /><span class="info"> {{_activity.EquipmentName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Activity Description</label><br /><span class="info">  {{_activity.Description}}</span></li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!--Preview Activity media tab-->
+                    <div class="col-xs-12 col-lg-3">
+                        <div class="clearfix g-info">
+                            <div class="col-xs-12 top5">
+                                <label>Video</label>
+                                <!--<i class="fa fa-film btn-media pull-right" title="Preview video" style="width:125px"
+                                   ng-click="loadVideo(_activity.VideoPath)"
+                                   ng-if="_activity.VideoPath.length != null && _activity.VideoPath.length > 0">&nbsp;Preview video</i>-->
+
+                                <i class="fa fa-film btn-media pull-right" title="Preview video" style="width:125px"
+                                   ng-click="loadVideo(_activity.VideoPath)"
+                                   ng-if="_activity.VideoPath && _activity.VideoPath.length && _activity.VideoPath[0].IsUrl!=true">&nbsp;Preview video</i>
+
+                                <span ng-repeat="f in _activity.VideoPath | filter : {'IsUrl': true} track by $index">
+                                    <i class="fa fa-film btn-media pull-right" title="{{f.FileUrl}}" style="width:125px"
+                                       ng-click="openVideoPlayer(f.FileUrl)">&nbsp;&nbsp;Video link</i>
+                                </span>
+
+                            </div>
+                            <hr />
+                            <div class="clearfix"></div>
+
+                            <div class="col-xs-12 top5">
+                                <label>Images</label>
+                                <i class="fa fa-camera btn-media pull-right" title="Preview images" style="width:125px"
+                                   ng-click="previewImages(_activity.ImagePath)"
+                                   ng-if="_activity.ImagePath.length != null && _activity.ImagePath.length > 0">&nbsp;Preview images</i>
+                            </div>
+                            <hr />
+                            <div class="clearfix"></div>
+
+                            <div class="col-xs-12 top5">
+                                <label>Instruction File</label>
+                                <i class="fa fa-file-pdf-o btn-media pull-right" title="Download file" style="width:125px"
+                                   ng-click="downloadPDF(_activity.InstructionFilePath)"
+                                   ng-if="_activity.InstructionFilePath.length != null && _activity.InstructionFilePath.length > 0">&nbsp;Download pdf</i>
+                            </div>
+                            <hr />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <!--Modal for Video player-->
+    <!--<div class="modal fade" id="videoPlayerModal" tabindex="-1" role="dialog" aria-labelledby="videoPlayerModalLabel" aria-hidden="true" data-backdrop="static" style="width: 640px;height: 480px;z-index:100002">
+        <div class="modal-dialog" style="width:600px !important;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="videoPlayerModalLabel">Media Player</h4>
+                </div>
+                <div class="modal-body pro-info-field" id="videoPreview">
+
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+
+
+    <div id="programBuilderVideo" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="programBuilderVideoTitleBar">
+                <div class="row">
+
+                    <div class="pull-left">Media Player</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="programBuilderVideoCompExp" ng-click="programBuilderVideoCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="programBuilderVideoCloseBtn" ng-click="programBuilderVideoCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="programBuilderVideoBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix" style="background-color: white;">
+                    <center>
+                        <div id="videoPreview">
+
+                        </div>
+                    </center>
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+
+
+</div>

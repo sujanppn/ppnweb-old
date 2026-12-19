@@ -1,0 +1,86 @@
+﻿
+<div id="OrgGameStat" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="OrgGameStatTitleBar">
+            <div class="row">
+
+                <div class="pull-left">Game Stats Details</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="OrgGameStatCompExp" ng-click="OrgGameStatCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="OrgGameStatCloseBtn" ng-click="OrgGameStatCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="OrgGameStatBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row">
+
+                <div class="clearfix">
+                    <div class="col-xs-12">
+                        <div class="widget-body">
+                            <div class="widget-main table-responsive">
+                                <div>
+                                    <center> <div class="nTitle">{{SelectedTeamName}}</div> </center>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:4.7142%;">Date</th>
+                                                <th style="width:14%;">Title</th>
+                                                <th style="width:13%;">Opponent</th>
+                                                <th style="width:4.7142%;">AB</th>
+                                                <th style="width:4.7142%;">H</th>
+                                                <th style="width:4.7142%;">QAB</th>
+                                                <th style="width:4.7142%;">AVG</th>
+                                                <th style="width:4.7142%;">P</th>
+                                                <th style="width:4.7142%;">HITS</th>
+                                                <th style="width:4.7142%;">BB</th>
+                                                <th style="width:4.7142%;">K</th>
+                                                <th style="width:4.7142%;">RUN</th>
+                                                <th style="width:4.7142%;">IP</th>
+                                                <th style="width:4.7142%;">ER</th>
+                                                <th style="width:4.7142%;">ASST</th>
+                                                <th style="width:7%;">CHANCES</th>
+                                                <th style="width:4.7142%;">WIN</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="item in GameStatOrgGameWiseList">
+                                                <td class="center">{{item.GameDate | date:'MM/dd/yyyy'}}</td>
+                                                <td class="center" ng-click="GetAllPlayerListWithStatsData(item.GameRosterId,item.RosterName)" style="cursor:pointer;"><a>{{item.RosterName}}</a></td>
+                                                <td class="center">{{item.OpponentTeamName}}</td>
+                                                <td class="center">{{item.AtBat}}</td>
+                                                <td class="center">{{item.BatHits}}</td>
+                                                <td class="center">{{item.QABs}}</td>
+                                                <td class="center">{{item.Average}}</td>
+                                                <td class="center">{{item.PitchCount}}</td>
+                                                <td class="center">{{item.PitchHits}}</td>
+                                                <td class="center">{{item.BB}}</td>
+                                                <td class="center">{{item.K}}</td>
+                                                <td class="center">{{item.Runs}}</td>
+                                                <td class="center">{{item.Innings}}</td>
+                                                <td class="center">{{item.Errors}}</td>
+                                                <td class="center">{{item.Assists}}</td>
+                                                <td class="center">{{item.TotalChances}}</td>
+                                                <td class="center">{{item.WinLoss}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <hr />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

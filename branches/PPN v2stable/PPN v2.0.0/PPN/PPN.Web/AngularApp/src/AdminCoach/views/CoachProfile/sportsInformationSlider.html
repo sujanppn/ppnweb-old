@@ -1,0 +1,56 @@
+﻿
+
+<div id="SportsInformationSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="SportsInformationSliderTitleBar">
+            <div class="row">
+                <div class="pull-left"> {{TitleName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="summitSportInfo()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="SportsInformationSliderCompExp" ng-click="SportsInformationSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="SportsInformationSliderCloseBtn" ng-click="SportsInformationSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="SportsInformationSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div>
+                    <form name="sportForm">
+                        <div>
+                            <div>
+                                <div class="pro-info-field">
+                                    <div class='address-add'>
+                                        <div class="row">
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Sport <span style="color:RED;"></span></label>
+                                                <select class="form-control" ng-model="_newCoachSports.SportId" ng-options="sp.Id as sp.Value for sp in GetSportList"></select>
+                                            </div>
+                                            <div class="col-md-12 form-group">
+                                                <!--<label for="fname">Biography <span style="color:RED;">*</span></label>-->
+                                                <label for="fname">Biography<span style="color:red" ng-show="sportForm.biography.$error.required">*</span></label>
+                                                <textarea rows="12" class="form-control" ng-model="_newCoachSports.Biography" name="biography" required></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div class="modal-footer">
+                                    <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                                    <button type="button" class="btn btn-save" ng-click="summitSportInfo()">Save</button>
+
+                                </div>-->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+

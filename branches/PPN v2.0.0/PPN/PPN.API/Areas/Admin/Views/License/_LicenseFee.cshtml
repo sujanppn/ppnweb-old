@@ -1,0 +1,17 @@
+﻿@using PPN.Entities.StoredProcedures.Models.License
+@model LicenseFee
+
+<tr>
+    <td>@Model.LicenseTypeName</td>
+    <td>@Model.LicenseDescription</td>
+    <td>@{string isFree = (Model.IsFree) ? "Yes" : "No";} @isFree</td>
+    <td>@{string isIntroductory = (Model.IsIntroductory) ? "Yes" : "No";} @isIntroductory</td>
+    <td>@Model.PlayerMonthlyFee</td>
+    <td>@Model.YearlyFeePerPlayer</td>
+    <td>@Model.IntroductoryMonthlyFee</td>
+    <td>@Model.IntroductoryYearlyFee</td>
+    <td>@Model.CutOffDays</td>
+    <td>@Model.EffectiveDate.ToShortDateString()</td>
+    <td>@Model.PricePerAdditionPlayer</td>
+    <td>@Html.ActionLink("Edit", "UpdateLicenseFee", new { licenseTypeId = Model.LicenseTypeId})</td>
+</tr>

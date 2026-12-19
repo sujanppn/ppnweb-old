@@ -1,0 +1,84 @@
+﻿<style>
+    td, th {
+        vertical-align: middle !important;
+    }
+</style>
+<div id="EditSelectedStationSlider" class="popupSlide" ng-controller="EditSelectedStationCtrl"
+     style="display:none;margin-right:0px !important; min-height: 999px">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar noPrint" id="editSelectedStationSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Edit Activity Area</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_editSelectedStations()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                    </span>
+                    <span class="callSlide" id="editSelectedStationSliderCloseBtn" ng-click="editSelectedStationSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="editSelectedStationSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-top:15px;">
+            <div class="clearfix">
+                <!--Edit Reservation form-->
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-12">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-4 col-lg-3 form-group">
+                                            <label class="top5">Activity Area <span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-8 col-lg-9">
+                                            <div class="clearfix">
+                                                <div class="form-group">
+                                                    <select class="form-control" ng-model="_editStation.StationId"
+                                                            ng-options="s.StationId as s.StationName for s in _availableStationList">
+                                                        <option value="">Select activity area..</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-4 col-lg-3  form-group">
+                                            <label class="top5">Date and Time <span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-8 col-lg-9">
+                                            <div class="clearfix">
+                                                <div class="form-group date-time-wrapper margin-right-15 pull-left" style="width:140px;">
+                                                    <input kendo-date-picker ng-model="_editStation.rvDate" k-format="'MM/dd/yyyy'" k-min="_dateToday"
+                                                           onkeydown="return false;" onkeyup="return false;"
+                                                           ng-change="_editStation.StartDate = _editStation.rvDate + ' ' + _editStation.rvStartTime; _editStation.EndDate = _editStation.rvDate + ' ' + _editStation.rvEndTime;" />
+                                                </div>
+                                                <div class="pull-left" style="position:relative">
+                                                    <div class="pull-left form-group date-time-wrapper">
+                                                        <input kendo-time-picker ng-model="_editStation.rvStartTime" k-format="'hh:mm tt'" id="rvStartTimeEdit"
+                                                               style="width:116px;" onkeydown="return false;" onkeyup="return false;"
+                                                               ng-change="_editStation.StartDate = _editStation.rvDate + ' ' + _editStation.rvStartTime;
+                                                                   _editStation.rvEndTime = changeRvEndtimeByStartime(_editStation.StartDate, _editStation.reservationHour);
+                                                                   _editStation.EndDate = _editStation.rvDate + ' ' + _editStation.rvEndTime;" />
+                                                    </div>
+                                                    <div class="pull-left form-group date-time-wrapper margin-left-15">
+                                                        <input kendo-time-picker ng-model="_editStation.rvEndTime" k-format="'hh:mm tt'" id="rvEndTimeEdit"
+                                                               style="width:116px;" onkeydown="return false;" onkeyup="return false;"
+                                                               ng-change="_editStation.EndDate = _editStation.rvDate + ' ' + _editStation.rvEndTime;" />
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

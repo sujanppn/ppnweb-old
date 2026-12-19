@@ -1,0 +1,40 @@
+﻿
+<div id="PlayerActivityNoteSlider" class="popupSlide"  style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="PlayerActivityNoteSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Player Activity Note</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="savePlayerActivityNote()">Save</span>
+                    <span class="expandcompress" ng-click="sliderMinMax('#PlayerActivityNoteSlider', 'S')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" ng-click="sliderClose('#PlayerActivityNoteSlider', 'S')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="PlayerActivityNoteSliderBody" class="col-xs-12 popupSlideBody">
+            <div class="clearfix">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-12 fs-18">{{_playerActivityNote.ActivityName}}</label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="col-xs-12">Player Notes</label>
+                                <div class="col-xs-12">
+                                    <textarea class="form-control" rows="10" ng-model="_playerActivityNote.Note"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

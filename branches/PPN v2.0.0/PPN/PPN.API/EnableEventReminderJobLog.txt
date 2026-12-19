@@ -1,0 +1,21 @@
+ Error:One or more errors occurred.   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at System.Threading.Tasks.Task`1.get_Result()
+   at CodeFirstStoredProcs.CodeFirstStoredProcs.CallStoredProc(DbContext context, StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3156
+   at PPN.Entities.PPNContextSp.ExecSp(StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\StoredProcedures\PPNContext.cs:line 22
+   at PPN.Service.Scheduler.TaskService.GetEventMetaReminderUsers(Int64 eventMetaId) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Service\Scheduler\TaskService.cs:line 1035
+   at PPN.API.ViewModelService.EventMetaReminderViewModelService.GetEventInviteesForEventReminderNotification(EventMetaReminderModel model) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\ViewModelService\EventMetaReminderViewModelService.cs:line 62
+   at PPN.API.Job.EventMetaReminderJob.Execute(IJobExecutionContext context) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Job\EventMetaReminderJob.cs:line 47
+ Error:One or more errors occurred.   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at System.Threading.Tasks.Task`1.get_Result()
+   at CodeFirstStoredProcs.CodeFirstStoredProcs.CallStoredProc(DbContext context, StoredProc procedure, IEnumerable`1 parms) in E:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3156
+   at PPN.Entities.PPNContextSp.ExecSp(StoredProc procedure, IEnumerable`1 parms) in E:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\StoredProcedures\PPNContext.cs:line 22
+   at PPN.Service.Notification.NoticeReceiverService.AddNotification(Int32 messageFrom, Nullable`1 messageTo, String notifReceivers, String messageCategory, String shortMessage, String messageDetail, Nullable`1 emailOn, String msgFromType, String msgToType, String url, String messageDetailMobile, String module, String action, String& msgType, String& msgText) in E:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Service\Notification\NoticeReceiverService.cs:line 262
+   at PPN.API.ViewModelService.NotificationViewService`1.PushNotification(Int32 messageFrom, Nullable`1 messageTo, Int32[] receivers, String messageCategory, String shortMessage, String messageDetail, Nullable`1 emailOn, String msgFromType, String msgToType, String url, String messageDetailMobile, String module, String action) in E:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\ViewModelService\NotificationViewService.cs:line 77
+   at PPN.API.ViewModelService.NotificationViewModelService.SendEventReminderNotification(EventMetaReminderModel task, List`1 eventReminderIds, String userType) in E:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\ViewModelService\NotificationViewModelService.cs:line 1276
+ Error:Object reference not set to an instance of an object.   at PPN.API.ViewModelService.NotificationViewModelService.SendEventReminderNotification(EventMetaReminderModel task, List`1 eventReminderIds, String userType) in E:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\ViewModelService\NotificationViewModelService.cs:line 1261
+ Error:Object reference not set to an instance of an object.   at PPN.API.ViewModelService.NotificationViewModelService.SendEventReminderNotification(EventMetaReminderModel task, List`1 eventReminderIds, String userType) in E:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\ViewModelService\NotificationViewModelService.cs:line 1261
+
+
+

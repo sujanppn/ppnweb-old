@@ -1,0 +1,649 @@
+﻿@{
+    var rootUrl = Url.Content("~/");
+    var hubURL = System.Web.Configuration.WebConfigurationManager.AppSettings["apiBaseURL"].ToString() + "/signalr/hubs";
+    bool useBundle = true;
+    try { useBundle = bool.Parse(System.Web.Configuration.WebConfigurationManager.AppSettings["UseBundle"]); }
+    catch (Exception) { }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta charset="utf-8" />
+    <title></title>
+    <base href="@rootUrl" />
+    <meta name="description" content="overview &amp; stats" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <link href="~/WebContent/assets/css/font-awesome.min.css" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,700italic,700,500italic,500,400italic,300italic,300|family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+    <!-- SmartMenus jQuery Bootstrap Addon CSS -->
+    @*for print control*@
+    <style media="screen">
+        .noPrint {
+            display: block;
+        }
+
+        .k-pager-wrap, .yesPrint {
+            display: block !important;
+        }
+    </style>
+    <style media="print">
+        .k-pager-wrap, .noPrint {
+            display: none !important;
+        }
+
+        .yesPrint {
+            display: block;
+        }
+    </style>
+    @Styles.Render("~/bundles/coachLayoutCss")
+    @*<link href="~/Content/testSrch.css" rel="stylesheet" />*@
+</head>
+<body class="glossed nooverflow">
+    <div class="slider-overlay"></div>
+    @Html.Partial("_AppArea")
+    @Scripts.Render("~/bundles/commonJs")
+    <script src="@hubURL"></script>
+    <script>
+        @*var isTab = "@PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true)";
+    var isMobile = "@Request.Browser.IsMobileDevice";
+    window.global.isTabOrMobile = isTab == "True" || isMobile == "True";
+    // Check login
+    if (localStorage._Token == undefined || localStorage._Token == null) {
+        location.assign(baseURL + '/Web/Home');
+    }
+    if (localStorage._UserType !== "Coach") {
+        //location.assign(baseURL + '/user-p#/playerhome');
+        global.clearLocalStorage();
+        if (location.pathname == 'Web/Home') {
+            location.reload();
+        }
+        else {
+            location.assign(baseURL + '/Web/Home');
+        }
+    }*@
+        var isTab = "@PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true)",
+            isMobile = "@Request.Browser.IsMobileDevice";
+        window.global.isMobile = (isMobile === "True");
+        window.global.isTabOrMobile = "True" == isTab || "True" == isMobile, (void 0 == localStorage._Token || null == localStorage._Token) && location.assign(baseURL + "/Web/Home"), "Coach" !== localStorage._UserType && (global.clearLocalStorage(), "Web/Home" == location.pathname ? location.reload() : location.assign(baseURL + "/Web/Home"));
+    </script>
+    @if (Session["CurrentRoleName"] == null)
+    {
+        <script>
+            var setSessionRole = function () {
+                if (localStorage['_OrgId'] && localStorage['_OrgId'] !== '0') {
+                    var _currentOrg = global.getMatchedPropertyByProperty(JSON.parse(localStorage['_Roles'])['ROLELIST'], 'OrganizationId', parseInt(localStorage['_OrgId']));
+                    if (_currentOrg !== null) {
+
+                        var params = {
+                            LicenseType: localStorage._LicenseType,
+                            RoleName: _currentOrg['RoleName'],
+                            Packages: localStorage._Packages
+                        };
+
+                        $.post(baseURL + "/User/SetUserSession", params)
+                            //$.get(baseURL + '/User/SetOrgRole/' + _currentOrg['RoleName'])
+                            .success(function (data) {
+                                location.reload();
+                            })
+                            .error(function (data) {
+                                logOut();
+                            });
+                    }
+                    else {
+                        sessionTimeout();
+                    }
+                }
+                else {
+                    if (localStorage['_Roles']) {
+                        var roleList = JSON.parse(localStorage['_Roles'])['ROLELIST'];
+                        if (roleList && roleList.length > 0) {
+                            logOut();
+                        }
+                    }
+                    else {
+                        logOut();
+                    }
+                }
+            }
+            setSessionRole();
+            function logOut() {
+                global.clearLocalStorage();
+
+                if (location.pathname === 'Web/Home') {
+                    location.reload();
+                }
+                else {
+                    location.assign(baseURL + '/Web/Home');
+                }
+            };
+            function sessionTimeout() {
+                global.clearLocalStorage();
+                if (location.pathname === '/account/' || location.pathname === 'Web/Home' || location.pathname === '/' || location.pathname === '') {
+                    location.reload();
+                }
+                else {
+                    alert('Your session have expired. Please login to continue..');
+                    location.assign(baseURL + '/account/#/login');
+                }
+            }
+        </script>
+    }
+    <div class="all-wrapper fixed-header hide-side-menu">
+        <!--Header bar fixed-->
+        <div class="page-header noPrint"  ng-controller="OrgBarCtrl" id="black-barOrgBar" ng-cloak block-ui="barBlockUI" style="background-color:{{_selectedSeason.SeasonColor.length>0?_selectedSeason.SeasonColor:'#000'}};background-image:none;">
+            <div class="header-links clearfix full-width-header-links">
+                <a class="current logo notThisClass" href="@(rootUrl + "admin-c#/home")"><img id="dashLogo" class='dash-logo' src='~/Content/assets/images/ppn/logo-invert.png'></a>
+                
+                <a class="hover-link upgrade-license-label show-license-tag" href="/admin-c#/licenseDetail" id="upgradeLicenseShowHide" style="display:none;">
+                    <i class="fa fa-upload" style="display:inline-block"></i>
+                    <span>Upgrade License</span>
+                </a>
+
+                <a class="hover-link upgrade-license-label show-license-tag" href="/admin-c#/licenseDetail">
+                    <span id="licenseTypeNameHolderId"></span>
+                </a>
+
+                <ul class="nav ace-nav not-smart-menu notThisClass">
+                    <!--Invitation dropdown-->
+                    <li>
+                        <div id="black-barInvitation">
+                            <a data-toggle="dropdown" class="dropdown-toggle" href="" ng-click="getRequestList()" title="Invitation">
+                                <i class="ace-icon fa fa-user-plus"></i>
+                                <span class="badge badge-grey" ng-if="_inviteReq.invitationCount!=0">{{_inviteReq.invitationCount}}</span>
+                            </a>
+                            <ul class="dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close some-custom-hai">
+                                <li>
+                                    <a href="javascript:void(0)">
+                                        Invitation
+                                    </a>
+                                </li>
+                                <li ng-repeat="req in InviteRequestList track by $index">
+                                    <a href="javascript:void(0)" class="clearfix">
+                                        <div class="for-tauko">
+                                            <img class="img-thumbnail" ng-src="{{req.ProfilePhoto}}" alt="img" />
+                                        </div>
+                                        <div class="for-noti">
+                                            <span class="for-noti1" title="{{req.OrganizationName}}">{{req.OrganizationName}}</span>
+                                            <span class="for-noti2">invited as {{req.JoinType}}</span>
+                                        </div>
+                                        <div class="for-btn">
+                                            <button class="btn btn-close" ng-click="denyRequest(req.InvitationGuid)">Deny</button>
+                                            <button class="btn btn-submit" ng-click="acceptRequest(req.InvitationGuid)">Accept</button>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li style="display:none;">
+                                    <a href="javascript:void(0)">
+                                        <span>No Invitation</span>
+                                    </a>
+                                </li>
+                                <li style="display:none;">
+                                    <a href="javascript:void(0)" ng-click="seeAllInvitationList()">
+                                        See all invitation...
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <!--Message dropdown-->
+                    <li>
+                        <a href="javascript:void(0)" data-toggle="dropdown" class="dropdown-toggle" ng-click="getInboxMsg()" title="Message">
+                            <i class="ace-icon fa fa-envelope"></i>
+                            <span class="badge badge-important" ng-show="unreadMsgCount>0">{{unreadMsgCount}}</span>
+                        </a>
+                        <ul class="dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close some-custom-hai">
+                            <li>
+                                <a href="javascript:void(0)">
+                                    Unread Messages
+                                </a>
+                            </li>
+                            <li ng-repeat="msg in _inboxMsg track by $index">
+                                <a href="javascript:void(0)" ng-click="gotoMsgDetail(msg.GUID)" class="clearfix">
+                                    <span class="header-name">{{msg.AuthorName}}</span>
+                                    <span class="header-msg">{{msg.Message}}</span>
+
+                                    <span class="header-time" am-time-ago="msg.SentOnUtc"><i class="fa fa-clock-o"></i></span>
+                                </a>
+                            </li>
+                            <li ng-show="_inboxMsg.length==0">
+                                <a href="javascript:void(0)">
+                                    <span>No Messages</span>
+                                </a>
+                            </li>
+                            <li ng-click="_gotoMessages()">
+                                <a href="javascript:void(0)">
+                                    See all messages...
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <!--Chat-->
+                    @*<li>
+                            <a href="@(rootUrl + "admin-c#/chat")" title="PPN Chat">
+                                <i class="ace-icon fa fa-comments"></i>
+                            </a>
+                        </li>*@
+                    <!--Notification dropdown-->
+                    <li>
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#" ng-click="getNotificationList()" title="Notification">
+                            <i class="ace-icon fa fa-bell icon-animated-bell"></i>
+                            <span class="badge badge-important" ng-if="_notif.NotifCount!=0">{{_notif.NotifCount}}</span>
+                        </a>
+                        <ul class="dropdown-menu-right dropdown-navbar navbar-pink dropdown-menu dropdown-caret dropdown-close some-custom-hai">
+                            <li>
+                                <a href="javascript:void(0)">
+                                    Notifications
+                                </a>
+                            </li>
+                            <li class="dropdown-header notificationdrop" ng-repeat="item in shortNotificationList  track by $index">
+                                <a href="javascript:void(0)">
+                                    <i class="fa fa-times" ng-click="deleteNotifiction(item.NotificationId)"></i>
+                                    <div ng-if="item.Seen ===true" ng-click="ReadDetailsNotification(item.NotificationId)">
+
+                                        <span class="header-msg">{{item.ShortMessage}}</span>
+                                        <div class="clearfix">
+                                            <span class="header-time" am-time-ago="item.CreatedDate"><i class="fa fa-clock-o"></i></span>
+                                        </div>
+                                    </div>
+                                    <div ng-if="item.Seen === false" ng-click="ReadDetailsNotification(item.NotificationId)" class="unread">
+                                        <span class="header-msg">{{item.ShortMessage}}</span>
+                                        <div class="clearfix">
+                                            <div class="pull-right header-time noti-time">
+                                                <span class="header-time" am-time-ago="item.CreatedDate"><i class="fa fa-clock-o"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li style="display:none;">
+                                <a href="javascript:void(0)">
+                                    <span>No Notification</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@(rootUrl + "admin-c#/allnotification")" ng-if="shortNotificationList.length > 0">
+                                    See all notifications...
+                                </a>
+                            </li>
+                        </ul>
+                        @Html.Partial("_PartialNotificationDetail")
+                    </li>
+                    <!--User dropdown-->
+                    <li>
+                        <a data-toggle="dropdown" href="#" class="dropdown-toggle">
+                            <div class="hidden-sm hidden-xs">
+                                <img class="nav-user-photo" src="" alt="" id="navUserPhoto" />
+                                <span class="user-info" id="user-info"></span>
+                                <i class="ace-icon fa fa-caret-down"></i>
+                            </div>
+                            <div class="visible-xs visible-sm">
+                                <i class=" fa fa-info-circle"></i>
+                                <i class="ace-icon fa fa-caret-down"></i>
+                            </div>
+                        </a>
+                        <ul class="user-menu dropdown-menu-right dropdown-menu dropdown-yellow dropdown-caret dropdown-close">
+                            <li data-toggle="modal" data-target="#change-password">
+                                <a href="javascript:void(0)">
+                                    <i class="ace-icon fa fa-exchange"></i>Change Password
+                                </a>
+                            </li>
+                            <li>
+                            <li>
+                                <a href="@(rootUrl+"admin-c#/profile")">
+                                    <i class="ace-icon fa fa-user"></i>Profile
+                                </a>
+                            </li>
+                            <li ng-click="gotoMyOrganization()">
+                                <a href="javascript:void(0)">
+                                    <i class="ace-icon fa fa-users" style="font-size: 15px;"></i>My Organization
+                                </a>
+                            </li>
+                            <li>
+                                <a href="admin-c#/coachmyapp">
+                                    <i class="ace-icon fa fa-user" style="font-size: 15px;"></i>My Devices & Apps
+                                </a>
+                            </li>
+
+                            @if (Session["CurrentRoleName"] != null && Session["CurrentRoleName"].ToString() == "org_admin")
+                            {
+                                <li>
+                                    <a href="@(rootUrl+"admin-c#/notificationsetting")">
+                                        <i class="ace-icon fa fa-user" style="font-size: 15px;"></i>Notification Setting
+                                    </a>
+                                </li>
+                            }
+
+                            <li data-toggle="modal" data-target="#verify-password">
+                                <a href="javascript:void(0)">
+                                    <i class="ace-icon fa fa-key"></i>Security Question
+                                </a>
+                            </li>
+                            <li id="accountOpenDialog">
+                                <a href="javaScript:void(0);">
+                                    <i class="ace-icon fa fa-cog"></i>Account Setting
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@(rootUrl + "admin-c#/contract")">
+                                    <i class="ace-icon fa fa-file-text-o"></i>My Contract
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0)" ng-click="reloadCoachRoles()">
+                                    <i class="ace-icon fa fa-users"></i>Reload My Roles
+                                </a>
+                            </li>
+                            
+                            @*<ul class="nav navbar-nav smart-cstm-menu notThisClass">
+                                    <li ng-show="(_orgList.length > 0)">
+                                        <a href="javascript:void(0)" class="clearfix" style="padding-bottom:10px;">
+                                            <i class="fa fa-university pull-left" style="color: #e6e7e8; margin-top: 1px;"></i>
+                                            <label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Set Default Organization</label>
+                                            <span style="color:#fff;" class="org-season-label-wrapper pull-left"> {{_currentOrg.OrganizationName}}</span>
+                                            <span class="caret pull-left" style="color:#fff;margin-top:9px;margin-left:5px"></span>
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li ng-repeat="org in _orgList | orderBy:'OrganizationName' track by $index">
+                                                <a href="javascript:void(0)"><span ng-click="handleOrgChange(org)">{{org.OrganizationName}} </span><span ng-class="org.ChildOrg.length>0?'caret':''"></span></a>
+                                                <ul class="dropdown-menu " ng-if="org.ChildOrg.length>0">
+                                                    <li ng-repeat="child in org.ChildOrg | orderBy:'OrganizationName' track by $index">
+                                                        <a href="javascript:void(0)">
+                                                            <span ng-click="handleOrgChange(child)">{{child.OrganizationName}}</span> <span ng-class="child.ChildOrg.length>0?'caret':''"></span>
+                                                        </a>
+                                                        <ul class="dropdown-menu " ng-if="child.ChildOrg.length>0">
+                                                            <li ng-repeat="gchild in child.ChildOrg | orderBy:'OrganizationName' track by $index">
+                                                                <a href="javascript:void(0)">
+                                                                    <span ng-click="handleOrgChange(gchild)">{{gchild.OrganizationName}}</span>  <span ng-class="gchild.ChildOrg.length>0?'caret':''"></span>
+                                                                </a>
+                                                                <ul class="dropdown-menu " ng-if="gchild.ChildOrg.length>0">
+                                                                    <li ng-repeat="ggchild in gchild.ChildOrg | orderBy:'OrganizationName' track by $index">
+                                                                        <a href="javascript:void(0)">
+                                                                            <span ng-click="handleOrgChange(ggchild)">{{ggchild.OrganizationName}}</span> <span ng-class="ggchild.ChildOrg.length>0?'caret':''"></span>
+                                                                        </a>
+                                                                        <ul class="dropdown-menu " ng-if="ggchild.ChildOrg.length>0">
+                                                                            <li ng-repeat="gggchild in ggchild.ChildOrg | orderBy:'OrganizationName' track by $index">
+                                                                                <a href="javascript:void(0)">
+                                                                                    <span ng-click="handleOrgChange(gggchild)">{{gggchild.OrganizationName}}</span>
+                                                                                </a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="clearfix" ng-show="(_orgList.length == 0 && _currentOrg != null)">
+                                                <a class="clearfix">
+                                                    <i class="fa fa-university pull-left" style="color: #e6e7e8; margin-top: 1px;"></i><label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Organization</label><span style="color:#fff;" class="org-season-label-wrapper pull-left"> {{_currentOrg.OrganizationName}}</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>*@
+
+                            @*<li>
+                                    <a href="@(rootUrl + "admin-c#/helppage")">
+                                        <i class="ace-icon fa fa-file-text-o"></i>Help page
+                                    </a>
+                                </li>*@
+                            <li class="divider"></li>
+                            <li ng-click="logout()" id="logout">
+                                <a href="javascript:void(0)">
+                                    <i class="ace-icon fa fa-power-off"></i>Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="visible-xs clearfix"></div>
+                <div class="smart-cstm-menu-wrapper clearfix">
+                    <ul class="nav navbar-nav smart-cstm-menu notThisClass">
+                        <li ng-show="(_orgList.length > 0)">
+                            <a href="javascript:void(0)" class="clearfix" style="padding-bottom:10px;">
+                                <i class="fa fa-university pull-left" style="color: #e6e7e8; margin-top: 1px;"></i>
+                                <label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Organization</label>
+                                <span style="color:#fff;" class="org-label-wrapper org-season-label-wrapper pull-left"> {{_currentOrg.OrganizationName}}</span>
+                                <span class="caret pull-left" style="color:#fff;margin-top:9px;margin-left:5px"></span>
+                                <label class="setDefaultLabel setDefaultOrgLabel pull-right" ng-show="totalOrgCount>1">
+                                    <small>(Default)</small>
+                                    <input type="checkbox" name="setDefaultInput" value="" ng-model="isDefaultOrg" ng-change="defaultOrgUpdate();">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li ng-repeat="org in _orgList | orderBy:'OrganizationName' track by $index">
+                                    <a href="javascript:void(0)"><span ng-click="handleOrgChange(org)">{{org.OrganizationName}} </span><span ng-class="org.ChildOrg.length>0?'caret':''"></span></a>
+                                    <ul class="dropdown-menu " ng-if="org.ChildOrg.length>0">
+                                        <li ng-repeat="child in org.ChildOrg | orderBy:'OrganizationName' track by $index">
+                                            <a href="javascript:void(0)">
+                                                <span ng-click="handleOrgChange(child)">{{child.OrganizationName}}</span> <span ng-class="child.ChildOrg.length>0?'caret':''"></span>
+                                            </a>
+                                            <ul class="dropdown-menu " ng-if="child.ChildOrg.length>0">
+                                                <li ng-repeat="gchild in child.ChildOrg | orderBy:'OrganizationName' track by $index">
+                                                    <a href="javascript:void(0)">
+                                                        <span ng-click="handleOrgChange(gchild)">{{gchild.OrganizationName}}</span>  <span ng-class="gchild.ChildOrg.length>0?'caret':''"></span>
+                                                    </a>
+                                                    <ul class="dropdown-menu " ng-if="gchild.ChildOrg.length>0">
+                                                        <li ng-repeat="ggchild in gchild.ChildOrg | orderBy:'OrganizationName' track by $index">
+                                                            <a href="javascript:void(0)">
+                                                                <span ng-click="handleOrgChange(ggchild)">{{ggchild.OrganizationName}}</span> <span ng-class="ggchild.ChildOrg.length>0?'caret':''"></span>
+                                                            </a>
+                                                            <ul class="dropdown-menu " ng-if="ggchild.ChildOrg.length>0">
+                                                                <li ng-repeat="gggchild in ggchild.ChildOrg | orderBy:'OrganizationName' track by $index">
+                                                                    <a href="javascript:void(0)">
+                                                                        <span ng-click="handleOrgChange(gggchild)">{{gggchild.OrganizationName}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="clearfix" ng-show="(_orgList.length == 0 && _currentOrg != null)">
+                                    <a class="clearfix">
+                                        <i class="fa fa-university pull-left" style="color: #e6e7e8; margin-top: 1px;"></i><label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Organization</label><span style="color:#fff;" class="org-season-label-wrapper pull-left"> {{_currentOrg.OrganizationName}}</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <ul class="nav navbar-nav smart-cstm-menu notThisClass">
+                        <li ng-show="(_currentOrg != null && _currentOrg.OrgSeasons.length>0)">
+                            <a href="javascript:void(0)" style="padding-bottom:10px;" class="clearfix">
+                                <i class="fa fa-trophy pull-left" style="color: #e6e7e8; margin-top: 2px;"></i><label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Season</label><span style="color:#fff;" class="org-season-label-wrapper pull-left">{{_selectedSeason.SeasonName}}</span>
+                                <span class="caret pull-left" style="color:#fff;margin-top:9px;margin-left:5px"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li ng-repeat="s in _currentOrg.OrgSeasons track by $index" ng-click="handleSeasonChange(s)">
+                                    <a href="javascript:void(0)">
+                                        {{s.SeasonName}}
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li ng-show="(_currentOrg != null && _currentOrg.OrgSeasons.length==0 && _selectedSeason != null)">
+                            <a href="javascript:void(0)" class="clearfix" style="padding-bottom:10px;">
+                                <i class="fa fa-trophy pull-left" style="color: #e6e7e8; margin-top: 2px;"></i><label class="hidden-xs hidden-sm text-capitalize pull-left" style="color: #4a4a4a;margin-right:8px;">Season</label><span style="color:#fff;" class="org-season-label-wrapper pull-left">{{_selectedSeason.SeasonName}}</span>
+                            </a>
+                        </li>
+                        <li ng-show="(_currentOrg != null && _currentOrg.OrgSeasons.length==0 && _selectedSeason == null)">
+                            <a href="javascript:void(0)" style="padding-bottom:10px;">
+                                No Season
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="alert alert-warning fade in global-alert" id="org-setup-alert" style="min-width: 320px;display:none">
+                <span class="close" aria-label="close" style="color: #b53e3e; font-size: 20px;" onclick="hideAlertMessage('#org-setup-alert')"> x </span>
+                <p>No organization is linked to this account.</p>
+                <p><a href="@(rootUrl + "admin-c#/orgsetupwizard")"><u class="hover-link">SETUP</u></a>&nbsp; a new organization</p>
+                <p><a href="@(rootUrl + "admin-c#/search")"><u class="hover-link">SEARCH</u></a>&nbsp; and join an organization</p>
+            </div>
+            <div class="alert alert-warning fade in global-alert" id="season-expire-alert" style="min-width: 320px;display:none">
+                <span class="close" aria-label="close" style="color: #b53e3e; font-size: 20px;" onclick="hideAlertMessage('#season-expire-alert')"> x </span>
+                <p id="season-expire-msg"></p>
+            </div>
+        </div>
+        <div id="CoachMenuAppBootStrapId">
+            @Html.Partial("_CoachMenu")
+        </div>
+        @RenderBody()
+    </div>
+    @*<div class="trial-noti visible-sm visible-xs" licensetrial>
+            <span><i class="fa fa-exclamation-triangle"></i><span class="trialDays"></span> days trial left</span>
+        </div>*@
+    <div id="subMenuOfBalckBarUsers" ng-cloak>
+        <div inform class="inform-fixed inform-animate inform-shadow"></div>
+        @Html.Partial("_PartialCommonView")
+    </div>
+    <!--AngularJS dependencies-->
+    @Scripts.Render("~/bundles/coachJs")
+    @RenderSection("CommonScript", required: false)
+
+    <!--No License Dialog-->
+    <div class="modal fade second-popup-wrap" id="noLicenseDialog" tabindex="-1" role="dialog" aria-labelledby="noLicenseDialogLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog" style="width: 850px;">
+            <div class="modal-content second-popup">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                    <h4 class="modal-title" id="noLicenseDialogLabel">License upgrade required</h4>
+                </div>
+                <div class="modal-body pro-info-field">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            This feature requires a license upgrade to premium or enterprise.
+                            <span class="hide-if-admin">Please contact organization administrator for further details.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary show-if-admin" href="@(rootUrl + "admin-c#/licenseDetail")" onclick="global.noLicenseDialog('hide');">Upgrade License</a>
+                    <button class="btn btn-cancel" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            (function scrollDetect() {
+                var scrollValue = 100;
+                $(window).scroll(function () {
+                    if ($(window).width() < 768) {
+
+                        if (!$('.smart-cstm-menu-wrapper >ul.smart-cstm-menu >li:first-child').hasClass('open')) {
+                            if (scrollValue < $(window).scrollTop()) {
+                                $('.smart-cstm-menu-wrapper').stop().fadeOut(400, function () {
+                                    $('.mybtn, #cssmenu').css({
+                                        'top': -49
+                                    });
+                                });
+                                
+                                scrollValue = $(window).scrollTop();
+
+                            } else {
+                                $('.smart-cstm-menu-wrapper').stop().fadeIn(400, function () {
+                                    $('.mybtn, #cssmenu').css({
+                                        'top': 0
+                                    });
+                                });
+                                scrollValue = $(window).scrollTop() + 15;
+
+
+                            }
+                            //scrollValue = $(window).scrollTop();
+                            //console.log(scrollValue);
+                        } else {
+                            var winHeight = $(window).height();
+                            $('.smart-cstm-menu-wrapper >ul.smart-cstm-menu >li:first-child >ul.dropdown-menu').css({ 'max-height': winHeight - 100, 'overflow-y': 'scroll', 'overflow-x': 'hidden' })
+                        }
+                    }
+                });
+            })();
+
+            $("#user-info").html(localStorage._Username);
+            if (localStorage._OrgLogo) {
+                $("#dashLogo").attr("src", apiBaseURL + localStorage._OrgLogo + "?dt=" + (new Date).getTime().toString());
+                $('.page-header .logo').css({ 'background': '#fff', 'border-bottom': '1px solid #fff' });
+            }
+            $('.modal').appendTo("body");
+            //$('.trialDays').html(localStorage._DaysLeft);
+            $(".nav-user-photo").attr("src", localStorage._ProfileImage + "?dt=" + (new Date).getTime().toString());
+            $("#verticalMenu").kendoMenu({ orientation: "vertical" });
+            $('.ppn-menu-toggler').click(toggleMenu);
+
+
+
+        });
+        function toggleMenu() {
+            if ($('.sidebar-wrapper').is(":visible")) {
+                $(".sidebar-wrapper").stop(true, true).animate({ "left": "-100px" }, 300);
+                $(".sidebar-wrapper").hide(400);
+                $('.main-content').animate({ 'padding-left': "0px" }, 300);
+            } else {
+                $(".sidebar-wrapper").show();
+                $(".sidebar-wrapper").stop(true, true).animate({ "left": "0px" }, 300);
+                $('.main-content').animate({ 'padding-left': "90px" }, 300);
+            }
+        }
+        $('#security-qtn').on('show.bs.modal', function () {
+            $('#verify-password').modal('hide');
+        });
+        $('#verify-password').on('hiden.bs.modal', function () {
+            console.log('pwd modal hiden');
+            var scope = angular.element($("#securityQtnContent")).scope();
+            scope.password = '';
+        });
+        $('#verify-password').on('shown.bs.modal', function () {
+            $("#verPwd").focus();
+        });
+        $('#cssmenu').enscroll({
+            showOnHover: true,
+            verticalTrackClass: 'track',
+            verticalHandleClass: 'handle'
+        });
+        $('#listScroll').enscroll({
+            showOnHover: true,
+            verticalTrackClass: 'track',
+            verticalHandleClass: 'handle'
+        });
+        $('#accountOpenDialog').click(function () {
+            $('#account-setting').modal({
+                show: true
+            });
+            var scope = angular.element($("#account-setting")).scope();
+            console.dir(scope);
+            scope.fromOuterScope();
+        });
+
+        $(window).load(function () {
+            setTimeout(function () {
+                $('.verify-account-div').slideDown(400);
+            }, 1000);
+        });
+
+
+        //$(window).blur(function (e) {
+        //    console.log('blur');
+        //});
+
+        $(window).focus(function (e) {
+            if (localStorage._Token == undefined || localStorage._Token == null) {
+                global.clearLocalStorage();
+                location.assign(baseURL + '/account/#/login');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+﻿@{
+    ViewBag.Title = "Invite";
+    var rootUrl = Url.Content("~/");
+    Layout = "~/Views/Shared/_LayoutAccountSPA.cshtml";
+}
+<style>
+    ul {
+        list-style:none;
+    }
+    header {
+        padding: 10px 0;
+        line-height: 85px;
+        height:107px;
+    }
+
+    .org-profile-right-menu li {
+        padding: 0 15px;
+        text-align: center;
+    }
+
+        .org-profile-right-menu li a i {
+            margin: 0;
+            color: #868383;
+        }
+
+        .org-profile-right-menu li a {
+            text-transform: uppercase;
+            color: #868383;
+        }
+
+            .org-profile-right-menu li a:hover, .org-profile-right-menu li a:hover > i {
+                color: #000;
+            }
+
+    .org-profile-brandImg img {
+        max-height: 250px;
+        width: 100%;
+    }
+
+    .org-profile-brandImg {
+        position: relative;
+    }
+
+    .org-profile-desc a {
+        font-size: 20px;
+        font-weight: 100;
+        color: #fff;
+        float: right;
+        background: rgba(0, 0, 0, 0.61);
+        padding: 5px 10px;
+    }
+
+        .org-profile-desc a:hover {
+            background: #000;
+        }
+    img.org-logo {
+        width: 85px;
+        height: 85px;
+    }
+    .btn-set {
+        position: absolute;
+        bottom: 22%;
+        right: 35%;
+        padding: 5px;
+        background: rgba(5, 2, 2, 0.21);
+    }
+
+</style>
+<base href="@rootUrl" />
+
+<div class="container-fluid" ng-app="InviteWebApp" ng-cloak>
+    <div class="row" ng-controller="ResponseInviteCtrl" id="feature">
+        <div inform class="inform-fixed inform-animate inform-shadow"></div>
+        <div class="clearfix"></div>
+        <header class="org-profile-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-4 org-profile-logo">
+                        <img class="org-logo" ng-src="{{orgLogo}}" />
+                    </div>
+                    <div class="col-xs-12 col-sm-8 org-profile-right-menu">
+                        <div class="row">
+                            <ul class="pull-right clearfix">
+                                @*<li class="pull-left">
+                                    <a href=""><i class="fa fa-fw fa-home"></i> <span>{{_orgInfo.OrganizationName}}</span></a>
+                                </li>
+                                <li class="pull-left">
+                                    <a href="" ng-click="JoinInOrganization()"><i class="fa fa-fw fa-pencil-square-o" aria-hidden="true"></i> <span>Join Now</span></a>
+                                </li>*@
+                                <li class="pull-left">
+                                    <a href="" ng-click="goToLoginPage()"><i class="fa fa-fw fa-sign-in" aria-hidden="true"></i> <span>Login</span></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="org-profile-brandImg">
+            <img ng-show="_showBrandImg" class="img-responsive" ng-src="{{orgBrandImg}}">
+            <div ng-show="!_showBrandImg" class="org-color-div" ng-style="{'background-color':_orgInfo.PrimaryColor}" style="width:100%;height:400px;"></div>
+            <div class="btn-set">
+                <a class="btn btn-primary" href="" ng-click="goToLoginPage()">
+                    <i class="fa fa-fw fa-sign-in"></i>&nbsp;Log In
+                </a>
+                <a class="btn btn-primary" href="" ng-click="JoinInOrganization()">
+                    <i class="fa fa-fw fa-pencil-square-o" aria-hidden="true" style="color:#fff;"></i>&nbsp;Register
+                </a>
+            </div>
+        </div>
+        <hr style="margin-top:25px;margin-bottom:25px;" />
+
+        <div class="org-profile-desc" style="margin-bottom:25px;">
+            <div class="container textToLinkRpl">
+                <pre>{{_orgInfo.OrgIntroduction}}</pre>
+                <div class="alert alert-info" ng-if="ShowMessage">{{ShowMessage}}</div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+@section scripts{
+
+<script src="~/AngularApp/src/Web/Invite/ResponseInviteCtrl.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".textToLinkRpl").each(function () {
+            $(this).html($(this).html().replace(/((http|https|ftp):\/\/[\w?=&.\/-;#~%-]+(?![\w\s?&.\/;#~%"=-]*>))/g, '<a href="$1" target="_blank">$1</a> '));
+        });
+    });
+</script>
+
+}

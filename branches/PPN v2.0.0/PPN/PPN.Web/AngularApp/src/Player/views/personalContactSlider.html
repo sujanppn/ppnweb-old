@@ -1,0 +1,110 @@
+﻿
+
+<div id="PersonalContactSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="PersonalContactSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{TitleName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="summitProfessionalInfo()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+
+                    <span class="expandcompress" id="PersonalContactSliderCompExp" ng-click="PersonalContactSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="PersonalContactSliderCloseBtn" ng-click="PersonalContactSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="PersonalContactSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="clearfix">
+
+                <div class=" " id="add-pcontact" tabindex="-1" role="dialog" aria-labelledby="perContact" aria-hidden="true" data-backdrop="static">
+                    <div class=" ">
+                        <div class=" ">
+
+                            <form name="perfessioninfoForm">
+                                <div class="modal-body pro-info-field row">
+
+
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">First Name<span style="color:red" ng-show="perfessioninfoForm.AgentFirstName.$error.required">*</span></label>
+
+                                        <input type="text" class="form-control" name="AgentFirstName" placeholder="First Name" ng-model="ProfessionlInfo.AgentFirstName" required>
+                                    </div>
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Last Name<span style="color:red" ng-show="perfessioninfoForm.AgentLastName.$error.required">*</span></label>
+
+                                        <input type="text" class="form-control" name="AgentLastName" placeholder="Last  Name" ng-model="ProfessionlInfo.AgentLastName" required>
+                                    </div>
+                                    <div class="col-md-12 form-group">
+                                        <label for="fname">Agent Company<span style="color:red" ng-show="perfessioninfoForm.AgentCompany.$error.required">*</span></label>
+
+                                        <input type="text" class="form-control" name="AgentCompany" placeholder="Agent Company" ng-model="ProfessionlInfo.AgentCompany" required>
+                                    </div>
+                                    <div class="col-md-12 form-group">
+                                        <label for="fname">Address<span style="color:red" ng-show="perfessioninfoForm.Address1.$error.required">*</span></label>
+
+                                        <input type="text" class="form-control form-group" name="Address1" placeholder="Street Address/P.O Box" ng-model="ProfessionlInfo.Address1" required>
+                                        <input type="text" class="form-control" name="Address2" placeholder="Suite Apartment number" ng-model="ProfessionlInfo.Address2" required>
+                                    </div>
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Country</label>
+
+                                        <select class="form-control" ng-model="ProfessionlInfo.CountryId" ng-options="country.Id as country.Value for country in GetCountryList" ng-change="CountrySelectedIndexChange()"></select>
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">State</label>
+
+                                        <select class="form-control" ng-model="ProfessionlInfo.StateId" ng-options="state.Id as state.Value for state in StateListByCountryID" required></select>
+                                    </div>
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">City<span style="color:red" ng-show="perfessioninfoForm.City.$error.required">*</span></label>
+
+                                        <input type="text" class="form-control" name="City" placeholder="City" ng-model="ProfessionlInfo.City" required>
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Zip Code<span style="color:red" ng-show="perfessioninfoForm.ZipCode.$error.required">*</span></label>
+
+                                        <input type="text" class="form-control intValidation" name="ZipCode" placeholder="Zip Code" ng-model="ProfessionlInfo.ZipCode" required maxlength="10">
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Phone Number</label>
+
+                                        <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" name="PhoneNumber" placeholder="PhoneNumber" ng-model="ProfessionlInfo.PhoneNumber" required>
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Email</label>
+
+                                        <input type="text" class="form-control" name="Email" placeholder="Email" ng-model="ProfessionlInfo.Email" required>
+                                    </div>
+                                    <div class="col-md-6 form-group checkboxalign">
+                                        <input type="checkbox" id="fname" class="k-checkbox" name="IsCurrentAgent" placeholder="IsCurrentAgent" ng-model="ProfessionlInfo.IsCurrentAgent" required>
+                                        <label for="fname" class="k-checkbox-label">Is Current Agent</label>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="modal-footer" style="display:none;">
+                                <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                                <a class='btn btn-primary btn-save' ng-click="summitProfessionalInfo()">Save</a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

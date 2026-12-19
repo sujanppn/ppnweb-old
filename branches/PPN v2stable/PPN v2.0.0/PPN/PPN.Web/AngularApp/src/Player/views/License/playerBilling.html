@@ -1,0 +1,184 @@
+﻿<style>
+    .r-below-header label {
+        margin-bottom: 0px;
+    }
+
+    .k-picker-wrap .k-select {
+        line-height: 2.164em;
+    }
+    .top-right-sec-div > div {
+        padding: 8px;
+        background: rgb(239, 240, 240);
+    }
+</style>
+<script src="Components/Common/Global64Images.js"></script>
+
+<div class="main-content" ng-controller="PlayerBillingCtrl">
+
+    <div class='r-below-header row paddingAllBig noPrint'>
+        <div class='col-xs-offset-2 col-xs-6 col-md-offset-3 col-md-6 '>
+            <div class="r-page-title">
+                <h1>Billings & Invoices</h1>
+            </div>
+        </div>
+        <div class="col-xs-4 col-md-3 margin-top-15 top-right-sec-div">
+            <div class="pull-right">
+                <div>
+                    <label>Current due: </label>
+                    <span class="fs-13 hover-link" ng-click="showCurrentDueBillDetail(playerBill.TotalDueBalance)"> <b>{{playerBill.TotalDueBalance | currency}}</b></span>
+                </div>
+                <div>
+                    <label>Payment due date: </label><span class="fs-13"> {{playerBill.DueDate | date: 'MMM dd, yyyy': 'UTC'}}</span>
+                </div>
+                <div>
+                    <label>Past due amount: </label>
+                    <span class="fs-13 hover-link" style="color:red" ng-click="showPastDueBillDetail(playerBill.PreviousBalance)"><b>{{(playerBill.PreviousBalance || 0) | currency}}</b></span>
+                </div>
+                <div class="text-left margin-top-15">
+                    <a class="info hover-link fs-13" href="user-p#/license" style="font-weight:500"><i class="fa fa-fw fa-file-text margin-0" aria-hidden="true"></i> My License</a>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-xs-12">
+            <hr style="margin-top:0;margin-bottom:0"/>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="row paddingAllBig bodyCont">
+
+        <div class="col-xs-12 noPrint">
+            <div class="row">
+                <div class="col-xs-12 col-sm-8 col-sm-push-4">
+                    <div class="clearfix pull-right">
+                        <div class="pull-right">
+                            <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="_reloadGrid()" style="width: 138px;"><i class="fa fa-search"></i>Search</button>
+                        </div>
+                        <div class="col-xs-4 pull-right" style="max-width:200px;">
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filterOptions.ToDate" style="width:100%" placeholder="To Date" />
+                        </div>
+                        <div class="col-xs-4 pull-right padding-right-0" style="max-width:200px;">
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filterOptions.FromDate" style="width:100%" placeholder="From Date" />
+                        </div>
+                    </div>
+                </div>
+                <div class="visible-xs clearfix">&nbsp; </div>
+
+                <div class="col-xs-12 col-sm-4 col-sm-pull-8">
+                    <ul class="tabs nav nav-pills">
+                        <li><a href="" class="clickhereTabInvoices current" ng-click="_invoiceTab()">Invoices</a></li>
+                        <li><a href="" class="clickhereTabPayments" ng-click="_paymentTab()">Payments</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="col-xs-12">
+            <div class="clearfix">
+                <!--Invoices tab-->
+                <div class="thisTab clickhereTabInvoicesCont top10 noPrint" style="display:block;">
+                    <div class="table-responsive">
+                        <div class="gridTable noPrint">
+                            <div>
+                                <div class="  bodyCont clearfix">
+                                    <div class="table-responsive">
+                                        <div class="gridTable">
+                                            <div class="maingrid"
+                                                 options="invoicesGridOptions"
+                                                 kendo-grid="invoicesGrid"
+                                                 k-ng-delay="invoicesGridOptions.dataSource"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Row template for invoice grid-->
+                                <script type="text/x-kendo-template" id="invoicesGridRowTemplate">
+                                    <tr>
+                                        <td>{{dataItem.BillType}}</td>
+                                        <td>{{dataItem.InvoiceDate | date:'MM/dd/yyyy':'UTC'}}</td>
+                                        <!--<td>{{dataItem.EffectiveToDate  | date:'MM/dd/yyyy':'UTC'}}</td>-->
+                                        <td ng-click="_getInvoiceDetails(dataItem)" class="cursorPointer text-center"><a href=""> <span><u>{{dataItem.InvoiceNumber}}</u></span></a></td>
+                                        <td>{{dataItem.TotalAmount}}</td>
+                                        <td>{{dataItem.DueDate | date:'MM/dd/yyyy':'UTC'}}</td>
+                                        <td>{{dataItem.BillState}}</td>
+                                        <td>{{dataItem.PaidDate | date:'MM/dd/yyyy':'UTC'}}</td>
+                                        <td>{{dataItem.LicenseTypeName}}</td>
+                                        <td>{{dataItem.Remarks}}</td>
+                                    </tr>
+                                </script>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>                
+
+                <!--Payments tab-->
+                <div class="thisTab clickhereTabPaymentsCont top10 noPrint" style="display:none;">
+                    <div class="table-responsive">
+                        <div class="gridTable noPrint">
+                            <div>
+                                <div class="  bodyCont clearfix">
+                                    <div class="table-responsive">
+                                        <div class="gridTable">
+                                            <div class="maingrid"
+                                                 options="paymentGridOptions"
+                                                 kendo-grid="paymentGrid"
+                                                 k-ng-delay="paymentGridOptions.dataSource"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Row template for payment grid-->
+                                <script type="text/x-kendo-template" id="paymentGridRowTemplate">
+                                    <tr>
+                                        <td class="cursorPointer text-center" ng-click="_getPaymentDetails(dataItem)"><a href=""><u><span> {{dataItem.BillPaymentId}}</span></u></a></td>
+                                        <td>{{dataItem.PaidDate | date:'MM/dd/yyyy':'UTC'}}</td>
+                                        <td>{{dataItem.TotalAmount | number: 2}}</td>
+                                        <td>{{dataItem.PaymentMethod}}</td>
+                                        <td>{{dataItem.CardType}}</td>
+                                        <td>{{dataItem.MaskedCreditCardNumber}}</td>
+                                        <td>{{dataItem.AuthorizationCode}}</td>
+                                        <td>{{dataItem.PaymentStatusName}}</td>
+                                        <td>{{dataItem.Remarks}}</td>
+                                    </tr>
+                                </script>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/License/InvoiceDetailsSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/License/paymentDetailsSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/Player/views/License/playerPastDueBillDetailSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/Player/views/License/playerCurrentDueBillDetailSlider.html"></ng-include-partial>
+
+    <!--credit card-->
+    <ng-include-partial src="AngularApp/src/Player/views/License/creditCardinfo.html"></ng-include-partial>
+
+</div>
+
+<script type="text/javascript">
+
+    $(".clickhereTabInvoices").click(function () {
+        $(this).parents('.bodyCont').find(".thisTab").hide();
+        $(".clickhereTabInvoicesCont").show();
+        $(this).parents('ul').find('li a').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabPayments").click(function () {
+        $(this).parents('.bodyCont').find(".thisTab").hide();
+        $(".clickhereTabPaymentsCont").show();
+
+        $(this).parents('ul').find('li a').removeClass('current');
+        $(this).addClass('current');
+    });
+
+</script>

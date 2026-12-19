@@ -1,0 +1,1513 @@
+﻿@{
+    ViewBag.Title = "PPN";
+    Layout = "~/Views/Shared/_LayoutWebSPA.cshtml";
+    var rootUrl = Url.Content("~/");
+}
+<style>
+    /* license plans*/
+    .inline-block {
+        display: inline-block !important;
+    }
+
+    .fs-18 {
+        font-size: 18px !important;
+    }
+
+    .fs-26 {
+        font-size: 26px !important;
+    }
+
+    .fs-30 {
+        font-size: 30px !important;
+    }
+
+    .cursorPointer {
+        cursor: pointer;
+    }
+
+    ul.player-options-list {
+        padding: 0;
+        box-shadow: 0px 0px 8px rgba(151, 98, 212, 0.32);
+    }
+
+    .player-options-list input[type="checkbox"] {
+        margin-right: 15px;
+    }
+
+    .player-options-list li {
+        line-height: 10px;
+        padding: 5px 15px;
+    }
+
+    .items-options-check-box > div > label {
+        margin-bottom: 15px;
+    }
+
+    .player-options-list li:last-child {
+        padding-top: 15px;
+        padding-bottom: 10px;
+        border-top: 1px solid #c5dde9;
+    }
+
+    .player-options-list li:nth-child(odd):not(:last-child) {
+        background-color: #c5dde9;
+    }
+
+    .items-details.plan-details ul.nostyle li {
+        padding-bottom: 0px;
+    }
+
+    ul.nostyle ul.nostyle {
+        margin-bottom: 0;
+    }
+
+    ul.player-options-list li > label span {
+        display: inline-block;
+        width: 30px;
+        text-align: right;
+    }
+
+        ul.player-options-list li > label span:last-child {
+            text-align: left;
+        }
+
+    .margin-bottom-15 {
+        margin-bottom: 15px !important;
+    }
+
+    margin-top-15 {
+        margin-top: 15px !important;
+    }
+
+    .license-wrapper .license-wrapper-header {
+        background: #69D2E7;
+        height: 100px;
+        color: #fff;
+        position: relative;
+        padding-top: 70px;
+        padding-left: 60px;
+    }
+
+        .license-wrapper .license-wrapper-header > div:first-child .nTitle::before {
+            content: '';
+            width: 65px;
+            height: 65px;
+            background: white;
+            position: absolute;
+            border-radius: 50%;
+            left: -65px;
+            bottom: -29px;
+            background-image: url(../images/ppn/logo-invert.png);
+            background-size: 65%;
+            background-repeat: no-repeat;
+            background-position: 50%;
+            box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.48);
+        }
+
+        .license-wrapper .license-wrapper-header .info {
+            margin-top: 5px;
+        }
+
+    .license-scheme-div {
+        margin-top: 50px;
+        margin-bottom: 50px;
+        padding: 0 0 50px;
+    }
+
+    .license-title-bar {
+        border: 1px solid #e5e5e5;
+        padding: 7px 45px;
+        position: relative;
+        text-align: center;
+        top: -18px;
+        background: #e5e5e5;
+        text-transform: uppercase;
+        font-weight: 500;
+        display: inline-block;
+        margin-right: 35px;
+    }
+
+    .license-scheme-div .license-title-bar:last-of-type {
+        margin-right: 0px;
+    }
+
+    .license-title-bar.active {
+        background: #30b3f4;
+        color: #fff;
+    }
+
+        .license-title-bar.active:before {
+            border-right-color: #30b3f4;
+            left: -34px;
+        }
+
+        .license-title-bar.active:after {
+            border-left-color: #30b3f4;
+            right: -34px;
+        }
+
+    .license-title-bar:after, .license-title-bar:before {
+        content: '';
+        width: 0;
+        height: 0;
+        border: 17px solid transparent;
+        position: absolute;
+        top: -0px;
+    }
+
+    .license-title-bar:after {
+        border-left-color: #e5e5e5;
+        right: -35px;
+    }
+
+    .license-title-bar:before {
+        border-right-color: #e5e5e5;
+        left: -35px;
+    }
+
+    .li-si-pl-header .nTitle {
+        background: #7B3AC8;
+        height: 90px;
+        color: #fff;
+        padding-top: 5px;
+        text-transform: uppercase;
+    }
+
+    .li-si-pi-scheme-type > div:first-child {
+        background: white;
+        display: inline-block;
+        width: 70px;
+        height: 70px;
+        text-align: center;
+        border-radius: 50%;
+        padding: 13px;
+        position: absolute;
+        top: 57px;
+        box-shadow: 0px 1px 4px #702AC1;
+        left: 41%;
+    }
+
+    .li-si-pi-scheme-type {
+        background: #9762D4;
+        height: 70px;
+    }
+
+        .li-si-pi-scheme-type > div:first-child > span :first-child {
+            font-size: 20px;
+        }
+
+    .license-dollor-sign {
+        display: block;
+        font-weight: 300;
+        margin: 0px 0;
+    }
+
+    .license-price {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .li-si-pi-scheme-type > div:last-child {
+        height: 70px;
+        line-height: 95px;
+        font-weight: 300;
+        color: #fff;
+    }
+
+    .li-si-pl-body {
+        /*height: 300px;*/
+        padding-bottom: 30px;
+    }
+
+        .li-si-pl-body > div {
+            padding: 5px 30px;
+            line-height: 27px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a4a4a;
+        }
+
+            .li-si-pl-body > div:nth-child(odd) {
+                background: #decdf1;
+            }
+
+    .confirm-btn {
+        display: block;
+        padding: 7px 10px;
+        background: #0E7AC7;
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0px 0px 4px rgba(16, 114, 163, 0.38);
+        margin-bottom: 30px;
+        margin-left: 15px;
+        margin-right: 15px;
+        text-transform: uppercase;
+        text-align: center;
+    }
+
+        .confirm-btn:hover {
+            box-shadow: 0px 0px 5px rgba(16, 114, 163, 0.64);
+        }
+
+
+
+
+
+    .li-si-pl-body > div:before {
+        content: "\f046";
+        font-family: FontAwesome;
+        font-weight: 100;
+        position: absolute;
+        left: 7px;
+        color: #3e93c9;
+    }
+
+    .license-scheme-div section:nth-of-type(2) .license-single-plan .li-si-pl-header .nTitle {
+        background: #1072A3;
+    }
+
+    .license-scheme-div section:nth-of-type(2) .license-single-plan .li-si-pi-scheme-type {
+        background: #30B3F4;
+    }
+
+    .license-scheme-div section:nth-of-type(2) .license-single-plan .li-si-pl-body > div:nth-child(odd) {
+        background: rgba(16, 114, 163, 0.24);
+    }
+
+    .license-body {
+        border-bottom: 1px solid #eee;
+    }
+
+    .btn-group .active {
+        background-color: rgb(16, 114, 163);
+        color: rgb(255, 255, 255) !important;
+        border-color: rgb(16, 114, 163) !important;
+    }
+</style>
+
+
+@section slider{
+
+    <!--Header slider-->
+    <header id="header">
+        <section id="main-slider" style="height:660px;">
+            <div class="owl-carousel">
+                <div class="item img-responsive slider1">
+                    <div class="col-sm-6 slider-text">
+                        <div class="carousel-content">
+                            <h2><span>Player</span>  Management & Sports Analytics</h2>
+                            @*<p>Linking all your practice, training, rehabilitation and game performance data on a single platform. </p>
+                                <p class="wow fadeInUp " data-wow-duration="300ms" data-wow-delay="200ms"><a class="btn btn-primary btn-lg " href="account/#/register">Sign Up Today !</a></p>*@
+
+                        </div>
+                    </div>
+                </div><!--/.item-->
+
+                <div class="item img-responsive slider2">
+                    <div class="col-sm-6 slider-text">
+                        <div class="carousel-content">
+                            <h2>The <span>Network</span> Grows With  You </h2>
+                            @*<p>Take your training and performance data with you from your select team, to high school, through college and on to the pros! </p>
+                                <p class="wow fadeInUp " data-wow-duration="300ms" data-wow-delay="200ms"><a class="btn btn-primary btn-lg " href="account/#/register">Sign Up Today !</a></p>*@
+
+                        </div>
+                    </div>
+
+                </div><!--/.item-->
+
+                <div class="item img-responsive slider3">
+                    <div class="col-sm-6 slider-text">
+                        <div class="carousel-content">
+                            <h2>DEVICE & APPLICATION <span>INTEGRATION</span> </h2>
+                            @*<p>
+                                    We integrate with the technology leaders in wearables, devices and applications to capture game and player
+                                    statistics, GPS information, heart rate measurements, key biometric data and more…
+                                </p>
+                                <p class="wow fadeInUp " data-wow-duration="300ms" data-wow-delay="200ms"><a class="btn btn-primary btn-lg " href="account/#/register">Sign Up Today !</a></p>*@
+
+                        </div>
+                    </div>
+
+                </div><!--/.item-->
+                <div class="item img-responsive slider4">
+                    <div class="col-sm-6 slider-text">
+                        <div class="carousel-content">
+                            <h2>player development solution for <span>everyone</span>! </h2>
+                            @*<p>
+                                    We provide professional solution for coaches and players of all ages and abilities
+                                </p>
+                                <p class="wow fadeInUp " data-wow-duration="300ms" data-wow-delay="200ms"><a class="btn btn-primary btn-lg " href="account/#/register">Sign Up Today !</a></p>*@
+
+                        </div>
+                    </div>
+
+                </div><!--/.item-->
+
+            </div><!--/.owl-carousel-->
+        </section><!--/#main-slider-->
+
+    </header>
+}
+
+<div class="header-bottom">
+
+    <div class="container">
+
+        <div class="title">
+            <h1>PEAK PERFORMANCE <span>NETWORK</span>&trade;</h1>
+            <h4 class="font-charcol">A Player Management & Sports Analytics Application</h4>
+            <!--<h2>The complete SPORTS ANALYTICS System<span></span> </h2>-->
+            <br />
+            <p>
+                The Peak Performance Network provides sports organization the ability to perform all player development functions in one application.
+                From internal communication to building workouts to detailed analytics,
+                the Peak Performance Network is a one-stop shop for all player development training.
+            </p>
+        </div>
+        <br />
+        <br />
+        <div class="row">
+            <div class="col-sm-6 ">
+                <div class="clearfix">
+                    <h3 class="column-title" style="background-color:#fff;">Intro Video</h3>
+                    <!-- 16:9 aspect ratio -->
+                    <!--<div class="embed-responsive embed-responsive-16by9">
+                        <iframe src="//player.vimeo.com/video/97938887?title=0&amp;byline=0&amp;portrait=0&amp;color=e79b39" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen>Test</iframe>
+                    </div>-->
+                    <!-- Start EasyHtml5Video.com BODY section -->
+                    <video width="450" height="314" controls="controls" poster="~/WebContent/Assets/media/eh5v.files/html5video/PPN.jpg"
+                           style="width:100%;" title="PeakPerformanceNetwork">
+                        <source src="~/WebContent/Assets/media/eh5v.files/html5video/PPN.m4v" type="video/mp4">
+                    </video>
+
+
+
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="clearfix">
+
+
+                    <h3 class="column-title">Multi Capability</h3>
+                    <p class="textalign-left">
+                        The Peak Performance Network is a cloud-based software application developed to transform how players and coaches interact
+                        by providing a single platform to Develop, Manage, Analyze and Measure all the performance improvement activities of an athlete.
+                    </p>
+                    <p class="textalign-left">
+                        The Peak Performance Network allows your organization to take advantage of all the information and technology developments in sports science by tracking
+                        athletic performance data in once centralized system. Our performance management platform allows you to discover
+                        performance trends, analyze training data all to evaluate game date readiness and availability.
+                    </p>
+
+                    <a class="btn btn-primary" href="#get-in-touch">Schedule a Demo</a>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+
+        </div>
+    </div>
+
+
+</div>
+
+<section id="cta" class="wow fadeIn bluearea">
+    <div class="container">
+        <div class="row">
+
+            <div class="ppn-panel text-center">
+                <h2>THE COMPLETE PLAYER DEVELOPMENT MANAGEMENT SYSTEM<span></span> </h2>
+                <hr />
+                <p>
+                    The Peak Performance Network provides an easy-to-use platform where Coaches, Trainers, Players and Parents <br />
+                    collaborate and to achieve health, fitness and athletic performance objectives.
+                </p>
+            </div>
+        </div>
+        <br />
+        <br />
+        <div class="center wow fadeInDown">
+            <div class="row">
+                <div class="col-md-4 wow fadeInDown  middle-bg">
+                    <div class="services-card text-center">
+                        <div class="pic-box">
+                            <img src="~/WebContent/Assets/images/team/01.jpg" class="img-circle" alt="">
+                        </div>
+                        <h3><span class="ppn-span">Players</span></h3>
+                        <p>Build and Manage their player profile, control performance data, and collaborate with their coaches to set goals and key performance measurements, track training activities, capture performance statistics and analyze results.</p>
+                        <a class="btn btn-primary whitebtn" href="#get-in-touch">Learn More</a>
+                    </div>
+
+                </div>
+                <div class="col-md-4 wow fadeInDown middle-bg">
+                    <div class="services-card text-center">
+                        <div class="pic-box">
+                            <img src="~/WebContent/Assets/images/team/02.jpg" class="img-circle" alt="">
+                        </div>
+                        <h3><span class="ppn-span">Coaches</span></h3>
+                        <p>Coaches have more information to build more effective development programs, make better player development and game day decisions including testing for player readiness, understanding player availability and rehabilitation progress.</p>
+                        <a class="btn btn-primary whitebtn" href="#get-in-touch">Learn More</a>
+                    </div>
+
+
+                </div>
+                <div class="col-md-4 wow fadeInDown  middle-bg">
+                    <div class="services-card text-center">
+                        <div class="pic-box">
+                            <img src="~/WebContent/Assets/images/team/03.jpg" class="img-circle" alt="">
+                        </div>
+                        <h3><span class="ppn-span">Organizations</span></h3>
+                        <p>The Peak Performance Network provides the tools you need to manage your organization including tools to conduct team tryouts, manage player acquisition, build team depth charts, manage team finances and other team administration functions.</p>
+                        <a class="btn btn-primary whitebtn" href="#get-in-touch">Learn More</a>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+</section>
+
+<div class="header-bottom">
+
+    <div class="container">
+
+        <div class="title">
+            <h2>WHY IS THE <span>PEAK PERFORMANCE NETWORK</span> THE LEADING PLAYER DEVELOPMENT MANAGEMENT SYSTEM? </h2>
+            <!--<h4 class="font-undertag">A Player Management & Sports Analytics Application</h4>-->
+            <!--<h2>The complete SPORTS ANALYTICS System<span></span> </h2>-->
+            <br />
+            <p>
+                There are no limitations on the information or the types of data you can manage in the network, including; training programs,
+                game statistics, coaches evaluations, comments, training videos, images, required documentation and even data from wearable technologies
+                like heart rate monitors, GPS systems and biometric devices.
+                All this performance data can then be evaluated and analyzed and made actionable by you and your coach.
+            </p>
+        </div>
+    </div>
+
+
+</div>
+
+<!--Features-->
+<section id="cta2">
+
+    <div class="container">
+
+        <div class="text-center" style="margin-top: 32px; ">
+            <h2 class="wow fadeInUp" data-wow-duration="300ms" data-wow-delay="0ms"><span> </span> FEATURES</h2>
+            <!--<img class="img-responsive wow fadeIn" src="~/WebContent/Assets/images/cta2/cta2-img.png" alt="" data-wow-duration="300ms" data-wow-delay="300ms">-->
+            <div class="section-header">
+                <h2 class="section-title text-center wow fadeInDown font-white"></h2>
+            </div>
+            <p class="title-medium">A Full Suite of Performance Management Tools</p>
+        </div>
+    </div>
+    <!-- Portfolio Grid Section -->
+    @*<div class="col-sm-3 portfolio-item">
+            <a href="#RegisterModal1" class="portfolio-link" data-toggle="modal">
+                <div class="caption">
+                    <div class="caption-content">
+                        <i class="fa fa-search-plus fa-3x"></i>
+                    </div>
+                </div>
+                <div class="portfolio-title2">
+                    <i class="fa fa-group fa-3x"></i>
+                    <br />
+                    <span>&nbsp;&nbsp;Register</span>
+                </div>
+            </a>
+        </div>*@
+
+
+    <section id="features">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-sm-3 portfolio-item">
+                    <a href="#portfolioModal1" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-group fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;Team Administration</span>
+                        </div>
+
+                    </a>
+                </div>
+
+
+
+
+                <div class="col-sm-3 portfolio-item">
+                    <a href="#portfolioModal2" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-cubes fa-3x"></i>
+                            <br /><span>&nbsp;&nbsp;Program Builder</span>
+                        </div>
+
+                        <!--<img src="~/WebContent/Assets/img/portfolio/program-builder.png" class="img-responsive" alt="">-->
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+                    <a href="#portfolioModal3" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-line-chart fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;Player Statistics</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+
+                    <a href="#portfolioModal4" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-medkit fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;Player Biometrics</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+
+                    <a href="#portfolioModal5" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-tachometer fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;Performance Center</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-sm-3 portfolio-item">
+
+                    <a href="#portfolioModal6" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-sliders fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;Assessments & Testing</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+
+                    <a href="#portfolioModal7" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-cutlery fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp; Nutrition Management</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+
+                    <a href="#portfolioModal8" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-film fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;My Library</span>
+                        </div>
+
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+
+                    <a href="#portfolioModal9" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-calendar fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;Training Calendar</span>
+                        </div>
+
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+
+                    <a href="#portfolioModal10" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-pie-chart fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;Reports & Analytics</span>
+                        </div>
+
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+                    <a href="#portfolioModal11" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-mobile-phone fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp;Device Integration</span>
+                        </div>
+
+                    </a>
+                </div>
+                <div class="col-sm-3 portfolio-item">
+
+                    <a href="#portfolioModal12" class="portfolio-link" data-toggle="modal">
+                        <div class="caption">
+                            <div class="caption-content">
+                                <i class="fa fa-search-plus fa-3x"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-title2">
+                            <i class="fa fa-shopping-cart fa-3x"></i>
+                            <br />
+                            <span>&nbsp;&nbsp; Marketplace</span>
+                        </div>
+
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</section>
+
+<div ng-app="HomeContactusApp">
+
+    <!-- Pricing -->
+    @*<section id="pricinghome" class="wow fadeIn">
+
+            <div class="container pricinghomepagebox" style="padding-top:85px;">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <h2>PRICING</h2>
+                    </div>
+                    <div class="col-md-4" style="display:none;">
+                        <div class="pricinghomepage firstprice">
+                            <h3>BASIC (FREE) VERSION</h3>
+                            <div class="price-body">
+                                <p>No communication and connection between coaches and players. Both operate independently.</p>
+                            </div>
+                            <div class="price-tag">
+                                FREE
+                            </div>
+                            <div class="button-space">
+                                <a href="#">Upgrade / Downgrade</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pricinghomepage firstprice">
+                            <h3>
+                                Subscription Billing Models
+                                <span>30 Days Free Trial</span>
+                            </h3>
+                            <div class="price-body">
+                                <p>
+                                    Base Price: $20 per month or $199 annual subscription<br />
+                                    Introductory Pricing:  $10 per month (March 15, 2016)
+                                </p>
+                                <p>PPN – Coaches & Players  -</p>
+                                <ul>
+                                    <li>Organizations are responsible for licenses.</li>
+                                    <li>
+                                        Enterprise Licenses:  Includes Coaches Licenses
+                                        <ul>
+                                            <li>10-99 – 10% Discount</li>
+                                            <li>100–249 15% Discount</li>
+                                            <li>250+ 20% Discount</li>
+                                        </ul>
+                                    </li>
+                                    <li>Professional Memberships:  $20 per month</li>
+                                    <li>30 day free professional membership</li>
+                                    <li>Freemium Memberships:  Limited capabilities</li>
+                                </ul>
+                            </div>
+                            <div class="button-space">
+                                <a href="/Web/Register">Register Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pricinghomepage thirdprice">
+                            <h3>
+                                Subscription Billing Models – TEAM ADMIN
+                                <span>30 Days Free Trial</span>
+                            </h3>
+                            <div class="price-body">
+                                <p>
+                                    Team Administration – Organizations & Teams<br />
+                                    Base Price:  $50 per team/month 1st Team<br />
+                                    $10 per month for each additional team
+                                </p>
+                                <ul>
+                                    <li>Enterprise Licenses:  Includes Coaches PPN Licenses</li>
+                                    <li>
+                                        5-10 – 10% Discount
+                                        <ul>
+                                            <li>11-15 - 15% Discount</li>
+                                            <li>16+ 20% Discount</li>
+                                        </ul>
+                                    </li>
+                                    <li>Team Memberships - $50 per team/month</li>
+                                </ul>
+                            </div>
+                            <div class="button-space">
+                                <a href="/Web/Register">Register Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>*@
+
+
+    <!-- Portfolio Modals -->
+    <div>
+        <div class="features-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-users fa-2x"></i> <span>&nbsp; &nbsp; Team Administration</span></h4>
+                                <hr class="star-primary">
+                                <!--<img src="~/WebContent/Assets/img/portfolio/team-admin.png" class="img-responsive img-centered" alt="">-->
+                                <p>
+                                    The Team Administration Module is a separate management solution designed for sports organizations, teams and clubs to simplify their
+                                    administration processes. We help you build teams, simplify and manage rosters, depth charts and lineups, manage team calendars, track
+                                    player finances and much more.
+                                </p>
+                                <ul class="nostyle">
+                                    <li> Organization Management</li>
+                                    <li> Roster Builder</li>
+
+                                    <li> Tryouts</li>
+                                    <li> Depth Chart & Line Up</li>
+
+                                    <li> Scheduling</li>
+                                    <li> Administration Rules & Settings</li>
+                                </ul>
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-cubes fa-2x"></i> <span>&nbsp; &nbsp;  Program Builder</span></h4>
+                                <hr class="star-primary">
+                                <!--<img src="~/WebContent/Assets/img/portfolio/team-admin.png" class="img-responsive img-centered" alt="">-->
+                                <p>
+                                    Our Program Builder Module allows coaches to create their own exercises and drills and build out complex training and practice programs for their players and teams.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-line-chart fa-2x"></i> <span>&nbsp; &nbsp;  Athelete Statistics</span></h4>
+                                <hr class="star-primary">
+                                <!--<img src="~/WebContent/Assets/img/portfolio/team-admin.png" class="img-responsive img-centered" alt="">-->
+                                <p>
+                                    The Peak Performance Network allows players and coaches to track game performance statistics based on their selected sport.  Statistical data can be managed manually or can be integrated and synced with selected apps.  No need to change your existing processes on how you gather game data.  Coaches do have the ability to manage if they want their players to have access to team statistics through the Team Administration Module.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-medkit fa-2x"></i> <span>&nbsp; &nbsp; Biometrics</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    A player can track the key biometric information they determine is critical for individual performance excellence. The PPN has included standard biometric measurements including body weight, body fat percentage, heart rate, body mass index, sleep and more. These biometric measurements can be utilized as personal goals to be tracked. The Peak Performance Network allows for biometric measurement to be captured utilizing a variety of third party devices or applications. If you are currently using a device or application to capture performance data, the PPN provides the platform where you can consolidate all your data even if you change your device or application.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-dashboard fa-2x"></i> <span>&nbsp; &nbsp; Performance Center</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    The Performance Center provides both coaches and players a configurable dashboard view to manage their profile, latest test scores, key performance measurements and other vital information.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-sliders fa-2x"></i> <span>&nbsp; &nbsp; Evaluations, Assessments & Testing</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    Player evaluations, assessments and tests can be developed, managed and distributed to the team by their coach. Each player can view their evaluations and provide comments and feedback to the coach. These evaluations are at the core of each player’s performance growth. A player may also execute a self-evaluation that can be utilized as a learning tool by the coach and compare side-by-side with the coach’s evaluation. Benchmarking is utilized to capture and measure a member’s maximum effort on an activity or a key performance measurement.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-modal modal fade" id="portfolioModal7" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-cutlery fa-2x"></i> <span>&nbsp; &nbsp;  Nutrition Management</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    One of the key components to achieving athletic success is the understanding the role that proper nutrition plays.  The Peak Performance Network includes nutrition management as one of our core features.  We help you track calories you consume by helping you track your foods. The PPN has more than 500,000 foods included in the database and users have the ability to add foods to their daily records as needed. As players track their food intake they will have a better understanding of not only how calories impact their game performance but also they will understand how and when to eat to be at their peak performance.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-modal modal fade" id="portfolioModal8" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-film fa-2x"></i> <span>&nbsp; &nbsp; My Library</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    Replace your file cabinet of photos, diagrams, and training videos with your own Peak Performance Library.  Coaches and players alike can store media, training programs, practice plans and other information they need to successfully achieve their performance objectives.   Coaches can build their programs in Program Builder, save them in their library and Schedule them to their players whenever
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-modal modal fade" id="portfolioModal9" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-calendar fa-2x"></i> <span>&nbsp; &nbsp;  Training Calendar</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    The integrated Training Calendar allows coaches to schedule games, training activities, track attendance and much more. The Peak Performance Network will integrate with all existing calendar technologies including apple’s ICal, MS Outlook, Google Calendar and Yahoo Calendar.  It includes all the standard calendar functionality such as event reminders, device synchronization, day, weekly and monthly views, easy event editing and more.  We enhance the communication between coaches and players by including the use of System Alerts, Notifications and Messaging.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-modal modal fade" id="portfolioModal10" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-pie-chart fa-2x"></i><span>&nbsp; &nbsp;  Reporting & Analytics</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    Our sports data analytics tools enable coaches and trainers access to the data that can provide actionable solutions and allow your players and teams to achieve their performance potential.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-modal modal fade" id="portfolioModal11" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-mobile-phone fa-2x"></i><span>&nbsp; &nbsp;  Device Integration</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    The Peak Performance Network integrates with many medical devices and wearables. The application allows you to sync your data on our common platform to save time and eliminate the need for spreadsheets.  If you change devices or game applications, no worries, we consolidate all your data into a single centralized application.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-modal modal fade" id="portfolioModal12" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-shopping-cart fa-2x"></i> <span>&nbsp; &nbsp; Marketplace</span></h4>
+                                <hr class="star-primary">
+                                <p>
+                                    The Peak Performance Marketplace is where members can purchase programs, workouts, drills and other merchandise provided by other members, partners and Peak Performance Network sponsors.  Take advantage of the expertise of other coaches in the network.
+                                </p>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--About-->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-center wow fadeInDown">About Us</h2>
+                <p class="text-center wow fadeInDown"></p>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 wow fadeInLeft">
+                    <!--<h3 class="column-title">Video Intro</h3>-->
+                    <h3 class="column-title">THE COMPANY</h3>
+                    <p>
+                        The Peak Performance Network, LLC specializes in coupling sports science data with leading-edge technology to bring you the best in class performance management platform.
+                        We are located in Irving,
+                        Texas and have brought together a group of advisors that have many years of experience developing players in the NBA, NHL, MLB and MLS.
+                    </p>
+                    <!-- 16:9 aspect ratio -->
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <!--<iframe src="//player.vimeo.com/video/58093852?title=0&amp;byline=0&amp;portrait=0&amp;color=e79b39" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>-->
+                        <img src="~/WebContent/Assets/images/plcoas/soccor4.jpeg" />
+                    </div>
+                </div>
+                <div class="col-sm-6 wow fadeInRight">
+                    <h3 class="column-title">OUR VISION</h3>
+                    <p>
+                        To be the global technology leader in the mobile health market by providing innovative health, fitness and player development solutions for
+                        player and teams of all levels from youth sports, high school, universities, professional military institutions.
+                    </p>
+                </div>
+
+                <div class="col-sm-6 wow fadeInRight">
+                    <br />
+                    <h3 class="column-title">Player Development Philosophy</h3>
+                    <p>We developed the Peak Performance Network with the following player development philosophy in mind:</p>
+                    <ul class="nostyle">
+                        <li>It is much more important where you finish than where you start</li>
+                        <li>Know where you are going and build a plan to get there</li>
+                        <li>Incremental improvement towards a goal is a very powerful force</li>
+                        <li>Visibility and accountability is an absolute must</li>
+                        <li>Many high quality athletes fail to reach their potential</li>
+                        <li>Education and knowledge is the foundation of success and has to be shared</li>
+                    </ul>
+                </div>
+
+            </div>
+
+
+
+        </div>
+    </section>
+
+    <!--Work process-->
+    <section id="work-process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-center wow fadeInDown">About the Network</h2>
+                <p class="textalign-left wow fadeInDown">
+                    With the Peak Performance Network each player manages and maintains their athletic profile and performance information no matter what organization or team they play for.
+                    Coaches and organization administrators use the Team Administration module to manage the process of building teams rosters from player registration through roster management
+                    and player availability. With the help of our drag-and-drop program builder technology, coaches are able to develop custom workout programs, design practice plans and manage
+                    their custom drills and exercises. Coaches can then schedule those activities to an individual player or their team for execution. Players are able to manage their biometric and
+                    other health and injury information to help them understand the impact on their athletic performance. Player Performance data can be gathered from a
+                    variety of integrated devices and applications and can then be analyzed and reported on to help coaches adjust each player’s training regimen.
+                </p>
+                <br />
+                <p class="textalign-left wow fadeInDown">
+                    The Peak Performance Network also allows coaches and players to upload and maintain their own library of training information including videos, media enhanced drills, exercises and other information
+                    that can be shared or scheduled.
+                    This feature will allow coaches to better manage their information and allows the player to access the information to perform the scheduled activities correctly.
+                </p>
+
+                <br />
+                <h3 class="text-center">Player Development & Performance Management Process</h3>
+                <p class="textalign-left wow fadeInDown">
+
+                    The Peak Performance Network supports a closed loop player development process that includes collaboration and communication for everyone involved in a player’s development.
+                </p>
+
+            </div>
+            <div class="row text-center seven-cols">
+                <div class="col-box-sev">
+                    <div class="wow fadeInUp" data-wow-duration="400ms" data-wow-delay="0ms">
+                        <div class="icon-circle">
+                            <span>1</span>
+                            <i class="fa fa-sliders fa-2x"></i>
+                        </div>
+                        <p class="smallfont">Test, Evaluate & Benchmark</p>
+                    </div>
+                </div>
+                <div class="col-box-sev">
+                    <div class="wow fadeInUp" data-wow-duration="400ms" data-wow-delay="100ms">
+                        <div class="icon-circle">
+                            <span>2</span>
+                            <i class="fa fa-clipboard fa-2x"></i>
+                        </div>
+                        <p class="smallfont">Build Training Programs</p>
+                    </div>
+                </div>
+                <div class="col-box-sev">
+                    <div class="wow fadeInUp" data-wow-duration="400ms" data-wow-delay="200ms">
+                        <div class="icon-circle">
+                            <span>3</span>
+                            <i class="fa fa-calendar fa-2x"></i>
+                        </div>
+                        <p class="smallfont">Schedule Programs & Events  </p>
+                    </div>
+                </div>
+                <div class="col-box-sev">
+                    <div class="wow fadeInUp" data-wow-duration="400ms" data-wow-delay="300ms">
+                        <div class="icon-circle">
+                            <span>4</span>
+                            <i class="fa fa-play fa-2x"></i>
+                        </div>
+                        <p class="smallfont">Execute Prescribed Training</p>
+                    </div>
+                </div>
+                <div class="col-box-sev">
+                    <div class="wow fadeInUp" data-wow-duration="400ms" data-wow-delay="400ms">
+                        <div class="icon-circle">
+                            <span>5</span>
+                            <i class="fa fa-mobile-phone fa-2x"></i>
+                        </div>
+                        <p class="smallfont">Device Data Integration</p>
+                    </div>
+                </div>
+                <div class="col-box-sev">
+                    <div class="wow fadeInUp" data-wow-duration="400ms" data-wow-delay="500ms">
+                        <div class="icon-circle">
+                            <span>6</span>
+                            <i class="fa fa-bar-chart-o fa-2x"></i>
+                        </div>
+                        <p class="smallfont">Analyze & Measure results</p>
+                    </div>
+                </div>
+                <div class="col-box-sev">
+                    <div class="wow fadeInUp" data-wow-duration="400ms" data-wow-delay="500ms">
+                        <div class="icon-circle">
+                            <span>7</span>
+                            <i class="fa fa-comments fa-2x"></i>
+                        </div>
+                        <p class="smallfont">Communication & Feedback</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- license plans -->
+    <section id="licenseplans" class="wow fadeIn" tabindex="-1" role="dialog" aria-hidden="true" ng-controller="licenseAppCtrl">
+
+        <div class="container">
+
+            <div class="text-center" style="padding: 100px 0 0px; ">
+                <h2 class="wow fadeInUp" data-wow-duration="300ms" data-wow-delay="0ms"><span> </span> LICENSE & PLANS</h2>
+                <!--<img class="img-responsive wow fadeIn" src="~/WebContent/Assets/images/cta2/cta2-img.png" alt="" data-wow-duration="300ms" data-wow-delay="300ms">-->
+                <div class="section-header">
+                    <h2 class="section-title text-center wow fadeInDown font-white"></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="license-wrapper">
+            <div class="license-body">
+                <div class="container">
+                    <div class="clearfix">
+                        <div class="license-scheme-div clearfix">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="license-slider">
+
+                                        <div class="li-slide-page li-first-page">
+                                            <div class="clearfix credit-detail-wrapper" style="margin-top:0px;">
+                                                <section class="col-xs-12 col-sm-5 col-lg-6 col-sm-push-7 col-lg-push-6 items-details plan-details">
+                                                    <div class="clearfix">
+                                                        <h3 class="column-title">PPN BUNDLE WITH ADMIN</h3>
+                                                        <ul class="nostyle col-xs-12 col-sm-6 col-sm-offset-3">
+                                                            <li>Player Registration - Online</li>
+                                                            <li>Coach Registration - Online</li>
+                                                            <li>
+                                                                Admin
+                                                                <ul class="nostyle">
+                                                                    <li>Tryout</li>
+                                                                    <li>Evaluation</li>
+                                                                    <li>Team Management</li>
+                                                                    <li>Team Roster</li>
+                                                                    <li>Game Management</li>
+                                                                    <li>Game Roster</li>
+                                                                    <li>Groups</li>
+                                                                    <li>Player & Coach Contracts</li>
+                                                                    <li>Coach Managements</li>
+                                                                    <li>Recruiting</li>
+                                                                </ul>
+                                                            </li>
+                                                            <li>Stats</li>
+                                                            <li>KPM</li>
+                                                            <li>Calendar</li>
+                                                            <li>Schedule</li>
+                                                            <li>Invites & Singups</li>
+                                                            <li>Attendence</li>
+                                                            <li>Messages & Notifications</li>
+                                                            <li>Program Builder</li>
+                                                            <li>Payment Processing</li>
+                                                            <li>Account & Payments</li>
+                                                            <li>External App Integration</li>
+                                                            <li>Email Support</li>
+
+
+                                                        </ul>
+                                                        @*<div class=" license-single-plan clearfix" style="margin-top:0px;">
+                                                                <div class="li-si-pl-header" style=" margin: 0 0 20px; border-bottom: 1px solid #e5e5e5; background: #ececec; padding: 15px 15px 10px; margin-bottom: 15px; height: initial !important;">
+                                                                    <div class="nTitle text-center" style="height:35px">PPN BUNDLE WITH ADMIN</div>
+                                                                </div>
+                                                                <div class="li-si-pl-body">
+                                                                    <div> Calendar other than program Builder related </div>
+                                                                    <div> Admin </div>
+                                                                    <div> Team Management </div>
+                                                                    <div> Game Management </div>
+                                                                    <div> Message and Notification </div>
+                                                                    <div> Account and Settings </div>
+                                                                    <div> Program Builder </div>
+                                                                    <div> KPM </div>
+                                                                    <div> Goals </div>
+                                                                    <div> Reports other than Program builder related </div>
+                                                                    <div> First Team : $70/month </div>
+                                                                    <div> Additional Each Team: $20/month </div>
+                                                                </div>
+
+                                                            </div>*@
+                                                    </div>
+                                                </section>
+
+                                                <section class="col-xs-12 col-sm-7  col-lg-6 col-sm-pull-5 col-lg-pull-6 items-options">
+                                                    <h3 class="column-title"><i class="fa fa-plus-circle" style="color: #3ab54a;font-size: 20px;margin-right:10px"></i> Select your options</h3>
+                                                    <div class="clearfix" style=" border: 1px solid #ebebeb; box-shadow: 0px 0px 10px -3px rgba(151, 98, 212, 0.32); padding-top: 25px;">
+                                                        @*<div class="items-options-header nTitle" style=" margin: 0 0 20px; border-bottom: 1px solid #e5e5e5; background: #ececec; padding: 18px 15px 18px; margin-bottom: 15px; height: initial !important;"><i class="fa fa-plus-circle" style="color: #3ab54a;font-size: 20px;margin-right:10px"></i> Select your options</div>*@
+                                                        <div class="items-options-check-box clearfix form-group">
+                                                            <div class="col-xs-12 col-md-10 col-md-offset-1">
+                                                                <div class="row">
+                                                                    <div class="col-xs-5 top5 form-group"><label>Premium Package</label></div>
+                                                                    <div class="col-xs-7 padding-left-0  form-group">
+                                                                        <select class="form-control" ng-model="_selectedLicenseSubTypeId"
+                                                                                ng-options="p.LicenseSubTypeId as p.LicenseSubTypeName for p in _licenseSubTypeList | filter:p.LookupName='premium'"></select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-12 col-md-10 col-md-offset-1">
+                                                                <label>Select Number of Players</label>
+                                                                <ul class="player-options-list">
+                                                                    <li ng-repeat="item in playerRangeList track by $index">
+                                                                        <input type="checkbox" id="{{item.PlayerRangeFeeId}}" class="cursorPointer license-plans-checkbox" ng-click="updateInfo(item.PlayerRangeFeeId,item.LicenseFee)" />
+                                                                        <label for="{{item.PlayerRangeFeeId}}" class="cursorPointer"><span>{{item.MinPlayer}}</span> - <span>{{item.MaxPlayer}}</span></label>
+                                                                    </li>
+                                                                    <li><span>501 or more</span><span class="hover-link"> <a href="#get-in-touch"><u>contact sales</u></a></span></li>
+                                                                </ul>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="items-options-body clearfix col-xs-12 col-md-10 col-md-offset-1">
+                                                            <div class="row">
+                                                                @*<div class="col-xs-5 col-xs-offset-1 top5 form-group"><label>No. Of Players</label></div>
+                                                                    <div class="col-xs-5 padding-left-0  form-group">
+                                                                        <input type="number" class="form-control playerInput" ng-model="playerNo" ng-change="claculateNetCost()" min="1">
+                                                                    </div>
+
+                                                                    <div class="clearfix"></div>*@
+
+                                                                <div class="col-xs-5 top5"><label>Frequency</label></div>
+                                                                <div class="col-xs-7 padding-left-0 ">
+                                                                    <div class="btn-group pull-right">
+                                                                        <label class="btn period-btn btn-default active" style="width: 90px; border: 1px solid #ccc; ">
+                                                                            <input type="radio" class="btn btn-default" value="1" ng-click="claculateNetCostPerPeriod(1)" style="position: absolute;clip: rect(0,0,0,0);pointer-events: none;">Monthly
+                                                                        </label>
+                                                                        <label class="btn period-btn btn-default" style="width: 90px; border: 1px solid #ccc;margin-left:0px; ">
+                                                                            <input type="radio" class="btn btn-default" value="12" ng-click="claculateNetCostPerPeriod(12)" style="position: absolute; clip: rect(0,0,0,0); pointer-events: none;">Yearly
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-xs-12">
+                                                            <hr class="margin-bottom-15 margin-top-15" />
+                                                        </div>
+                                                        <div class="items-details-footer clearfix col-md-10 col-md-offset-1">
+                                                            <div class="row">
+                                                                <div class="col-xs-5 top5 form-group"><label>NET TOTAL</label></div>
+                                                                <div class="col-xs-7 padding-left-0 form-group top5 text-center" style="line-height:18px;">
+                                                                    <div class="netTotalAmount inline-block"><b><span class="fs-30">$</span><span class="fs-26">{{totalCost}}</span></b></div><div class="info inline-block fs-18" style="margin-left:5px;"><b> {{perPeriod}}</b></div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </section>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+    </section>
+
+
+
+    <!--Get in touch-->
+    <section id="get-in-touch">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-center wow fadeInDown">How to Reach Us?</h2>
+                <p class="text-center wow title-medium fadeInDown">Send a message or Call or Meet us at below.</p>
+            </div>
+        </div>
+    </section>
+
+    <!--Contact-->
+    <section id="contact" ng-controller="WebContactUsCtrl">
+
+        <div class="col-sm-8"></div>
+
+        <div class="container-wrapper">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-8 wow fadeInLeft">
+                        <div class="wow fadeInUp lef maparea" data-wow-duration="400ms" data-wow-delay="500ms">
+
+                            <div id="google-map" style="height:610px" data-latitude="32.8879595" data-longitude="-96.9705064"></div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="col-sm-4 fadeInRight">
+                        <div class="contact-form">
+                            <h3>Send Us a Message</h3>
+                            <address>
+                                <strong>Peak Performance Network</strong><br>
+                                1333 Corporate Drive, Suite 206<br>
+                                Irving, TX 75038 <br>
+                                <abbr title="Phone">Ph:</abbr> (214) 489 - 7773
+                            </address>
+                            <form id="main-contact-form" name="contact-form" method="post" action="#">
+                                <div class="form-group">
+                                    <input type="text" name="name" class="form-control" placeholder="Name" required ng-model="_webContact.Name">
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" name="email" class="form-control" placeholder="Email" required ng-model="_webContact.Email">
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" name="subject" class="form-control" placeholder="Subject" required ng-model="_webContact.Subject">
+                                </div>
+                                <div class="form-group">
+                                    <textarea name="message" class="form-control" rows="8" placeholder="Message" required ng-model="_webContact.Message"></textarea>
+                                    <br />
+                                    <div class="g-recaptcha" data-sitekey="6Lczlv8SAAAAAMFSqs4Ezxh2mIBiol_Gcw9V1k5D"></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" ng-click="submitWebContactUsMessage()">Send Message</button>
+                            </form>
+
+                            @*<script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit&response=yes" async defer></script>*@
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</div>

@@ -1,0 +1,41 @@
+﻿<div class="row">
+
+    <div class="col-xs-12">
+        <div class="nTitle pppPanelTitle" style="padding:10px 0 5px">team statistics</div>
+        <div class="widget-body">
+            <div class="widget-main table-responsive">
+                <table class="table table-striped table-bordered width100">
+                    <thead style="background-color:#bfbdbd;">
+                        <tr>
+                            <th style="width:15%;">Teams</th>
+                            <th style="width:6.0714%;">GP</th>
+                            <th style="width:6.0714%;">W</th>
+                            <th style="width:6.0714%;">D</th>
+                            <th style="width:6.0714%;">L</th>
+                            <th style="width:6.0714%;">GF</th>
+                            <th style="width:6.0714%;">GA</th>
+                            <th style="width:6.0714%;">GD</th>
+                            <th style="width:6.0714%;">YC</th>
+                            <th style="width:6.0714%;">RC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in GameStatFieldList">
+                            <td class="center" ng-click="GetDetailsOfGameStats(item.SeasonTeamId,item.TeamName)" style="cursor:pointer;"><a>{{item.TeamName}}</a></td>
+                            <td class="center">{{item.Win + item.Draw + item.Loss}}</td>
+                            <td class="center">{{item.Win}}</td>
+                            <td class="center">{{item.Draw}}</td>
+                            <td class="center">{{item.Loss}}</td>
+                            <td class="center">{{item.GoalsFor}}</td>
+                            <td class="center">{{item.GoalsAgainst}}</td>
+                            <td class="center">{{item.GoalsFor - item.GoalsAgainst}}</td>
+                            <td class="center">{{item.YellowCards}}</td>
+                            <td class="center">{{item.RedCards}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

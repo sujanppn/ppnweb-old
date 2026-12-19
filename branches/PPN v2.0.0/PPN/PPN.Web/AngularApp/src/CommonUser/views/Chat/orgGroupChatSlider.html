@@ -1,0 +1,50 @@
+﻿
+<div id="orgGroupChatSlider" class="popupSlide" style="display: none; margin-right: 0px !important; z-index: 10010;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="orgGroupChatSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Organization Group Chat</div>
+                <div class="pull-right">
+                    <!--<span class="save-edit" ng-click="sendChatMessage()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>-->
+                    <span class="expandcompress" ng-click="sliderMinMax('#orgGroupChatSlider', 'S')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" ng-click="sliderClose('#orgGroupChatSlider', 'S')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="orgGroupChatSliderBody" class="col-xs-12 popupSlideBody">
+            <div class="clearfix">
+            <div class="clearfix">
+
+                <div class="chatHistoryBoxWrap">
+                    <div class="chatBoxHeader">
+                        <div class="pull-left">
+                            <div class="msg-data chatBoxHeader-msg-data">
+                                <h3 class="msg-data-name">{{orgGroupChat.GroupName}}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chatBoxBody">
+                        <!--Chat Text Area-->
+                        <div class="chatInputAreaWrap">
+                            <div class="chatInputArea">
+                                <textarea class="form-control" ng-model="orgGroupChat.Message" placeholder="Type your message" ng-enter="sendChatMessage()"></textarea>
+                                <div class="chatSendBtnWrap">
+                                    <button class="btn btn-save" ng-click="sendChatMessage()"><i class="fa fa-paper-plane"></i> Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    </div>
+</div>

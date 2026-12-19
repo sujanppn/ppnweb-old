@@ -1,0 +1,74 @@
+﻿@model PPN.Entities.Models.Help.PPNPressReleaseModel
+
+@{
+    ViewBag.Title = "Press Release Add/Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var weburl = System.Web.Configuration.WebConfigurationManager.AppSettings["WebURL"].ToString();
+}
+<script src='@(weburl)/Content/assets/kendo_new_new/kendo.all.min.js'></script>
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.dataviz.material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.dataviz.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.material.mobile.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.rtl.min.css" rel="stylesheet" />
+
+<h2>Press Release Add/Edit</h2>
+
+@using (Html.BeginForm())
+{
+
+    @Html.HiddenFor(model => model.PPNPressReleaseId)
+    @Html.HiddenFor(model => model.CreatedBy)
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+        <div class="form-group">
+            @Html.LabelFor(model => model.PressReleaseDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.PressReleaseDate)
+                @Html.ValidationMessageFor(model => model.PressReleaseDate)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PressReleaseTitle, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.PressReleaseTitle, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.PressReleaseTitle)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PressReleaseBody, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextAreaFor(model => model.PressReleaseBody, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.PressReleaseBody)
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+
+<script>
+    $(document).ready(function () {
+        // create DatePicker from input HTML element
+        $("#PressReleaseDate").kendoDatePicker();
+
+        $("#PressReleaseBody").kendoEditor({
+            resizable: {
+                content: true,
+                toolbar: true
+            }
+        });
+
+    });
+</script>
+
+

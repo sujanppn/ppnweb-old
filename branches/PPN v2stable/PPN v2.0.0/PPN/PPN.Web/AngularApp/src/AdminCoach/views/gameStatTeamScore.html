@@ -1,0 +1,152 @@
+﻿<style>
+    .gameScoreTabBody {
+        display: none;
+    }
+
+    .show-tab {
+        display: block;
+    }
+
+    .select-tab {
+        border-top: 1px solid #FFF;
+        color: #000;
+        border-bottom: 5px solid #FF8C21;
+        background: #E6E7E8;
+    }
+</style>
+
+<div id="TeamOpponentScore" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="TeamOpponentScoreTitleBar">
+            <div class="row">
+                <div class="pull-left">Game Stat (<span>{{GameTitle}}</span>)</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="SaveGameStatTeamScore()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+
+                    <span class="expandcompress" id="TeamOpponentScoreCompExp" ng-click="TeamOpponentScoreCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="TeamOpponentScoreCloseBtn" ng-click="TeamOpponentScoreCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="TeamOpponentScoreBody" class="col-xs-12 popupSlideBody">
+            <div class="row">
+
+                <div class="main-content pro-info-field noPadding" id="game_content">
+
+                    <div class="top-bar-game-stat">
+                        <div class="col-xs-4">
+                            <label class="makeEllipsis">{{GameStat.SeasonTeamName}}</label>
+                        </div>
+                        <div class="col-xs-4 fs-16" style="text-align:center;">
+                            <label class="makeEllipsis nTitle">{{GameStat.EventTitle}}</label>
+                                <div>
+                                    <div class="btn-group ng-pristine ng-untouched ng-valid" bs-radio-group="" data-toggle="buttons" ng-click="gethwdata(GameStat)">
+                                        <label class="btn btn-default active" style="max-width:57px;">
+                                            <input type="radio" class="btn btn-default ng-valid ng-dirty ng-valid-parse ng-touched" value="true" bs-radio="" ng-model="GameStat.IsHomeGame" name="593">HOME
+                                        </label>
+                                        <label class="btn btn-default" style="max-width:57px;">
+                                            <input type="radio" class="btn btn-default ng-valid ng-dirty ng-touched" value="false" bs-radio="" ng-model="GameStat.IsHomeGame" name="594">AWAY
+                                        </label>
+                                    </div>
+                                </div>
+                        </div>
+                        <div class="col-xs-4" style="text-align:right;">
+                            <label class="makeEllipsis" style="font-size: 12px;">{{GameStat.EventDate | date: 'MMMM d, y h:mm:ss a'}}</label>
+                        </div>
+                        <div  style="text-align:right;">
+                            <input type="hidden" ng-model="GameStat.OrganizationId">
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <hr />
+                            <div class="col-xs-12" style="padding:2px;">
+                                <div class="col-xs-4 col-sm-offset-1">
+                                    <label>Team</label>
+                                </div>
+                                <div class="col-xs-4">
+                                    {{GameStat.SeasonTeamName}}
+                                </div>
+
+                                <div class="col-xs-2">
+                                    <input type="text" value="" ng-model="GameStat.TeamScore" class="form-control" placeholder="Score" />
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12" style="padding:2px;">
+                                <div class="col-xs-4 col-sm-offset-1">
+                                    <label>Opponent</label>
+                                </div>
+                                <div class="col-xs-4">
+                                    {{GameStat.OpponentTeamName}}
+                                    <!--<input type="text" ng-model="GameStat.OpponentTeamName" class="form-control"/>-->
+                                </div>
+
+                                <div class="col-xs-2">
+                                    <input type="text" value="" ng-model="GameStat.OpponentScore" class="form-control" placeholder="Score" />
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12" style="padding:2px;">
+                                <div class="col-xs-4 col-sm-offset-1">
+                                    <label>Game Type</label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <select class="form-control" ng-model="GameStat.GameTypeId" ng-options="item.Id as item.Value for item in GameType">
+                                        <option value="">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12" style="padding:2px;">
+                                <div class="col-xs-4 col-sm-offset-1">
+                                    <label>Arrival Time</label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <select class="form-control" ng-model="GameStat.ArrivalTime" ng-options="itemA.Id as itemA.Value for itemA in ArrivalTimeArray">
+                                        <option value="">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12" style="padding:2px;">
+                                <div class="col-xs-4 col-sm-offset-1">
+                                    <label>Short Notes</label>
+                                    <div style="font-size:12px;">(250 CHARS)</div>
+                                </div>
+                                <div class="col-xs-6">
+                                    <textarea ng-model="GameStat.ShortNotes" class="form-control"></textarea>
+                                </div>
+                            </div>
+
+
+                            <div class="col-xs-12" style="padding:2px;">
+                                <div class="col-xs-4 col-sm-offset-1">
+                                    <label>Notes</label>
+                                    <div style="font-size:12px;">(250 CHARS)</div>
+                                </div>
+                                <div class="col-xs-6">
+                                    <textarea ng-model="GameStat.Notes" class="form-control"></textarea>
+                                </div>
+                            </div>
+
+                            <!--<div class="col-xs-4" style="padding:2px;">
+                                <input type="button" value="Save" class="form-control" data-ng-click="SaveGameStatTeamScore(GameStat)" />
+                            </div>-->
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

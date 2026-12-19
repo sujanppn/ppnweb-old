@@ -1,0 +1,102 @@
+﻿@using Microsoft.AspNet.Identity.Owin
+@model IEnumerable<PPN.Entities.StoredProcedures.Models.Org.OrgPaymentFromPPNModel>
+
+@{
+    ViewBag.Title = "OrgPaymentList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    
+}
+
+<h2>@ViewBag.OrgTitle: Payment List</h2>
+
+<table class="table">
+    <tr>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Amount)
+        </th>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.PaidDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ReferenceFile)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PaymentTypeName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TransactionNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BankName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BankBranchAddress)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AccountName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AccountNumber)
+        </th>
+
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Amount)
+            </td>
+          
+            <td>
+                @Html.DisplayFor(modelItem => item.PaidDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedDate)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.ReferenceFile))
+                {
+                    <a href="@item.ReferenceFile" target="_blank">View</a>
+                }
+                else
+                {
+                    <text>No File</text>
+                }
+
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentTypeName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TransactionNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BankName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BankBranchAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AccountName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AccountNumber)
+            </td>
+
+            <td>
+               
+                @Html.ActionLink("View", "OrgPaymentDetails", new { OrgPaymentId = item.OrgPaymentId, orgName = @ViewBag.OrgTitle, amount = item.Amount.ToString("0.00") }) |
+
+                @Html.ActionLink("Delete", "DeleteOrgPayment", new { id = item.OrgPaymentId }, new { onclick = "return confirm('Are you sure you wish to delete this ?');" })
+            </td>
+        </tr>
+    }
+
+</table>

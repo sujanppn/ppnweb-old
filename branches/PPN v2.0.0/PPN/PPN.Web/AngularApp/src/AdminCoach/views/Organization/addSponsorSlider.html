@@ -1,0 +1,76 @@
+﻿
+
+
+<div id="AddSponsorSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="AddSponsorSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{Title}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveSponsor()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="AddSponsorSliderCompExp" ng-click="AddSponsorSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="AddSponsorSliderCloseBtn" ng-click="AddSponsorSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="AddSponsorSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <form name="sponsor">
+                    <div class="">
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                <label>Company Name<span style="color:red">*</span></label>
+                                <input type="text" class="form-control" ng-model="_newSponsor.SponsorName" name="sponsorName" required />
+                            </div>
+                            <div class="col-md-12 form-group">
+                                <label>Address<span style="color:red">*</span></label>
+                                <input type="text" ng-model="_newSponsor.SponsorAddress" class="form-control" name="SponsorAddress" required />
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-12 form-group">
+                                <label>Contact Person</label>
+                                <input type="text" ng-model="_newSponsor.ContactPerson" class="form-control" />
+                            </div>
+                            <div class="col-md-12 form-group">
+                                <label>Amount($)</label>
+                                <input type="text" ng-model="_newSponsor.Amount" class="form-control" required maxlength="10" />
+                            </div>
+
+                            <div class="col-md-12 form-group">
+                                <label>Email<span style="color:red">*</span></label>
+                                <input type="email" class="form-control" ng-model="_newSponsor.Email" id="emailValidation" name="email" />
+                            </div>
+
+                            <div class="col-md-12 form-group">
+                                <label>Phone Number</label>
+                                <input type="text" ng-model="_newSponsor.PhoneNumber" class="form-control zipCodeValidator" required maxlength="10" />
+                            </div>
+
+                            <div class="col-md-12 form-group">
+                                <label>Season Team</label>
+                                <select class="form-control" 
+                                        ng-model="_newSponsor.SeasonTeamId" 
+                                        ng-options="s.SeasonTeamId as s.SeasonTeamName for s in _seasonTeamList"></select>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+
+

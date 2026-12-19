@@ -1,0 +1,178 @@
+﻿<error errorId="7ac7c030-9cad-4de9-98c3-761e715aa722" application="/LM/W3SVC/2/ROOT" host="DESKTOP-1F7TJ8Q" type="System.ComponentModel.Win32Exception" message="The wait operation timed out" detail="System.Web.HttpUnhandledException (0x80004005): Exception of type 'System.Web.HttpUnhandledException' was thrown. ---&gt; System.AggregateException: One or more errors occurred. ---&gt; System.Exception: Error reading from stored proc dbo.[sp.PrivateMessageNotificationCount.Get]: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---&gt; System.Data.SqlClient.SqlException: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---&gt; System.ComponentModel.Win32Exception: The wait operation timed out&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at System.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__180_0(Task`1 result)&#xD;&#xA;   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;&#xA;   at System.Threading.Tasks.Task.Execute()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3352&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3396&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)&#xD;&#xA;   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)&#xD;&#xA;   at System.Threading.Tasks.Task`1.get_Result()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.CallStoredProc(DbContext context, StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3156&#xD;&#xA;   at PPN.Entities.PPNContextSp.ExecSp(StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\StoredProcedures\PPNContext.cs:line 22&#xD;&#xA;   at PPN.Service.Message.MessageService.PrivateMessageNotificationCount(Int32 requestingUserId, String inviteesListXml) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Service\Message\MessageService.cs:line 222&#xD;&#xA;   at PPN.API.Controllers.MessageController.&lt;GetUnreadMessageCount&gt;d__27.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Controllers\MessageController.cs:line 1027&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Threading.Tasks.TaskHelpersExtensions.&lt;CastToObject&gt;d__3`1.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Controllers.ApiControllerActionInvoker.&lt;InvokeActionAsyncCore&gt;d__0.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Controllers.ActionFilterResult.&lt;ExecuteAsync&gt;d__2.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Filters.AuthorizationFilterAttribute.&lt;ExecuteAuthorizationFilterAsyncCore&gt;d__2.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Controllers.AuthenticationFilterResult.&lt;ExecuteAsync&gt;d__0.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Dispatcher.HttpControllerDispatcher.&lt;SendAsync&gt;d__1.MoveNext()&#xD;&#xA;---&gt; (Inner Exception #0) System.Exception: Error reading from stored proc dbo.[sp.PrivateMessageNotificationCount.Get]: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---&gt; System.Data.SqlClient.SqlException: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---&gt; System.ComponentModel.Win32Exception: The wait operation timed out&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at System.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__180_0(Task`1 result)&#xD;&#xA;   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;&#xA;   at System.Threading.Tasks.Task.Execute()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3352&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3396&lt;---&#xD;&#xA;" user="david" time="2021-07-18T16:10:17.6716478Z" statusCode="500" webHostHtmlMessage="&lt;!DOCTYPE html&gt;&#xD;&#xA;&lt;html&gt;&#xD;&#xA;    &lt;head&gt;&#xD;&#xA;        &lt;title&gt;The wait operation timed out&lt;/title&gt;&#xD;&#xA;        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot; /&gt;&#xD;&#xA;        &lt;style&gt;&#xD;&#xA;         body {font-family:&quot;Verdana&quot;;font-weight:normal;font-size: .7em;color:black;} &#xD;&#xA;         p {font-family:&quot;Verdana&quot;;font-weight:normal;color:black;margin-top: -5px}&#xD;&#xA;         b {font-family:&quot;Verdana&quot;;font-weight:bold;color:black;margin-top: -5px}&#xD;&#xA;         H1 { font-family:&quot;Verdana&quot;;font-weight:normal;font-size:18pt;color:red }&#xD;&#xA;         H2 { font-family:&quot;Verdana&quot;;font-weight:normal;font-size:14pt;color:maroon }&#xD;&#xA;         pre {font-family:&quot;Consolas&quot;,&quot;Lucida Console&quot;,Monospace;font-size:11pt;margin:0;padding:0.5em;line-height:14pt}&#xD;&#xA;         .marker {font-weight: bold; color: black;text-decoration: none;}&#xD;&#xA;         .version {color: gray;}&#xD;&#xA;         .error {margin-bottom: 10px;}&#xD;&#xA;         .expandable { text-decoration:underline; font-weight:bold; color:navy; cursor:pointer; }&#xD;&#xA;         @media screen and (max-width: 639px) {&#xD;&#xA;          pre { width: 440px; overflow: auto; white-space: pre-wrap; word-wrap: break-word; }&#xD;&#xA;         }&#xD;&#xA;         @media screen and (max-width: 479px) {&#xD;&#xA;          pre { width: 280px; }&#xD;&#xA;         }&#xD;&#xA;        &lt;/style&gt;&#xD;&#xA;    &lt;/head&gt;&#xD;&#xA;&#xD;&#xA;    &lt;body bgcolor=&quot;white&quot;&gt;&#xD;&#xA;&#xD;&#xA;            &lt;span&gt;&lt;H1&gt;Server Error in '/' Application.&lt;hr width=100% size=1 color=silver&gt;&lt;/H1&gt;&#xD;&#xA;&#xD;&#xA;            &lt;h2&gt; &lt;i&gt;The wait operation timed out&lt;/i&gt; &lt;/h2&gt;&lt;/span&gt;&#xD;&#xA;&#xD;&#xA;            &lt;font face=&quot;Arial, Helvetica, Geneva, SunSans-Regular, sans-serif &quot;&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt; Description: &lt;/b&gt;An unhandled exception occurred during the execution of the current web request. Please review the stack trace for more information about the error and where it originated in the code.&#xD;&#xA;&#xD;&#xA;            &lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt; Exception Details: &lt;/b&gt;System.ComponentModel.Win32Exception: The wait operation timed out&lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt;Source Error:&lt;/b&gt; &lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;table width=100% bgcolor=&quot;#ffffcc&quot;&gt;&#xD;&#xA;               &lt;tr&gt;&#xD;&#xA;                  &lt;td&gt;&#xD;&#xA;                      &lt;code&gt;&lt;pre&gt;&#xD;&#xA;&#xD;&#xA;Line 3350:&#xD;&#xA;Line 3351:                    // Do It! This actually makes the database call&#xD;&#xA;&lt;font color=red&gt;Line 3352:                    var reader = await cmd.ExecuteReaderAsync(commandbehavior, token);&#xD;&#xA;&lt;/font&gt;Line 3353:&#xD;&#xA;Line 3354:                    // get the type we&amp;#39;re expecting for the first result. If no types specified,&lt;/pre&gt;                      &lt;/code&gt;&#xD;&#xA;&#xD;&#xA;                  &lt;/td&gt;&#xD;&#xA;               &lt;/tr&gt;&#xD;&#xA;            &lt;/table&gt;&#xD;&#xA;&#xD;&#xA;            &lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt; Source File: &lt;/b&gt; F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs&lt;b&gt; &amp;nbsp;&amp;nbsp; Line: &lt;/b&gt; 3352&#xD;&#xA;            &lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt;Stack Trace:&lt;/b&gt; &lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;table width=100% bgcolor=&quot;#ffffcc&quot;&gt;&#xD;&#xA;               &lt;tr&gt;&#xD;&#xA;                  &lt;td&gt;&#xD;&#xA;                      &lt;code&gt;&lt;pre&gt;&#xD;&#xA;&#xD;&#xA;[Win32Exception (0x80004005): The wait operation timed out]&#xD;&#xA;&#xD;&#xA;[SqlException (0x80131904): Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.]&#xD;&#xA;   System.Data.SqlClient.&amp;lt;&amp;gt;c.&amp;lt;ExecuteDbDataReaderAsync&amp;gt;b__180_0(Task`1 result) +931507&#xD;&#xA;   System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke() +80&#xD;&#xA;   System.Threading.Tasks.Task.Execute() +48&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter`1.GetResult() +29&#xD;&#xA;   CodeFirstStoredProcs.&amp;lt;ReadFromStoredProcAsync&amp;gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:3352&#xD;&#xA;&#xD;&#xA;[Exception: Error reading from stored proc dbo.[sp.PrivateMessageNotificationCount.Get]: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.]&#xD;&#xA;   CodeFirstStoredProcs.&amp;lt;ReadFromStoredProcAsync&amp;gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:3396&#xD;&#xA;&#xD;&#xA;[AggregateException: One or more errors occurred.]&#xD;&#xA;   System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions) +4247326&#xD;&#xA;   System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification) +12576612&#xD;&#xA;   System.Threading.Tasks.Task`1.get_Result() +34&#xD;&#xA;   CodeFirstStoredProcs.CodeFirstStoredProcs.CallStoredProc(DbContext context, StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:3156&#xD;&#xA;   PPN.Entities.PPNContextSp.ExecSp(StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\StoredProcedures\PPNContext.cs:22&#xD;&#xA;   PPN.Service.Message.MessageService.PrivateMessageNotificationCount(Int32 requestingUserId, String inviteesListXml) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Service\Message\MessageService.cs:222&#xD;&#xA;   PPN.API.Controllers.&amp;lt;GetUnreadMessageCount&amp;gt;d__27.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Controllers\MessageController.cs:1027&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Threading.Tasks.&amp;lt;CastToObject&amp;gt;d__3`1.MoveNext() +198&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Controllers.&amp;lt;InvokeActionAsyncCore&amp;gt;d__0.MoveNext() +262&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Controllers.&amp;lt;ExecuteAsync&amp;gt;d__2.MoveNext() +481&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Filters.&amp;lt;ExecuteAuthorizationFilterAsyncCore&amp;gt;d__2.MoveNext() +313&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Controllers.&amp;lt;ExecuteAsync&amp;gt;d__0.MoveNext() +954&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Dispatcher.&amp;lt;SendAsync&amp;gt;d__1.MoveNext() +561&#xD;&#xA;&lt;/pre&gt;                      &lt;/code&gt;&#xD;&#xA;&#xD;&#xA;                  &lt;/td&gt;&#xD;&#xA;               &lt;/tr&gt;&#xD;&#xA;            &lt;/table&gt;&#xD;&#xA;&#xD;&#xA;            &lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;/font&gt;&#xD;&#xA;&#xD;&#xA;    &lt;/body&gt;&#xD;&#xA;&lt;/html&gt;&#xD;&#xA;">
+  <serverVariables>
+    <item name="ALL_HTTP">
+      <value string="HTTP_CONNECTION:keep-alive&#xD;&#xA;HTTP_ACCEPT:application/json, text/plain, */*&#xD;&#xA;HTTP_ACCEPT_ENCODING:gzip, deflate, br&#xD;&#xA;HTTP_ACCEPT_LANGUAGE:en-US,en;q=0.9&#xD;&#xA;HTTP_AUTHORIZATION:Bearer ea9nW6Ng2fgejgePmhRvXWlB2rwjSAMyj39_9vKJOSRQgVdgBfYkwxS8e2nQaZwB9HDh6Hmn0VROgkJPO4k5o0AfnbDBgolDV3pqLrWaE1xfgH1aNC9R0S4EIJ7Sl-qRFDnOPJ0nxG7GimowbGf8LJuq5vXnGGICQwPDFj77XkW6wyZ2N8DFv0lRdqlHleDZL7AMYYD1MKFWZquoyOmXWQLDTvT07kWLT5USO25Hf0QziOC2pWtM7p3rTLqa0dxDTBNBt6aHOP6JPhRAqxM1EqYq6f6LfnE1VypHLC7kdnPiJJh4uYq0AlGXViQN3qKkQOdw65yxC6pdsqFmfbImZPsT4m7gS4Jc5Nn34IEq78WfGBuw44NFureU9aAq_qiqnTtOgWi6nNj3f-xPtbwaZJMCPgTa3MKsiyZTsVPCyY8&#xD;&#xA;HTTP_HOST:localhost:1111&#xD;&#xA;HTTP_REFERER:http://localhost:5989/&#xD;&#xA;HTTP_USER_AGENT:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.164 Safari/537.36&#xD;&#xA;HTTP_SEC_CH_UA:&quot; Not;A Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;91&quot;, &quot;Chromium&quot;;v=&quot;91&quot;&#xD;&#xA;HTTP_DNT:1&#xD;&#xA;HTTP_SEC_CH_UA_MOBILE:?0&#xD;&#xA;HTTP_ORIGIN:http://localhost:5989&#xD;&#xA;HTTP_SEC_FETCH_SITE:same-site&#xD;&#xA;HTTP_SEC_FETCH_MODE:cors&#xD;&#xA;HTTP_SEC_FETCH_DEST:empty&#xD;&#xA;" />
+    </item>
+    <item name="ALL_RAW">
+      <value string="Connection: keep-alive&#xD;&#xA;Accept: application/json, text/plain, */*&#xD;&#xA;Accept-Encoding: gzip, deflate, br&#xD;&#xA;Accept-Language: en-US,en;q=0.9&#xD;&#xA;Authorization: Bearer ea9nW6Ng2fgejgePmhRvXWlB2rwjSAMyj39_9vKJOSRQgVdgBfYkwxS8e2nQaZwB9HDh6Hmn0VROgkJPO4k5o0AfnbDBgolDV3pqLrWaE1xfgH1aNC9R0S4EIJ7Sl-qRFDnOPJ0nxG7GimowbGf8LJuq5vXnGGICQwPDFj77XkW6wyZ2N8DFv0lRdqlHleDZL7AMYYD1MKFWZquoyOmXWQLDTvT07kWLT5USO25Hf0QziOC2pWtM7p3rTLqa0dxDTBNBt6aHOP6JPhRAqxM1EqYq6f6LfnE1VypHLC7kdnPiJJh4uYq0AlGXViQN3qKkQOdw65yxC6pdsqFmfbImZPsT4m7gS4Jc5Nn34IEq78WfGBuw44NFureU9aAq_qiqnTtOgWi6nNj3f-xPtbwaZJMCPgTa3MKsiyZTsVPCyY8&#xD;&#xA;Host: localhost:1111&#xD;&#xA;Referer: http://localhost:5989/&#xD;&#xA;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.164 Safari/537.36&#xD;&#xA;sec-ch-ua: &quot; Not;A Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;91&quot;, &quot;Chromium&quot;;v=&quot;91&quot;&#xD;&#xA;DNT: 1&#xD;&#xA;sec-ch-ua-mobile: ?0&#xD;&#xA;Origin: http://localhost:5989&#xD;&#xA;Sec-Fetch-Site: same-site&#xD;&#xA;Sec-Fetch-Mode: cors&#xD;&#xA;Sec-Fetch-Dest: empty&#xD;&#xA;" />
+    </item>
+    <item name="APPL_MD_PATH">
+      <value string="/LM/W3SVC/2/ROOT" />
+    </item>
+    <item name="APPL_PHYSICAL_PATH">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\" />
+    </item>
+    <item name="AUTH_TYPE">
+      <value string="Bearer" />
+    </item>
+    <item name="AUTH_USER">
+      <value string="david" />
+    </item>
+    <item name="AUTH_PASSWORD">
+      <value string="*****" />
+    </item>
+    <item name="LOGON_USER">
+      <value string="david" />
+    </item>
+    <item name="REMOTE_USER">
+      <value string="david" />
+    </item>
+    <item name="CERT_COOKIE">
+      <value string="" />
+    </item>
+    <item name="CERT_FLAGS">
+      <value string="" />
+    </item>
+    <item name="CERT_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SERIALNUMBER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CERT_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CONTENT_LENGTH">
+      <value string="0" />
+    </item>
+    <item name="CONTENT_TYPE">
+      <value string="" />
+    </item>
+    <item name="GATEWAY_INTERFACE">
+      <value string="CGI/1.1" />
+    </item>
+    <item name="HTTPS">
+      <value string="off" />
+    </item>
+    <item name="HTTPS_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="INSTANCE_ID">
+      <value string="2" />
+    </item>
+    <item name="INSTANCE_META_PATH">
+      <value string="/LM/W3SVC/2" />
+    </item>
+    <item name="LOCAL_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="PATH_INFO">
+      <value string="/api/Message/GetUnreadMessageCount" />
+    </item>
+    <item name="PATH_TRANSLATED">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\api\Message\GetUnreadMessageCount" />
+    </item>
+    <item name="QUERY_STRING">
+      <value string="" />
+    </item>
+    <item name="REMOTE_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_HOST">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_PORT">
+      <value string="64973" />
+    </item>
+    <item name="REQUEST_METHOD">
+      <value string="GET" />
+    </item>
+    <item name="SCRIPT_NAME">
+      <value string="/api/Message/GetUnreadMessageCount" />
+    </item>
+    <item name="SERVER_NAME">
+      <value string="localhost" />
+    </item>
+    <item name="SERVER_PORT">
+      <value string="1111" />
+    </item>
+    <item name="SERVER_PORT_SECURE">
+      <value string="0" />
+    </item>
+    <item name="SERVER_PROTOCOL">
+      <value string="HTTP/1.1" />
+    </item>
+    <item name="SERVER_SOFTWARE">
+      <value string="Microsoft-IIS/10.0" />
+    </item>
+    <item name="URL">
+      <value string="/api/Message/GetUnreadMessageCount" />
+    </item>
+    <item name="HTTP_CONNECTION">
+      <value string="keep-alive" />
+    </item>
+    <item name="HTTP_ACCEPT">
+      <value string="application/json, text/plain, */*" />
+    </item>
+    <item name="HTTP_ACCEPT_ENCODING">
+      <value string="gzip, deflate, br" />
+    </item>
+    <item name="HTTP_ACCEPT_LANGUAGE">
+      <value string="en-US,en;q=0.9" />
+    </item>
+    <item name="HTTP_AUTHORIZATION">
+      <value string="Bearer ea9nW6Ng2fgejgePmhRvXWlB2rwjSAMyj39_9vKJOSRQgVdgBfYkwxS8e2nQaZwB9HDh6Hmn0VROgkJPO4k5o0AfnbDBgolDV3pqLrWaE1xfgH1aNC9R0S4EIJ7Sl-qRFDnOPJ0nxG7GimowbGf8LJuq5vXnGGICQwPDFj77XkW6wyZ2N8DFv0lRdqlHleDZL7AMYYD1MKFWZquoyOmXWQLDTvT07kWLT5USO25Hf0QziOC2pWtM7p3rTLqa0dxDTBNBt6aHOP6JPhRAqxM1EqYq6f6LfnE1VypHLC7kdnPiJJh4uYq0AlGXViQN3qKkQOdw65yxC6pdsqFmfbImZPsT4m7gS4Jc5Nn34IEq78WfGBuw44NFureU9aAq_qiqnTtOgWi6nNj3f-xPtbwaZJMCPgTa3MKsiyZTsVPCyY8" />
+    </item>
+    <item name="HTTP_HOST">
+      <value string="localhost:1111" />
+    </item>
+    <item name="HTTP_REFERER">
+      <value string="http://localhost:5989/" />
+    </item>
+    <item name="HTTP_USER_AGENT">
+      <value string="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.164 Safari/537.36" />
+    </item>
+    <item name="HTTP_SEC_CH_UA">
+      <value string="&quot; Not;A Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;91&quot;, &quot;Chromium&quot;;v=&quot;91&quot;" />
+    </item>
+    <item name="HTTP_DNT">
+      <value string="1" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_MOBILE">
+      <value string="?0" />
+    </item>
+    <item name="HTTP_ORIGIN">
+      <value string="http://localhost:5989" />
+    </item>
+    <item name="HTTP_SEC_FETCH_SITE">
+      <value string="same-site" />
+    </item>
+    <item name="HTTP_SEC_FETCH_MODE">
+      <value string="cors" />
+    </item>
+    <item name="HTTP_SEC_FETCH_DEST">
+      <value string="empty" />
+    </item>
+  </serverVariables>
+</error>

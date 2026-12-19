@@ -1,0 +1,94 @@
+﻿<style>
+    .copied-text-wrapper {
+        position: absolute;
+        color: #fff;
+        background-color: rgba(0, 0, 0, 0.68);
+        padding: 5px;
+        font-size: 11px;
+        text-align: center;
+        border-radius: 4px;
+        margin-right: 5px;
+        margin-top: 7px;
+        width: 72px;
+        top: -42px;
+        left: 25%;
+    }
+
+        .copied-text-wrapper:before {
+            position: absolute;
+            content: '';
+            width: 0;
+            height: 0px;
+            border: 6px solid transparent;
+            border-top-color: rgba(0, 0, 0, 0.68);
+            right: 39%;
+            bottom: -12px;
+        }
+</style>
+<div id="GroupJoinUrlCopySlider" class="popupSlide" style="display:none;margin-right:0px !important">
+
+
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="GroupJoinUrlCopySliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Group URL</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="GroupJoinUrlCopySliderCompExp" ng-click="GroupJoinUrlCopySliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="GroupJoinUrlCopySliderCloseBtn" ng-click="GroupJoinUrlCopySliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="GroupJoinUrlCopySliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix"> </div>
+            <h4>Group :  {{_currentGroupName}}</h4>
+            <div class="row">
+                <div class="col-xs-6 col-sm-8 add-new-items-hitter form-group">
+                    <!-- Target -->
+                    <textarea id="foo" class="form-control" readonly>{{_joinGroupUrl}}</textarea>
+
+                </div>
+
+                <div class="col-xs-6 col-sm-4 add-new-items-hitter form-group">
+                    <button class="btn copy-to-clipboard" ngclipboard data-clipboard-target="#foo" style="float:right;position:relative" ngclipboard-success="onSuccess(e);">
+                        Copy to clipboard
+                        <p class="copied-text-wrapper" id="cid" style="display:none;"> <b> Copied</b></p>
+                    </button>
+                </div>
+
+                <div class="col-xs-6 col-sm-8 add-new-items-hitter form-group" ng-init="SeasonObj._isCurrentSeasonJoin=true;">
+                    <input type="checkbox" ng-model="SeasonObj._isCurrentSeasonJoin" ng-click="_setCurrentSeasionOrNot(SeasonObj._isCurrentSeasonJoin)" /><span>Include current season</span>
+                </div>
+
+                <div class="col-xs-12">
+                    <label>Expire Date</label><br />
+                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_urlRenew.URLActiveTo" />
+                    <span class="btn" title="view" style="padding: 2px 10px 4px 10px; color: white; background: #30963d; font-size: 12px !important; min-width: 64px; height: 20px;" ng-click="_renewUrlDate();">Update</span>
+                </div>
+
+                <div class="col-xs-12">
+                    <div class="alert alert-info notThisClass padding-top-5 padding-bottom-5 padding-right-10 padding-left-10 not-teacher-student" role="alert" ng-hide="isMsgHideShow">
+                        <label>Note : </label>
+                        <span class="info not-teacher-student">
+                            <span class="yes-teacher-student">Copy and share this link with new players to sign up into this Group.</span>
+                            <span>This URL will expire on {{_fromDateNotWork}}. Please set new "Expire Date" and click on "Update" button to renew the expiry date.</span>
+                        </span>
+                    </div>
+
+                    <div class="alert alert-danger notThisClass padding-top-5 padding-bottom-5 padding-right-10 padding-left-10" role="alert" ng-show="isMsgHideShow">
+                        <label>Note : </label>
+                        <span class="info">
+                            <!--Copy and share this link with new players to sign up into this Group.-->
+                            This URL is expired. Please set new "Expire Date" and click on "Update" button to renew URL.
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+</div>

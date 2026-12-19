@@ -1,0 +1,77 @@
+﻿
+
+<style>
+    /*.fa fa-trash {
+        border-top: 0px solid #d2342f !important;
+        background: none !important;
+        min-width: 30px !important;
+    }*/
+
+</style>
+<div id="RecurrenceDatesSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="RecurrenceDatesSlider">
+            <div class="row">
+                <div class="pull-left">Recurrence Dates</div>
+
+                <div class="pull-right">
+                    <span class="save-edit" style="margin-right: 15px;" ng-click="sliderClose('#RecurrenceDatesSlider', 'S')">OK</span> <!--as date goes to list when addEventRecurrenceDateList is called-->
+
+                    <!--<span class="expandcompress" ng-click="sliderMinMax('#RecurrenceDatesSlider', 'S')">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" ng-click="sliderClose('#RecurrenceDatesSlider', 'S')">
+                        <span class="fa fa-times"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="RecurrenceDatesSliderBody" class="col-xs-12 popupSlideBody">
+            <div class="clearfix">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="col-xs-12">
+                                    <div style="margin-bottom:0px;">
+                                        <button type="button" style="margin-bottom:15px;" class="btn btn-primary pull-left" ng-click="addEventRecurrenceDateList()">
+                                            <span class="fa fa-plus" aria-hidden="true"></span>
+                                            <span><strong>Add Event Date</strong></span>
+                                        </button>
+                                    </div>
+
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:10%;text-align:center">S.N</th>
+                                                <th style="width:70%;text-align:center">Event Date</th>
+                                                <th style="width:20%;text-align:center">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="eventdate in RecurrenceEventDate">
+                                                <td style="width:10%;text-align:center">{{$index + 1}}</td>
+                                                <td style="width:70%;text-align:center">
+                                                    <span>{{eventdate.StartDate | date: 'EEE MMM dd, yyyy' : 'UTC'}}</span>
+                                                    <span>{{eventdate.StartDate | date: 'hh:mm a' : 'UTC'}} - {{eventdate.EndDate | date: 'hh:mm a' : 'UTC'}}</span>
+                                                </td>
+                                                <td style="width:20%;text-align:center">
+                                                    <button type="button" class="btn btn-danger" ng-click="removeRecurrenceDate($index)">
+                                                        <span class="fa fa-trash" style="border-top: 0px solid #d2342f !important; background: none !important; min-width: 30px !important;"></span>
+                                                        Delete
+                                                    </button>
+                                                    <!--<i class="fa fa-trash ng-scope" title="Delete" ng-click="removeRecurrenceDate($index)" style=""> Delete</i>-->
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

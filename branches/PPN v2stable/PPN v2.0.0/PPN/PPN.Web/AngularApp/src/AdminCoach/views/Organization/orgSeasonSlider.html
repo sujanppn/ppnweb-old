@@ -1,0 +1,103 @@
+﻿
+<div id="OrgSeasonSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="OrgSeasonSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{orgSeasonTitle}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveSeason()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="OrgSeasonSliderCompExp" ng-click="OrgSeasonSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="OrgSeasonSliderCloseBtn" ng-click="OrgSeasonSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="OrgSeasonSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row">
+                <div class="modal-body pro-info-field">
+                    <div class="row">
+                        <div class="col-xs-3 form-group">
+                            <label class="top5">Season Name<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-xs-9 form-group">
+                            <input type="text" class="form-control" placeholder="Season Name" ng-model="_season.SeasonName">
+                        </div>
+                        <div class="clearfix"></div>
+                        <hr />
+
+                        <div class="col-xs-3 form-group">
+                            <label style="margin-top:5px;">Season Start</label>
+                        </div>
+                        <div class="col-xs-9 form-group">
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%" ng-model="_season.SeasonStartDate" />
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-xs-3 form-group">
+                            <label style="margin-top:5px;">Season End</label>
+                        </div>
+                        <div class="col-xs-9 form-group">
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width: 100%;" ng-model="_season.SeasonEndDate" />
+                        </div>
+
+                        <div class="clearfix"></div>
+                        <div class="col-xs-3 form-group">
+                            <label style="margin-top:5px;">Season Color</label>
+                        </div>
+                        <div class="col-xs-6 form-group">
+                            <!--<select ng-model="_season.SeasonColor"
+                                    k-data-text-field="'Value'"
+                                    k-data-value-field="'colorCode'"
+                                    kendo-drop-down-list
+                                    k-options="seasonColorList"></select>-->
+
+
+                            <input kendo-color-picker ng-model="_season.SeasonColor" k-buttons="false" k-preview="false" k-input="false" />
+
+                        </div>
+                        <div class="clearfix"></div>
+                        <hr />
+                        <div class="clearfix"></div>
+
+                        <div class="col-xs-3 form-group">
+                            <label style="margin-top:5px;">Registration Start</label>
+                        </div>
+                        <div class="col-xs-9 form-group">
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width: 100%" ng-model="_season.RegisterStartDate" />
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-xs-3 form-group">
+                            <label style="margin-top:5px;">Registration End</label>
+                        </div>
+                        <div class="col-xs-9 form-group">
+                            <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width: 100%" ng-model="_season.RegisterEndDate" />
+                        </div>
+                        
+                        <div class="clearfix"></div>
+                        <hr />
+                        <div class="clearfix"></div>
+                        
+                        <div class="col-xs-3 form-group">
+                            <label class="top5">Is Active</label>
+                        </div>
+                        <div class="col-xs-4 form-group">
+                            <div class="btn-group" ng-model="_season.IsActive" bs-radio-group>
+                                <label class="btn btn-default"><input type="radio" class="btn btn-default" value="true"> YES</label>
+                                <label class="btn btn-default"><input type="radio" class="btn btn-default" value="false"> NO</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+
+

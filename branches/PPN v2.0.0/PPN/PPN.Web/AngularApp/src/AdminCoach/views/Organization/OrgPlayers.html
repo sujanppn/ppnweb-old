@@ -1,0 +1,344 @@
+﻿<style>
+    /*.k-widget.k-window {
+        z-index: 100090 !important;
+    }*/
+
+    /*table, th, td {
+        margin: 10px 0;
+        border: solid 1px #333;
+        padding: 2px 4px;
+        font: 15px Verdana;
+    }
+
+    th {
+        font-weight: bold;
+    }*/
+
+    div.modal-content {
+        -webkit-box-shadow: none;
+        -moz-box-shadow: none;
+        -o-box-shadow: none;
+        box-shadow: none;
+    }
+</style>
+<div class="main-content noPadding orgPlayerMainDiv">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title margin-bottom-15'>
+            <h1>All Players</h1>
+            <div class="alert alert-warning fade in" style="width: 100%; text-align: left; margin-top: 10px; font-size: 12px;">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">&times;</a>
+                <p>The (All Players) view shows all the players that are tied to the organization.To assign players to teams you must first move the players to a season.Select the players by checking the box to the left and click the (Move to Season) button.Then select the season and hit Move.This action will activate your selected players for the season you selected and allow you to track these active players in (Player Tracker).Once a player is active in a season they will then be available to add to a team roster from team management </p>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-xs-12">
+            <div class="clearfix">
+                <div class="search-all input-group pro-info-field pull-left">
+                    <input class="form-control" type="text" ng-model="_search.PlayerName" placeholder="Player Name" ng-enter="orgPlayerSearch()" />
+                    <span class="input-group-btn">
+                        <button class="btn btn-submit mero-bttn" type="button" ng-click="orgPlayerSearch()"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+
+                <div ng-if="_currentLicenseTypeDetail.licenseTypeLookUpName=='teamlicense'" class="pull-left margin-left-10" style="background-color:#4e4e4e; color:white; border-radius:5px; padding:7px; font-size:14px;">
+                    <span style="font-weight:bold; ">License Type : </span> <span>{{_currentLicenseTypeDetail.licenseTypeName}}</span>
+                    <span style="font-weight:bold; margin-left:10px;">Max Players Limit : </span> <span>{{_currentLicenseTypeDetail.numberOfTeamLicense}} </span>
+                    <span style="font-weight:bold; margin-left:10px;">Remaining Player Quota : </span> <span>{{_currentLicenseTypeDetail.remainingPlayersQuota}} </span>
+                </div>
+
+                <div class="text-right">
+                    <button type="button" style="margin-left:10px; box-shadow: none;" class="btn btn-danger" ng-click="_unregisteredPlayerListSlider(true);"><span class="yes-teacher-student">Unverified Players</span></button>
+                </div>
+
+                <div class="pull-right manage-player-dropdown-menu">
+
+
+                    <div class="dropdown">
+                        <div class="dropdown-toggle cursor-pointer  allplayer-bar-btn" data-toggle="dropdown"><a class="not-this-class cursorPointer not-teacher-student"><span class="yes-teacher-student" id="managePlayers">Manage Players</span> <i class="fa fa-bars margin-right-0"></i></a></div>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            <li><a class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5 not-teacher-student" ng-click="_addPlayerSlider()" style="color:#777"><i class="fa fa-fw fa-plus" aria-hidden="true"></i><span class="yes-teacher-student" id="addNewPlayer">Add New Player</span></a></li>
+                            <li><a class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5 not-teacher-student" ng-click="_addMultiPlayerSlider()" style="color:#777"><i class="fa fa-fw fa-plus" aria-hidden="true"></i><span class="yes-teacher-student">Add Multiple Players</span></a></li>
+                            <li><a class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5" ng-click="moveToSeason()" style="color:#777"><i class="fa fa-fw fa-arrows" aria-hidden="true"></i>Move to Season</a></li>
+                            <li><a class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5" ng-click="removeFromSeason()" style="color:#777"><i class="fa fa-fw fa-arrows" aria-hidden="true"></i>Remove From Season</a></li>
+                            <li><a class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5" ng-click="openCopyToChildOrgSlider()" style="color:#777"><i class="fa fa-fw fa-clone" aria-hidden="true"></i>Copy To Organization</a></li>
+                            <li ng-click="_callPlayerList('print')">
+                                <a class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5" data-toggle="modal" data-target="#myModalSelectField" style="color:#777"><i class="fa fa-fw fa-print" aria-hidden="true"></i>Print</a>
+                            </li>
+                            <li ng-click="_callPlayerList();"><a class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5" data-toggle="modal" data-target="#myModalSelectField" style="color:#777"><i class="fa fa-fw fa-file-excel-o" aria-hidden="true"></i>Export</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix margin-top-10">
+                <div class="pull-left margin-right-15" style="height:34px; line-height:34px;">
+                    <input type="checkbox" id="isTP" class="k-checkbox" ng-model="IsTerminatedPlayer" ng-click="getPlayerStatusesWise('releasedUserstatus')" /> <label class="k-checkbox-label" for="isTP">Terminated Players <span class="blueText">(<span>{{TerminatedCount}}</span>)</span></label>
+                </div>
+                <div class="pull-left margin-right-15" style="height:34px; line-height:34px;">
+                    <input type="checkbox" id="isAP" class="k-checkbox" ng-model="IsActivePlayer" ng-click="getPlayerStatusesWise('activeUserstatus')" /> <label class="k-checkbox-label" for="isAP">Active Players <span class="blueText">(<span>{{ActiveCount}}</span>)</span></label>
+                </div>
+                <div class="pull-left margin-right-15" style="height:34px; line-height:34px;">
+                    <input type="checkbox" id="is30TP" class="k-checkbox" ng-model="IsTrial30DaysPlayer" ng-click="getPlayerStatusesWise('trial30daysUserstatus')" /> <label class="k-checkbox-label" for="is30TP">30 Days Trial Players <span class="blueText">(<span>{{Trial30DaysCount}}</span>)</span></label>
+                </div>
+                <div class="pull-left margin-right-15" style="height:34px; line-height:34px;">
+                    <input type="checkbox" id="isIP" class="k-checkbox" ng-model="IsInactivePlayer" ng-click="getPlayerStatusesWise('inactiveUserstatus')" /> <label class="k-checkbox-label" for="isIP">Inactive Players <span class="blueText">(<span>{{InactiveCount}}</span>)</span></label>
+                </div>
+                <div class="pull-left" style="height:34px; line-height:34px;">
+                    <input type="checkbox" id="isNS" class="k-checkbox" ng-model="NonSeasonPlayerOnly" ng-click="getPlayerStatusesWise('nonSeasonPlayerOnly')" /> <label class="k-checkbox-label" for="isNS">Players not in season</label>
+                </div>
+                <div class="pull-left" style="height:34px; line-height:34px; padding-left:10px;" ng-show="!_isShowMembershipCol">
+                    <input type="checkbox" id="isMO" class="k-checkbox" ng-model="IsOrgMemberOnly" ng-click="getPlayerStatusesWise('orgMemberOnly')" /> <label class="k-checkbox-label" for="isMO">Member Players</label>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="row margin-left-15 margin-bottom-0">
+            <div>
+                <span style="font-weight:bold; color:#777777">
+                    Filter Players by Season
+                </span>
+            </div>
+            <div class="col-xs-6 col-sm-3 form-group teams-season margin-bottom-0">
+                <div class="row">
+                    <select style="height: initial !important;" class="form-control" ng-options="s.SeasonId as s.SeasonName for s in _lookupSeasonList" ng-model="_searchParams.SeasonId" ng-change="orgPlayersBySeasonId()">
+                        <option value="">All Season</option>
+                    </select>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row paddingAllBig bodyCont clearfix  margin-top-15">
+        <div class="table-responsive">
+            <div class="gridTable">
+                <div class="maingrid"
+                     options="orgPlayersGridOptions"
+                     kendo-grid="orgPlayerGrid"
+                     k-ng-delay="orgPlayersGridOptions.dataSource"></div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <ng-include src="'AngularApp/src/AdminCoach/views/Organization/moveToSeasonSlider.html'"></ng-include>
+        <ng-include src="'AngularApp/src/AdminCoach/views/Organization/removeFromSeasonSlider.html'"></ng-include>
+        <ng-include src="'AngularApp/src/AdminCoach/views/Organization/copyPlayersToChildOrg.html'"></ng-include>
+    </div>
+    <!--Row template for org players-->
+    <script type="text/x-kendo-template" id="orgPlayersRowTemplate">
+        <tr>
+            <td class="text-center"><input type='checkbox' class='k-checkbox' style="margin-left: 6px;" id="chk_p{{dataItem.PlayerId}}" /><label class="k-checkbox-label" for="chk_p{{dataItem.PlayerId}}"></label></td>
+            <td class='k-hierarchy-cell kendo-row-count text-center'>
+                <img class='img-thumbnail' width='100%'
+                     ng-src='{{dataItem.UserProfileImage?dataItem.UserProfileImage:defaultUserImage}}' on-error-src="{{rs_defaultUserImg}}"
+                     style="margin-left:-5px;" alt='' />
+            </td>
+            <!--<td class="align-left"><span class="hover-link" ng-click="getPlayerPublicProfile(dataItem.UserId)">{{dataItem.PlayerName}}</span></td>-->
+            <td class="align-left">
+                <div class='clearfix'>
+                    
+                    <span class='hover-link pull-left' ng-click='getPlayerPublicProfile(dataItem.UserId)'>{{dataItem['PlayerName']}}</span>
+                    <span class='pull-right' ng-if='dataItem.HasProfileVideo' ng-click='VideoSliderOpen(dataItem.UserId)'><i class='fa fa-fw fa-film'></i></span>
+                    <span class='pull-right' ng-if='dataItem.HasProfileImage' ng-click='ImageSliderOpen(dataItem.UserId)'><i class='fa fa-fw fa-picture-o'></i></span>
+                </div>
+            </td>
+            <td class="fs-12">{{dataItem.Gender}}</td>
+            <td class="fs-12"> <span ng-show='dataItem.BirthDate && dataItem.BirthDate!=null && dataItem.BirthDate!=""'> {{dataItem.BirthDate | date:'MM/dd/yyyy':'UTC' }} ({{dataItem.Age }} yrs)</span></td>
+            <td class="fs-12">
+                <div ng-if="dataItem.PlayerRank" class="hover-link" ng-click="openPlayerRank(dataItem.PlayerId,dataItem.PlayerRank)"><u>{{dataItem.PlayerRank}}</u></div>
+                <div ng-if="!dataItem.PlayerRank" class="hover-link" ng-click='openPlayerRank(dataItem.PlayerId,dataItem.PlayerRank)'>Add</div>
+            </td>
+            <td class="fs-12">{{dataItem.GraduationYear}}</td>
+            <td class="fs-12">{{dataItem.Evaluation | number:2}}</td>
+            <td class="fs-12">
+                <span class="hover-link" ng-click="_changeUserStatus(dataItem)">{{dataItem.UserStatus}}</span>
+            </td>
+            <td class="fs-12">
+                <span class="hover-link" ng-click="_viewPlayerContract(dataItem.UserId, dataItem.PlayerName, dataItem.BirthDate,dataItem.UserProfileImage)">{{dataItem.ContractStatus?dataItem.ContractStatus:'None'}} </span>
+            </td>
+            <td class="fs-12">
+                <div ng-bind-html="splitStringToHtmlWithLineBreak(dataItem.AssociateSeasons)"></div>
+            </td>
+            <td class="fs-12">
+                <a class="hover-link" ng-show="dataItem.NumberofDocShared>0">
+                    <i class='fa fa-file-text-o' ng-click='_viewUserDocList(dataItem.PlayerId)' title='View document list'> ({{dataItem.NumberofDocShared}})</i>
+                </a>
+            </td>
+            <td class="fs-12">
+                <a class="hover-link">  <div ng-click="getNote(dataItem)"><span>Notes</span> <span ng-show="dataItem.NotesCount>0">({{dataItem.NotesCount>9?'9+':dataItem.NotesCount}})</span></div></a>
+            </td>
+            <td class="fs-12" ng-show="!_isShowMembershipCol">
+                <!--<span ng-if="dataItem.OrgMembershipFeeCategoryId>0" class="hover-link" ng-click="addEditMembership(dataItem)">
+                    {{//dataItem.MembershipFeeCategoryShortName}}
+                </span>
+                <span ng-if="!dataItem.OrgMembershipFeeCategoryId" class="hover-link" ng-click="addEditMembership(dataItem)"><span style="color:gray;"><u> Non member</u></span></span>-->
+
+                <span ng-if="dataItem.OrgMembershipFeeCategoryId>0" >
+                    {{dataItem.MembershipFeeCategoryShortName}}
+                </span>
+                <span ng-if="!dataItem.OrgMembershipFeeCategoryId"><span style="color:gray;"><u> Non member</u></span></span>
+            </td>
+            <td class="fs-11">
+                <span>{{dataItem.LastLogin | date:'MM/dd/yyyy':'UTC'}}</span><br />
+                <span>{{dataItem.LastLogin | date:'h:mm a':'UTC'}}</span>
+            </td>
+        </tr>
+    </script>
+
+
+    <!--rank popup-->
+    <div id="setRank" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="setRankTitleBar">
+                <div class="row">
+                    <div class="pull-left">Set Rank</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_savePlayerRank()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+                        <span class="expandcompress" id="setRankCompExp" ng-click="setRankCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="setRankCloseBtn" ng-click="setRankCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="setRankBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div>
+                    <div class="profile-main-info profile-general-info">
+                        <ul class="mTeam-accor-div">
+                            <li class="clearfix">
+                                <label class="margin-right-20">Rank</label>
+                                <span>
+                                    <input kendo-numeric-text-box
+                                           k-format="'#'"
+                                           k-min="1"
+                                           k-max="1000"
+                                           ng-model="playerRank" />
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <!-- Public profile for players-->
+    <!--<ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>-- this include orgMemberRegistrationFormSlider.html too-->
+    <!--  Slider for Player contract -->
+    <ng-include src="'AngularApp/src/CommonUser/views/playerContractSlider.html'"></ng-include>
+    <ng-include src="'AngularApp/src/AdminCoach/views/organization/noteInOrgPlayers.html'"></ng-include>
+    <!--Slider  for User Documents-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/organization/userDocInPlayerTracker.html'"></ng-include>
+    <!--Slider Image Preview-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/organization/documentPreviewPlayerTracker.html'"></ng-include>
+    <!--User status slider-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/organization/userStatusPlayerSlider.html'"></ng-include>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/addPlayerFromAllPlayerSlider.html'></ng-include-partial>
+
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/organization/AddMultiPlayer.html"></ng-include-partial>
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/organization/UnverifiedPlayerListSlider.html"></ng-include-partial>
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/organization/OrgMembershipFee/orgMemberRegistrationFormSlider.html"></ng-include-partial>
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/organization/OrgMembershipFee/CancelMembershipSlider.html"></ng-include-partial>
+
+    <!-- Modal -->
+    <div class="modal fade" id="myModalSelectField" role="dialog">
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Select</h4>
+                </div>
+                <div class="modal-body">
+                    <h4>Player status</h4>
+
+                    <!--<div class="pull-left margin-right-15" style="height:34px; line-height:34px;">
+                        <input type="checkbox" id="isTP" class="k-checkbox" ng-model="IsTerminatedPlayer" ng-click="getPlayerStatusesWise('releasedUserstatus')" /> <label class="k-checkbox-label" for="isTP">Terminated Players <span>(<span>{{TerminatedCount}}</span>)</span></label>
+                    </div>
+                    <div class="pull-left margin-right-15" style="height:34px; line-height:34px;">
+                        <input type="checkbox" id="isAP" class="k-checkbox" ng-model="IsActivePlayer" ng-click="getPlayerStatusesWise('activeUserstatus')" /> <label class="k-checkbox-label" for="isAP">Active Players <span>(<span>{{ActiveCount}}</span>)</span></label>
+                    </div>
+                    <div class="pull-left margin-right-15" style="height:34px; line-height:34px;">
+                        <input type="checkbox" id="isIP" class="k-checkbox" ng-model="IsInactivePlayer" ng-click="getPlayerStatusesWise('inactiveUserstatus')" /> <label class="k-checkbox-label" for="isIP">Inactive Players <span>(<span>{{InactiveCount}}</span>)</span></label>
+                    </div>-->
+
+                    <div class="margin-bottom-20 padding-bottom-10" style="border-bottom: 1px solid #e5e5e5;">
+                        <div class="margin-bottom-5">
+                            <input type="checkbox" id="activeCheckbox" class="k-checkbox" ng-model="_isActive" ng-click="getPlayerStatusesWisePrint('activeUserstatus')">
+                            <label for="activeCheckbox" class="k-checkbox-label">Active</label>
+                        </div>
+                        <div class="margin-bottom-5">
+                            <input type="checkbox" id="inactiveCheckbox" class="k-checkbox" ng-model="_isInactive" ng-click="getPlayerStatusesWisePrint('inactiveUserstatus')">
+                            <label for="inactiveCheckbox" class="k-checkbox-label">Inactive</label>
+                        </div>
+                        <div class="margin-bottom-5">
+                            <input type="checkbox" id="terminatedCheckbox" class="k-checkbox" ng-model="_isTerminated" ng-click="getPlayerStatusesWisePrint('releasedUserstatus')">
+                            <label for="terminatedCheckbox" class="k-checkbox-label">Terminated</label>
+                        </div>
+                    </div>
+
+                    <h4>Fields</h4>
+                    <!--<span ng-repeat="item in listOfFields">
+                        <input type="checkbox" ng-model="item.Value" ng-click="createTable(item);">{{item.DName}}<br />
+                    </span>-->
+
+                    <div ng-repeat="item in listOfFields" class="margin-bottom-5">
+                        <input type="checkbox" id="checkbox{{$index}}" class="k-checkbox" ng-click="createTable(item);" ng-model="item.Value">
+                        <label for="checkbox{{$index}}" class="k-checkbox-label">{{item.DName}}</label>
+                    </div>
+
+                    <div id="printSectionPlayers" style="display:none;">
+                        <div style="clear: both; font-family: Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+                            <div style="float:left;margin-right:10px;">
+                                <div style="width: 90px; height: 90px; border: 2px solid #000;">
+                                    <img src="{{_orgLogo}}" style="width:100%;height:100%" /><br />
+                                </div>
+                            </div>
+                            <div style="float: left; margin-top: 15px;">
+                                <div style=" font-size: 18px; color: #4a4a4a;">{{_organizationName}}</div>
+                                <div>
+                                    <span style=" font-size: 14px; color: #757575;">{{_cityName}}</span><br />
+                                    <!--<label class="fs-14 margin-right-5">State : </label><span class="fs-13">{{_cityName}}</span>-->
+                                </div>
+                            </div>
+                            
+                            <div style="clear:both;"></div>
+                            <div>
+                                <h3 class="text-center" style=" color: #4a4a4a;">Players</h3>
+                            </div>
+                            <div id="showData">
+
+                            </div>
+                            <div style="text-align: center; margin-top: 15px; color: #a2a2a2">
+                                <span style="font-size:13px">Powered by Peak Performance Network. ( https://www.ppnsports.com )</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn k-scheduler-cancel text-center pull-right" ng-click="printAndExportTable();" ng-show="_isPrintAndExportHideShow"><i class="fa fa-print margin-right-5" aria-hidden="true"></i> Print</button>
+                    <button type="button" class="btn k-scheduler-cancel text-center pull-right margin-right-15" ng-click="printAndExportTable('export');" ng-hide="_isPrintAndExportHideShow"><i class="fa fa-file-excel-o margin-right-5" aria-hidden="true"></i> Export</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $('.main-content').height($(window).height());
+            //console.log($(window).height());
+        });
+    </script>
+</div>
+

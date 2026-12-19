@@ -1,0 +1,440 @@
+﻿<!--@model string
+@{
+    ViewBag.Title = "Print Team Roster";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+}-->
+
+<style>
+    .page-header {
+        display: none;
+    }
+
+    .menu-wraper {
+        display: none;
+    }
+
+    .roster-bld-right {
+        padding-top: 20px !important;
+    }
+
+    .ch-image {
+        width: 45px;
+        margin-right: 15px;
+    }
+
+    .coach-content, .player-content {
+        box-sizing: border-box;
+        padding-left: 35px;
+    }
+
+    .margin-top-40 {
+        margin-top: 40px;
+    }
+
+    .margin-bottom-40 {
+        margin-bottom: 40px;
+    }
+
+    .player-content {
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+    .build-roster {
+        padding-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 5px;
+    }
+
+    hr {
+        border-color: rgba(211, 211, 211, 0.52);
+    }
+
+    .table-print th, .table-print td {
+        text-align: left;
+    }
+
+    .inside-build-roster {
+        background: #F6F6F6;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .inside-build-roster h4 {
+        margin-top: 0px;
+        font-weight:bold;
+    }
+</style>
+
+<div class="main-content noPadding" id="gameRosterContent">
+
+    <div class='r-below-header'>
+        <!-- eo club name -->
+        <div class='col-md-12 r-page-title'>
+            <h1>
+                ROSTER BUILDER [GAME]<br />
+            </h1>
+            <div class="GameType">[BASEBALL]</div>
+        </div>
+        <!-- eo list carousel -->
+    </div>
+
+    <div class="clearfix"></div>
+
+    <div class="container">
+        <div class="row  roster-bld-right">
+
+            <div class="col-xs-12 margin-bottom-40">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <img class="img-thumbnail" ng-src="{{teamLogo}}" id="teamLogo" />
+                    </div>
+                    <div class="col-xs-9 form-group">
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <div class="row">
+                                    <label class="col-xs-4">Team Name<span class="pull-right">:</span></label>
+                                    <div class="col-xs-8 info"><span>{{_seasonTeam.SeasonTeamName}}</span></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <div class="row">
+                                    <label class="col-xs-4">Playing Category<span class="pull-right">:</span></label>
+                                    <div class="col-xs-8 info"><span>{{_seasonTeam.PlayingCategoryName}}</span></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <div class="row">
+                                    <label class="col-xs-4">Gender<span class="pull-right">:</span></label>
+                                    <div class="col-xs-8 info"><span>{{_seasonTeam.Gender}}</span></div>
+
+                                </div>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <div class="row">
+                                    <label class="col-xs-4">Team Color<span class="pull-right">:</span></label>
+
+                                    <div class="col-xs-8">
+                                        <span class="evaluation" ng-style="{'background': _seasonTeam.TeamColor}"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <div class="row">
+                                    <label class="col-xs-4 ">Sponsor<span class="pull-right">:</span></label>
+                                    <div class="col-xs-8 info">
+                                        <div>
+                                            <span ng-repeat="sponsor in _seasonTeam.SeasonSponsorJSON track by $index">{{sponsor.Value}}{{$last ? '' : ', '}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <div class="row">
+                                    <label class="col-xs-4">Roster Status<span class="pull-right">:</span></label>
+                                    <div class="col-xs-8 info text-uppercase clearfix roster-status">
+                                        <span>{{_seasonTeam.RosterStatus}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <div class="row">
+                                    <label class="col-xs-4">League<span class="pull-right">:</span></label>
+                                    <div class="col-xs-8 info">
+                                        <span>{{_seasonTeam.League}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <div class="row">
+                                    <label class="col-xs-4">Governing Organization<span class="pull-right">:</span></label>
+                                    <div class="col-xs-8 info text-uppercase clearfix roster-status">
+                                        <span>{{_seasonTeam.GoverningOrganization}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12 margin-bottom-40 margin-top-40">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <table class="table table-striped table-bordered table-print">
+                            <thead>
+                                <tr>
+                                    <th>Coach</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Head Coach</td>
+                                    <td>{{_coaches.HC.FullName}}</td>
+                                    <td>{{_coaches.HC.UserEmail}}</td>
+                                    <td>{{_coaches.HC.PhoneNumber}}</td>
+                                </tr>
+                                <tr ng-repeat="c in _coaches.AC track by $index">
+                                    <td>Assistant Coach</td>
+                                    <td>{{c.FullName}}</td>
+                                    <td>{{c.UserEmail}}</td>
+                                    <td>{{c.PhoneNumber}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Team Executive</td>
+                                    <td>{{_coaches.RC.FullName}}</td>
+                                    <td>{{_coaches.RC.UserEmail}}</td>
+                                    <td>{{_coaches.RC.PhoneNumber}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Team Manager</td>
+                                    <td>{{_coaches.TM.FullName}}</td>
+                                    <td>{{_coaches.TM.UserEmail}}</td>
+                                    <td>{{_coaches.TM.PhoneNumber}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12">
+                <div class="row">
+                    <h2 class="margin-bottom-40 margin-top-40">Game Roster</h2>
+                    <div class="col-xs-12">
+                        <table class="table table-striped table-bordered table-print">
+                            <thead>
+                                <tr>
+                                    <th>S.N.</th>
+                                    <th></th>
+                                    <th>Name</th>
+                                    <th>Jersey No.</th>
+                                    <th>Position</th>
+                                    <th>Hits/Throws</th>
+                                    <th>Hitter</th>
+                                    <th>Graduation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="p in _roster | orderBy : _orderBy.forRoster track by $index">
+                                    <td>{{$index + 1}}</td>
+                                    <td style="text-align:center;">
+                                        <img class="img-thumbnail ch-image" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}">
+                                    </td>
+                                    <td>{{p.UserFullName}}</td>
+                                    <td>{{p.JerseyNumber}}</td>
+                                    <td>{{p.PlayerPosition}}</td>
+                                    <td>
+                                        <span ng-repeat="d in p.DominantJSON track by $index">
+                                            <label>
+                                                <span ng-if="$index/2==1"> / </span>
+                                                {{d.DominantPlaceName}}: {{d.DominantType}}
+                                            </label>
+                                        </span>
+                                        <span ng-if="p.DominantJSON == null || p.DominantJSON.length == 0">
+                                            <label>Hits: R / Throws: R</label>
+                                        </span>
+                                    </td>
+                                    <td>{{p.PlayerHitterType}}</td>
+                                    <td>{{p.GraduationYear}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <h2 class="margin-bottom-40 margin-top-40">Lineup Card</h2>
+                    <div class="col-xs-12">
+                        <table class="table table-striped table-bordered table-print">
+                            <thead>
+                                <tr>
+                                    <th>Lineup No.</th>
+                                    <th></th>
+                                    <th>Name</th>
+                                    <th>Jersey No.</th>
+                                    <th>Position No.</th>
+                                    <th>Hits/Throws</th>
+                                    <th>Hitter</th>
+                                    <th>Graduation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="p in _printLineupCard track by $index">
+                                    <td>{{p.LineUpNumber}}</td>
+                                    <td style="text-align:center;">
+                                        <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                                    </td>
+                                    <td>{{p.UserFullName}}</td>
+                                    <td>{{p.JerseyNumber}}</td>
+                                    <td>{{p.PositionNumber}}</td>
+                                    <td>
+                                        <span ng-repeat="d in p.DominantJSON track by $index">
+                                            <label>
+                                                <span ng-if="$index/2==1"> / </span>
+                                                {{d.DominantPlaceName}}: {{d.DominantType}}
+                                            </label>
+                                        </span>
+                                        <span ng-if="p.DominantJSON == null || p.DominantJSON.length == 0">
+                                            <label>Hits: R / Throws: R</label>
+                                        </span>
+                                    </td>
+                                    <td>{{p.PlayerHitterType}}</td>
+                                    <td>{{p.GraduationYear}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12 margin-top-40 margin-bottom-40">
+                <div class="row build-roster">
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Left Field</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['LF'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Center Field</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['CF'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Right Field</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['RF'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>2nd Base</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['B2'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Shortstop</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['SS'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Extra Hitter</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['EH'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>3rd Base</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['B3'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>1st Base</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['B1'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Designated Hitter</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['DH'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Catcher</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['C'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Starting Pitcher</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['SP'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Relief Pitcher</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['RP'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-xs-4">
+                        <div class="inside-build-roster">
+                            <h4>Short Relief Pitcher</h4>
+                            <div class="player-name" ng-repeat="p in _rosterPosition['SRP'] track by $index">
+                                <span>{{p.PositionPriority + 1}}. </span>
+                                <span>#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

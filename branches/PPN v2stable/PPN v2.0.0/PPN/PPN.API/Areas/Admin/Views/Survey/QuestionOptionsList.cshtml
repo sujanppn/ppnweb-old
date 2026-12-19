@@ -1,0 +1,13 @@
+﻿@model PPN.Entities.Models.Survey.SurveyQuestion
+@{
+    ViewBag.Title = "QuestionOptionsList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>QuestionOptionsList</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddSurveyQuestionOptions", new { QuestionId = Model.QuestionId })
+</p>
+
+@Html.Partial("_QuestionOptionsList", @Model.QuestionOptions)

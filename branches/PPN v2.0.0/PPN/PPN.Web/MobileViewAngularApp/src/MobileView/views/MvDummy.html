@@ -1,0 +1,1677 @@
+﻿
+<style>
+    .btn-add {
+        background-color: #1ABC9C;
+    }
+
+    .program-name-section-wrapper {
+        box-shadow: 1px 2px 4px 0px #f3f3f3;
+        padding: 15px;
+    }
+
+    .program-name-section {
+        padding-right: 0px;
+    }
+
+        .program-name-section > div.info {
+            color: #3e93c9;
+        }
+
+    .program-execute-tab li {
+        color: #0876ab;
+    }
+
+    .program-execute-tab {
+        padding: 0 50px;
+        position: relative;
+        border: 1px solid #ccc;
+        height: 55px;
+        line-height: 55px;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+        .program-execute-tab .prev, .program-execute-tab .next {
+            position: absolute;
+            font-size: 30px;
+            top: 0;
+            text-align: center;
+            line-height: 55px;
+            color: #4a4a4a;
+            opacity: 0.8;
+            width: 50px;
+        }
+
+            .program-execute-tab .prev > i, .program-execute-tab .next > i {
+                width: 20px;
+                display: inline-block;
+            }
+
+        .program-execute-tab .prev {
+            left: 0px;
+            border-right: 1px solid #ccc;
+        }
+
+        .program-execute-tab .next {
+            right: 0px !important;
+            border-left: 1px solid #ccc;
+        }
+
+    .activity-section-accr-header {
+        padding: 10px 15px;
+        background: #399CE3;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: #fff;
+        cursor: pointer;
+        opacity: 0.8;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .activity-section-list {
+        padding: 10px 5px;
+        border-bottom: 1px solid rgba(204, 204, 204, 0.65);
+        border-top: 1px solid #fff;
+        color: #969595;
+        background-color: rgba(240, 240, 240, 0.41);
+    }
+
+        .activity-section-list.complete {
+            color: #000;
+            background: #fff;
+        }
+
+    .a-s-l-icon {
+        line-height: 40px;
+        font-size: 20px;
+        color: #868686;
+    }
+
+    .a-s-l-activity-name {
+        width: 50%;
+    }
+
+        .a-s-l-activity-name ~ * {
+            font-size: 1.1em;
+            line-height: 40px;
+            cursor: pointer;
+            opacity: 0.8;
+            margin-left: 5px;
+        }
+
+            .activity-section-accr-header:hover, .program-execute-tab .prev:hover, .program-execute-tab .next:hover, .a-s-l-activity-name ~ *:hover {
+                opacity: 1;
+            }
+
+        .a-s-l-activity-name > div {
+            width: 100%;
+            overflow: hidden;
+            max-height: 55px;
+        }
+
+    @media screen and (max-width:320px) {
+        body {
+            font-size: 13px;
+        }
+    }
+
+    .ppnMbSlider {
+        width: 0;
+        height: 100%;
+        -webkit-transition: all 0.2s linear;
+        -o-transition: all 0.2s linear;
+        -moz-transition: all 0.2s linear;
+        transition: all 0.2s linear;
+        position: fixed;
+        top: 0;
+        right: 0px;
+        background: #fff;
+        z-index: 9999;
+        overflow-y: hidden;
+    }
+
+        .ppnMbSlider > div.clearfix {
+            position: relative;
+            height: 100%;
+            overflow: scroll;
+            padding-bottom: 55px;
+        }
+    /*for program execute*/
+    .useSetTrue {
+        line-height: 50px;
+        text-align: left;
+    }
+
+    .activity-gen-info {
+        background: #F3F3F3;
+        line-height: 20px;
+        text-align: left;
+        padding: 5px 0;
+    }
+
+    .set-reps-wrapper {
+        /*border-bottom: 1px solid rgba(243, 243, 243, 0.42);
+        background: rgba(243, 243, 243, 0.35);*/
+    }
+
+    .set-name {
+        min-width: 71px;
+        max-width: 250px;
+        line-height: 42px;
+    }
+
+    .set-measurement {
+        margin: 5px 5px 5px 0px;
+    }
+
+    .activity-set-detail {
+        /*padding: 0px 15px;
+        border-bottom: 1px solid #F3F3F3;*/
+    }
+
+    .activity-set-detail-wraper {
+        padding: 15px;
+        border-bottom: 1px solid #f2f3f3;
+    }
+
+    .activity-set-title {
+        font-size: 16px !important;
+        line-height: 30px !important;
+        font-weight: 500 !important;
+        padding: 0 5px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #f3f3f3;
+    }
+
+    .agi-title {
+        font-size: 14px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-right: 8px;
+    }
+
+    .asd-head + .set-measurement label {
+        min-width: initial !important;
+    }
+
+    .set-measurement label {
+        font-size: 13px;
+        word-wrap: break-word;
+        word-break: break-all;
+        white-space: normal;
+        line-height: 14px;
+        display: inline-block;
+        height: 34px;
+        box-sizing: border-box;
+        padding: 9px 0 0;
+    }
+
+    .set-measurement .modifiedNB + label {
+        margin-left: 8px;
+    }
+
+    .pe-readonly-view .set-measurement label {
+        font-size: 14px;
+        min-width: initial !important;
+    }
+
+    .pe-readonly-view .set-measurement {
+        margin-right: 20px;
+    }
+
+    .set-measurement label:first-child {
+        text-align: right;
+        margin-right: 5px;
+        min-width: 100px;
+    }
+
+    .eval-total-wrapper {
+        padding: 3px 15px;
+        background: #f3f3f3;
+        margin-right: -15px;
+        margin-top: 0px;
+    }
+
+    .total-eval-wrapper {
+        font-size: 16px;
+        font-weight: 300;
+        padding-top: 25px;
+        margin-right: -15px;
+    }
+
+    .activity-set-wrapper {
+        margin-bottom: 50px;
+    }
+
+    .img-preview {
+        max-height: 200px;
+        max-width: 200px;
+    }
+
+    .asd-head {
+        float: left;
+        display: inline-block;
+    }
+
+    .asd-body {
+        float: left;
+        width: 100%;
+        margin-right: -16px;
+    }
+
+    .agi-width-control {
+        float: left;
+        min-width: 170px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-right: 15px;
+    }
+
+    .agi-evl-control {
+        float: right;
+        max-width: 115px;
+    }
+
+        .agi-evl-control div > span:first-child {
+            width: 40px !important;
+            margin-left: 5px;
+        }
+
+    .agi-width-control.agi-title,
+    .agi-width-control.set-name {
+        min-width: 150px;
+        max-width: 150px;
+    }
+
+    .for-exercise .agi-width-control.set-name {
+        min-width: 50px;
+    }
+
+    .ppn-mv-tab {
+        border: 1px solid #399ce3;
+    }
+
+        .ppn-mv-tab > .triggerPanel {
+            padding: 10px;
+        }
+
+    .triggerPanel {
+        padding: 5px;
+        font-size: 14px;
+        color: #399CE3;
+        font-weight: 600;
+        text-align: center;
+        cursor: pointer;
+    }
+
+        .triggerPanel.active {
+            background-color: #399CE3;
+            color: #fff;
+        }
+
+    .activity-title {
+        padding-bottom: 5px;
+        padding: 15px;
+    }
+
+        .activity-title span {
+            opacity: 0.8;
+        }
+
+            .activity-title span:focus, .activity-title span:active, .activity-title span:hover {
+                opacity: 1;
+            }
+
+        .activity-title .closeSlider {
+            color: #399ce3 !important;
+            font-weight: bold;
+            line-height: 45px;
+        }
+
+    .set-reps-wrapper {
+        border-bottom: 1px solid #f2f3f3;
+    }
+
+        .set-reps-wrapper > .set-measurement > label {
+            width: 115px;
+        }
+
+    .k-widget.k-numerictextbox {
+        width: 95px;
+        margin-bottom: 5px;
+    }
+
+    .k-select {
+        height: 36px !important;
+    }
+
+    .fa-times-circle-o, .fa-times {
+        color: #C16E5C;
+        font-size: 16px;
+    }
+
+    .fixed-footer {
+        position: fixed;
+        border-top: 1px solid #f1f2f2;
+        padding: 10px;
+        background-color: #f1f2f2;
+        bottom: 0px;
+        color: #399CE3;
+    }
+
+    .a-s-l-activity-status i.fa-check-circle {
+        color: green;
+    }
+
+    /*.a-s-l-activity-more {
+        width: 25px;
+        text-align: right;
+    }*/
+
+    .activity-section-accr-body .fa {
+        margin: 0 3px;
+    }
+
+    .a-s-l-activity-photo {
+        width: 24px;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+        .a-s-l-activity-photo > i, .a-s-l-activity-video > i {
+            font-size: 20px;
+            margin: 0px !important;
+        }
+
+    .text-blue {
+        color: #0876ab;
+    }
+
+    .fixed-footer {
+        text-align: center;
+    }
+
+        .fixed-footer span {
+            opacity: 0.8;
+            display: inline-block;
+            width: 49%;
+        }
+
+            .fixed-footer span:focus, .fixed-footer span:active, .fixed-footer span:hover {
+                opacity: 1;
+            }
+
+    .text-green {
+        color: #3BA917;
+    }
+
+    .bg-green {
+        background-color: #3BA917;
+    }
+
+    .bg-red {
+        background-color: red;
+    }
+
+        .bg-red i.fa-times {
+            color: #fff !important;
+        }
+
+    .mv-web-top-nav {
+        line-height: 30px;
+        background: #e8e8e8;
+        padding: 5px 15px;
+        position: fixed;
+        z-index: 9;
+        border-bottom: 1px solid #e6e6e6;
+        box-shadow: 0px 6px 4px -3px rgba(49, 49, 49, 0.31);
+    }
+
+        .mv-web-top-nav i.fa.fa-angle-left {
+            width: 20px;
+            float: left;
+            text-align: left;
+            margin-left: 0 !important;
+        }
+
+    .tableUl > li > label {
+        width: 50%;
+        float: left;
+        margin-bottom: 0;
+    }
+
+    .tableUl > li > span:not(.not-this-class) {
+        width: 50%;
+        display: inline-block;
+        float: left;
+    }
+
+    .tableUl > li:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .tableUl > li:nth-child(odd) {
+        background-color: rgba(232, 232, 232, 0.75);
+    }
+
+    .tableUl li {
+        padding: 7px 15px;
+    }
+
+    .show-video-wrapper {
+        border: 1px solid rgb(232, 232, 232);
+        border-left: none;
+        border-right: none;
+        border-radius: 0px;
+    }
+
+
+    /*for attendee and activity players avatar slider*/
+    .attendee-list-item-avatar {
+        width: 45px;
+        height: 47px;
+        line-height: 50px;
+        margin-right: 10px;
+        border-radius: 100%;
+        overflow: hidden;
+    }
+
+        .attendee-list-item-avatar > img {
+            width: 100%;
+            height: 100%;
+            border-radius: 100%;
+        }
+
+    .attendee-list-item-status {
+        width: 50px;
+        height: 60px;
+        text-align: center;
+        line-height: 60px;
+        /*background: #2EB707;*/
+        color: #fff;
+        font-size: 25px;
+        margin-top: -5px;
+        opacity: 0.7;
+    }
+
+        .attendee-list-item-status:hover, .attendee-list-item-status:focus, .attendee-list-item-status:active {
+            opacity: 1;
+        }
+
+    .attendee-list-item-year {
+        line-height: 8px;
+    }
+
+    .attendee-list-item {
+        padding: 5px 0px 0px 5px;
+        background-color: #f8f8f8;
+        margin-bottom: 2px;
+    }
+
+    .attendee-list-filter {
+        padding: 5px;
+    }
+
+    .attendee-list-item-info {
+        font-weight: 400;
+    }
+
+        .attendee-list-item-info > span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+            .attendee-list-item-info > span:first-child {
+                width: 35px;
+            }
+
+    .attendee-list-item-info-wrapper {
+        width: 65%;
+    }
+
+    .attendee-list-item-info > span:last-child {
+        width: 82%;
+    }
+
+    .slider-attendee-list-item-wrapper {
+        position: relative;
+        height: 50px;
+        overflow: hidden;
+        box-shadow: 0px 1px 5px 0px #ccc;
+        margin-bottom: 10px;
+    }
+
+        .slider-attendee-list-item-wrapper .prev, .slider-attendee-list-item-wrapper .next {
+            position: absolute;
+            font-size: 30px;
+            top: 0;
+            text-align: center;
+            line-height: 50px;
+            color: #4a4a4a;
+            opacity: 0.8;
+        }
+
+            .slider-attendee-list-item-wrapper .prev:hover, .slider-attendee-list-item-wrapper .prev:focus, .slider-attendee-list-item-wrapper .prev:active, .slider-attendee-list-item-wrapper .next:hover, .slider-attendee-list-item-wrapper .next:focus, .slider-attendee-list-item-wrapper .next:active {
+                opacity: 1;
+            }
+
+            .slider-attendee-list-item-wrapper .prev > i {
+                width: 20px;
+            }
+
+            .slider-attendee-list-item-wrapper .next > i {
+                width: 20px;
+            }
+
+        .slider-attendee-list-item-wrapper .prev {
+            left: 5px;
+        }
+
+        .slider-attendee-list-item-wrapper .next {
+            right: 5px;
+        }
+
+    .attendee-list-item.slider-attendee-list-item {
+        padding: 0 30px;
+        width: 100%;
+    }
+
+        .attendee-list-item.slider-attendee-list-item .attendee-list-item-info-wrapper {
+            width: 75%;
+        }
+
+    /*ppn-dropdown*/
+    .p-d-placeholder-wrapper {
+        position: relative;
+        min-width: 100px;
+        height: 36px;
+        line-height: 34px;
+        border: 1px solid rgb(211, 211, 211);
+    }
+
+        .p-d-placeholder-wrapper span {
+            position: absolute;
+            right: 0px;
+            top: 0px;
+            border-left: 1px solid rgb(211, 211, 211);
+            color: #0f0f10;
+            background-color: rgba(232, 232, 232, 0.77);
+        }
+
+    .p-d-placeholder {
+        padding: 5px 35px 5px 5px;
+        height: 100%;
+        line-height: 29px;
+        min-width: 80px;
+    }
+
+        .p-d-placeholder > * {
+            width: 100%;
+            height: 100%;
+        }
+
+    .p-d-options {
+        position: absolute;
+        border: 1px solid #ccc;
+        z-index: 99;
+        background: #fff;
+        padding: 5px;
+        line-height: 12px;
+    }
+
+        .p-d-options > div > span {
+            display: inline-block;
+            min-width: 88px;
+            height: 34px;
+        }
+
+    .player-activity-eval-wrapper {
+        height: 45px;
+        line-height: 37px;
+        margin: 5px 0;
+        background: #e8e8e8;
+        padding: 5px 15px;
+    }
+
+    .activity-set-detail-wraper {
+        position: relative;
+    }
+</style>
+
+<div class="container-fluid" style="position: relative; z-index: 99999999; background: #fff;">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="row">
+                <div class="col-xs-12 padding-left-right-0 mv-web-top-nav">
+                    <div class="row">
+                        <div class="col-xs-2"><b><i class="fa fa-fw fa-angle-left fs-30 text-blue" aria-hidden="true"></i></b></div>
+                        <div class="col-xs-8 text-center"><span class="fs-16"><b>Scheduled Programs</b></span></div>
+                        <div class="col-xs-2"></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 program-name-section-wrapper" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="col-xs-7 program-name-section">
+                            <div class="nTitle">Program Title</div>
+                            <div class="info fs-12"><span> Organization Name</span></div><br />
+                            <div class="info fs-12"><b>Scheduled by</b> <span>Glen </span></div><br />
+                            <div class="info fs-12"><span>New Baneswor </span><span>,</span><span> Kathmandu</span></div>
+                        </div>
+                        <div class="col-xs-5 padding-left-6 text-center">
+                            <div class="info fs-12 margin-bottom-5 text-green see-who-is-attending"><span><i class="fa fa-fw fa-users margin-0"></i></span><span>Attendees</span><span>( 16 )</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12">
+                    <div class="row" style=" margin-bottom: 80px;">
+                        <!--program tab slider-->
+                        <div class="program-execute-tab">
+                            <ul id="foo2" class="clearfix">
+                                <li class="pull-left text-center">
+                                    <b>Strength training</b>
+                                </li>
+                                <li class="pull-left text-center">
+                                    <b>Aerobic training</b>
+                                </li>
+                                <li class="pull-left text-center">
+                                    <b>Agility training</b>
+                                </li>
+                            </ul>
+                            <div class="clearfix"></div>
+                            <a id="prev2" class="prev" href="#"><i class="fa fa-fw fa-caret-left" aria-hidden="true"></i></a>
+                            <a id="next2" class="next" href="#"><i class="fa fa-fw fa-caret-right" aria-hidden="true"></i></a>
+                            <!--<div id="pager2" class="pager"></div>-->
+                        </div>
+                        <!--program activity section-->
+                        <div class="activity-section-accr-wrapper">
+                            <!--accordion start-->
+                            <div class="activity-section-accr">
+                                <!--accordion header title-->
+                                <div class="activity-section-accr-header clearfix">
+                                    <span class="pull-left">Aerobatics</span>
+                                    <span class="pull-right">
+                                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
+                                    </span>
+                                </div>
+                                <!--accordion body and lists-->
+                                <div class="activity-section-accr-body">
+                                    <div class="activity-section-list clearfix complete">
+                                        <span class="pull-left a-s-l-icon">
+                                            <i class="fa fa-fw fa-user margin-left-0" aria-hidden="true"></i>
+                                        </span>
+                                        <div class="pull-left a-s-l-activity-name">
+                                            <div class="nTitle fs-13">1st to 2nd</div>
+                                            <div class="info clearfix block"><span class="pull-left margin-right-10">1 Sets</span> <span class="pull-left">&nbsp;&nbsp; 2 Reps.</span></div>
+                                            <!--<div class="col-xs-12 info"><span>({{a.SetCount}} Sets &nbsp;&nbsp; {{a.RepCount}} Reps)</span></div>-->
+                                        </div>
+
+                                        <div class="pull-left a-s-l-activity-video">
+                                            <i class="fa fa-fw fa-film" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="pull-left a-s-l-activity-photo" style="visibility:hidden">
+                                            <i class="fa fa-fw fa-picture-o" aria-hidden="true"></i>
+                                            <span> &nbsp;</span>
+                                        </div>
+                                        <div class="pull-right a-s-l-activity-status">
+                                            <!--<span class="info fs-16 text-blue"><b>5.2</b></span>-->
+                                            <!--<div class="col-xs-12 col-sm-3" ng-if="_tryoutDetail.UseScore==true"><span class="info"><strong>Evaluation Point : </strong> {{a.EvaluationPoint}}</span></div>-->
+                                            <span class="info fs-11 text-blue">completed</span>
+                                        </div>
+                                        <!--<div class="pull-right a-s-l-activity-more">
+                                            <i class="fa fa-fw fa-angle-right" aria-hidden="true"></i>
+                                        </div>-->
+                                    </div>
+                                    <div class="activity-section-list clearfix complete">
+                                        <span class="pull-left a-s-l-icon">
+                                            <i class="fa fa-fw fa-user margin-left-0" aria-hidden="true"></i>
+                                        </span>
+                                        <div class="pull-left a-s-l-activity-name">
+                                            <div class="nTitle fs-13">1st to 2nd</div>
+                                            <div class="info clearfix block"><span class="pull-left margin-right-10">1 Sets</span> <span class="pull-left">&nbsp;&nbsp; 2 Reps.</span></div>
+                                            <!--<div class="col-xs-12 info"><span>({{a.SetCount}} Sets &nbsp;&nbsp; {{a.RepCount}} Reps)</span></div>-->
+                                        </div>
+
+                                        <div class="pull-left a-s-l-activity-video">
+                                            <i class="fa fa-fw fa-film" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="pull-left a-s-l-activity-photo" style="visibility:hidden">
+                                            <i class="fa fa-fw fa-picture-o" aria-hidden="true"></i>
+                                            <span> &nbsp;</span>
+                                        </div>
+                                        <div class="pull-right a-s-l-activity-status">
+                                            <!--<span class="info fs-16 text-blue"><b>5.2</b></span>-->
+                                            <!--<div class="col-xs-12 col-sm-3" ng-if="_tryoutDetail.UseScore==true"><span class="info"><strong>Evaluation Point : </strong> {{a.EvaluationPoint}}</span></div>-->
+                                            <span class="info fs-11 text-blue">skipped</span>
+                                        </div>
+                                        <!--<div class="pull-right a-s-l-activity-more">
+                                            <i class="fa fa-fw fa-angle-right" aria-hidden="true"></i>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="activity-section-accr">
+                                <!--accordion header title-->
+                                <div class="activity-section-accr-header clearfix">
+                                    <span class="pull-left">Aerobatics</span>
+                                    <span class="pull-right">
+                                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
+                                    </span>
+                                </div>
+                                <!--accordion body and lists-->
+                                <div class="activity-section-accr-body">
+                                    <div class="activity-section-list clearfix complete">
+                                        <span class="pull-left a-s-l-icon">
+                                            <i class="fa fa-fw fa-user margin-left-0" aria-hidden="true"></i>
+                                        </span>
+                                        <div class="pull-left a-s-l-activity-name">
+                                            <div class="nTitle fs-13">1st to 2nd</div>
+                                            <div class="info clearfix block"><span class="pull-left margin-right-10">1 Sets</span> <span class="pull-left">&nbsp;&nbsp; 2 Reps.</span></div>
+                                            <!--<div class="col-xs-12 info"><span>({{a.SetCount}} Sets &nbsp;&nbsp; {{a.RepCount}} Reps)</span></div>-->
+                                        </div>
+
+                                        <div class="pull-left a-s-l-activity-video">
+                                            <i class="fa fa-fw fa-film" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="pull-left a-s-l-activity-photo">
+                                            <i class="fa fa-fw fa-picture-o" aria-hidden="true"></i>
+                                            <span> &nbsp;</span>
+                                        </div>
+                                        <div class="pull-right a-s-l-activity-status">
+                                            <span class="info fs-16 text-blue"><b>5.2</b></span>
+                                            <!--<div class="col-xs-12 col-sm-3" ng-if="_tryoutDetail.UseScore==true"><span class="info"><strong>Evaluation Point : </strong> {{a.EvaluationPoint}}</span></div>-->
+                                            <!--<span class="info fs-12 text-blue" style="visibility:hidden">skipped</span>-->
+                                        </div>
+                                        <!--<div class="pull-right a-s-l-activity-more">
+                                            <i class="fa fa-fw fa-angle-right" aria-hidden="true"></i>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="activity-section-accr">
+                                <!--accordion header title-->
+                                <div class="activity-section-accr-header clearfix">
+                                    <span class="pull-left">Aerobatics</span>
+                                    <span class="pull-right">
+                                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
+                                    </span>
+                                </div>
+                                <!--accordion body and lists-->
+                                <div class="activity-section-accr-body">
+                                    <div class="activity-section-list clearfix complete">
+                                        <span class="pull-left a-s-l-icon">
+                                            <i class="fa fa-fw fa-user margin-left-0" aria-hidden="true"></i>
+                                        </span>
+                                        <div class="pull-left a-s-l-activity-name">
+                                            <div class="nTitle fs-13">1st to 2nd</div>
+                                            <div class="info clearfix block"><span class="pull-left margin-right-10">1 Sets</span> <span class="pull-left">&nbsp;&nbsp; 2 Reps.</span></div>
+                                            <!--<div class="col-xs-12 info"><span>({{a.SetCount}} Sets &nbsp;&nbsp; {{a.RepCount}} Reps)</span></div>-->
+                                        </div>
+
+                                        <div class="pull-left a-s-l-activity-video" style="visibility:hidden">
+                                            <i class="fa fa-fw fa-film" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="pull-left a-s-l-activity-photo">
+                                            <i class="fa fa-fw fa-picture-o" aria-hidden="true"></i>
+                                            <span> &nbsp;</span>
+                                        </div>
+                                        <div class="pull-right a-s-l-activity-status">
+                                            <span class="info fs-16 text-blue"><b>5.2</b></span>
+                                            <!--<div class="col-xs-12 col-sm-3" ng-if="_tryoutDetail.UseScore==true"><span class="info"><strong>Evaluation Point : </strong> {{a.EvaluationPoint}}</span></div>-->
+                                            <!--<span class="info fs-12 text-blue">skipped</span>-->
+                                        </div>
+                                        <!--<div class="pull-right a-s-l-activity-more">
+                                            <i class="fa fa-fw fa-angle-right" aria-hidden="true"></i>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="activity-section-accr">
+                                <!--accordion header title-->
+                                <div class="activity-section-accr-header clearfix">
+                                    <span class="pull-left">Aerobatics</span>
+                                    <span class="pull-right">
+                                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
+                                    </span>
+                                </div>
+                                <!--accordion body and lists-->
+                                <div class="activity-section-accr-body">
+                                    <div class="activity-section-list clearfix complete">
+                                        <span class="pull-left a-s-l-icon">
+                                            <i class="fa fa-fw fa-user margin-left-0" aria-hidden="true"></i>
+                                        </span>
+                                        <div class="pull-left a-s-l-activity-name">
+                                            <div class="nTitle fs-13">1st to 2nd</div>
+                                            <div class="info clearfix block"><span class="pull-left margin-right-10">1 Sets</span> <span class="pull-left">&nbsp;&nbsp; 2 Reps.</span></div>
+                                            <!--<div class="col-xs-12 info"><span>({{a.SetCount}} Sets &nbsp;&nbsp; {{a.RepCount}} Reps)</span></div>-->
+                                        </div>
+
+                                        <div class="pull-left a-s-l-activity-video">
+                                            <i class="fa fa-fw fa-film" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="pull-left a-s-l-activity-photo">
+                                            <i class="fa fa-fw fa-picture-o" aria-hidden="true"></i>
+                                            <span> &nbsp;</span>
+                                        </div>
+                                        <div class="pull-right a-s-l-activity-status">
+                                            <!--<span class="info fs-16 text-blue"><b>5.2</b></span>-->
+                                            <!--<div class="col-xs-12 col-sm-3" ng-if="_tryoutDetail.UseScore==true"><span class="info"><strong>Evaluation Point : </strong> {{a.EvaluationPoint}}</span></div>-->
+                                            <span class="info fs-12 text-blue">skipped</span>
+                                        </div>
+                                        <!--<div class="pull-right a-s-l-activity-more">
+                                            <i class="fa fa-fw fa-angle-right" aria-hidden="true"></i>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+                            <!--accordion end-->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 fixed-footer">
+                    <div class="nTitle row"><span class="col-xs-6 text-center"><b>Skip</b></span><span class="col-xs-6 text-center"><b>Start</b></span></div>
+                </div>
+            </div>
+        </div>
+
+
+        <!--Execute slider part-->
+        <div class="ppnMbSlider" id="activityDetail">
+            <div class="clearfix">
+                <div class="col-xs-12 padding-left-right-0 mv-web-top-nav">
+                    <div class="row">
+                        <div class="col-xs-2 closeSlider"><b><i class="fa fa-fw fa-angle-left fs-30 text-blue" aria-hidden="true"></i></b></div>
+                        <div class="col-xs-8 text-center"><span class="fs-16"><b>Scheduled Programs</b></span></div>
+                        <div class="col-xs-2"></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 activity-title margin-bottom-5" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="nTitle">Activity Name</div>
+                            <div class="clearfix">
+                                <div class="info pull-left">
+                                    <span class="pull-left">2 sets</span>
+                                    <span class="pull-left margin-left-10">10 reps</span>
+                                    <span class="pull-left margin-left-10">rest 30s</span>
+                                </div>
+                                <div class="pull-right">
+                                    <span class="pull-right"><i class="fa fa-fw fa-picture-o fs-18 margin-left-10"></i></span>
+                                    <span class="pull-right"><i class="fa fa-fw fa-film fs-18 margin-left-10"></i></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+               
+                <div class="slider-attendee-list-item-wrapper">
+                        <div class="clearfix" id="foo3">
+                            <div class="attendee-list-item slider-attendee-list-item pull-left">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info fs-16">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item slider-attendee-list-item pull-left">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info fs-16">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="clearfix"></div>
+                        <a id="prev3" class="prev" href="#"><i class="fa fa-fw fa-caret-left margin-0" aria-hidden="true"></i></a>
+                        <a id="next3" class="next" href="#"><i class="fa fa-fw fa-caret-right margin-0" aria-hidden="true"></i></a>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-xs-12 player-activity-eval-wrapper">
+                    <div class="pull-left"><span class="nTitle fs-14">Evaluation</span></div>
+                    <div class="pull-right">
+                        <span class="pull-left fs-16 text-blue"><b>5.2</b></span>
+                        <div class="pull-right margin-left-10">
+                            <div class="ppn-dropdown">
+                                <div class="p-d-placeholder-wrapper">
+                                    <div class="p-d-placeholder">
+                                       
+                                    </div>
+                                    <span class="trigger-dropdown"><i class="fa fa-fw fa-angle-down fs-16" aria-hidden="true"></i></span>
+                                </div>
+                                <div class="p-d-options" style="display:none;">
+                                    <div><span style="background-color:red"></span></div>
+                                    <div><span style="background-color:blue"></span></div>
+                                    <div><span style="background-color:green"></span></div>
+                                    <div><span style="background-color:yellow"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 ppn-mv-tab-panel-wrapper">
+                    <div class="ppn-mv-tab row">
+                        <div class="col-xs-4 triggerPanel active" targetpanel="#activity">Activity</div>
+                        <div class="col-xs-4 triggerPanel" targetpanel="#description">Description</div>
+                        <div class="col-xs-4 triggerPanel" targetpanel="#pastlogs">Past logs</div>
+                    </div>
+                    <div class="ppn-mv-panel-wrapper row">
+                        <div class="ppn-mv-panel" id="activity">
+                            <div class="margin-top-15" style="position: absolute; width: 83px; right: 15px; top: 48px; ">
+                                <button class="btn btn-add pull-right">LOG</button>
+                            </div>
+                            <div class="clearfix"></div>
+                            <!--Selected activity-->
+                            <div class="activity-set-detail-wraper">
+                                <div class="activity-set-detail for-exercise clearfix padding-right-0">
+                                    <div class="row padding-left-15 set-reps-wrapper">
+                                        <div class="set-measurement pull-left  margin-bottom-0">
+                                            <label class="pull-left">Reps</label>
+                                            <div style="width: 95px; display: inline-block; text-align: right;float:left">
+                                                <input type="number" class="form-control" min="0" max="10000" value="2" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="asd-body clearfix">
+                                        <div class="agi-width-control pull-left">
+                                            <div class="set-measurement">
+                                                <label class="pull-left">Time</label>
+                                                <div style="display: inline-block; text-align: right;float:left;width:95px;">
+                                                    <input type="number" class="form-control" min="0" max="10000" value="22" /><span></span>
+                                                </div>
+                                                <label class="pull-left margin-left-5">sec</label>
+                                            </div>
+                                            <div class="set-measurement">
+                                                <label class="pull-left">Weight</label>
+                                                <div style="display: inline-block; text-align: right;float:left;width:95px;">
+                                                    <input type="number" class="form-control" min="0" max="10000" value="75" />
+                                                </div>
+                                                <label class="pull-left margin-left-5">lbs</label>
+                                            </div>
+                                            <div class=" set-measurement">
+                                                <label class="pull-left">Numeric</label>
+                                                <div style="width: 95px; display: inline-block; text-align: right;float:left;">
+                                                    <input type="number" class="form-control" min="0" max="10000" value="50" />
+                                                </div>
+                                                <label class="pull-left  margin-left-5">Num</label>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <script type="text/x-kendo-template" id="colorValueTemplate">
+                                <div style="height: 25px; width: 75px; overflow: hidden;">
+                                    <span style="height: 25px; width: 50px; float: right;background-color:{{dataItem.EvaluationColor}};text-align:left;text-indent:-30px">{{dataItem.DisplayText}}</span>
+                                    <!--<span>{{dataItem.DisplayText}}</span>-->
+                                </div>
+                            </script>
+                            <script type="text/x-kendo-template" id="colorOptionTemplate">
+                                <div style="height:25px;width:75px; overflow: hidden;">
+                                    <span style="height: 25px; width: 50px; float: right;background-color:{{dataItem.EvaluationColor}};text-align:left;text-indent:-26px">{{dataItem.DisplayText}}</span>
+                                    <!--<span class="k-state-default">{{dataItem.DisplayText}}</span>-->
+                                </div>
+                            </script>
+                            <script type="text/x-kendo-template" id="colorValueTemplate2">
+                                <div style="height:25px; overflow:hidden;">
+                                    <span>{{dataItem.DisplayText}}</span>
+                                </div>
+                            </script>
+                            <script type="text/x-kendo-template" id="colorOptionTemplate2">
+                                <div style="height:25px; overflow:hidden;">
+                                    <span class="k-state-default">{{dataItem.DisplayText}}</span>
+                                </div>
+                            </script>
+
+                            <div class="activity-measurement-list">
+                                <table class="table table-striped ">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                            <th>Current</th>
+                                            <th>
+                                            <th colspan="2" class="text-right">
+                                                <span class="info">Mon Mar 06,2017</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>5</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>6</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div class="ppn-mv-panel" id="description" style="display:none;">
+                            <div class="mv-activity-description-wrapper padding-15">
+                                <div class="row">
+                                    <div class="profile-main-info profile-general-info col-xs-12 col-lg-9">
+                                        <div class="row">
+                                            <ul class="col-xs-12  tableUl margin-bottom-0">
+                                                <li class="row"><label class="labelTagPC">Category</label><span> Category name</span></li>
+                                                <li class="row"><label class="labelTagPC">Activity Type </label><span> Activity type name</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="ppn-mv-panel" id="pastlogs" style="display:none">
+                            <div class="activity-measurement-list">
+                                <table class="table table-striped ">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th colspan="2" class="text-right">
+                                                <span class="info">Mon Mar 06,2017</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>25 sec</td>
+                                            <td>70 lbs</td>
+                                            <td>25 num</td>
+                                            <td>2</td>
+                                            <td><span class="pull-right"><i class="fa fa-fw fa-times-circle-o not-this"></i></span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 fixed-footer">
+                    <div class="nTitle row"><span class="col-xs-12 text-center"><b>Skip</b></span></div>
+                    <div class="nTitle row"><span class="col-xs-12 text-center"><b>Set as Complete</b></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!--video slider-->
+        <div class="ppnMbSlider" id="activityVideo">
+            <div class="clearfix">
+                <div class="col-xs-12 padding-left-right-0 mv-web-top-nav">
+                    <div class="row">
+                        <div class="col-xs-2 closeSlider"><b><i class="fa fa-fw fa-angle-left fs-30 text-blue" aria-hidden="true"></i></b></div>
+                        <div class="col-xs-8 text-center"><span class="fs-16"><b>Scheduled Programs</b></span></div>
+                        <div class="col-xs-2"></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 activity-title margin-bottom-5" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="col-xs-12 margin-bottom-5">
+                            <div class="row show-video-wrapper">
+                                <center>
+                                    <div id="videoPreview" width="450" height="200" style="width:100%;">
+                                    </div>
+                                </center>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!--image slider-->
+        <div class="ppnMbSlider" id="activityImage">
+            <div class="clearfix">
+                <div class="col-xs-12 padding-left-right-0 mv-web-top-nav">
+                    <div class="row">
+                        <div class="col-xs-2 closeSlider"><b><i class="fa fa-fw fa-angle-left fs-30 text-blue" aria-hidden="true"></i></b></div>
+                        <div class="col-xs-8 text-center"><span class="fs-16"><b>Scheduled Programs</b></span></div>
+                        <div class="col-xs-2"></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 activity-title margin-bottom-5" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="col-xs-12 margin-bottom-5">
+                            <div class="row show-video-wrapper">
+                                <center>
+                                    <div id="imagePreview">
+                                        <img alt="Activity Image" />
+                                    </div>
+                                </center>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--attendee slider-->
+        <div class="ppnMbSlider" id="activityAttendee">
+            <div class="clearfix">
+                <div class="col-xs-12 padding-left-right-0 mv-web-top-nav">
+                    <div class="row">
+                        <div class="col-xs-2 closeSlider"><b><i class="fa fa-fw fa-angle-left fs-30 text-blue" aria-hidden="true"></i></b></div>
+                        <div class="col-xs-8 text-center"><span class="fs-16"><b>Attendee list</b></span></div>
+                        <div class="col-xs-2"></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 program-name-section-wrapper" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="col-xs-12 program-name-section">
+                            <div class="nTitle">Program Name</div>
+                            <div class="info fs-12"><span>New Baneswor </span><span>,</span><span> Kathmandu</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 attendee-list-wrapper">
+                    <div class="row">
+                        <div class="attendees-list">
+                            <div class="attendee-list-filter">
+                                <span class="nTitle">A</span>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-red"><span><i class="fa fa-fw fa-times" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="attendees-list">
+                            <div class="attendee-list-filter">
+                                <span class="nTitle">B</span>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-red"><span><i class="fa fa-fw fa-times" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="attendees-list">
+                            <div class="attendee-list-filter">
+                                <span class="nTitle">C</span>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-red"><span><i class="fa fa-fw fa-times" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="attendee-list-item">
+                                <div class="clearfix">
+                                    <div class="pull-left attendee-list-item-avatar">
+                                        <img src="MobileViewAngularApp/img/avatar.png" alt="" />
+                                    </div>
+                                    <div class="pull-left attendee-list-item-info-wrapper">
+                                        <div class="nTitle clearfix attendee-list-item-info">
+                                            <span class="pull-left">#24</span>
+                                            <span class="pull-left">John, Micheal</span>
+                                        </div>
+                                        <div class="attendee-list-item-year"><span class="info">19 years</span></div>
+                                        <div class="attendee-list-item-position"><span class="info">Position, Team</span></div>
+                                    </div>
+                                    <div class="pull-right attendee-list-item-status bg-green"><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+<script>
+    $('.activity-section-accr-header').on('click', function () {
+        $(this).find('i.fa').toggleClass('fa-chevron-down fa-chevron-up')
+        $(this).parents('.activity-section-accr').find('.activity-section-accr-body').slideToggle(400);
+    });
+    $('.triggerPanel').on('click', function () {
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.triggerPanel').removeClass('active');
+        $(this).addClass('active');
+        var targetPanel = $(this).attr('targetPanel');
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.ppn-mv-panel').css({ 'display': 'none' });
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find(targetPanel).css({ 'display': 'block' });
+    });
+
+
+    $('#foo2').carouFredSel({
+        auto: false,
+        responsive: true,
+        width: '100%',
+        scroll: 1,
+        items: {
+            width: 400,
+            //	height: '30%',	//	optionally resize item-height
+            visible: {
+                min: 1,
+                max: 1
+            }
+        },
+        prev: '#prev2',
+        next: '#next2',
+        pagination: "#pager2",
+        mousewheel: false,
+        swipe: {
+            onMouse: false,
+            onTouch: true
+        }
+    });
+
+   
+
+   
+
+    var initSlider = (function () {
+        var targetSlider = '';
+        function sliderOn(tgtSlider) {
+            targetSlider = tgtSlider;
+            $(targetSlider).css({ 'width': '100%' });
+        }
+        return {
+            callSlider: sliderOn
+        }
+    })();
+
+
+
+    $(window).ready(function () {
+        $('.activity-section-list').on('click', function () {
+            initSlider.callSlider('#activityDetail');
+            setTimeout(function () {
+                $('#foo3').carouFredSel({
+                    auto: false,
+                    responsive: true,
+                    width: '100%',
+                    scroll: 1,
+                    items: {
+                        width: 400,
+                        //	height: '30%',	//	optionally resize item-height
+                        visible: {
+                            min: 1,
+                            max: 1
+                        }
+                    },
+                    prev: '#prev3',
+                    next: '#next3',
+                    mousewheel: false,
+                    swipe: {
+                        onMouse: false,
+                        onTouch: true
+                    }
+                });
+            },1000);
+        });
+        $('.fa-fw.fa-film').on('click', function (e) {
+            e.stopPropagation();
+            initSlider.callSlider('#activityVideo');
+        });
+        $('.fa-picture-o').on('click', function (e) {
+            e.stopPropagation();
+            initSlider.callSlider('#activityImage');
+        });
+        $('.see-who-is-attending').on('click', function () {
+            initSlider.callSlider('#activityAttendee');
+        });
+        $('.closeSlider').on('click', function () {
+            $(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+        });
+
+        //ppn-dropdown
+
+        $('.trigger-dropdown').on('click', function (e) {
+            e.stopPropagation();
+            $(this).parents('.ppn-dropdown').find('.p-d-options').slideToggle(200);
+            console.log(1212);
+        });
+        $('.p-d-options >div').on('click', function (e) {
+            e.stopPropagation();
+            $(this).parents('.p-d-options').slideUp(100);
+            console.log(2555);
+            $(this).parents('.ppn-dropdown').find('.p-d-placeholder').html($(this).html());
+        });
+        $('body').on('click', function () {
+            setTimeout(function () {
+                $('.p-d-options').slideUp(100);
+            }, 100);
+        });
+
+    });
+</script>

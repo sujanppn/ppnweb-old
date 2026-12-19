@@ -1,0 +1,651 @@
+﻿
+<style>
+    body {
+        /*letter-spacing: -0.5px;*/
+    }
+
+    @media print {
+        .footer, #non-printable; {
+            display: none !important;
+        }
+
+        #printable {
+            display: block;
+        }
+    }
+
+    @media print {
+        a {
+            display: none;
+        }
+    }
+
+    @media screen and projection {
+        a {
+            display: inline;
+        }
+    }
+
+    .page-header {
+        display: none;
+    }
+
+    .menu-wraper {
+        display: none;
+    }
+
+    .ch-image {
+        width: 45px;
+        margin-right: 15px;
+    }
+
+    .coach-content, .player-content {
+        box-sizing: border-box;
+        padding-left: 35px;
+    }
+
+    .margin-top-40 {
+        margin-top: 40px;
+    }
+
+    .margin-bottom-40 {
+        margin-bottom: 40px;
+    }
+
+    .player-content {
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+    .build-roster {
+        padding-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 5px;
+    }
+
+    hr {
+        border-color: rgba(211, 211, 211, 0.52);
+    }
+
+    .table-print th, .table-print td {
+        text-align: left;
+    }
+
+    .inside-build-roster {
+        background: #F6F6F6;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+        .inside-build-roster h4 {
+            margin-top: 0px;
+            font-weight: bold;
+        }
+
+    .img-wrapper, .info-wrapper {
+        float: left;
+        display: inline-block;
+        padding: 15px;
+    }
+
+    .img-wrapper {
+        width: 200px;
+    }
+
+    tbody tr td {
+        font-size: 12px;
+    }
+
+    .info-wrapper {
+        width: 435px;
+    }
+
+    .profile-general-info ul li {
+        line-height: 24px;
+        padding: 0px;
+    }
+
+    .table {
+        margin-bottom: 10px;
+    }
+
+    .info-wrapper-title {
+        font-size: 16px;
+        color: #4a4a4a;
+        font-weight: 500;
+    }
+
+        .info-wrapper-title > span.evaluation {
+            border-radius: 0;
+        }
+
+    .inside-build-roster .player-name {
+        font-size: 12px;
+    }
+
+    .top-info-table.table > thead > tr > th, .top-info-table.table > tbody > tr > td {
+        border: none !important;
+        padding: 1px 5px 0 1px;
+        font-size: 11px;
+    }
+
+    .lg-table.table > tbody > tr > td {
+        border: none !important;
+        border-right: 1px solid #ddd !important;
+        padding: 1px 3px !important;
+    }
+
+    .top-info-table tbody tr td:nth-of-type(3) {
+        width: 90px;
+    }
+
+    .top-info-table tbody tr td:nth-of-type(2) {
+        /*min-width: 150px;*/
+        width: 200px;
+        word-wrap: break-word;
+        word-break: break-all;
+    }
+
+    .top-info-table tbody tr td:nth-of-type(1) {
+        min-width: 120px;
+    }
+
+    .main-content {
+        padding-top: 20px;
+    }
+
+    div.nTitle {
+        margin-top: 5px;
+    }
+
+    .k-widget.k-calendar {
+        width: 200px;
+        height: 210px;
+    }
+
+        .k-widget.k-calendar .k-nav-fast {
+            height: 1.571em;
+            line-height: 1.571em;
+        }
+
+    .k-calendar .k-content .k-link {
+        padding: 0 !important;
+        min-height: 0.9333em !important;
+        line-height: 0.871em !important;
+    }
+
+    .k-list-container ul {
+        padding: 0px;
+    }
+
+    .white-tile {
+        background: #fff;
+        padding: 15px;
+        /*border: 1px solid #E2E7EF;*/
+        /*box-shadow: 0px 0px 4px #d2d4d6;*/
+        line-height: 17px;
+        cursor: pointer;
+    }
+
+    .white-tile__img-wrapper {
+        width: 27%;
+        max-width: 60px;
+    }
+
+    .white-tile__img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .white-tile__img--round {
+        border-radius: 100%;
+    }
+
+    .white-tile__player-detail {
+        width: 73%;
+    }
+
+    .white-tile__text {
+        color: #8a8a8a;
+    }
+
+    .white-tile__text--bold {
+        font-weight: 500;
+    }
+
+    .do-text-hover {
+        opacity: 0.8;
+    }
+
+        .do-text-hover:hover {
+            opacity: 1;
+        }
+
+    .white-tile__input--text {
+        border: none;
+        height: 35px;
+        width: 70%;
+    }
+
+    .white-tile:not(.white-tile-head):not(.notThisClass):hover {
+        background-color: #f7f7f7;
+    }
+
+    .white-tile:hover .do-text-hover {
+        opacity: 1 !important;
+    }
+
+    .white-tile__input--text:focus, .white-tile__input--text:active, .white-tile__input--text:hover {
+        outline: none;
+    }
+
+    .white-tile__search-btn {
+        width: 50px;
+        line-height: 35px;
+    }
+
+    .white-tile-head {
+        height: 55px;
+    }
+
+    .flex-container {
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: space-around;
+    }
+
+    .white-tile__nav-wrapper {
+        padding: 20px;
+    }
+
+    .white-tile__nav {
+        width: 25px;
+        height: 25px;
+        border-radius: 100%;
+        border: 2px solid #d2d4d6;
+        line-height: 23px;
+        text-align: center;
+        color: #d2d4d6;
+    }
+
+        .white-tile__nav > i {
+            width: 22px;
+        }
+
+        .white-tile__nav:hover {
+            border-color: #bdbebf;
+        }
+
+            .white-tile__nav:hover > i {
+                color: #bdbebf;
+            }
+
+    .weekly-activity-body > div:first-child {
+        width: 20%;
+        padding: 2px;
+    }
+
+    .weekly-activity-body > div:last-child {
+        width: 80%;
+        border-left: 1px solid #eeeeef;
+    }
+
+    .weekly-activity-body {
+        border: 1px solid #eeeeef;
+        border-bottom: none;
+        font-size: 12px;
+        color: #868686;
+    }
+
+        .weekly-activity-body:last-child {
+            border-bottom: 1px solid #eeeeef;
+        }
+
+        .weekly-activity-body .week-activity-list {
+            padding: 5px;
+        }
+
+    .week-activity-list:nth-child(even), .activeTile {
+        background-color: #f7f7f7;
+    }
+
+    .activity-log-footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        visibility: hidden;
+    }
+
+    .absolute-title {
+        position: absolute;
+        top: 0px;
+        left: calc(50% - 63px);
+    }
+</style>
+<div class="main-content noPadding" ng-controller="playerActivityLogPrintCtrl">
+    <div class="container-fluid">
+        <div class="noPrint clearfix" style="position: absolute; right: 15px; z-index:99;top:5px;">
+            <!--<input type="button" value="print" ng-click="printThisPage()" style="width:55px;" class="pull-right" />-->
+            <a class="btn k-button k-scheduler-cancel text-center pull-right" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="printThisPage()">
+                <i class="fa fa-print"> </i> print
+            </a>
+            <div class="pull-right padding-right-15 top5"><input type="checkbox" ng-model="isFitInOnePage"><span>Fit in one page</span></div>
+        </div>
+
+        <div class="row" ng-if="!isFitInOnePage">
+            <h3 class="text-center absolute-title">Activity Log   {{_isWeekShow}}</h3>
+            <div class="col-xs-8">
+                <div style="width:90px;height:90px">
+                    <img src="{{_orgLogo}}" style="width:100%;height:100%" /><br />
+                </div>
+                <div class="nTitle fs-16 margin-top-15">{{_organizationName}}</div>
+                <div class="margin-top-5">
+                    <label class="fs-14 margin-right-5 not-teacher-student">Name : </label><span class="fs-13 not-teacher-student">{{_playerName}}</span>
+                </div>
+                <div class="clearfix margin-top-5">
+                    <div class="pull-left" style="margin-right:30px;">
+                        <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Student ID</label>
+                        <div class="pull-left" style="width: 50px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                    </div>
+                    <div class="pull-left">
+                        <label class=" margin-right-5 fs-13 pull-left" style="font-weight:400">Grade Level</label>
+                        <div class="pull-left" style="width: 50px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                    </div>
+                </div>
+                <div class="clearfix margin-top-10">
+                    <div class="pull-left margin-right-30" style="margin-right:30px;">
+                        <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Teacher Name</label>
+                        <div class="pull-left" style="width: 200px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                    </div>
+                    <div class="pull-left">
+                        <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Teacher ID</label>
+                        <div class="pull-left" style="width: 50px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                    </div>
+                </div>
+                <div class="clearfix">
+                    <div class="pull-left" style="margin-top:35px;margin-right:50px;">
+                        <hr class="margin-top-10 margin-bottom-5" style="width:150px;" />
+                        <label class="fs-13">Parent/Gaurdian Signature</label>
+                    </div>
+                    <div class="pull-left" style="margin-top:35px;">
+                        <hr class="margin-top-10 margin-bottom-5" style="width:150px;" />
+                        <label class="fs-13">Date</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="text-center margin-top-15">
+                    <kendo-calendar ng-model="startDateCalendar" max="endDate"></kendo-calendar>
+                </div>
+                <div class="text-center">
+                    <label class="fs-13">Date Range : </label> <span class="fs-12">{{_startDate}} </span> - <span class="fs-12"> {{_endDate}}</span>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row" ng-if="isFitInOnePage">
+            <h4 class="text-center absolute-title">Activity Log</h4>
+
+            <div class="row">
+
+                <div class="col-xs-12" style="padding-left:30px;">
+                    <!--<div style="width:90px;height:90px">
+                        <img src="{{_orgLogo}}" style="width:100%;height:100%" /><br />
+                    </div>-->
+                    <div style="width:45px;height:45px" class="pull-left margin-right-5">
+                        <img src="{{_orgLogo}}" style="width:100%;height:100%" /><br />
+                    </div>
+                    <div class="pull-left">
+                        <div class="fs-18" style="font-weight:400">{{_organizationName}}</div>
+                        <!--<label class="fs-14 margin-right-5 not-teacher-student" style="font-weight:400">Name : <span class="fs-13">{{_playerName}}</span></label><br />-->
+                    </div>
+                </div>
+
+
+                <div class="col-xs-12" style="margin-top:15px;">
+                    <div style="margin-top:5px;padding-left:15px;" class="clearfix">
+                        <!-- <label class="fs-14 margin-right-5">Name : <span class="fs-13">{{_playerName}}</span></label><br />-->
+
+                        <div class="pull-left" style="margin-right:30px;">
+                            <label class="fs-14 margin-right-5 not-teacher-student" style="font-weight:400">Name : <span class="fs-13 ng-binding">{{_playerName}}</span></label>
+                        </div>
+                        <div class="pull-right">
+                            <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Teacher ID</label>
+                            <div class="pull-left" style="width: 170px; border-bottom: 1px solid #e8e8e8; height: 15px; margin-right:30px;"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top:5px;padding-left:15px;" class="clearfix">
+                        <div class="pull-left" style="margin-right:30px;">
+                            <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Student ID</label>
+                            <div class="pull-left" style="width: 60px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                        </div>
+                        <div class="pull-left" style="margin-right:30px;">
+                            <label class=" margin-right-5 fs-13 pull-left" style="font-weight:400">Grade Level</label>
+                            <div class="pull-left" style="width: 93px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                        </div>
+
+                        <div class="pull-right margin-right-30" style="margin-right:30px;">
+                            <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Teacher Name</label>
+                            <div class="pull-left" style="width: 170px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                        </div>
+                    </div>
+                    <div class="clearfix padding-left-15" style="margin-top:15px;">
+                        <div class="pull-left">
+                            <hr class="margin-top-10 margin-bottom-5" style="width:150px;">
+                            <label class="fs-13" style="font-weight:400">Parent/Gaurdian Signature</label>
+                        </div>
+                        <div class="pull-left" style="padding-left:20px;">
+                            <hr class="margin-top-10 margin-bottom-5" style="width:150px;">
+                            <label class="fs-13" style="font-weight:400">Date</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!--<div class="col-xs-12">
+                    <div style="margin-top:5px;padding-left:15px;" class="clearfix">
+                        <div class="pull-left" style="margin-right:30px;">
+                            <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Student ID</label>
+                            <div class="pull-left" style="width: 50px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                        </div>
+                        <div class="pull-left" style="margin-right:30px;">
+                            <label class=" margin-right-5 fs-13 pull-left" style="font-weight:400">Grade Level</label>
+                            <div class="pull-left" style="width: 50px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                        </div>
+
+                        <div class="pull-left margin-right-30" style="margin-right:30px;">
+                            <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Teacher Name</label>
+                            <div class="pull-left" style="width: 170px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                        </div>
+                        <div class="pull-left">
+                            <label class="margin-right-5 fs-13 pull-left" style="font-weight:400">Teacher ID</label>
+                            <div class="pull-left" style="width: 50px; border-bottom: 1px solid #e8e8e8; height: 15px"></div>
+                        </div>
+                    </div>
+                    <div class="clearfix padding-left-15">
+                        <div class="pull-left">
+                            <hr class="margin-top-10 margin-bottom-5" style="width:150px;" />
+                            <label class="fs-13" style="font-weight:400">Parent/Gaurdian Signature</label>
+                        </div>
+                        <div class="pull-left" style="padding-left:20px;">
+                            <hr class="margin-top-10 margin-bottom-5" style="width:150px;" />
+                            <label class="fs-13" style="font-weight:400">Date</label>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+        </div>
+
+        <div class="row" style="padding-bottom:50px;">
+            <div class="white-tile notThisClass white-tile--height-fix padding-top-5">
+                <div class="weekly-activity-wrapper margin-bottom-5" ng-repeat="(key, value) in (_playerActivityLogData | groupBy: 'Week')">
+
+                    <div ng-if="_isWeekShow==true ||_isWeekShow=='true' ">
+                        <div class="week-number  nTitle fs-13"><label style="font-weight:400" class="margin-bottom-0">Week {{key}}</label></div>
+                    </div>
+                    <div ng-if="isFitInOnePage">
+                        <div class="weekly-activity-body clearfix flex-div" ng-repeat="(key1, value1) in (value | groupBy: 'Day')">
+
+                            <div class="pull-left" style="width:12%; text-align:center;">
+                                <div class="fs-12">{{key1}}</div>
+                            </div>
+                            <div class="pull-left" style="padding-left: 10px; width: 88%">
+                                <span ng-repeat="a in value1">
+                                    <span>
+                                        <span ng-show="a.ActivityName" style="font-weight:100;">{{a.ActivityName}}</span>
+                                        <span ng-if="a.MeasurementUnitShortName || a.MeasurementUnitShortName2 || a.MeasurementUnitShortName3">
+                                            <b>
+                                                <span>-</span>
+                                                <span ng-if="a.PBActivityId==0">
+                                                    <span>{{a.MeasurementReps}}</span>
+                                                </span>
+                                                <span ng-if="a.MeasuredValue!=='' && a.MeasuredValue!==null">
+                                                    <span ng-if="a.MeasurementUnitShortName != 'Yes/No'">
+                                                        <span>{{a.MeasurementTypeName}} : </span>
+                                                        <span>{{a.MeasuredValue}}</span>
+                                                        <span>{{a.MeasurementUnitShortName}}</span>
+                                                    </span>
+                                                    <span ng-if="a.MeasurementUnitShortName == 'Yes/No'">
+                                                        <span>{{a.MeasurementTypeName}} : </span>
+                                                        <span>{{a.MeasuredValue|yesNo}}</span>
+                                                    </span>
+                                                </span>
+
+                                                <span ng-if="a.MeasuredValue2!=='' && a.MeasuredValue2!==null">
+                                                    <span ng-if="a.MeasurementUnitShortName2 != 'Yes/No'">
+                                                        <span>{{a.MeasurementTypeName2}} : </span>
+                                                        <span>{{a.MeasuredValue2}}</span>
+                                                        <span>{{a.MeasurementUnitShortName2}}</span>
+                                                    </span>
+                                                    <sapn ng-if="a.MeasurementUnitShortName2 == 'Yes/No'">
+                                                        <span>{{a.MeasurementTypeName2}} : </span>
+                                                        <span>{{a.MeasuredValue2|yesNo}}</span>
+                                                    </sapn>
+                                                </span>
+
+                                                <span ng-if="a.MeasuredValue3!=='' && a.MeasuredValue3!==null">
+                                                    <span ng-if="a.MeasurementUnitShortName3 != 'Yes/No'">
+                                                        <span>{{a.MeasurementTypeName3}} : </span>
+                                                        <span>{{a.MeasuredValue3}}</span>
+                                                        <span>{{a.MeasurementUnitShortName3}}</span>
+                                                    </span>
+                                                    <span ng-if="a.MeasurementUnitShortName3 == 'Yes/No'">
+                                                        <span>{{a.MeasurementTypeName3}} : </span>
+                                                        <span>{{a.MeasuredValue3|yesNo}}</span>
+                                                    </span>
+                                                </span>
+                                            </b>
+                                        </span>
+
+                                        <!--<span ng-if="a.MeasurementUnitShortName ||a.MeasurementUnitShortName2 ||a.MeasurementUnitShortName3">
+                                <b>
+                                    <span ng-show="a.MeasurementReps|| a.ActivityDuration">-</span>
+                                    <span ng-show="a.ActivityDuration && a.PBActivityId">
+                                        <sec-to-hr-min-sec seconds="{{a.ActivityDuration}}"></sec-to-hr-min-sec>
+                                    </span>
+                                    <span ng-show="!a.PBActivityId && a.MeasurementReps">
+                                        <sec-to-hr-min-sec seconds="{{a.MeasurementReps}}"></sec-to-hr-min-sec>
+                                    </span>
+                                </b>
+                            </span>-->
+
+
+                                        <span ng-if="a.MeasurementReps||a.ActivityDuration">
+
+                                            <b>
+                                                <span ng-show="a.MeasurementReps|| a.ActivityDuration">-</span>
+                                                <span ng-show="a.ActivityDuration && a.PBActivityId">
+                                                    <sec-to-hr-min-sec seconds="{{a.ActivityDuration}}"></sec-to-hr-min-sec>
+                                                </span>
+                                                <span ng-show="!a.PBActivityId && a.MeasurementReps">
+                                                    {{a.MeasurementReps}}
+                                                </span>
+                                            </b>
+
+                                        </span>
+                                        <span ng-show="!$last">,</span>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div ng-if="!isFitInOnePage">
+                        <div class="weekly-activity-body clearfix flex-div" ng-repeat="(key1, value1) in (value | groupBy: 'Day')">
+                            <div class="pull-left">
+                                <div> {{key1}}</div>
+                            </div>
+                            <div class="pull-left">
+                                <div class="week-activity-list clearfix" ng-repeat="a in value1">
+                                    <div class="col-xs-6">{{a.ActivityName}}</div>
+                                    <div class="col-xs-6" ng-if="a.MeasurementUnitShortName || a.MeasurementUnitShortName2 || a.MeasurementUnitShortName3">
+                                        <div ng-if="a.PBActivityId==0" class="margin-bottom-5   pull-left  margin-right-15">
+                                            <span>{{a.MeasurementReps}}</span>
+                                        </div>
+
+                                        <div ng-if="a.MeasuredValue!=='' && a.MeasuredValue!==null" class="margin-bottom-5  pull-left  margin-right-15">
+                                            <span>{{a.MeasuredValue}}</span>
+                                            <span>{{a.MeasurementUnitShortName}}</span>
+                                        </div>
+                                        <div ng-if="a.MeasuredValue2!=='' && a.MeasuredValue2!==null" class="margin-bottom-5  pull-left margin-right-15">
+                                            <span>{{a.MeasuredValue2}}</span>
+                                            <span>{{a.MeasurementUnitShortName2}}</span>
+                                        </div>
+                                        <div ng-if="a.MeasuredValue3!=='' && a.MeasuredValue3!==null" class="margin-bottom-5  pull-left">
+                                            <span>{{a.MeasuredValue3}}</span>
+                                            <span>{{a.MeasurementUnitShortName3}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6" ng-if="!a.PBActivityId &&a.MeasurementReps">
+                                        <div class="margin-bottom-5">
+                                            {{a.MeasurementReps}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6" ng-if="a.PBActivityId && a.ActivityDuration">
+                                        <div class="margin-bottom-5">
+                                            <sec-to-hr-min-sec seconds="{{a.ActivityDuration}}"></sec-to-hr-min-sec>
+                                        </div>
+                                    </div>
+                                    <!--<div class="col-xs-3">
+                            {{a.ActivityCompleteStatus}}
+                        </div>-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="weekly-activity-body clearfix flex-div" ng-show="_totalDuration>0">
+
+                    <div class="pull-left">
+                        <b> Total Duration</b>
+                    </div>
+
+                    <div class="pull-left" id="totalDurationAppendPrint" style="padding-left:20px;padding-top:6px;">
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="row text-center activity-log-footer">
+        <div class="info fs-12">
+            <span>Powered by Peak Performance Network. www.ppnsports.com</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(window).load(function () {
+        setTimeout(function () {
+            $('.main-content').css({ 'min-height': $(window).height() - 20 });
+            $('.activity-log-footer').css({ 'visibility': 'visible' });
+        }, 1000);
+    });
+</script>

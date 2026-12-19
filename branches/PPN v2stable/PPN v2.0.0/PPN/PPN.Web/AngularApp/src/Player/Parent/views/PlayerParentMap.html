@@ -1,0 +1,45 @@
+﻿
+<div class="main-content" ng-cloak>
+    <div class="container-fluid">
+        <div class='r-below-header clearfix'>
+            <div class='col-xs-12 r-page-title'>
+                <h1>{{_viewModel.Title}}</h1>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="col-sm-12">
+                    <button class="btn btn-add pull-right" ng-click="_addChildByParent()"><i class="fa fa-plus"></i>Add Child</button>
+                    <div class="clearfix"></div>
+
+                    <div class="content-box" style="height:auto;">
+                        <table class="table table-fixed">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>User Name</th>
+                                    <th>Email</th>
+                                    <th></th>
+                                   
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in _viewModel.ListOfChilds track by $index">
+                                    <td>{{item.UserFullName}}</td>
+                                    <td>{{item.UserName}}</td>
+                                    <td>{{item.UserEmail}}</td>
+                                    <td>
+                                        <div class="for-btn" ng-if="item.MapId==0">
+                                            <button class="btn btn-submit" ng-click="acceptChildRequest(item.RequestGUID)">Accept</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ng-include-partial src="AngularApp/src/Player/Parent/views/AddChlidByParentSlider.html"></ng-include-partial>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

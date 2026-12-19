@@ -1,0 +1,108 @@
+﻿@model IEnumerable<PPN.Entities.Models.ProgramBuilder.PBActivityTypeCategory>
+
+@{
+    ViewBag.Title = "ActivityTypeCategoryList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>ActivityType Category Mapping List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddActivityTypeCategory")
+</p>
+<div class="row">
+    <div class="col-md-12">
+        <div class="col-md-4">
+            @Html.DropDownList("SportsId","--sports filter--")
+        </div>
+        <div class="col-md-4">
+            @Html.DropDownList("PBActivityTypeId", "--ActivityType Filter--")
+        </div>
+        <div class="col-md-4">
+            @Html.TextBox("SearchText", String.Empty)
+        </div>
+    </div>
+</div>
+<br>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.PbTemplateCategory.PBTemplateCategoryName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PbActivityType.ActivityTypeName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SportsType.SportsName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PBActivityCategory.ActivityCategoryName)
+        </th>
+
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PbTemplateCategory.PBTemplateCategoryName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PbActivityType.ActivityTypeName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SportsType.SportsName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PBActivityCategory.ActivityCategoryName)
+            </td>
+
+            <td>
+                @Html.ActionLink("Edit", "EditActivityTypeCategory", new { id = item.PBActivityTypeCategoryId }) |
+                @Html.ActionLink("Delete", "DeleteActivityTypeCategory", new { id = item.PBActivityTypeCategoryId }, new { onclick = "return confirm('Are you sure you wish to delete?');" })
+            </td>
+        </tr>
+    }
+
+</table>
+<script type="text/javascript">
+    $(function () {
+        var val1 = null, val2 = null, val3=null;
+        var subItems = "";
+
+        $("#PBActivityTypeId").change(function () {
+            val2 = $(this).val();
+            val1 = $("#SportsId").val()
+            val3 = $("#SearchText").val()
+            FilterList(val2, val1, val3);
+        });
+        $("#SportsId").change(function () {
+            val1 = $(this).val()
+            val2 = $("#PBActivityTypeId").val();
+            val3 = $("#SearchText").val()
+            FilterList(val2, val1, val3);
+
+        });
+        $("#SearchText").focusout(function () {
+            val3 = $(this).val()
+            val2 = $("#PBActivityTypeId").val();
+            val1 = $("#SportsId").val()
+            FilterList(val2, val1, val3);
+
+        });
+    });
+
+    function FilterList(val2, val1, val3) {
+        
+        //var subItems = "";
+        window.location.href = '@Url.Action("ActivityTypeCategoryList", "ProgramBuilder")?PBActivityTypeid=' + val2 + '&sportsId=' + val1
+                               + '&searchText=' + val3;//, { PBActivityTypeId: val2, SportId: val1 };
+
+        @*("@Url.Action("GetPBActivityCategory","ProgramBuilder")", { PBActivityTypeId: val2, SportId: val1 }, function (data) {*@
+
+            //alert(JSON.stringify(data));
+
+        //});
+    }
+</script>

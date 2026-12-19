@@ -1,0 +1,125 @@
+﻿@{
+    var rootUrl = Url.Content("~/");
+
+    var hasLicense = true;
+    try
+    {
+        //hasLicense = HttpContext.Current.Session["Session_LicenseType"].ToString() == "playerlicense" || ? true : false;
+        //var filename = "PlayerHasLicense-" + hasLicense + DateTime.UtcNow.ToString("yyyy-dd-M--HH-mm-ss") + ".txt";
+        //var dataFile = Server.MapPath("~/App_Data/" + filename);
+        //File.Create(dataFile);
+    }
+    catch (Exception ex)
+    {
+        //var filename = "Error-SessionRole " + DateTime.UtcNow.ToString("yyyy-dd-M--HH-mm-ss") + ".txt";
+        //var dataFile = Server.MapPath("~/App_Data/" + filename);
+        //File.Create(dataFile);
+    }
+}
+
+<link href="~/Content/menukolagi/menustyles.css" rel="stylesheet" />
+<script src="@Url.Content("~/Content/menukolagi/menuscript.js")"></script>
+<div class="menu-wraper clear noPrint">
+    <div class="mybtn" id="parentMenuBtn"><i class="fa fa-bars"></i></div>
+    <div class="clear"></div>
+    <div id='cssmenu'>
+        <ul>
+            @*<li><a href="@(rootUrl + "user-p#/playerlicenseall")"><i class="fa fa-book"></i><span>My License</span></a></li>*@
+
+            <li><a href="@(rootUrl + "user-pr/#/playerhome")"><i class="fa fa-tachometer"></i><span>Performance Center</span></a></li>
+
+            <li><a href="@(rootUrl+"user-pr/#/playercalendar")"><i class="fa fa-calendar"></i><span>Calendar</span></a></li>
+
+            <li class="has-sub">
+                <a href='' class="not-teacher-student"><i class="fa fa-line-chart"></i><span>Player Zone</span></a>
+                <ul>
+                    @if (hasLicense)
+                    {
+                        <li><a href="@(rootUrl + "user-pr/#/playerGoals")">Goals</a></li>
+                        <li><a href="@(rootUrl + "user-pr/#/bioMeasurement")">Biometrics</a></li>
+                    }
+                    @*<li><a href="@(rootUrl + "user-pr/#/working")">Statistics</a></li>*@
+                    @if (hasLicense)
+                    {
+                        <li><a href="@(rootUrl + "user-pr/#/kpm")">KPMs</a></li>
+                    }
+                    <li><a href="@(rootUrl + "user-pr/#/playercontracts")">My Contracts</a></li>
+                    <li><a href="@(rootUrl + "user-pr/#/playerparentmap")">My Childs</a></li>
+                    <li><a href="@(rootUrl + "user-pr/#/activitylogentry")">Create Activity Log</a></li>
+                    <li><a href="@(rootUrl + "user-pr/#/playerActivityLog")">View Activity Log</a></li>
+                </ul>
+            </li>
+
+            @*<li class="has-sub">
+            <a href=''><i class="fa fa-comment"></i><span>Messages & Notifications</span></a>
+            <ul>
+                <li><a href="@(rootUrl + "user-p#/messageplayer")">Messages</a></li>
+                <li><a href="@(rootUrl + "user-p#/allnotificationplayer")">Notifications</a></li>
+                <li><a href="@(rootUrl + "user-p#/playerunsubscribe")">Unsubscribe</a></li>
+            </ul>
+        </li>*@
+
+            <li class="hide-my-team"><a href="@(rootUrl + "user-pr/#/playermyteam")"><i class="fa fa-users"></i><span>My Team</span></a></li>
+
+            @*<li class="has-sub">
+            <a href="#"><i class="fa fa-list-alt"></i><span>Program Builder</span></a>
+            <ul>
+                <li><a href='@(rootUrl + "user-p#/programbuilder")'>Design Studio</a></li>
+                <li><a href="@(rootUrl + "user-p#/programs")">Programs</a></li>
+            </ul>
+        </li>*@
+
+            <li class="has-sub">
+                <a href="#"><i class="fa fa-address-card-o"></i><span>Organization Membership</span></a>
+                <ul>
+                    <li><a href='@(rootUrl + "user-pr/#/orgplayermembership")'>Memberships</a></li>
+                    <li><a href="@(rootUrl + "user-pr/#/playerMembershipPayments")">Invoices & Payments</a></li>
+                </ul>
+            </li>
+
+            <li class="has-sub">
+                <a href=''><i class="fa fa-signal"></i><span>Reports</span></a>
+                <ul>
+                    @*<li><a href="@(rootUrl + "user-pr/#/working")">Activity Report</a></li>*@
+                    <li><a href="@(rootUrl + "user-pr/#/eventreportofplayer")">Payment History</a></li>
+                    <li><a href="@(rootUrl + "user-pr/#/working")">Evaluations & Tests Report</a></li>
+                </ul>
+            </li>
+
+            <li class="has-sub">
+                <a href="#"><i class="fa fa-tablet"></i><span>Devices & Apps</span></a>
+                <ul>
+                    <li>
+                        <a href="http://www.fusioneticssportsscience.com/Account/SignIn?ReturnUrl=%2fAdmin" target="_blank">
+                            <img class="img-responsive" style=" max-height: 32px; margin-top: -5px;" src="~/Content/assets/images/ppn/fusionetics.png" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://www.sporttesting.com/login/" target="_blank">
+                            <img class="img-responsive" style=" max-height: 31px; margin-top: -5px;" src="~/Content/assets/images/ppn/sporttesting.png" />
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            @*<li class="has-sub">
+            <a href="@(rootUrl + "user-pr/#/eventreportofplayer")"><i class="fa fa-question-circle"></i><span>Help</span></a>
+        </li>*@
+            <li><a href="@(rootUrl + "user-pr/#/help")"><i class="fa fa-users"></i><span>Help</span></a></li>
+
+        </ul>
+        <a href="/user-p#/playerhome" class="menu-logo-wrapper">
+
+        </a>
+    </div>
+</div>
+
+<script>
+
+    // hide teams for physical education sports
+    setTimeout(function () {
+        global.hideMyTeam();
+        global.hideParentMenu();
+    }, 999);
+
+</script>

@@ -1,0 +1,48 @@
+﻿
+<!--program attendee list slider-->
+<div class="popupSlide boxWrapper paddingAll" id="attendeeSlider" style="display:none;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="attendeeSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Attendees</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="attendeeSliderCompExp" ng-click="attendeeSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="attendeeSliderCloseBtn" ng-click="attendeeSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 popupSlideBody" id="attendeeSliderBody">
+            <div class="attendee-slider-wrapper">
+                <div class="clearfix">
+                    <div class="table-responsive">
+                        <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                            <tbody>
+                                <tr>
+                                    <!--<th>Profile Image</th>-->
+                                    <th>Tryout #</th>
+                                    <th>Attendee Name </th>
+                                    <th>Position</th>
+                                    <th>Team</th>
+                                </tr>
+                                <tr ng-repeat="p in playersList track by $index">
+                                    <!--<td class="td-img">
+                                        <img ng-if="p.UserProfileImage ==''" ng-src="{{p.UserProfileImage}}">
+                                    </td>-->
+                                    <td>#{{p.TryOutNumber}}</td>
+                                    <td> {{p.FullName}}</td>
+                                    <td>{{p.PositionName}}</td>
+                                    <td>{{p.SeasonTeamName}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,292 @@
+﻿<!--@{
+    ViewBag.Title = "Setting";
+    Layout = "~/Views/Shared/_LayoutPlayer.cshtml";
+}-->
+
+
+<div class="main-content">
+
+    <div class='row r-below-header'>
+        <div class="col-md-4 col-sm-12"></div>
+        <div class='col-md-4 col-sm-12'>
+            <div class="r-page-title">
+                <h1>Settings</h1>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12 r-dash-search"></div>
+    </div>
+
+    <div class="row checkboxalign AccountSettingMainWrap">
+
+        <div class="col-sm-10 col-sm-offset-1">
+            <div class="row">
+
+                <div class="col-sm-3">
+                    <ul class="nav nav-pills nav-stacked">
+                        <li><a href="javaScript:void(0);" class="tab tab-nav current" data-tab='accountSetting' id="accountSettingId">Account Setting</a></li>
+                        <li><a href="javaScript:void(0);" class="tab tab-nav" data-tab='connections' id="connectionId">Connections</a></li>
+
+                    </ul>
+                </div>
+            
+                <div class="col-sm-9">
+                    <div id="AccoutSettingScopeId" class="AccountSettingWrap rtab rtab-accountSetting boxWrapper"ng-controller="AccoutSettingCtrl">
+                           
+                        <div class="error-msgPwd" style="color:red">
+                            <ul>
+                                <li ng-repeat="err in modelErrors">{{err}}</li>
+                            </ul>
+                        </div>
+
+                        <div class="AccountSettingGroupSection">
+                            <div class="row">
+
+                                <div class="col-sm-12 margin-bottom-15">
+                                    <label class="nTitle">Change Username:</label>
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12 form-group">
+                                    <label>New Username</label><br />
+                                    <input type='text' class='form-control' placeholder='New Username' ng-model="_asUser.NewUserName" />
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12 form-group">
+                                    <label>Your Password (Password is required for verification)</label><br />
+                                    <input type='password' class='form-control' placeholder='Current Password' ng-model="_asUser.Password" />
+                                </div>
+
+                                <div class="col-xs-12 form-group">
+                                    <div class="pull-right">
+                                        <button type="button" class="btn btn-save" ng-click="changeUsernameSetting()">Change</button>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                        <div class="clearfix">
+                            <hr/>
+                        </div>
+
+                        <div class="AccountSettingGroupSection">
+                            <div class="row">
+
+                                <div class="col-sm-12 margin-bottom-15">
+                                    <label class="nTitle">Change Email: </label>
+                                </div>
+                                <div class="col-xs-12 form-group">
+                                    <label class="pull-left margin-right-15">Current Email: </label>
+                                    <span class="info pull-left">{{UserCurrentEmail}}</span>
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12 form-group">
+                                    <label>New Email</label><br />
+                                    <input type='text' class='form-control' placeholder='Email' ng-model="_asEmail.Email" />
+                                </div>
+
+                                <div class="col-sm-6 col-xs-12 form-group">
+                                    <label>Your Password (Password is required for verification)</label><br />
+                                    <input type='password' class='form-control' placeholder='Current Password' ng-model="_asEmail.Password" />
+                                </div>
+
+                                <div class="col-xs-12 form-group">
+                                    <div class="pull-right">
+                                        <button type="button" class="btn btn-save" ng-click="changeEmailSetting()">Change</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="clearfix">
+                            <hr/>
+                        </div>
+
+                        <div class="AccountSettingGroupSection">
+                            <div class="row">
+
+                                <div class="col-sm-12 margin-bottom-15">
+                                    <label class="nTitle">Delete Account: </label>
+                                </div>
+                                <div class="col-xs-12 form-group">
+                                    <label>Your Password (Password is required for verification to delete your account)</label><br />
+                                    <input type='password' class='form-control' placeholder='Current Password' ng-model="_asEmail.CurrentPassword" />
+                                </div>
+
+                                <div class="col-xs-12 form-group">
+                                    <div class="pull-right">
+                                        <button type="button" class="btn btn-save" ng-click="deleteAccount()">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--<div id="StatisticsCtrlScopeId">-->
+                        <!-- <div>
+                            <div class="row">
+
+                                <div>
+
+                                    <! account setting Modal --
+                                    <div>
+                                       
+                                        
+
+                                        <div class="row" >
+
+                                            <div class="col-sm-12" style="margin-bottom:15px;">
+                                                <label class="nTitle">Change Username </label>
+                                            </div>
+
+                                            <div class="clearfix">
+                                                <div class="col-xs-12 form-group">
+                                                    <div class="row">
+                                                        <label class="col-xs-12">New Username</label><br />
+                                                        <div class="col-xs-12"><input type='text' class='form-control' placeholder='New Username' ng-model="_asUser.NewUserName" /></div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-xs-12 form-group">
+                                                    <div class="row">
+                                                        <label class="col-xs-12">Your Password (Password is required for verification)</label><br />
+                                                        <div class="col-xs-12">
+                                                            <input type='password' class='form-control' placeholder='Current Password' ng-model="_asUser.Password" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xs-12 form-group">
+                                                    <div class="clearfix" style="float:right;">
+                                                        <button type="button" class="btn btn-save" ng-click="changeUsernameSetting()">Change</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clearfix">
+                                                <hr />
+                                            </div>
+
+                                            <div class="row" style="margin-bottom: 15px;">
+                                                <label class="nTitle">Change Email</label>
+                                            </div>
+
+
+                                            <div class="clearfix">
+
+                                                <div class="col-xs-12 form-group">
+                                                    <label class="pull-left margin-right-15">Current Email </label>
+                                                    <span class="info pull-left">{{UserCurrentEmail}}</span>
+                                                </div>
+                                                <div class="col-xs-12 form-group">
+                                                    <div class="row">
+                                                        <label class="col-xs-12">New Email</label><br />
+                                                        <div class="col-xs-12"><input type='text' class='form-control' placeholder='Email' ng-model="_asEmail.Email" /></div>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-xs-12 form-group">
+                                                    <div class="row">
+                                                        <label class="col-xs-12">Your Password (Password is required for verification)</label><br />
+                                                        <div class="col-xs-12">
+                                                            <input type='password' class='form-control' placeholder='Current Password' ng-model="_asEmail.Password" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xs-12 form-group">
+                                                    <div class="clearfix" style="float:right;">
+                                                        <button type="button" class="btn btn-save" ng-click="changeEmailSetting()">Change</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="clearfix">
+                                                <hr />
+                                            </div>
+
+                                            <div class="row" style="margin-bottom: 15px;">
+                                                <label class="nTitle">Delete Account</label>
+                                            </div>
+
+
+                                            <div class="clearfix">
+                                                                                            
+                                                <div class="col-xs-12 form-group">
+                                                    <div class="row">
+                                                        <label class="col-xs-12">Your Password (Password is required for verification to delete your account)</label><br />
+                                                        <div class="col-xs-12">
+                                                            <input type='password' class='form-control' placeholder='Current Password' ng-model="_asEmail.CurrentPassword" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 form-group">
+                                                    <div class="clearfix" style="float:right;">
+                                                        <button type="button" class="btn btn-save" ng-click="deleteAccount()">Delete Account</button>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                                                                    
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div> -->
+                    </div>
+                
+                    <div class="rtab rtab-connections boxWrapper" style="display:none;"  ng-controller="ConnectionCtrl">
+
+                        <div id="connectionCtrlScopeId">
+                            <div class="col-sm-12">
+                                <div class="row">
+                                    <div class="col-md-6 form-group">
+                                        <h4><label>Allow coach to manage my profile.</label></h4>
+                                        <ul>
+                                            <li ng-repeat="item in OrgList track by $index">
+                                                <div class="checkbox">
+                                                    <input type="checkbox" id='checkboxpp{{$index+1}}' class="k-checkbox" ng-model="item.IsChecked" checked="" value="item.Id">
+                                                    <label class="k-checkbox-label" for="checkboxpp{{$index+1}}">
+                                                        {{item.Value}}
+                                                    </label>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                        <button type="button" class="btn btn-save" ng-click="saveManageProfileSetting()">Save</button>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+
+    $('#connectionId').click(function () {
+       // var scope = angular.element($("#connectionCtrlScopeId")).scope();
+       // scope.callFromHtmlPage();
+    });
+
+    $('#accountSettingId').click(function () {
+        var scope = angular.element($("#AccoutSettingScopeId")).scope();
+        scope.fromOuterScope();
+    });
+
+    $(document).ready(function () {
+        $("#user-info").html(localStorage._Username);
+    });
+
+    $('.tab').click(function (e) {
+        $('.tab').removeClass('current');
+        $(".rtab").css("display", "none");
+        $(".rtab-" + $(this).attr("data-tab")).css("display", "block");
+        $(this).addClass('current');
+    });
+
+</script>

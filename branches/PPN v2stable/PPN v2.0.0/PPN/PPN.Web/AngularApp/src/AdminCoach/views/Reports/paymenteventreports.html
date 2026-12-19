@@ -1,0 +1,108 @@
+﻿<div class="main-content" ng-controller="PaymentEventReportCtrl">
+    <div class="clearfix payment-parent-div">
+        <div class='r-below-header yesPrint'>
+            <div class='col-md-12 r-page-title'>
+                <h1>Events & Payments</h1>
+                <br />
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 noPrint col-sm-push-6">
+            <div class="clearfix">
+                <div class="pull-right form-group">
+                    <a class="k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="printPaymentEventReport('paymentEventReportId')">
+                        <i class="fa fa-print"> </i> print
+                    </a>
+                    <a ng-json-export-excel data="dataList" report-fields="{EventTitle:'Events',StartDate:'Date/Time',Location:'Location',SignedUp:'Attendee Count',ScheduledBy:'Scheduled By',FeeAmount:'Event Fee',CollectedAmount:'Amount'}" exportapiurl="'/report/PaymentEventGet'" exportapiparams="exportApiParams" filename="'Event & Payments'" class="k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;">
+                        <i class="fa fa-file-excel-o"> </i> export
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 noPrint col-sm-pull-6">
+            <div class="row">
+                <div class="form-group tryoutreppage clearfix">
+                    <div class="col-xs-2 col-sm-2 top5">
+                        Select
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-3">
+                        <select ng-model='year' ng-options="item.Value as item.DisplayValue for item in listOfYear" class="form-control" ng-change="setStartDateAndEndDate()"></select>
+                    </div>
+                    <div class="col-xs-3 col-sm-4 col-md-3">
+                        <select ng-model='month' month-options class="form-control" ng-change="setStartDateAndEndDate()"></select>
+                    </div>
+                   
+                    <div class="col-xs-3 col-sm-2 col-md-3 SearchBtn-Wrap">
+                        <button class="btn btn-submit SearchBtn" type="button" ng-click="reloadpaymentEventGrid()"><i class="fa fa-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="eventsAndPaymentSectionPrintId">
+
+            <div class="col-xs-12 yesPrint" id="paymentEventReportId">
+                <div class="clearfix">
+                    <div class="table-responsive">
+                        <div class="gridTable">
+                            <div class="maingrid" id="paymentEventGridId"
+                                 k-options="paymentEventGridOptions"
+                                 kendo-grid="paymentEventGridName"
+                                 k-ng-delay="paymentEventGridOptions.dataSource"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Row template for event list-->
+            <script type="text/x-kendo-template" id="paymentReportGridOptionsRowTemplate">
+                <tr>
+                    <td>
+                        <a href="javascript:void(0);" ng-click='getPlayerList(dataItem,"SignedUp")' class="block cursorPointer">{{dataItem.EventTitle}}</a>
+                        <span style="font-size:small;"> Season: {{dataItem.SeasonName}}</span>
+                    </td>
+                    <td>{{dataItem.StartDate|date:'MM/dd/yyyy hh:mm a':'UTC'}}</td>
+                    <!--<td>{{dataItem.StartDate}}</td>-->
+                    <td> <p>{{dataItem.Location}}</p></td>
+                    <td class="text-center"> <a href="javascript:void(0);" ng-show="dataItem.SignedUp>0" ng-click='getPlayerList(dataItem,"SignedUp")' class="block cursorPointer"><u>{{dataItem.SignedUp}}</u></a> </td>
+                    <td>{{dataItem.ScheduledBy}}</td>
+                    <!--<td> {{dataItem.FeeAmount}}</td>-->
+                    <td> {{dataItem.CollectedAmount}}</td>
+                </tr>
+            </script>
+            <div>
+                <div style="float:right; padding-right:50px;">
+                    <span id="totalShowId"><b>Total amount organization receives: : {{totalAmountCollectedModel.TotalAmountCollected}}</b> </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!--player Gird-->
+    <div class="append-this-section">
+        <div>
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/paymentEventPlayerListSlider.html'></ng-include-partial>
+        </div>
+
+        <div>
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/paymentEventPlayerRefundSlider.html'></ng-include-partial>
+        </div>
+
+        <div>
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/CashChequeUpdateSlider.html'></ng-include-partial>
+        </div>
+
+
+        <!-- Public profile for players-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+        <!--Coach Public Profile Section-->
+        <div>
+            <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+        </div>
+
+        <div>
+            <ng-include-partial src='AngularApp/src/CommonUser/views/eventInfoReadOnlySlider.html'></ng-include-partial>
+        </div>
+    </div>
+
+    
+
+</div>
+

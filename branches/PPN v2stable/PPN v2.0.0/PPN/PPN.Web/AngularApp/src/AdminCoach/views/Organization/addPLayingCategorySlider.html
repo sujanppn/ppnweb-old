@@ -1,0 +1,46 @@
+﻿<div id="AddPlayingCategorySlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="AddPlayingCategorySliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{Title}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="savePlayerCatagory()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="AddPlayingCategorySliderCompExp" ng-click="AddPlayingCategorySliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="AddPlayingCategorySliderCloseBtn" ng-click="AddPlayingCategorySliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="AddPlayingCategorySliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="row">
+                    <div class="col-xs-12 form-group">
+                        <label>Skill Level</label>
+                        <select class="form-control" ng-model="_playCatagory.TeamSkillLevelId" ng-options="d.Id as d.Value for d in  PlayingCategoryLookups.TEAMSKILLLEVEL"></select>
+                    </div>
+                    <div class="col-xs-12 form-group">
+                        <label>Age Level</label>
+                        <select class="form-control" ng-model="_playCatagory.AgeGroupId" ng-options="d.Id as d.Value for d in  PlayingCategoryLookups.AGELEVEL"></select>
+                    </div>
+                    <div class="col-xs-12 form-group fullwidth">
+                        <label>Minimum Roster Size</label>
+                        <input kendo-numeric-text-box k-min="0" k-max="100" ng-model="_playCatagory.MinRosterSize" k-format="'#'" />
+                    </div>
+                    <div class="col-xs-12 form-group  fullwidth">
+                        <label>Maximum Roster Size</label>
+                        <input kendo-numeric-text-box k-min="0" k-max="100" ng-model="_playCatagory.MaxRosterSize" k-format="'#'" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+
+

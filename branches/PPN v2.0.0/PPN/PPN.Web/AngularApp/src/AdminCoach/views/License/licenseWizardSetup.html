@@ -1,0 +1,832 @@
+﻿
+<style>
+    .dd-disabled {
+        background-color: #F1F1F1 !important;
+    }
+
+    hr {
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+
+    th[data-field='hide'] {
+        display: none;
+    }
+
+    .li-si-pl-body > div:nth-child(odd) {
+        background: #f2f3f3;
+    }
+
+    .li-si-pl-header .nTitle {
+        background: #2ccdeb;
+    }
+
+    .labelTagWizard {
+        padding-right: 10px;
+        width: 185px;
+        float: left;
+    }
+
+    .list-view label {
+        padding-left: 23px;
+        font-weight: 300;
+        color: #333 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .items-options-body {
+        margin-top: 45px;
+    }
+
+    .alert {
+        border-radius: 0px;
+    }
+
+    .reg-wiz-tab-panel {
+        height: 445px;
+    }
+
+        .reg-wiz-tab-panel .alert.alert-info {
+            padding: 10px 32px;
+        }
+
+    .reg-wiz-tab-panel__label {
+        width: 170px;
+    }
+
+    .regwizpanel-title {
+        margin-bottom: 7px;
+    }
+
+    .reg-wiz-tab-panel__input {
+        width: 250px;
+    }
+
+    .reg-wiz-tab-panel__label-input-wrapper {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .reg-wiz-tab-panel-border-bottom {
+        border-bottom: 1px solid #f2f3f3;
+    }
+
+    .reg-wiz-tab-panel__input .k-radio-label:before {
+        border-width: 1px;
+    }
+
+    .reg-wiz-tab-panel__input .k-radio:checked + .k-radio-label:after {
+        top: 2px;
+        left: 2px;
+    }
+
+    .reg-wiz-tab-panel__relative-input-wrapper {
+        position: relative;
+    }
+
+    .credit-card-images-wrapper {
+        position: absolute;
+        top: 0;
+        right: 1px;
+    }
+
+        .credit-card-images-wrapper span {
+            display: inline-block;
+            margin: 1px 1px;
+        }
+
+        .credit-card-images-wrapper img {
+            width: 35px;
+        }
+
+        .credit-card-images-wrapper span.card-type {
+            border: 1px solid #596273;
+            border-radius: 4px;
+        }
+
+    .credit-card-overlay {
+        background-color: rgba(0, 0, 0, 0.45);
+        border-radius: 0 4px 4px 0;
+    }
+
+    .k-radio:checked + .k-radio-label:hover:before {
+        border-color: #777777 !important;
+    }
+
+    .k-radio-label:hover:before, .k-radio:checked + .k-radio-label:hover:before {
+        border-color: #c1c1c1;
+        box-shadow: none;
+    }
+
+    .k-radio:checked + .k-radio-label:after {
+        background-color: #596273;
+        border-radius: 50%;
+    }
+
+    @media screen and (max-width:991px) {
+        .sm-margin-top-15 {
+            margin-top: 15px;
+        }
+    }
+
+    @media screen and (max-width:1199px) {
+        .break-at-col-md {
+            width: 83% !important;
+            margin: 0px -1.4%;
+        }
+    }
+
+    @media screen and (max-width:991px) {
+        .break-at-col-md {
+            margin: 0 -0.2%;
+        }
+    }
+</style>
+
+<div class="main-content noPadding" ng-controller="LicenseWizardSetupCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>License Setup</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 ">
+                <div class="reg-wiz-wrapper">
+
+                    <section class="reg-wiz-top-nav clearfix text-center" capsuleidattr='rwtTab'>
+                        <!--<div class="rwtn-capsule text-center" id="rwtTab1">
+                            <div><i class="fa fa-fw fa-user" aria-hidden="true"></i></div>
+                            <div><span>Org Information</span></div>
+                        </div>-->
+                        <div class="rwtn-capsule text-center" id="rwtTab1">
+                            <div><i class="fa fa-fw fa-pencil notThisClass" aria-hidden="true"></i></div>
+                            <div><span>License </span></div>
+                        </div>
+                        <div class="rwtn-capsule text-center" id="rwtTab2">
+                            <div><i class="fa fa-fw fa-check-square-o" aria-hidden="true"></i></div>
+                            <div><span> Products</span></div>
+                        </div>
+                        <div class="rwtn-capsule text-center" id="rwtTab3">
+                            <div><i class="fa fa-fw fa-credit-card" aria-hidden="true"></i></div>
+                            <div><span>Direct Deposit</span></div>
+                        </div>
+                        <div class="rwtn-capsule text-center" id="rwtTab4">
+                            <div><i class="fa fa-fw fa-check-circle-o" aria-hidden="true"></i></div>
+                            <div><span>Confirmation</span></div>
+                        </div>
+                        <div class="rwtn-capsule text-center" id="rwtTab5">
+                            <div><i class="fa fa-fw  fa-thumbs-up" aria-hidden="true"></i></div>
+                            <div><span>Success</span></div>
+                        </div>
+                    </section>
+
+                    <section class="reg-wiz-body clearfix">
+
+                        <!--License setup-->
+                        <div class="reg-wiz-tab-panel clearfix" id='rwtp1' style="display:block;">
+                            <div class="clearfix">
+                                <section class="clearfix">
+                                    <div class="col-xs-12 list-view-title nTitle reg-wiz-tab-panel__label-input-wrapper ">
+                                        <div class="row regwizpanel-title">LICENSE</div>
+                                    </div>
+                                    <div class="col-xs-12  reg-wiz-tab-panel__label-input-wrapper form-group">
+                                        <div class="row">
+                                            <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0" style="width:200px;">
+                                                <label>License Type</label>
+                                            </div>
+                                            <div class="pull-left reg-wiz-tab-panel__input info clearfix" style="width: 400px; line-height: 31px;">
+                                                <div class="fs-20 pull-left margin-right-10"><b>{{_selectedLicense.LicenseTypeName}}</b></div>
+                                                <div class="info fs-14 pull-left">({{_selectedLicense.LicenseDescription}})</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12  reg-wiz-tab-panel__label-input-wrapper form-group reg-wiz-tab-panel-border-bottom padding-bottom-20">
+                                        <div class="row">
+                                            <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0" style="width:200px;">
+                                                <label>How many player you have ?</label>
+                                            </div>
+                                            <div class="pull-left reg-wiz-tab-panel__input info" style="width: 100px;">
+                                                <input type="number" class="form-control" min="" max="10000" ng-model="_licenseSetup.NumberOfPlayers" ng-change="calculateNetAmount()">
+                                            </div>
+                                        </div>
+                                        <div class="info fs-13 margin-top-10" ng-if="_selectedLicense.IsIntroductory" style="margin-left: -16px;">(If you do not want player development and administration put zero in number.)</div>
+                                    </div>
+                                    <div class="col-xs-12  reg-wiz-tab-panel__label-input-wrapper form-group">
+                                        <div class="row">
+                                            <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0" style="width:200px;">
+                                                <label>Estimated Fee </label>
+                                            </div>
+                                            <div class="pull-left reg-wiz-tab-panel__input info clearfix" style="width:400px;">
+                                                <div class="fs-20 margin-right-35 pull-left" style="min-width: 80px;"><b>{{_netCost | currency}}</b></div>
+                                                <div class="btn-group pull-left" ng-model="_licenseSetup.TotalPeriodInMonth" bs-radio-group>
+                                                    <label class=" btn btn-default active notThisClass" style="width:80px">
+                                                        <input type="radio" class="btn btn-default" value="1" ng-click="calculateNetAmount()">Monthly
+                                                    </label>
+                                                    <label class="btn btn-default notThisClass" style="width:80px">
+                                                        <input type="radio" class="btn btn-default" value="12" ng-click="calculateNetAmount()">Yearly
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <div class="clearfix"></div>
+                                <section class="reg-wiz-footer row">
+                                    <div class="reg-wiz-navigator clearfix">
+                                        <!--<a class="pull-left hover-link" href=" javascript:void(0)" id='prv' ng-click="prevOrgWizardForm()"><i class="fa fa-fw fa-chevron-circle-left"></i>Org Information</a>-->
+                                        <a class="pull-right hover-link" href=" javascript:void(0)" id='nxt' ng-click="nextOrgWizardForm(1)">next</a>
+                                    </div>
+                                    <div class="reg-wiz-footer-nav"></div>
+                                </section>
+                            </div>
+                        </div>
+
+                        <!--features-->
+                        <div class="reg-wiz-tab-panel clearfix" id='rwtp2' style='min-height:350px'>
+                            <div class="clearfix">
+                                <section class="clearfix reg-wiz-tab-panel-border-bottom padding-bottom-20">
+                                    <div class="col-xs-12 margin-top-5 margin-bottom-20">
+                                        <div class="alert alert-info margin-top-0 margin-bottom-0 ">
+                                            <div class="clearfix inline-block" style="line-height:9px;"><span class="pull-left margin-right-15">Your estimated <span ng-if="_licenseSetup.TotalPeriodInMonth==1">monthly</span> <span ng-if="_licenseSetup.TotalPeriodInMonth!==1">yearly</span> fee : </span><span class="fs-20 pull-left"><b>{{_netCost | currency}}</b></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 list-view-title nTitle reg-wiz-tab-panel__label-input-wrapper ">
+                                        <div class="row regwizpanel-title">PRODUCTS</div>
+                                    </div>
+                                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper ">
+                                        <div class="row">
+
+                                            <div style="margin-top:8px" ng-repeat="item in _listOfAdditionalProducts" ng-if="item.MonthlyFee>0 || item.YearlyFee>0">
+                                                <span>
+                                                    <input type="checkbox" class="k-checkbox" id="kCheckbox{{$index}}" ng-model="item.Value" ng-click="getProductDtl(item);" />
+                                                    <label class="k-checkbox-label" for="kCheckbox{{$index}}">
+                                                        {{item.PackageName}}
+                                                        <span class="info fs-14 margin-left-10" ng-if="_licenseSetup.TotalPeriodInMonth==1">({{item.MonthlyFee | currency}} / Month)</span>
+                                                        <span class="info fs-14 margin-left-10" ng-if="_licenseSetup.TotalPeriodInMonth==12">({{item.YearlyFee | currency}} / Year)</span>
+                                                    </label>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <section class="clearfix margin-top-15">
+                                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                        <div class="row">
+                                            <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0   padding-right-0" style="min-width:350px">
+                                                <label>Do you want to process payments through PPN ?</label>
+                                            </div>
+                                            <div class="pull-left reg-wiz-tab-panel__input info">
+                                                <div class="btn-group" ng-init="paymentViaPPN = 1;creditWay = 1" ng-model="_licenseSetup.IsPaymentusingPPN" bs-radio-group>
+                                                    <label class="btn btn-default active">
+                                                        <input type="radio" class="btn btn-default" value="true">Yes
+                                                    </label>
+                                                    <label class="btn btn-default">
+                                                        <input type="radio" class="btn btn-default" value="false">No
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <div class="clearfix"></div>
+                                <section class="reg-wiz-footer row">
+                                    <div class="reg-wiz-navigator clearfix">
+                                        <a class="pull-left hover-link" href=" javascript:void(0)" id='prv' ng-click="prevOrgWizardForm()"><i class="fa fa-fw fa-chevron-circle-left"></i>License</a>
+                                        <a class="pull-right hover-link" href=" javascript:void(0)" id='nxt' ng-click="nextOrgWizardForm(2)">next</a>
+                                    </div>
+                                    <div class="reg-wiz-footer-nav"></div>
+                                </section>
+                            </div>
+                        </div>
+                        <!--payment way-->
+                        <div class="reg-wiz-tab-panel clearfix" id='rwtp3' style='min-height:350px'>
+                            <div class="clearfix">
+                                <section class="clearfix">
+                                    <div class="col-xs-12 margin-top-5 margin-bottom-20">
+                                        <div class="alert alert-info margin-top-0 margin-bottom-0 ">
+                                            <div class="clearfix inline-block" style="line-height:9px;"><span class="pull-left margin-right-15">Your estimated <span ng-if="_licenseSetup.TotalPeriodInMonth==1">monthly</span> <span ng-if="_licenseSetup.TotalPeriodInMonth!==1">yearly</span> fee : </span><span class="fs-20 pull-left"><b>{{_netCost | currency}}</b></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 list-view-title nTitle reg-wiz-tab-panel__label-input-wrapper ">
+                                        <div class="row regwizpanel-title margin-bottom-10">DEPOSIT PROCESS</div>
+                                    </div>
+                                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper margin-bottom-10" ng-if="paymentViaPPN">
+                                        <div class="row">
+                                            <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0   padding-right-0" style="min-width:320px">
+                                                <label>How do you want us to credit your account ? </label>
+                                            </div>
+                                            <div class="pull-left reg-wiz-tab-panel__input info clearfix" ng-model="creditWay" bs-radio-group style="margin-top:7px;">
+                                                <div class="pull-left margin-right-20" ng-click="getIsDirectDeposit(true)">
+                                                    <input type="radio" name="creditVia" id="directDeposite" class="k-radio" checked="checked" value="1" ng-model="_licenseSetup.IsDirectDeposit">
+                                                    <label class="k-radio-label info fs-14" for="directDeposite" style="padding-top:2px">Direct deposit</label>
+                                                </div>
+                                                <div class="pull-left" ng-click="getIsDirectDeposit(false)">
+                                                    <input type="radio" name="creditVia" id="mailCheck" class="k-radio" value="0">
+                                                    <label class="k-radio-label info fs-14" for="mailCheck" style="padding-top:2px">Mail Check</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper" ng-if="_licenseSetup.IsDirectDeposit">
+                                        <div class="row">
+                                            <div class="highlight-div clearfix">
+                                                <div class="col-xs-12 list-view-title nTitle reg-wiz-tab-panel__label-input-wrapper ">
+                                                    <div class="row regwizpanel-title fs-15">BANK INFORMATION</div>
+                                                </div>
+                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                    <div class="row">
+                                                        <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0">
+                                                            <label>Bank Name</label>
+                                                        </div>
+                                                        <div class="pull-left reg-wiz-tab-panel__input info">
+                                                            <input type="text" class="form-control" placeholder="Bank Name" ng-model="_licenseSetup.BankName" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                    <div class="row">
+                                                        <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0">
+                                                            <label>Account Holder's Name</label>
+                                                        </div>
+                                                        <div class="pull-left reg-wiz-tab-panel__input info">
+                                                            <input type="text" class="form-control" placeholder="Account Holder's Name" ng-model="_licenseSetup.AccountName" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                    <div class="row">
+                                                        <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0">
+                                                            <label>Account Number</label>
+                                                        </div>
+                                                        <div class="pull-left reg-wiz-tab-panel__input info">
+                                                            <input type="text" class="form-control" placeholder="Account Number" ng-model="_licenseSetup.AccountNumber" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                    <div class="row">
+                                                        <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0">
+                                                            <label>Routing Number</label>
+                                                        </div>
+                                                        <div class="pull-left reg-wiz-tab-panel__input info">
+                                                            <input type="text" class="form-control" placeholder="Routing Number" ng-model="_licenseSetup.RoutingNumber" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper margin-bottom-10" ng-if="!_licenseSetup.IsDirectDeposit">
+                                        <div class="row">
+                                            <div class="highlight-div clearfix padding-bottom-10">
+                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                    <div class="row">
+                                                        <div class="reg-wiz-tab-panel__label  sm-padding-top-0 padding-right-0">
+                                                            <div class="clearfix regwizpanel-title fs-15">MAILING ADDRESS <span style="color:red;">*</span></div>
+                                                        </div>
+                                                        <div class="reg-wiz-tab-panel__input clearfix break-at-col-md" style="width: 500px;">
+                                                            <div class="row">
+                                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                                    <div class="row">
+                                                                        <div class="pull-left reg-wiz-tab-panel__input info" style="width:100%">
+                                                                            <input type="text" class="form-control" ng-model="_licenseSetup.MailingAddress1" placeholder="Address" required>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                                    <div class="row">
+                                                                        <div class="pull-left reg-wiz-tab-panel__input info">
+                                                                            <select class="form-control" ng-options="d.Id as d.Value for d in _d.Countries" ng-model="_licenseSetup.MailingCountryId" ng-change="OnCountryChange(true)" required ng-disabled="isCountryDisabled"></select>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xs-12 col-sm-6  reg-wiz-tab-panel__label-input-wrapper form-group" style="width:100%">
+                                                                    <div class="row">
+                                                                        <div class="pull-left reg-wiz-tab-panel__input info margin-right-10" style="width:208px;">
+                                                                            <input type="text" class="form-control" ng-model="_licenseSetup.MailingCity" placeholder="City" required>
+                                                                        </div>
+                                                                        <div class="pull-left reg-wiz-tab-panel__input info margin-right-10" style="width:160px;">
+                                                                            <select class="form-control" ng-options="d.Id as d.Value for d in _d.States" ng-model="_licenseSetup.MailingStateId"></select>
+                                                                        </div>
+                                                                        <div class="pull-left reg-wiz-tab-panel__input info" style="width:100px;">
+                                                                            <input type="text" class="form-control" ng-model="_licenseSetup.MailingZipCode" placeholder="Zip Code" required maxlength="5">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <div class="clearfix"></div>
+                                <section class="reg-wiz-footer row">
+                                    <div class="reg-wiz-navigator clearfix">
+                                        <a class="pull-left hover-link" href=" javascript:void(0)" id='prv' ng-click="prevOrgWizardForm()"><i class="fa fa-fw fa-chevron-circle-left"></i>Products</a>
+                                        <a class="pull-right hover-link" href=" javascript:void(0)" id='nxt' ng-click="nextOrgWizardForm(3)">next</a>
+                                    </div>
+                                    <div class="reg-wiz-footer-nav"></div>
+                                </section>
+                            </div>
+                        </div>
+                        <!--Confiramtion-->
+                        <div class="reg-wiz-tab-panel clearfix" id='rwtp4' style='min-height:350px'>
+                            <div class="clearfix">
+                                <section class="clearfix" ng-if="!_payAndActivate && !_isPayAndActiveSuccess">
+                                    <div class="col-xs-12 margin-top-5 margin-bottom-20">
+                                        <div class="alert alert-info margin-top-0 margin-bottom-0 ">
+                                            <div class="clearfix inline-block" style="line-height:9px;"><span class="pull-left margin-right-15">Your estimated <span ng-if="_licenseSetup.TotalPeriodInMonth==1">monthly</span> <span ng-if="_licenseSetup.TotalPeriodInMonth!==1">yearly</span> fee : </span><span class="fs-20 pull-left"><b>{{_netCost | currency}}</b></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12  reg-wiz-tab-panel__label-input-wrapper">
+                                        <div class="row">
+                                            <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0" style="width:200px;">
+                                                <label>License Type</label>
+                                            </div>
+                                            <div class="pull-left reg-wiz-tab-panel__input info clearfix" style="width:400px;line-height:31px">
+                                                <div class="fs-20 pull-left margin-right-10"><b>{{_selectedLicense.LicenseTypeName}}</b></div>
+                                                <div class="info fs-14 pull-left" ng-if="selectedLicense.LicenseDescription">({{_selectedLicense.LicenseDescription}})</div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12  reg-wiz-tab-panel__label-input-wrapper reg-wiz-tab-panel-border-bottom padding-bottom-20">
+                                        <div class="row">
+                                            <div class="pull-left reg-wiz-tab-panel__label top5 sm-padding-top-0 padding-right-0" style="width:200px;">
+                                                <label>Number of Players</label>
+                                            </div>
+                                            <div class="pull-left reg-wiz-tab-panel__input info">
+                                                <div class="fs-20"><b>{{_licenseSetup.NumberOfPlayers}}</b></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 list-view-title nTitle reg-wiz-tab-panel__label-input-wrapper margin-top-15">
+                                        <div class="row regwizpanel-title fs-15  padding-bottom-5 margin-bottom-10">PRODUCTS</div>
+                                        <div class="list-wrapper row fs-13">
+                                            <div class="list-items clearfix" ng-repeat="item in _listOfAdditionalProducts" ng-if="item.Value==true">
+                                                <label class="pull-left">{{item.PackageName}}</label>
+                                                <span class="pull-left info fs-13 margin-left-10" ng-if="_licenseSetup.TotalPeriodInMonth==1">({{item.MonthlyFee}} / Month)</span>
+                                                <span class="pull-left info fs-13 margin-left-10" ng-if="_licenseSetup.TotalPeriodInMonth==12">({{item.YearlyFee}} / Year)</span>
+                                            </div>
+                                            <div ng-if="_additionalProductsTaken == 0">
+                                                <label style="text-transform:initial;" class="info fs-13">No additional products selected.</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section class="clearfix" ng-if="_payAndActivate && !_isPayAndActiveSuccess">
+                                    <div class="col-xs-12 reg-wiz-tab-panel-border-bottom padding-bottom-0">
+                                        <div class="row">
+                                            <div class="col-xs-12 margin-top-5 margin-bottom-10">
+                                                <div class="alert alert-info margin-top-0 margin-bottom-0 ">
+                                                    <div class="clearfix inline-block" style="line-height:9px;"><span class="pull-left margin-right-15">Your estimated <span ng-if="_licenseSetup.TotalPeriodInMonth==1">monthly</span> <span ng-if="_licenseSetup.TotalPeriodInMonth!==1">yearly</span>  fee : </span><span class="fs-20 pull-left"><b>{{_netCost | currency}}</b></span></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                <div class="row">
+                                                    <div class="pull-left reg-wiz-tab-panel__label  top5  sm-padding-top-0 padding-right-0" style=" width: 255px;">
+                                                        <div class="clearfix regwizpanel-title">CREDIT CARD INFORMATION</div>
+                                                    </div>
+                                                    <div class="pull-left reg-wiz-tab-panel__input clearfix break-at-col-md" style="width: 550px;">
+                                                        <div class="row" ng-hide="_isPreviousCC">
+                                                            <form name="ccForm">
+                                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                                    <div class="row">
+                                                                        <div class="reg-wiz-tab-panel__relative-input-wrapper pull-left reg-wiz-tab-panel__input" style="width: 400px;">
+                                                                            <input type="text" class="form-control" id="cardNumber" cc-number cc-eager-type name="ccNumber" ng-model="_licenseSetup.CreditCardNumber" placeholder="Card number" style="padding-right: 185px !important;" />
+                                                                            <div class="clearfix text-center credit-card-images-wrapper">
+                                                                                <div class="clearfix text-center credit-card-type">
+                                                                                    <span ng-class="ccForm.ccNumber.$ccType=='Visa'?'card-show':''">
+                                                                                        <img src="/Content/assets/images/ppn/visa.png" alt="Visa" />
+                                                                                    </span>
+                                                                                    <span ng-class="ccForm.ccNumber.$ccType=='MasterCard'?'card-show':''">
+                                                                                        <img src="/Content/assets/images/ppn/masterCard.png" alt="MasterCard" />
+                                                                                    </span>
+                                                                                    <span ng-class="ccForm.ccNumber.$ccType=='Discover'?'card-show':''">
+                                                                                        <img src="/Content/assets/images/ppn/discoverNtw.png" alt="Discover" />
+                                                                                    </span>
+                                                                                    <span ng-class="ccForm.ccNumber.$ccType=='American Express'?'card-show':''">
+                                                                                        <img src="/Content/assets/images/ppn/americanExp.png" alt="American Express" />
+                                                                                    </span>
+                                                                                    <div class="credit-card-overlay" style="height:33px;"></div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper">
+                                                                    <div class="row">
+                                                                        <div class="pull-left reg-wiz-tab-panel__input margin-right-10  form-group" style=" width: 135px;">
+                                                                            <select class="form-control" name="ccExpMonth" ng-model="_licenseSetup.CardExpirationMonth">
+                                                                                <option value="">Expiry Month</option>
+                                                                                <option value="1">January</option>
+                                                                                <option value="2">February</option>
+                                                                                <option value="3">March</option>
+                                                                                <option value="4">April</option>
+                                                                                <option value="5">May</option>
+                                                                                <option value="6">June</option>
+                                                                                <option value="7">July</option>
+                                                                                <option value="8">August</option>
+                                                                                <option value="9">September</option>
+                                                                                <option value="10">October</option>
+                                                                                <option value="11">November</option>
+                                                                                <option value="12">December</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="pull-left reg-wiz-tab-panel__input margin-right-10  form-group" style=" width: 125px;">
+                                                                            <select class="form-control" ng-model="_licenseSetup.CardExpirationYear" name="ccExpYear" ng-options="c.Id as c.Value for c in validYearLookupForCC">
+                                                                                <option value="" class="fs-12">Expiry Year</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="pull-left reg-wiz-tab-panel__input  form-group" style=" width: 119px;">
+                                                                            <input type="tel" pattern="[0-9]*" class="form-control" placeholder="CVC" ng-model="_licenseSetup.CardCvv2" required />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper">
+                                                                    <div class="row">
+                                                                        <div class="reg-wiz-tab-panel__input form-group">
+                                                                            <input type="text" class="form-control" name="cchn" placeholder="Card Holder Name" required aria-required="true" ng-model="_licenseSetup.CardName">
+                                                                        </div>
+                                                                        <!--<div class="reg-wiz-tab-panel__input" style="width:300px;">
+                                                                            <input type="checkbox" class="k-checkbox pull-left top5" id="saveCreditCrdInfo" ng-model="_licenseSetup.SaveCreditCard">
+                                                                            <label for="saveCreditCrdInfo" class="k-checkbox-label pull-left info">Save credit card information for future use.</label>
+                                                                        </div>-->
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="reg-wiz-tab-panel__input" style="width:300px;">
+                                                                            <input type="checkbox" class="k-checkbox" id="tikCCTermsAndPolicy" ng-model="_licenseSetup.chkTermsPolicies" />
+                                                                            <label class="k-checkbox-label" for="tikCCTermsAndPolicy">
+                                                                                Click here to accept the <a href="#termsNCond" class="hover-link moreLink" data-toggle="modal">terms & policies</a>
+                                                                            </label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-xs-12" ng-if="_orgCardList.length">
+                                                                    <button class="btn btn-save pull-right ng-scope" ng-click="showHideCreditCardBtn()" style="height:34px;width:217px">
+                                                                        <span>Use previous credit card</span>
+                                                                    </button>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+
+                                                        <div class="row" ng-show="_isPreviousCC">
+                                                            <section class="col-xs-12 col-sm-12 credit-detail" style="margin: 0 auto;">
+                                                                <div class="clearfix">
+                                                                    <header class="credit-detail-header clearfix" style="height:auto !important;">
+                                                                        <div class="col-xs-8">
+                                                                            <div class="row">
+                                                                                <span><i class="fa fa-fw fa-lock margin-0"></i><b>Secure Online Payment</b></span><br />
+                                                                                <span class="info fs-11">Your data is protected with 256-bit SSL encryption.</span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-xs-4">
+                                                                            <div class="row">
+                                                                                <img class="img-responsive" src="/Content/assets/images/ppn/godady.png" alt="authorize.net" />
+                                                                            </div>
+                                                                        </div>
+                                                                    </header>
+
+                                                                    <!-- if credit card available-->
+                                                                    <div class="credit-detail-body clearfix padding-bottom-0">
+                                                                        <div class="responsive-table padding-left-15 padding-right-15">
+                                                                            <table class="table table-bordered table-striped org-events-div">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <th></th>
+                                                                                        <th>Credit card</th>
+                                                                                        <th>Credit card holder</th>
+                                                                                        <th>Expires on</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <tr ng-repeat="cc in _orgCardList track by $index">
+                                                                                        <td>
+                                                                                            <input type="radio" name="creditCards" ng-value="cc.Id" ng-model="selectedCC.CardId" />
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <div class="clearfix fs-13" ng-show="cc.CardType=='Visa'">
+                                                                                                <img style="width:40px" class="margin-right-5 pull-left" src="/Content/assets/images/ppn/visa.png" alt="Visa" />
+                                                                                                <span>Visa {{cc.MaskedCreditCardNumber}}</span>
+                                                                                            </div>
+                                                                                            <div class="clearfix fs-13" ng-show="cc.CardType=='MasterCard'">
+                                                                                                <img style="width:40px" class="margin-right-5 pull-left" src="/Content/assets/images/ppn/masterCard.png" alt="MasterCard" />
+                                                                                                <span>Master {{cc.MaskedCreditCardNumber}}</span>
+                                                                                            </div>
+                                                                                            <div class="clearfix fs-13" ng-show="cc.CardType=='Discover'">
+                                                                                                <img style="width:40px" class="margin-right-5 pull-left" src="/Content/assets/images/ppn/discoverNtw.png" alt="Discover" />
+                                                                                                <span>Discover {{cc.MaskedCreditCardNumber}}</span>
+                                                                                            </div>
+                                                                                            <div class="clearfix fs-13" ng-show="cc.CardType=='Amex'">
+                                                                                                <img style="width:40px" class="margin-right-5 pull-left" src="/Content/assets/images/ppn/americanExp.png" alt="American Express" />
+                                                                                                <span>AmericanExpress {{cc.MaskedCreditCardNumber}}</span>
+                                                                                            </div>
+                                    
+                                                                                        </td>
+                                                                                        <td class="fs-13">{{cc.CardName}}</td>
+                                                                                        <td class="fs-13">{{cc.CardExpirationMonth}} / 20{{cc.CardExpirationYear}}</td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                        <div class="padding-left-15 padding-right-15 clearfix padding-top-0">
+                                                                            <button class="btn btn-save pull-right" ng-if="_orgCardList.length"
+                                                                                    ng-click="showHideCreditCardBtn('New')" style="height:34px;width:217px">
+                                                                                <span>Use new credit card</span>
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="credit-detail-footer clearfix margin-top-15">
+                                                                        <div class="col-xs-12  form-group">
+                                                                            <input type="checkbox" class="k-checkbox" id="tikCCTermsAndPolicy" ng-model="_licenseSetup.chkTermsPolicies" />
+                                                                            <label class="k-checkbox-label" for="tikCCTermsAndPolicy">
+                                                                                Click here to accept the <a href="#termsNCond" class="hover-link moreLink" data-toggle="modal">terms & conditions</a>.
+                                                                            </label>
+                                                                        </div>
+                                                                        <div class="col-xs-12">
+                                                                            <hr />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </section>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 margin-top-5" ng-hide="_isPreviousCC">
+                                        <div class="row">
+                                            <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper">
+                                                <div class="row">
+                                                    <div class="pull-left reg-wiz-tab-panel__label  top5  sm-padding-top-0 padding-right-0" style="width: 255px">
+                                                        <div class="clearfix regwizpanel-title margin-bottom-0">BILLING ADDRESS</div>
+                                                    </div>
+                                                    <div class="pull-left reg-wiz-tab-panel__input clearfix break-at-col-md" style="width: 500px;">
+                                                        <div class="row">
+
+                                                            <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group margin-top-10">
+                                                                <div class="row" ng-show="!_licenseSetup.IsDirectDeposit">
+                                                                    <input type="checkbox" class="k-checkbox pull-left top5" id="sameAsMailingAddr" ng-model="_licenseSetup.IsSameAsMailingAddress">
+                                                                    <label for="sameAsMailingAddr" class="k-checkbox-label pull-left info" data-toggle="collapse" data-target="#collapseExample">Same as mailing address.</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-12 collapse in" id="collapseExample">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                                        <div class="row">
+                                                                            <div class="pull-left reg-wiz-tab-panel__input info" style="width:100%">
+                                                                                <input type="text" class="form-control" ng-model="_licenseSetup.BillingAddress" placeholder="Address" required>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper form-group">
+                                                                        <div class="row">
+                                                                            <div class="pull-left reg-wiz-tab-panel__input info">
+                                                                                <select class="form-control" ng-options="d.Id as d.Value for d in _d.Countries" ng-model="_licenseSetup.BillingCountryId" ng-change="OnCountryChange(true)" required ng-disabled="isCountryDisabled"></select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xs-12 col-sm-6  reg-wiz-tab-panel__label-input-wrapper " style="width:100%">
+                                                                        <div class="row">
+                                                                            <div class="pull-left reg-wiz-tab-panel__input info margin-right-10 form-group" style="width:208px;">
+                                                                                <input type="text" class="form-control" ng-model="_licenseSetup.BillingCity" placeholder="City" required>
+                                                                            </div>
+                                                                            <div class="pull-left reg-wiz-tab-panel__input info margin-right-10 form-group" style="width:160px;">
+                                                                                <select class="form-control" ng-options="d.Id as d.Value for d in _d.States" ng-model="_licenseSetup.BillingStateId"></select>
+                                                                            </div>
+                                                                            <div class="pull-left reg-wiz-tab-panel__input info form-group" style="width:100px;">
+                                                                                <input type="text" class="form-control" ng-model="_licenseSetup.BillingZipCode" placeholder="Zip Code" required maxlength="5">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <div class="clearfix"></div>
+
+                                <section class="reg-wiz-footer row">
+                                    <div class="reg-wiz-navigator clearfix">
+                                        <a class="pull-left hover-link" href=" javascript:void(0)" id='prv' ng-click="prevOrgWizardForm(7)" ng-if="_payAndActivate && !_licenseSetup.IsTrial"><i class="fa fa-fw fa-chevron-circle-left"></i></a>
+                                        <a class="pull-left hover-link" href=" javascript:void(0)" id='prv' ng-click="prevOrgWizardForm(5)" ng-if="!_payAndActivate && !_licenseSetup.IsTrial"><i class="fa fa-fw fa-chevron-circle-left"></i>{{_licenseSetup.IsPaymentusingPPN?'Direct Deposit':'Products'}}</a>
+
+                                        <a class="pull-right hover-link" href=" javascript:void(0)" id='nxt' ng-click="nextOrgWizardForm(6)" ng-if="!_payAndActivate && !_licenseSetup.IsTrial">pay and activate your account</a>
+                                        <a class="pull-right hover-link" href=" javascript:void(0)" id='nxt' ng-click="_saveLicenseWizard()" ng-if="_payAndActivate && !_licenseSetup.IsTrial">continue payment</a>
+
+                                        <!--<a class="pull-right hover-link margin-right-10" href=" javascript:void(0)" id='nxt' ng-click="nextOrgWizardForm(5)" ng-if="!_payAndActivate && !_licenseSetup.IsTrial">start a 30 day trial</a>-->
+                                    </div>
+                                    <div class="reg-wiz-footer-nav"></div>
+                                </section>
+                            </div>
+                        </div>
+
+                        <!--Congratulation-->
+                        <div class="reg-wiz-tab-panel clearfix padding-top-10" id='rwtp5' style='min-height:350px'>
+                            <div class="clearfix" ng-if="_isPayAndActiveSuccess && !_licenseSetup.IsTrial">
+                                <!--<div class="col-xs-12 text-center">
+                                    <div class="regwizpanel-title">Congratulations! for setting up a PPN account.</div>
+                                </div>-->
+                                <div class="col-xs-12" ng-if="!_licenseSetup.IsTrial">
+                                    <div class="alert alert-info margin-top-0 margin-bottom-0">
+                                        <div class="clearfix inline-block" style="line-height:9px;">Thank you for your payment.</div>
+                                    </div>
+                                    <div class="highlight-div clearfix">
+                                        <div class="col-xs-12 list-view-title nTitle reg-wiz-tab-panel__label-input-wrapper margin-bottom-15">
+                                            <div class="row regwizpanel-title">Your Payment Detail </div>
+                                        </div>
+                                        <div class="col-xs-12 reg-wiz-tab-panel__label-input-wrapper margin-bottom-10">
+                                            <div class="row">
+                                                <div class="pull-left reg-wiz-tab-panel__label sm-padding-top-0 padding-right-0" style="width:110px;">
+                                                    <label>Amount paid</label>
+                                                </div>
+                                                <div class="pull-left reg-wiz-tab-panel__input info fs-16">
+                                                    <b>{{_successPaymentModel.PaidAmount}}</b>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <section class="clearfix" ng-if="_licenseSetup.IsTrial">
+                                <div class="col-xs-12">
+                                    <div class="pull-left regwizpanel-title margin-right-10">Hi !</div><div class="pull-left regwizpanel-title">{{_userName}},</div>
+                                </div>
+                                <div class="col-xs-12 margin-bottom-10 regwizpanel-title fs-18">
+                                    Congratulations! for setting up a PPN account.
+                                </div>
+                                <div class="col-xs-12 margin-top-5 margin-bottom-20">
+                                    <div class="alert alert-info margin-top-0 margin-bottom-0 ">
+                                        <div class="clearfix inline-block" style="line-height:9px;"><span class="pull-left margin-right-15">Your 30 days trial will expire on : </span><span class="fs-20 pull-left"><b class="ng-binding"> {{_plusOneMonthDay|date:fullDate}}</b></span></div>
+                                    </div>
+                                </div>
+                            </section>
+                         
+                            <div class="clearfix"></div>
+                            <section class="reg-wiz-footer row">
+                                <div class="reg-wiz-navigator clearfix">
+                                    <a class="pull-left hover-link" href=" javascript:void(0)" id='prv' ng-click="prevOrgWizardForm()" ng-if="!_isPayAndActiveSuccess && !_licenseSetup.IsTrial"><i class="fa fa-fw fa-chevron-circle-left"></i>Confirmation</a>
+                                    <!--<a class="pull-left hover-link" href=" javascript:void(0)" id='prv' ng-click="gotoOrgSeason()" ng-if="_isPayAndActiveSuccess || _licenseSetup.IsTrial"><i class="fa  fa-trophy margin-right-10" aria-hidden="true"></i><span> Create a season to start working with your orgranization.</span></a>-->
+                                    <a class="pull-right hover-link" href=" javascript:void(0)" id='nxt' ng-click="gotoHome()" ng-if="_isPayAndActiveSuccess || _licenseSetup.IsTrial"><i class="fa  fa-home margin-right-10" aria-hidden="true"></i><span>Go to Dashboard</span></a>
+                                </div>
+                                <div class="reg-wiz-footer-nav"></div>
+                            </section>
+                        </div>
+                    </section>
+                </div>
+                <ng-include-partial src="AngularApp/src/CommonUser/views/termsAndConditions.html"></ng-include-partial>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    (function () {
+
+        $("input[type='image']").click(function () {
+            $("input[id='my_file']").click();
+        });
+
+        $(document).on('change', '.btn-file :file', function () {
+            var input = $(this),
+                numFiles = input.get(0).files ? input.get(0).files.length : 1,
+                label = input.val().replace(/\\/g, '/').replace(/.*\//, '');
+            input.trigger('fileselect', [numFiles, label]);
+        });
+
+        $(document).ready(function () {
+            $('.btn-file :file').on('fileselect', function (event, numFiles, label) {
+                var input = $(this).parents('.input-group').find(':text'),
+                    log = numFiles > 1 ? numFiles + ' files selected' : label;
+
+                if (input.length) {
+                    input.val(log);
+                }
+
+            });
+        });
+
+    })();
+
+</script>

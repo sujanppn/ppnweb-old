@@ -1,0 +1,67 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.Org.OrgPaymentFromPPNModel>
+
+@{
+    ViewBag.Title = "Partner Contacted Report";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+}
+
+<h2>@ViewBag.PartnerName - Contacted Report</h2>
+
+
+<table class="table">
+    <tr>
+
+        <th>
+            Full Name
+        </th>
+
+        <th>
+           Email
+        </th>
+        <th>
+            Phone
+        </th>
+        <th>
+            Contacted Date
+        </th>
+        <th>
+           Medium
+        </th>
+    </tr>
+
+    @*@foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Amount)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.PaidDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentTypeName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TransactionNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BankName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BankBranchAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AccountName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AccountNumber)
+            </td>
+        </tr>
+    }*@
+
+</table>

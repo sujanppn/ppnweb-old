@@ -1,0 +1,360 @@
+﻿<div class="main-content" ng-cloak ng-controller="BiometricInformationCtrl">
+    <div class="container-fluid">
+        <div class='r-below-header clearfix'>
+            <div class='col-md-12 r-page-title'>
+                <h1>Biometrics information</h1>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <button class="btn btn-add pull-right" id="btnBiometricInfo" ng-click="_addBiometricInfo()"><i class="fa fa-plus"></i>Add New Biometric</button>
+            </div>
+
+
+            <div id="biometricInfoSetting" class="popupSlide" style="display:none;height:100%;">
+                <div class="row">
+                    <div class="col-xs-12 popUpTitleBar" id="biometricInfoSettingTitleBar">
+                        <div class="row">
+                            <div class="pull-left">
+                                Biometric Measurement
+                            </div>
+                            <div class="pull-right">
+
+                                <span class="save-edit-contd" ng-click="_saveBiometricInfo()">
+                                    <i class="fa fa-arrow-circle-right pull-left"></i><span>Save</span>
+                                </span>
+                                <span class="expandcompress" id="biometricInfoSettingCompExp">
+                                    <i class="fa fa-expand"></i>
+                                </span>
+                                <span class="callSlide" id="biometricInfoSettingCloseBtn">
+                                    <i class="fa fa-times"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="goalSettingBody" class="col-xs-12 popupSlideBody">
+                        <div class="row bio-measurement-div">
+                            <div class="form-group col-sm-10">
+                                <div class="col-sm-4">
+                                    <label>Date and Time</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input kendo-date-time-picker ng-model="_biometricInfo.MeasurementDate" />
+                                </div>
+                            </div>
+
+                            <div class="clearfix"></div>
+                            <div class="form-group col-sm-10">
+                                <div class="col-sm-4">
+                                    <label>Body Weight</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input kendo-numeric-text-box k-max="800" ng-model="_biometricInfo.BodyWeight" k-format="'#'" id="bodyWeight" name="bodyWeight" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="btn-group bio-wt-unit" ng-model="_biometricInfo.WeightUnitId" bs-radio-group style="border: 1px solid rgb(161, 199, 218); border-radius: 4px; ">
+                                        <label class="btn btn-default lb"><input type="radio" class="btn btn-primary" value="10"> Lbs</label>
+                                        <label class="btn btn-default kg"><input type="radio" class="btn btn-primary" value="7"> Kg</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="form-group col-sm-10">
+                                <div class="col-sm-4">
+                                    <label>Body Fat Percentage (%)</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input kendo-numeric-text-box k-max="100" ng-model="_biometricInfo.BodyFatPercentage" k-format="'#'" id="bodyWeight" name="bodyWeight" />
+
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="form-group col-sm-10">
+                                <div class="col-sm-4">
+                                    <label>Height</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <input kendo-numeric-text-box k-max="7" ng-model="_biometricInfo.HeightFt" k-format="'#'" id="heightFt" name="heightFt" />
+                                    <label style="width: 100%; text-align: center; margin-bottom: 0; ">Ft</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <input kendo-numeric-text-box ng-model="_biometricInfo.HeightIn" k-format="'#'" id="heightIn" k-max="11" name="heightIn" />
+                                    <label style="width: 100%; text-align: center; margin-bottom: 0; ">In</label>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+
+                            <div class="form-group col-sm-10">
+                                <div class="col-sm-4">
+                                    <label>Heart Rate</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input type="text" class="form-control" ng-model="_biometricInfo.HeartRate" id="heartRate">
+                                </div>
+                                <div class="col-sm-1 top5">
+                                    <label>bpm</label>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+
+
+                            <div class="form-group col-sm-10">
+                                <div class="col-sm-4">
+                                    <label>Blood Pressure</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <input type="text" class="form-control" ng-model="_biometricInfo.BloodPressureSystolic">
+                                    <label style="width: 100%; text-align: center; margin-bottom: 0; ">Systolic</label>
+
+                                </div>
+
+                                <div class="slash" style="float:left;margin-top:7px;">/</div>
+                                <div class="col-sm-2">
+                                    <input type="text" class="form-control" ng-model="_biometricInfo.BloodPressureDiastolic">
+                                    <label style="width: 100%; text-align: center; margin-bottom: 0; ">Diastolic</label>
+                                </div>
+                                <div class="col-sm-1 top5">
+                                    <label>mmHg</label>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+
+                        <div class="col-xs-12 addProgramFoot"></div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 bio-wrapper">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="clearfix bio-stat-wrapper">
+                            <div class="col-xs-9 col-sm-8 col-sm-offset-1">
+                                <div class="clearfix">
+                                    <div ng-click="_getDetilsByFieldName('BodyWeight')" class="bio-title">Body Weight</div>
+                                    <div class="bio-update-date"><span>Last measured on :</span><span>{{lastBiometric.BodyWeightMeasurementDate|date: 'MM/dd/yyyy'}}</span></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-3">
+                                <div class="clearfix">
+                                    <span class="pull-left bio-measurement">
+                                        {{lastBiometric.BodyWeight}}
+                                    </span>
+                                    <span class="pull-left bio-unit" ng-if="lastBiometric.BodyWeight!=null">
+                                        {{lastBiometric.WeightUnitId ==10?'kg':'lbs'}}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="clearfix bio-stat-wrapper">
+                            <div class="col-xs-9 col-sm-8 col-sm-offset-1">
+                                <div class="clearfix">
+                                    <div ng-click="_getDetilsByFieldName('BodyFatPercentage')" class="bio-title">Body Fat Percentage</div>
+                                    <div class="bio-update-date"><span>Last measured on :</span><span>{{lastBiometric.bodyFatMeasurementDate|date: 'MM/dd/yyyy'}}</span></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-3">
+                                <div class="clearfix">
+                                    <span class="pull-left bio-measurement">
+                                        {{lastBiometric.BodyFatPercentage}}
+                                    </span>
+                                    <span class="pull-left bio-unit" ng-if="lastBiometric.BodyFatPercentage!=null">
+                                        %
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <div class="col-xs-12">
+                        <div class="clearfix bio-stat-wrapper">
+                            <div class="col-xs-9 col-sm-8 col-sm-offset-1">
+                                <div class="clearfix">
+                                    <div ng-click="_getDetilsByFieldName('Height')" class="bio-title">Height</div>
+                                    <div class="bio-update-date"><span>Last measured on :</span><span>{{lastBiometric.HeightMeasurementDate |date: 'MM/dd/yyyy'}}</span></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-3">
+                                <div class="clearfix">
+                                    <span class="pull-left bio-measurement" ng-if="lastBiometric.HeightFt!=null">{{lastBiometric.HeightFt}}</span>
+                                    <span class="pull-left bio-unit" ng-if="lastBiometric.HeightIn!=null">ft</span>
+                                    <span class="pull-left bio-measurement" ng-if="lastBiometric.HeightFt!=null"> {{lastBiometric.HeightIn}}</span>
+                                    <span class="pull-left bio-unit" ng-if="lastBiometric.HeightIn!=null">in</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="clearfix bio-stat-wrapper">
+                            <div class="col-xs-9 col-sm-8 col-sm-offset-1">
+                                <div class="clearfix">
+                                    <div ng-click="_getDetilsByFieldName('HeartRate')" class="bio-title">Heart Rate</div>
+                                    <div class="bio-update-date"><span>Last measured on :</span><span>{{lastBiometric.HeartRateMeasurementDate|date: 'MM/dd/yyyy'}}</span></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-3">
+                                <div class="clearfix">
+                                    <span class="pull-left bio-measurement">
+                                        {{lastBiometric.HeartRate}}
+                                    </span>
+                                    <span class="pull-left bio-unit" ng-if="lastBiometric.HeartRate!=null">
+                                        pbm
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-xs-12">
+                        <div class="clearfix bio-stat-wrapper">
+                            <div class="col-xs-9 col-sm-8 col-sm-offset-1">
+                                <div class="clearfix">
+                                    <div ng-click="_getDetilsByFieldName('BloodPressure')" class="bio-title">Blood Pressure</div>
+                                    <div class="bio-update-date"><span>Last measured on :</span><span>{{lastBiometric.BloodPressureMeasurementDate|date: 'MM/dd/yyyy'}}</span></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-3">
+                                <div class="clearfix">
+                                    <span class="pull-left  bio-measurement">
+                                        {{lastBiometric.BloodPressure}}
+                                    </span>
+                                    <span class="pull-left bio-unit" ng-if="lastBiometric.BloodPressure!=null">
+                                        mmHg
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="form-group col-xs-12">
+                <div class="table-responsive">
+                    <div class="gridTable bio-info-table">
+                        <div class="maingrid"
+                             options="biometricInfogGrid_kOptions"
+                             kendo-grid="bioetricInfoGrid"
+                             k-ng-delay="biometricInfogGrid_kOptions.dataSource"></div>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+
+            <!---- Graph by AttributName------>
+
+
+            <div id="biometricGraphSetting" class="popupSlide" style="display:none;height:100%">
+                <div class="row">
+                    <div class="col-xs-12 popUpTitleBar" id="biometricGrapSettingTitleBar">
+                        <div class="row">
+                            <div class="pull-left">
+                                {{DisplayName}}
+                            </div>
+                            <div class="pull-right">
+                                <span class="expandcompress" id="biometricGraphSettingCompExp">
+                                    <i class="fa fa-expand"></i>
+                                </span>
+                                <span class="callSlide" id="biometricGraphSettingCloseBtn">
+                                    <i class="fa fa-times"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="biometricGrapSettingBody" class="col-xs-12 popupSlideBody">
+                        <div class="row">
+                            <div class="form-group col-sm-12">
+                                <div class="col-sm-2">
+                                    <label>Select Year</label>
+                                    <select class="form-control" ng-options="y.Id as y.Value for y in _biometricFieldName.years" ng-model="year" ng-change="selectByFieldName()"> </select>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>Select Month</label>
+                                    <select class="form-control" ng-options="m.Id as m.Month for m in  _biometricFieldName.months" ng-change="selectByFieldName()" ng-model="month"></select>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>Filter by Biometric</label>
+                                    <select ng-options="c.Id as c.Value for c in _biometricFieldName.fieldNameList" ng-model="fieldName" class="form-control" ng-change="selectByFieldName()"></select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Select Chart Type</label>
+                                    <select class="form-control" ng-model="chartType" ng-change="SelectChartType()">
+                                        <option value="line">Line Chart</option>
+                                        <option value="bar">Bar Chart</option>
+
+                                    </select>
+                                </div>
+                            </div>
+                            <!--<div class="form-group col-sm-10">
+                                <div class="col-sm-2"><label>Select Year</label></div>
+                                <div class="col-sm-3">
+                                    <select class="form-control" ng-options="m.Id as m.Month for m in _months"></select>
+                                </div>
+                                <div class="col-sm-2"><label>Select Month</label></div>
+                                <div class="col-sm-3">
+                                    <select class="form-control" ng-options="m.Id as m.Month for m in _months"></select>
+                                </div>
+
+                            </div>-->
+
+                            <div class="col-xs-12 addProgramFoot"></div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-sm-12">
+                                <div kendo-chart k-options="{{chartType}}" k-data-source="biometricListFilterByFiledName" style="min-height: 400px !important;" id="chartType"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!----End Graph by AtrributName------>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="text/x-kendo-template" id="biometricInfoTemplate">
+        <tr>
+
+            <td class="bio-date">{{dataItem.MeasurementDate | date:'MM/dd/yyyy h:mm a'}}</td>
+            <td class="bio-info-all">
+                <span ng-if="dataItem.BodyWeight!=null && dataItem.BodyWeight!=''">
+                    Wt : {{dataItem.BodyWeight}}  {{lastBiometric.WeightUnitId ==10?'kg':'lbs'}}
+                </span>
+                <span ng-if="dataItem.BodyFatPercentage!=null && dataItem.BodyFatPercentage!=''">
+                    BFP :{{dataItem.BodyFatPercentage}}%
+                </span>
+
+                <span ng-if="dataItem.HeightFt!=null && dataItem.HeightFt!=''">
+                    Height : {{dataItem.HeightFt}}'  {{dataItem.HeightIn}}"
+                </span>
+                <span ng-if="dataItem.BloodPressureDiastolic!=null && dataItem.BloodPressureDiastolic!=''">
+                    BP :{{dataItem.BloodPressureSystolic}} /{{dataItem.BloodPressureDiastolic}}mmHg
+                </span>
+
+                <span ng-if="dataItem.HeartRate!=null && dataItem.HeartRate!=''">
+                    HR : {{dataItem.HeartRate}} bpm
+                </span>
+            </td>
+            <td class="bio-measure-by"></td>
+
+            <td>
+                <i class="fa fa-pencil" ng-click="_editBiometricInfo(dataItem)"> Edit</i>
+                <i class="fa fa-trash" ng-click="_deleteBiometricInfo(dataItem.BiometricInfoId)"> Delete</i>
+            </td>
+        </tr>
+    </script>
+</div>

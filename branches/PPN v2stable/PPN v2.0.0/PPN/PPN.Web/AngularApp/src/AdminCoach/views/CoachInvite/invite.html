@@ -1,0 +1,160 @@
+﻿<style>
+    tags-input .tags .input {
+        width: 100%;
+        margin: 0;
+    }
+</style>
+<div class="main-content noPadding">
+
+    <div class='r-below-header clearfix'>
+        <div class="col-md-4 col-sm-12">
+            <div class=' r-club-name'>
+                <span class='arrow-thing'>
+                    <span class="fa fa-angle-left"></span>
+                </span>
+                <span class='arrow-thing'>
+                    <span class="fa fa-angle-right"></span>
+                </span>
+            </div>
+        </div>
+        <!-- eo club name -->
+        <div class='col-md-12'>
+            <div class="r-page-title">
+                <h1>
+                    Invitations
+                </h1>
+            </div>
+        </div>
+        <!-- eo list carousel -->
+        <div class="col-xs-12 r-dash-search">
+            <div class="r-player-select r-list-carousel">
+                <span class="fa icon-white fa-angle-left" aria-hidden="true"></span>
+                <!-- Wrapper for slides -->
+                <div class="carousel-inner loading-fade" role="listbox">
+                    <div class='item-small selected'>
+                    </div>
+                </div>
+                <span class="fa icon-white fa-angle-right" aria-hidden="true"></span>
+            </div>
+            <!-- eo player select -->
+        </div>
+    </div>
+
+    <div class="panel-group col-xs-12 marginBoth" role="tablist" aria-multiselectable="false">
+        <div id="InviteCoach" class="wrap-accordian">
+            <div class="tab-content">
+                <div class="tab-pane active" id="demo">
+                    <div>
+                        <div class="form-group">
+                            <input id="filter" placeholder="Search" class="form-control pull-left xs-margin-bottom-15" type="text" style="max-width:400px !important" ng-model="SearchText" />
+                            <button class="btn btn-add pull-right" ng-click="inviteForm()">Invite</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="table-responsive">
+            <div class="gridTable">
+                <div class="maingrid"
+                     options="coachInvitationGridOptions"
+                     kendo-grid="coachInvitationGrid"
+                     k-ng-delay="coachInvitationGridOptions.dataSource"></div>
+            </div>
+        </div>
+    </div>
+    <!--Row template -->
+    <script type="text/x-kendo-template" id="coachInvitationRowTemplate">
+        <tr>
+            <td>{{dataItem.Email}}</td>
+            <td>{{dataItem.JoinType}}</td>
+            <td>{{dataItem.Status}}</td>
+            <td>{{dataItem.Date | date:'MM/dd/yyyy':'UTC' }} </td>
+            <td class="clearfix">
+                    <i class="fa fa-eye fa-eye-custom" ng-click="resendInvite(dataItem)" title="Re-invite" ng-if="dataItem.Status == 'PENDING' || dataItem.Status == 'ACCEPTED' || dataItem.Status == 'EXPIRED' "> Re-invite</i>
+                    <i class="fa fa-trash" style="min-width:101px;" ng-click="deleteInvite(dataItem.Id)" title="Delete"> Delete</i>
+            </td>
+        </tr>
+    </script>
+
+    <div class="modal fade" id="add-inviteCoach" tabindex="-1" role="dialog" aria-labelledby="inviteModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="close()">
+                        <span aria-hidden="true" ng-click="close()">×</span>
+                    </button>
+                    <h4 class="modal-title" id="inviteModalLabel">
+                        Invite
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <form name="inviteform">
+                        <div class='InviteCoach-add'>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>Email(s)</label>
+                                    <tags-input ng-model="_invite.InviteeEmail"
+                                                placeholder="Add email(s)"
+                                                min-length="4"
+                                                max-length="150"
+                                                add-on-space="true"
+                                                add-on-comma="true"
+                                                allowed-tags-pattern="{{emailValidation}}"
+                                                ng-paste="paste($event)">
+                                    </tags-input>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-md-6 top20" ng-repeat="item in JointTypeList">
+                                        <label class="cursorPointer">
+                                            <span class="yes-teacher-student">{{item.Value}}</span>
+                                            <input type="radio" ng-model="_invite.JoinType" name="name" value="{{item.Id}}" />
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 info">
+                                    <span>(<strong>Note: </strong>To add multiple emails, you can use comma, space or enter to separate them.</span>
+                                    <br />
+                                    <span><strong>For eg: </strong>email_1@ppnsports.com,email_2@ppnsports.com,email_3@ppnsports.com)</span>
+                                </div>
+                                <!--@*<div class="col-md-8">
+                                    <label>Type</label>
+                                    <select ng-options="t.Id as t.Value for t in MemberTypeList" class="form-control" ng-model="_invite.MemberTypeId"></select>
+                                </div>*@-->
+                            </div>
+                            <!--@*<div class="row form-group">
+                                <div class="col-sm-12">
+                                    <h4>Team Name</h4>
+                                    <select style="width:100%" kendo-combo-box
+                                            ng-model="_invite.TeamCode"
+                                            k-placeholder="'Type Team Name'"
+                                            k-data-text-field="'Value'"
+                                            k-data-value-field="'Id'"
+                                            k-filter="'contains'"
+                                            k-auto-bind="false"
+                                            k-min-length="3"
+                                            k-data-source="TeamCodeList"
+                                            style="width: 300px;"></select>
+                                </div>
+                            </div>*@-->
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                    <button type="button" class="btn btn-save" ng-click="saveInvite()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+  
+
+</div>
+
+
+
+

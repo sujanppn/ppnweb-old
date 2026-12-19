@@ -1,0 +1,106 @@
+﻿@{
+    var rootUrl = Url.Content("~/");
+}
+
+<link href="~/Content/menukolagi/menustyles.css" rel="stylesheet" />
+<script src="@Url.Content("~/Content/menukolagi/menuscript.js")"></script>
+<div class="menu-wraper clear noPrint">
+    <div class="mybtn"><i class="fa fa-bars"></i></div>
+    <div class="clear"></div>
+    <div id='cssmenu'>
+        <ul>
+            @*<li><a href="@(rootUrl + "user-p#/playerlicenseall")"><i class="fa  fa-id-card-o"></i><span>License</span></a></li>*@
+
+            <li><a href="@(rootUrl + "user-p#/playerhome")"><i class="fa fa-tachometer"></i><span>Performance Center</span></a></li>
+
+            <li><a href="@(rootUrl+"user-p#/playercalendar")"><i class="fa fa-calendar"></i><span>Calendar</span></a></li>
+
+            <li class="has-sub">
+                <a href=''><i class="fa fa-line-chart"></i><span>Player Zone</span></a>
+                <ul>
+                    <li><a href="@(rootUrl + "user-p#/playerGoals")">Goals</a></li>
+                    <li><a href="@(rootUrl + "user-p#/bioMeasurement")">Biometrics</a></li>                   
+                  
+                    <li><a href="@(rootUrl + "user-p#/working")">Statistics</a></li>
+                    <li><a href="@(rootUrl + "user-p#/kpm")">KPMs</a></li>
+                    <li><a href="@(rootUrl + "user-p#/playercontracts")">My Contracts</a></li>
+                    <li><a href="@(rootUrl + "user-p#/activitylogentry")">Activity Log</a></li>
+                    <li><a href="@(rootUrl + "user-p#/playerActivityLog")">Activity Log Report</a></li>
+                </ul>
+            </li>
+
+            <li class="has-sub">
+                <a href=''><i class="fa fa-comment"></i><span>Messages & Notifications</span></a>
+                <ul>
+                    <li><a href="@(rootUrl + "user-p#/messageplayer")">Messages</a></li>
+                    <li><a href="@(rootUrl + "user-p#/allnotificationplayer")">Notifications</a></li>
+                    @*<li><a>Invitations</a></li>*@
+                    <li><a href="@(rootUrl + "user-p#/playerunsubscribe")">Unsubscribe</a></li>
+                </ul>
+            </li>
+
+            <li><a href="@(rootUrl + "user-p#/playermyteam")"><i class="fa fa-users"></i><span>My Team</span></a></li>
+
+            <li class="has-sub">
+                <a href="#"><i class="fa fa-list-alt"></i><span>Program Builder</span></a>
+                <ul>
+                    <li><a href='@(rootUrl + "user-p#/programbuilder")'>Design Studio</a></li>
+                    <li><a href="@(rootUrl + "user-p#/programs")">Programs</a></li>
+                </ul>
+            </li>
+
+            @*<li><a href="@(rootUrl + "user-p#/working")"><i class="fa fa-book"></i><span>Library</span><span class="badge"></span></a></li>*@
+
+            @*<li><a href="@(rootUrl + "user-p#/nutrition")"><i class="fa fa-cutlery"></i><span>Nutrition</span></a></li>*@
+
+            @*<li><a href="@(rootUrl + "user-p#/billing")"><i class="fa fa-book"></i><span>My License</span></a></li>*@
+
+            @*<li><a href="@(rootUrl + "user-p#/orgmembership")"><i class="fa fa-book"></i><span>My Membership plans</span></a></li>*@
+
+            <li class="has-sub">
+                <a href="#"><i class="fa fa-address-card-o"></i><span>Organization Membership</span></a>
+                <ul>
+                    <li><a href='@(rootUrl + "user-p#/orgplayermembership")'>Memberships</a></li>
+                    <li><a href="@(rootUrl + "user-p#/playerMembershipPayments")">Invoices & Payments</a></li>
+                </ul>
+            </li>
+
+            <li class="has-sub">
+                <a href=''><i class="fa fa-signal"></i><span>Reports</span></a>
+                <ul>
+                    <li><a href="@(rootUrl + "user-p#/working")">Activity Report</a></li>
+                    <li><a href="@(rootUrl + "user-p#/eventreportofplayer")">Payment History</a></li>
+                    <li><a href="@(rootUrl + "user-p#/working")">Evaluations & Tests Report</a></li>
+                </ul>
+            </li>         
+            <li class="has-sub">
+                <a href="#"><i class="fa fa-tablet"></i><span>Devices & Apps</span></a>
+                <ul>
+                    <li>
+                        <a href="http://www.fusioneticssportsscience.com/Account/SignIn?ReturnUrl=%2fAdmin" target="_blank">
+                            <img class="img-responsive" style=" max-height: 32px; margin-top: -5px;" src="~/Content/assets/images/ppn/fusionetics.png" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://www.sporttesting.com/login/" target="_blank">
+                            <img class="img-responsive" style=" max-height: 31px; margin-top: -5px;" src="~/Content/assets/images/ppn/sporttesting.png" />
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="@(rootUrl +"user-p#/help")"><i class="fa  fa-question-circle"></i><span>Help</span></a></li>
+
+            @*<li><a href="@(rootUrl + "user-p#/working")"><i class="fa fa-tablet"></i><span>Devices & Apps</span></a></li>*@
+
+          
+        </ul>
+        <a href="/user-p#/playerhome" class="menu-logo-wrapper">
+
+        </a>
+        @*<div id="ppn-logo-wrapper">
+            <img id="dashLogo" class='dash-logo' src='~/Content/assets/images/ppn/logo-invert.png'>
+            <div class="fs-12">Powered by : : PPN</div>
+        </div>*@
+
+    </div>
+</div>

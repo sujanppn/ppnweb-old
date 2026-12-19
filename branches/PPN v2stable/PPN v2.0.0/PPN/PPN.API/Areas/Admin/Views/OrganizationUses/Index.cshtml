@@ -1,0 +1,226 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.OrganizationUsesListModel>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@{
+    List<SelectListItem> listItems = new List<SelectListItem>();
+    listItems.Add(new SelectListItem
+    {
+        Text = "Paid License",
+        Value = "PL"
+    });
+    listItems.Add(new SelectListItem
+    {
+        Text = "30 Days Trial License",
+        Value = "TL"
+    });
+    listItems.Add(new SelectListItem
+    {
+        Text = "Basic License",
+        Value = "FL"
+    });
+}
+<h4>Organization Uses</h4>
+<br />
+<div class="row">
+    <input type='button' id='btn' value='Print' onclick='printDiv();' class="btn btn-default" style="float:right;">
+
+    @using (Html.BeginForm("Index", "OrganizationUses", FormMethod.Post))
+    {
+        <div class="form-horizontal">
+            <form>
+                <div class="col-md-12">
+                    <div class="col-md-3">
+                        @Html.DropDownList("LicenseType", new SelectList(listItems, "Value", "Text", ViewBag.LicenseType), "---ALL---", new { @class = "form-control LicenseType" })
+                    </div>
+                    <div class="col-md-2">
+                        @Html.TextBox("organizationName", (string)ViewBag.organizationName, new { @class = "form-control", @placeholder = "Organization Name" })
+                    </div>
+                    <div class="col-md-2">
+                        @Html.TextBox("fromDate", (string)ViewBag.FromDate, new { @class = "form-control datepicker" })
+                    </div>
+                    <div class="col-md-2">
+                        @Html.TextBox("toDate", (string)ViewBag.ToDate, new { @class = "form-control datepicker" })
+                    </div>
+                    <div class="col-md-1">
+                        <input type="submit" value="Search" class="btn btn-default" style="float:right;" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    }
+</div>
+
+<br /><br />
+<div id="DivIdToPrint">
+    <div style="float:left;" id="isShowId">
+        <div style="display: inline-block;" id="showOrgNameId">
+            <b>Organization: </b> <span id="orgId"></span>
+        </div>
+        <div style="padding: 15px; display: inline-block;">Date: <span id="fromDateSetId"></span> - <span id="toDateSetId"></span></div>
+    </div>
+    <table class="table">
+        <tr>
+            <th>
+                Organization
+            </th>
+            <th>
+                License
+            </th>
+            <th>
+                Active PL
+            </th>
+            <th>
+                Inactive PL
+            </th>
+            <th>
+                30 days Trial
+            </th>
+            <th>
+                Terminated PL
+            </th>
+            <th>
+                Total Coach
+            </th>
+            <th>
+                New PL
+            </th>
+
+            <th>
+                New CO
+            </th>
+            <th>
+                Unique Logins - PL
+            </th>
+            <th>
+                Unique Logins - CO
+            </th>
+            <th>
+                Events Scheduled
+            </th>
+            <th>
+                Events Cancelled
+            </th>
+            <th>
+                Email Sent
+            </th>
+
+            <th>
+                Notifications Sent
+            </th>
+            <th>
+                Transactions Processed
+            </th>
+            <th>Last Payment</th>
+            <th>Next Payment</th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.OrganizationName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LicenseTypeName)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.ActivePlayerCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.InactivePlayerCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Trial30daysCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TerminatedPlayerCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CoachCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NewPlayerCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NewCoachCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PlayerLoginCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CoachLogInCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.EventScheduledCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.EventCancelledCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.EmailSentCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NotificationCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TransactionProcessCnt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LastpaidAmount)
+                    @{
+                        if (item.LastpaidDate.HasValue)
+                        {
+                            <text>@Convert.ToDateTime(item.LastpaidDate).ToShortDateString() </text>
+                        }
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NextDueAmount)
+                    @{
+                        if (item.NextDueDate.HasValue)
+                        {
+                            <text>@Convert.ToDateTime(item.NextDueDate).ToShortDateString() </text>
+                        }
+                    }
+                 
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>
+@section Scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".datepicker").datepicker();
+            $("#isShowId").hide();
+        });
+        function printDiv() {
+            $('#isShowId').show();
+            var orgName = "";
+            orgName = $('#organizationId').find('option:selected').text();
+            if (orgName !== "-----Select List-----") {
+                $('#orgId').text(orgName);
+                $('#showOrgNameId').show();
+            } else {
+                $('#orgId').text("");
+                $('#showOrgNameId').hide();
+            }
+            $('#fromDateSetId').text($('#fromDate').val());
+            $('#toDateSetId').text($('#toDate').val());
+            var divToPrint = document.getElementById('DivIdToPrint');
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write('<html> <style> table, td, th {border: 1px solid black;} table {border-collapse: collapse;width: 100%;}th {text-align: left;}</style> <body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+            setTimeout(function () {
+                $('#isShowId').hide();
+                newWin.close();
+            }, 10);
+        }
+    </script>
+}

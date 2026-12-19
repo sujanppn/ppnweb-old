@@ -1,0 +1,128 @@
+﻿<style>
+    .k-popup > .k-group-header, .k-popup > .k-virtual-wrap > .k-group-header {
+        color: #444;
+        height: 30px;
+        line-height: 30px;
+        text-align: left;
+        padding-left: 15px;
+    }
+
+    li.k-item.k-first {
+        border-top: 1px solid #ebebeb;
+    }
+
+    .k-popup .k-list .k-item > .k-group {
+        background: #ebebeb;
+        color: #3f51b5;
+        padding: 0 .5em;
+        line-height: 2.2;
+    }
+
+    #LogEntryAddUpdateSliderBody > div > div > div > div > div > div:nth-child(2) > div > span > span > span.k-input.ng-scope, #LogEntryAddUpdateSliderBody > div > div > div > div > div > div:nth-child(2) > div > span > span > span.k-select {
+        line-height: 2.3em !important;
+    }
+</style>
+<div class="main-content" ng-controller="ActivityLogEntryCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-xs-12 r-page-title'>
+            <h1>Activity Log</h1>
+        </div>
+    </div>
+  
+    <div class="white-tile white-tile-head clearfix">
+
+        <div class="pull-left margin-right-10">
+            <label class="margin-right-15 margin-top-10 pull-left"></label>
+            <div class="width-150 pull-left">
+                <select ng-model='viewModel.SelectedOrgId' ng-options="item.OrganizationId as item.OrganizationName for item in viewListModel.OrganizationList" class="form-control" ng-change="_orgChange(viewModel.SelectedOrgId,true,true)"></select>
+            </div>
+        </div>
+        <div class="pull-left margin-right-10">
+            <div class="width-150 pull-left">
+                <input type="text" class="form-control" placeholder="Activity Description" ng-model="viewModel.Description" />
+            </div>
+        </div>
+
+        <div class="pull-left">
+            <!--<a class="btn k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="reloadGridActivityEntries()">
+                OK
+            </a>-->
+            <button class="btn btn-submit SearchBtn" type="button" ng-click="reloadGridActivityEntries()"><i class="fa fa-search"></i></button>
+        </div>
+        <div class="pull-right" style="margin-right:20px;">
+            <a class="btn btn-save pull-right margin-right-10" href="/user-p#/playerActivityLog">View Log</a>
+        </div>
+        <div class="pull-right margin-right-15">
+            <button class="btn btn-add pull-right" ng-click="_openAddUpdateSlider(viewModel)">Add Activity</button>
+        </div>
+
+    </div>
+
+    <div class="col-xs-12 margin-top-10 margin-bottom-30">
+        <div class="clearfix">
+            <div class="table-responsive">
+                <div class="gridTable">
+                    <div class="maingrid" id="activityLogGrid"
+                         options="activityLogGridOptions"
+                         kendo-grid="activityLogGrid"
+                         k-ng-delay="activityLogGridOptions.dataSource"></div>
+                </div>
+            </div>
+            <script type="text/x-kendo-template" id="activityLogGridTemplate">
+                <tr>
+                    <td>{{dataItem.OrganizationName}}</td>
+                    <td>
+                        <text ng-if="dataItem.PBActivityId">{{dataItem.ActivityName}}</text>
+                        <text ng-if="!dataItem.PBActivityId">{{dataItem.Description}}</text>
+                    </td>
+                    <td>
+                        <text ng-if="!dataItem.PBActivityId">{{dataItem.MeasurementRep}}</text>
+                        <text ng-if="dataItem.PBActivityId">
+                            <div ng-if="dataItem.MeasuredValue1!=='' && dataItem.MeasuredValue1!==null" class="margin-bottom-5  pull-left  margin-right-15">
+                                <div ng-if="dataItem.MeasurementUnitShortName1 != 'Yes/No'">
+                                    <span>{{dataItem.MeasurementTypeName1}} : {{dataItem.MeasuredValue1}} </span>
+                                    <span>{{dataItem.MeasurementUnitShortName1}}</span>
+                                </div>
+                                <div ng-if="dataItem.MeasurementUnitShortName1 == 'Yes/No'">
+                                    <span>{{dataItem.MeasurementTypeName1}} : {{dataItem.MeasuredValue1|yesNo}} </span>
+                                </div>
+                            </div>
+
+                            <div ng-if="dataItem.MeasuredValue2!=='' && dataItem.MeasuredValue2!==null" class="margin-bottom-5  pull-left margin-right-15">
+
+                                <div ng-if="dataItem.MeasurementUnitShortName2 != 'Yes/No'">
+                                    <span>{{dataItem.MeasurementTypeName2}} : {{dataItem.MeasuredValue2}}</span>
+                                    <span>{{dataItem.MeasurementUnitShortName2}}</span>
+                                </div>
+                                <div ng-if="dataItem.MeasurementUnitShortName2 == 'Yes/No'">
+                                    <span>{{dataItem.MeasurementTypeName2}} : {{dataItem.MeasuredValue2|yesNo}}</span>
+                                </div>
+                            </div>
+                            <div ng-if="dataItem.MeasuredValue3!=='' && dataItem.MeasuredValue3!==null" class="margin-bottom-5  pull-left">
+                               
+                                <div ng-if="dataItem.MeasurementUnitShortName3 != 'Yes/No'">
+                                    <span>{{dataItem.MeasurementTypeName3}} : {{dataItem.MeasuredValue3}}</span>
+                                    <span>{{dataItem.MeasurementUnitShortName3}}</span>
+                                </div>
+                                <div ng-if="dataItem.MeasurementUnitShortName3 == 'Yes/No'">
+                                    <span>{{dataItem.MeasurementTypeName3}} : {{dataItem.MeasuredValue3|yesNo}}</span>
+                                </div>
+                            </div>
+                        </text>
+                    </td>
+                    <td>
+                        {{dataItem.Date |  date:'MM/dd/yyyy':'UTC'}}
+                    </td>
+
+                    <td>
+                        <i class="fa fa-pencil ng-scope" ng-click="_updateActivityLogEntryes(dataItem)"> Edit</i>
+
+                        <i class="fa fa-trash ng-scope" ng-click="_deletActivityLogEntryes(dataItem)"> Delete</i>
+                    </td>
+                </tr>
+            </script>
+        </div>
+    </div>
+    <ng-include-partial src="AngularApp/src/Player/views/ActivityLogEntry/LogEntryAddUpdateSlider.html"></ng-include-partial>
+</div>

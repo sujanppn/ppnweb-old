@@ -1,0 +1,97 @@
+﻿
+
+<div id="PreviousTeamSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="PreviousTeamSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{TitleName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="summmintPreTeamInfo()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+
+                    <span class="expandcompress" id="PreviousTeamSliderCompExp" ng-click="PreviousTeamSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="PreviousTeamSliderCloseBtn" ng-click="PreviousTeamSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="PreviousTeamSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="clearfix">
+
+                <div id="add-p-team" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+
+                    <form name="PreviousTeamForm">
+
+                        <div class="error-msg" style="color:red; display:none">
+                            <ul>
+                                <li ng-repeat="err in modelErrors track by $index">{{err}}</li>
+                            </ul>
+                        </div>
+                        <div class="modal-body pro-info-field row">
+                            <div class="col-xs-12 form-group">
+                                <label for="fname">Organization Name<span style="color:red" ng-show="PreviousTeamForm.OrganizationName.$error.required">*</span></label>
+
+                                <input type="text" class="form-control" placeholder="Organization Name" ng-model="PreTeamInfo.OrganizationName" name="OrganizationName" maxlength="100" required>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <label for="fname">Team Name<span style="color:red" ng-show="PreviousTeamForm.PrevTeamName.$error.required">*</span></label>
+
+                                <input type="text" class="form-control" placeholder="Previous Team Name" ng-model="PreTeamInfo.PrevTeamName" name="PrevTeamName" maxlength="100" required>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label for="fname">Sport</label>
+                                <select class="form-control" ng-model="PreTeamInfo.PrevSportsId" ng-options="sp.Id as sp.Value for sp in GetSportList" required ng-change="SelectedIndexChangeBySportId()"></select>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label for="fname">Age Level</label>
+                                <select ng-options="a.Id as a.Value for a in AgeLevelList" class="form-control" ng-model="PreTeamInfo.AgeLevelId"></select>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label for="fname">Skill Level</label>
+                                <select ng-options="a.Id as a.Value for a in TeamSkillLevelList" class="form-control" ng-model="PreTeamInfo.TeamSkillLevelId"></select>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label for="fname">Position</label>
+                              
+                                <multi-select ng-model="PreTeamInfo.PrevPositionIds"
+                                              input-model="SportPositionList"
+                                              button-label="Value"
+                                              item-label="Value"
+                                              tick-property="IsChecked" class="fullwidth">
+                                </multi-select>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label for="fname">Coach's Name<span style="color:red" ng-show="PreviousTeamForm.PrevCoachName.$error.required">*</span></label>
+
+                                <input type="text" class="form-control" placeholder="Coach's Name" ng-model="PreTeamInfo.PrevCoachName" name="PrevCoachName" required>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group">
+                                <label for="fname">Coach's Cell Number</label>
+
+                                <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" id="8" placeholder="Cell Number" ng-model="PreTeamInfo.CoachPhoneNumber" name="cellnumber" required>
+                            </div>
+                            <div class="clearfix"></div>
+                            <!-- eo form group -->
+                            <div class="modal-footer" style="display:none;">
+                                <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                                <button type="button" class="btn btn-save" ng-click="summmintPreTeamInfo()">Save</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

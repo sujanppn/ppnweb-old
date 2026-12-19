@@ -1,0 +1,90 @@
+﻿@model PPN.API.Areas.Admin.Models.AppUpdateNotifyModel
+
+@{
+    ViewBag.Title = "AppUpdateNotification";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Send APP Release Notification</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true)
+        <div class="form-group">
+            @Html.LabelFor(model => model.Message, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Message)
+                @Html.ValidationMessageFor(model => model.Message)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IosDevices, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.IosDevices)
+                @Html.ValidationMessageFor(model => model.IosDevices)
+            </div>
+        </div>
+
+        <div class="form-group" style="display:none;" id="IosDivId">
+            @Html.Label("IOS APP Version", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.IosAppVersion)
+                @Html.ValidationMessageFor(model => model.IosAppVersion)
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.AndroidDevices, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.AndroidDevices)
+                @Html.ValidationMessageFor(model => model.AndroidDevices)
+            </div>
+        </div>
+
+        <div class="form-group" style="display:none;" id="androidDivId">
+            @Html.Label("Android APP Version", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.AndroidAppVersion)
+                @Html.ValidationMessageFor(model => model.AndroidAppVersion)
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+<script>
+
+    $(document).ready(function () {
+
+        $("#IosDevices").on("change", function () {
+            if ($('#IosDevices').prop('checked')) {
+                $('#IosDivId').show();
+            } else {
+                $('#IosDivId').hide();
+            }
+        });
+
+        $("#AndroidDevices").on("change", function () {
+            if ($('#AndroidDevices').prop('checked')) {
+                $('#androidDivId').show();
+            } else {
+                $('#androidDivId').hide();
+            }
+        });
+
+    });
+
+</script>

@@ -1,0 +1,138 @@
+﻿
+<div ng-controller="AttendanceContractOfferCtrl">
+    <div id="openAttendenceContractOfferSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="openAttendenceContractOfferSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{_registrantEditModel.FullName}}</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="SaveRegistrantData()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+                        <span class="expandcompress" id="openAttendenceContractOfferSliderCompExp" ng-click="openAttendenceContractOfferSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="openAttendenceContractOfferSliderCloseBtn" ng-click="openAttendenceContractOfferSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+            <div id="openAttendenceContractOfferSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class="modal-body pro-info-field clearfix">
+                        <div class="col-xs-12">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 tryout-img-wrap">
+                                    <img ng-src="{{userImg}}" class="img-thumbnail tryout-img" alt="" />
+                                </div>
+                                <div class="col-xs-12 col-sm-8">
+                                    <div class="row">
+                                        <div class="col-xs-4 form-group"><label>Phone Number</label></div>
+                                        <div class="col-xs-8 form-group">
+                                            <span>{{_registrantEditModel.PhoneNumber}}</span>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="col-xs-4 form-group">
+                                            <label>Email</label>
+                                        </div>
+                                        <div class="col-xs-8 form-group">
+                                            <span>{{_registrantEditModel.Email}}</span>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="col-xs-4 form-group">
+                                            <label class="top5">Position</label>
+                                        </div>
+                                        <div class="col-xs-8 form-group registrantView">
+                                            <select kendo-drop-down-list
+                                                    k-data-text-field="'Value'"
+                                                    k-data-value-field="'Id'"
+                                                    k-data-source="positionDataSource"
+                                                    ng-model="_registrantEditModel.
+                                                OfferedPositionId"></select>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="col-xs-4 form-group">
+                                            <label class="top5">Other Positions</label>
+                                        </div>
+                                        <div class="col-xs-8 form-group registrantView">
+                                            <select kendo-multi-select
+                                                    k-data-source="positionDataSource"
+                                                    k-data-text-field="'Value'"
+                                                    k-data-value-field="'Id'"
+                                                    ng-model="_registrantEditModel.OtherPositionIds"></select>
+                                        </div>
+                                        <div class="clearfix"></div>
+
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="col-xs-12  col-sm-10 col-sm-offset-2">
+                                    <div class="row">
+                                        <div ng-show="IsCheckAttendanceTrue==true">
+                                            <div class="col-xs-4 form-group">
+                                                <label class="top5">Attendance</label>
+                                            </div>
+                                            <div class="col-xs-8 form-group yesNoTab">
+                                                <input type="checkbox" kendo-mobile-switch ng-model="_registrantEditModel.HasAttended"
+                                                       k-on-label="'YES'" k-off-label="'NO'">
+                                            </div>
+                                            <div class="clearfix"></div>
+                                        </div>
+
+                                        <div class="col-xs-4 form-group">
+                                            <label class="top5">Tryout Number</label>
+                                        </div>
+                                        <div class="col-xs-8 form-group">
+                                            <!--@*<input type="text" class="form-control" placeholder="Tryout Number" ng-model="_registrantEditModel.TryOutNumber">*@-->
+                                            <input type="text" id="maxMemberAllowed" name="maxMemberAllowed" ng-model="_registrantEditModel.TryOutNumber" kendo-numeric-text-box k-format="'#'" k-min="1" k-max="999" />
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="col-xs-4 form-group">
+                                            <label class="top5">Paid</label>
+                                        </div>
+                                        <div class="col-xs-8 form-group yesNoTab">
+                                            <input type="checkbox" kendo-mobile-switch ng-model="_registrantEditModel.Paid" k-on-label="'YES'" k-off-label="'NO'">
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="col-xs-4 form-group">
+                                            <label class="top5">Amount</label>
+                                        </div>
+                                        <div class="col-xs-8 form-group">
+                                            <input kendo-numeric-text-box ng-model="_registrantEditModel.Amount" placeholder="Amount" k-format="'c'" />
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div ng-if="_registrantEditModel.ContractStatusName" class="col-xs-4 form-group">
+                                            <label class="top5">Contract Status</label>
+                                        </div>
+                                        <div  ng-if="_registrantEditModel.ContractStatusName" class="col-xs-8 form-group top5">
+                                            {{_registrantEditModel.ContractStatusName}}
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="col-xs-4 form-group" ng-if="hasAttendedFlag">
+                                            <label class="top5">Evaluation Result</label>
+                                        </div>
+                                        <div class="col-xs-5 form-group registrantView" ng-if="hasAttendedFlag">
+                                            <select kendo-drop-down-list
+                                                    k-data-text-field="'Value'"
+                                                    k-data-value-field="'Id'"
+                                                    k-data-source="contractStatusDataSource"
+                                                    ng-model="_registrantEditModel.ContractStatusId"></select>
+
+                                            </select>
+
+                                        </div>                                   
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+</div>

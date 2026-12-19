@@ -1,0 +1,47 @@
+﻿@model IEnumerable<PPN.Entities.Models.ProgramBuilder.PBSkillLevel>
+
+@{
+    ViewBag.Title = "SkillLevelList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Skill Level List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddSkillLevel")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.SkillLevelName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LookupName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DisplayOrder)
+        </th>
+       
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.SkillLevelName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LookupName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DisplayOrder)
+        </td>
+      
+        <td>
+            @Html.ActionLink("Edit", "EditSkillLevel", new { id = item.PBSkillLevelId }) |
+            @Html.ActionLink("Delete", "DeleteSkillLevel", new { id = item.PBSkillLevelId }, new { onclick = "return confirm('Are you sure you want to delete?');" })
+        </td>
+    </tr>
+}
+
+</table>

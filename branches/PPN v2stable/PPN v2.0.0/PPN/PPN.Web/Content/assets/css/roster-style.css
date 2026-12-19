@@ -1,0 +1,22 @@
+﻿/*Kendo Tooltip overwrite*/
+.k-tooltip {
+    font-size: 11px;
+    text-align: left;
+    line-height: 15px;
+    background-color: #4A4A4A !important;
+    width: 200px;
+}
+
+.k-callout-n {
+    border-bottom-color: #4A4A4A !important;
+}
+
+.k-tooltip .toltip-tauko {
+    width: 30%;
+    margin-right: 16px;
+}
+
+.k-tooltip .toltip-jiu {
+    width: 62%;
+    word-break: break-word;
+}

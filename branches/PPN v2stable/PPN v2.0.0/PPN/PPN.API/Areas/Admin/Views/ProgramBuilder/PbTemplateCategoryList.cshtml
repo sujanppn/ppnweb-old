@@ -1,0 +1,75 @@
+﻿@model IEnumerable<PPN.Entities.Models.ProgramBuilder.PBTemplateCategory>
+
+@{
+    ViewBag.Title = "PbTemplateCategory";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Pb Template Category</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddPbTemplateCategory")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.PBTemplateCategoryName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DisplayOrder)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LookupName)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeletedDate)
+        </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.ForActivityBuilder)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.PBTemplateCategoryName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DisplayOrder)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LookupName)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.CreatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UpdatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DeletedDate)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.ForActivityBuilder)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "EditPbTemplateCategory", new { id = item.PBTemplateCategoryId }) |
+            @Html.ActionLink("Delete", "DeletePbTemplateCategory", new { id = item.PBTemplateCategoryId }, new { onclick = "return confirm('Are you sure you wish to delete?');" })
+        </td>
+    </tr>
+}
+
+</table>

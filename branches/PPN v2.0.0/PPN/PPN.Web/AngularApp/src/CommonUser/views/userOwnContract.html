@@ -1,0 +1,114 @@
+﻿
+
+
+<div class="main-content player-pro" id="contractDoc">
+
+    <div class="container-fluid">
+
+        <div class='r-below-header clearfix'>
+            <div class='col-md-12 r-page-title'>
+                <h1>CONTRACT INFORMATION</h1>
+                <br />
+                <br />
+            </div>
+        </div>
+        <div class="col-xs-12">
+            <div class="row">
+
+
+
+                <div class="col-xs-12">
+                    <div class="row">
+                        <h4>Active Contract</h4>
+                        <table class="table table-bordered" style="width:95%;">
+                            <thead>
+                                <tr>
+                                    <th>Organization</th>
+                                    <th>Contract</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Received Note</th>
+                                    <th>Offered Date</th>
+                                    <th>Submit Date</th>
+                                    <th>Submit Note</th>
+                                    <th>File</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in ListOfUserContract">
+                                    <td> {{item.OrganizationName}}</td>
+                                    <td> <a href="javascript:void(0);" ng-click="DocumentDownloadUrl(item.ContractDocCode)"><i class="fa fa-download"></i>{{item.OrgContractTypeName}}  </a></td>
+
+                                    <td><span ng-if="item.ContractPrice!='' && item.ContractPrice!=null ">${{item.ContractPrice}} </span></td>
+
+                                    <td>{{item.ContractStatusName}}</td>
+                                    <td>{{item.Note}}</td>
+                                    <td>{{item.RequestedOn | date: 'MMM dd, yyyy' : 'UTC'}}</td>
+                                    <td>{{item.RespondedOn | date: 'MMM dd, yyyy' : 'UTC'}}</td>
+                                    <td>{{item.SignedNotes}}</td>
+                                    <!--<td><i class="fa fa-file-text-o" ng-click="DocumentDownloadUrl(item.ContractDocCode)" title="View document list">Download</i></td>-->
+                                    <td>
+                                        <button class="btn btn-add" ng-click="ContractUpload(item.OrgPlayerContractStatusId)" ng-if="item.CanUpload"><i class="fa fa-plus"></i> Upload</button>
+                                        <button class="btn btn-add" ng-click="userSignedContractDoc(item.SignedContractDocCode)" ng-if="item.SignedContractDocCode != null && item.SignedContractDocCode != '' "> Download</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div>
+                            <ng-include src="'AngularApp/src/CommonUser/views/userOwnContractUploadSlider.html'"></ng-include>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clearfix visible-xs visible-sm"></div>
+                <hr class="visible-xs visible-sm" />
+                <div class="clearfix visible-xs visible-sm"></div>
+
+
+                <div class="col-xs-12 margin-top-15">
+                    <div class="row">
+                        <h4>History Contract</h4>
+
+                        <table class="table table-bordered" style="width:95%;">
+                            <thead>
+                                <tr>
+                                    <th>Organization</th>
+                                    <th>Contract</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Received Note</th>
+                                    <th>Offered Date</th>
+                                    <th>Submit Date</th>
+                                    <th>Submit Note</th>
+                                    <th>File</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in listHistoryUserContract">
+                                    <td> {{item.OrganizationName}}</td>
+                                    <td> <a href="javascript:void(0);" ng-click="DocumentDownloadUrl(item.ContractDocCode)">{{item.OrgContractTypeName}}  </a></td>
+                                    <td><span ng-if="item.ContractPrice!='' && item.ContractPrice!=null ">${{item.ContractPrice}} </span></td>
+                                    <td>{{item.ContractStatusName}}</td>
+                                    <td>{{item.Note}}</td>
+                                    <td>{{item.RequestedOn | date: 'MMM dd, yyyy' : 'UTC'}}</td>
+                                    <td>{{item.RespondedOn | date: 'MMM dd, yyyy' : 'UTC'}}</td>
+                                    <td>{{item.SignedNotes}}</td>
+                                    <!--<td><i class="fa fa-file-text-o" ng-click="DocumentDownloadUrl(item.ContractDocCode)" title="View document list">Download</i></td>-->
+                                    <td>
+                                        <!--<button class="btn btn-add pull-right" ng-click="ContractUpload(item.OrgPlayerContractStatusId)" ng-if="item.CanUpload"><i class="fa fa-plus"></i> Upload</button>-->
+                                        <button class="btn btn-add" ng-click="userSignedContractDoc(item.SignedContractDocCode)" ng-if="item.SignedContractDocCode != null && item.SignedContractDocCode != '' "> Download</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

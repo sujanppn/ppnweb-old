@@ -1,0 +1,122 @@
+﻿
+
+<style type="text/css">
+   
+    .main-footer .copy-right-wrapper > div > span:last-child:before {
+        content: '';
+        width: 1px;
+        height: 11px;
+        position: absolute;
+        background: #48bb90;
+        top: 10px;
+        left: 0;
+    }
+
+    div#Media {
+        margin-top: 100px;
+    }
+    .pressRelease-Content img {
+        width: 100%;
+    }
+    .media-body h4{
+        text-transform:uppercase;
+    }
+</style>
+
+<div  id="Media" ng-app="PressReleaseApp">
+    <div class="media-content" ng-controller="PressReleaseCtrl">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 col-lg-offset-1">
+                    <div class="media-body textalign-left">
+                        <h4>Press Release</h4>
+                        <hr class="star-primary">
+                        <div ng-if="_prData.length > 0">
+                            <div ng-repeat="r in _prData track by $index">
+                                <!--<img src="~/WebContent/Assets/img/portfolio/team-admin.png" class="img-responsive img-centered" alt="">-->
+                                <div class="WordSection1 pressRelease-Content">
+                                    @*<img src="~/landing/img/press-release.jpg" alt="Press Rrelease" />*@
+
+                                    <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:18.0pt;background:white'>
+                                        <span style='font-size:11.0pt;color:#222222; font-style:italic'>{{r.PressReleaseDate | date: 'EEEE, MMMM d, yyyy' : 'UTC'}}</span>
+                                    </p>
+                                    <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:18.0pt;background:white'>
+                                        <span style='font-size:12.0pt;color:#222222; text-transform:uppercase; font-weight:bold'>{{r.PressReleaseTitle}}</span>
+                                    </p>
+                                    <br />
+                                    <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:20px'>
+                                        <span ng-bind-html="r.PressReleaseBody" style='font-size:11.0pt;font-family:"Arial","sans-serif";mso-fareast-font-family:"Times New Roman";'></span>
+                                    </p>
+                                </div>
+                                <br />
+                                <hr class="star-primary">
+                                <br />
+                            </div>
+                        </div>
+
+                        <div class="WordSection1 pressRelease-Content" ng-if="_prData.length == 0">
+                            <p>No any press release.</p>
+                        </div>
+
+                        <div class="tab-pane active pull-left" ng-click="previousPage()">
+                            <button class="btn btn-primary btnPrevious" ng-hide="pgNum == 1"> <i class="fa fa-angle-double-left"></i> Previous</button>
+                        </div>
+
+                        <div class="tab-pane pull-right" ng-click="nextPage()">
+                            <button class="btn btn-primary btnNext" ng-hide="paging.TotalPages <= pgNum">Next <i class="fa fa-angle-double-right"></i> </button>
+                        </div>
+                        <br/>
+                        <br/>
+
+                        @*<button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    angular.module('PressReleaseApp', ['ngSanitize']);
+
+    angular.module('PressReleaseApp').controller('PressReleaseCtrl', ['$scope', function ($scope) {
+
+        $scope._prData = [];
+        $scope.paging = { TotalPages: 0, PageNumber: 1, PageSize: 20 };
+        $scope.pgNum = 1;
+
+        var getPressReleaseData = function () {
+            $.get(apiURL + "/CommonLookup/GetPPNPressRelease/" + $scope.pgNum).done(function (response, status) {
+                $scope.$apply(function () {
+                    $scope._prData = response.PressRelease;
+                    $scope.paging = response.Pagination;
+                });
+            });
+        }
+        getPressReleaseData();
+
+        $scope.nextPage = function () {
+            if ($scope.paging.TotalPages > $scope.pgNum) {
+                $scope.pgNum += 1;
+                getPressReleaseData();
+            }
+        }
+
+        $scope.previousPage = function () {
+            if ($scope.pgNum > 1) {
+                $scope.pgNum -= 1;
+                getPressReleaseData();
+            }
+        }
+
+    }]);
+
+    $(document).ready(function () {
+        //var ht = $(window).height() - 178;
+
+        //$("[ng-app=PressReleaseApp]").css("height", ht);
+    });
+    
+</script>

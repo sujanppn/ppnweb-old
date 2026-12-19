@@ -1,0 +1,52 @@
+﻿<style>
+    td, th {
+        vertical-align: middle !important;
+    }
+</style>
+<div id="stationChangeSelectSlider" class="popupSlide" style="display:none;margin-right:0px !important; min-height: 999px" ng-controller="StationChangeSelectCtrl">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar noPrint" id="stationChangeSelectSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Select activity area</div>
+                <div class="pull-right">
+                    <span class="callSlide" id="stationChangeSelectSliderCloseBtn" ng-click="stationChangeSelectSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="stationChangeSelectSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-top:15px;">
+            <div class="clearfix">
+                <div class="nTitle fs-14" ng-if="_availableStationList.length >0">Available activity areas.</div>
+                <div class="nTitle fs-14 text-center" ng-if="_availableStationList.length ==0">Activity Area Not Available.</div>
+
+                <table class="table table-bordered" ng-show="_availableStationList.length">
+                    <thead>
+                        <tr>
+                            <th width="50"></th>
+                            <th width="150">Activity Area</th>
+                            <th width="150">Activity Area Type</th>
+                            <th width="100">Fee (per hr)</th>
+                            <th width="150"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="st in _availableStationList track by $index">
+                            <td>
+                                <span ng-show="st.Thumbnail">
+                                    <img ng-src="st.Thumbnail" alt="" />
+                                </span>
+                            </td>
+                            <td>{{st.StationName}}</td>
+                            <td>{{st.StationTypeName}}</td>
+                            <td>{{(st.FeePerThirtyMinutes * 2) | currency}}</td>
+                            <td>
+                                <button class="btn btn-add margin-bottom-0" ng-click="selectStation(st)">Select</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

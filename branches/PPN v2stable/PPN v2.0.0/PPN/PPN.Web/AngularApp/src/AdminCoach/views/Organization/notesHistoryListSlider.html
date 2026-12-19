@@ -1,0 +1,39 @@
+﻿
+
+<div id="NoteHistoryListSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="NoteHistoryListSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Notes List</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="NoteHistoryListSliderCompExp" ng-click="NoteHistoryListSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="NoteHistoryListSliderCloseBtn" ng-click="NoteHistoryListSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="NoteHistoryListSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+
+                <div class="modal-body">
+                    <ul class="display-list">
+                        <li ng-repeat="s in _notesHistoryList track by $index">
+                            <div class="row">
+                                <div class="col-md-8" ng-bind-html="s.Note">
+                                </div>
+                                <div class="col-md-4">
+                                    <span class="title-label">{{s.CreatedDate | amDateFormat:'MM/DD/YYYY'}}</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

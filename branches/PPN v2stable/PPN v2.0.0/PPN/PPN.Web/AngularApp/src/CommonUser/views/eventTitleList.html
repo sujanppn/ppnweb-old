@@ -1,0 +1,35 @@
+﻿
+
+
+<div class="clearfix table-responsive">
+    <table class="table defaultTablePE table-hover" align="center" ng-if="EventTitleList == '' && initialScheduler!=''">
+        <thead>
+            <tr>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Records not found</td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table defaultTablePE table-hover" align="center" id="serchResult" ng-if="EventTitleList!= '' ">
+        <thead>
+            <tr>
+                <th>Event Title</th>
+                <th>Season</th>
+                <th>Rules</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="item in EventTitleList" class="focus" ng-click="schedulerOptions.addEvent({ActionType: 'EditEvent', Data: item})">
+                <td class="hover-link">{{item.EventTitle}}</td>
+                <td>{{item.SeasonName}}</td>
+                <td>{{item.RecurrenceRules}}</td>
+                <td>{{item.StartDate | date: 'MM/dd/yyyy' : 'UTC'}}  TO  {{item.EndDate | date: 'MM/dd/yyyy' : 'UTC'}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

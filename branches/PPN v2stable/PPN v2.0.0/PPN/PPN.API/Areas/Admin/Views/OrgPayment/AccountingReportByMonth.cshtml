@@ -1,0 +1,237 @@
+﻿@model PPN.Entities.StoredProcedures.Models.Reports.OrgMonthlyPaymentReportListModel
+@{
+
+    if (!Model.IsPrint)
+    {
+        ViewBag.Title = "AccountingReportByMonth";
+        Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    }
+    else
+    {
+        Layout = null;
+    }
+
+    int year = DateTime.Now.Year;
+    if (!string.IsNullOrEmpty(Request.QueryString["Year"]))
+    {
+        year = Convert.ToInt32(Request.QueryString["Year"]);
+    }
+
+    int month = 0;
+    if (!string.IsNullOrEmpty(Request.QueryString["Month"]))
+    {
+        month = Convert.ToInt32(Request.QueryString["Month"]);
+    }
+    var monthName = "";
+
+    if (Model.Month != null && Model.Month > 0)
+    {
+        monthName = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(Model.Month);
+     }
+}
+
+<style>
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th {
+        text-align: left;
+    }
+
+    thead {
+        display: table-header-group
+    }
+
+    tfoot {
+        display: table-row-group
+    }
+
+    tr {
+        page-break-inside: avoid
+    }
+
+    .table thead > tr > th, .table tbody > tr > th, .table tfoot > tr > th, .table thead > tr > td, .table tbody > tr > td, .table tfoot > tr > td {
+        padding: 5px;
+        line-height: 1.428571429;
+        vertical-align: middle;
+        text-align: center;
+        border: 1px solid #949494;
+        font-size: 14px;
+    }
+
+    .table thead > tr > th {
+        letter-spacing: normal;
+    }
+
+    .table tbody > tr > td {
+        color: #333;
+    }
+</style>
+
+<h2>
+    Accounting Report (@Model.Year @monthName
+    )
+</h2>
+
+@if (!Model.IsPrint)
+{
+
+    <div class="row">
+        <input type='button' id='btn' value='Print' onclick='printDiv();' class="btn btn-default" style="float:right;">
+
+        <span style="float:right;">
+            @Html.ActionLink("Download", actionName: "GetAccountingReortByMonthSummaryDownload", controllerName: "OrgPayment", routeValues: new { Year = year, Month = month }, htmlAttributes: new { @class = "btn btn-default" })
+        </span>
+
+
+        <form method="get">
+            <div class="col-sm-6">
+                <div class="form-group row">
+                    <div class="col-sm-5">
+
+                        @Html.Label("labelOrgYear", "Year")
+                        @Html.DropDownList("Year", null, "", new { @class = "form-control" })
+                    </div>
+                    <div class="col-sm-3">
+                        @Html.Label("labelOrgMonth", "Month")
+                        @Html.DropDownList("Month", null, "ALL", new { @class = "form-control" })
+
+                    </div>
+                    <div class="col-sm-3">
+                        <label>&nbsp;</label><br />
+                        <input type="submit" class="btn btn-default" id="SearchButton" value="Search">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 text-right">
+
+            </div>
+        </form>
+    </div>
+
+}
+<div id="DivIdToPrint">
+    @if (Model != null && Model.Payment != null)
+    {
+        <table class="table table-bordered table-striped">
+            <tr>
+                <th>
+                    Organization
+                </th>
+
+                <th>
+                    Collected
+                </th>
+                <th>
+                    Paid
+                </th>
+
+                <th>Balance Due</th>
+                @if (!Model.IsPrint)
+                {
+                    <th>Action</th>
+                }
+
+
+            </tr>
+
+            @foreach (var item in Model.Payment)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.OrganizationName)
+
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CollectedAmt)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PaidAmt)
+                    </td>
+
+                    <td>
+                        <b>
+                            @{
+                                var balDue = item.CollectedAmt - item.PaidAmt;
+                                <text>@balDue</text>
+
+                            }
+                        </b>
+                    </td>
+                    @if (!Model.IsPrint)
+                    {
+                        <td>
+                            @if (item.OrganizationId > 0)
+                            {
+
+                                <a href="@Url.Action("List",new { OrgId=item.OrganizationId,Year =ViewBag.SelectedYear })">View</a>
+                            }
+                        </td>
+                    }
+
+                </tr>
+            }
+
+
+            <tr>
+                <td>
+                    Total
+                </td>
+                <td>
+                    <b>@Model.Payment.Sum(x => x.CollectedAmt)</b>
+                </td>
+                <td>
+                    <b>@Model.Payment.Sum(x => x.PaidAmt)</b>
+                </td>
+                <td>
+                    <b>
+                        @{
+                            var balanceDue = Model.Payment.Sum(x => x.CollectedAmt) - Model.Payment.Sum(x => x.PaidAmt);
+                            <text>@balanceDue</text>
+
+                        }
+                    </b>
+                </td>
+                @if (!Model.IsPrint)
+                {
+                    <td></td>
+                }
+            </tr>
+
+        </table>
+    }
+
+</div>
+
+
+
+
+@section Scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".datepicker").datepicker();
+        });
+        function printDiv() {
+
+            var divToPrint = document.getElementById('DivIdToPrint');
+
+            var newWin = window.open('', 'Print-Window');
+
+            newWin.document.open();
+
+            newWin.document.write('<html> <style> table, td, th {border: 1px solid black;} table {border-collapse: collapse;width: 100%;}th {text-align: left;}</style> <body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+
+            newWin.document.close();
+
+            setTimeout(function () {
+
+                $("#dateId").html(" ");
+                newWin.close();
+            }, 10);
+        }
+    </script>
+}

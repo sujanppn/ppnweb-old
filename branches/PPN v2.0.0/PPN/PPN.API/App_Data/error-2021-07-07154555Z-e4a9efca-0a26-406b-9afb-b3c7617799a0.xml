@@ -1,0 +1,142 @@
+﻿<error errorId="e4a9efca-0a26-406b-9afb-b3c7617799a0" application="/LM/W3SVC/2/ROOT" host="DESKTOP-1F7TJ8Q" type="System.ArgumentException" message="Keyword not supported: 'user      id'." source="System.Data" detail="System.Web.HttpUnhandledException (0x80004005): Exception of type 'System.Web.HttpUnhandledException' was thrown. ---&gt; System.AggregateException: One or more errors occurred. ---&gt; System.ArgumentException: Keyword not supported: 'user      id'.&#xD;&#xA;   at System.Data.Common.DbConnectionOptions.ParseInternal(Hashtable parsetable, String connectionString, Boolean buildChain, Hashtable synonyms, Boolean firstKey)&#xD;&#xA;   at System.Data.Common.DbConnectionOptions..ctor(String connectionString, Hashtable synonyms, Boolean useOdbcRules)&#xD;&#xA;   at System.Data.SqlClient.SqlConnectionString..ctor(String connectionString)&#xD;&#xA;   at System.Data.SqlClient.SqlConnectionFactory.CreateConnectionOptions(String connectionString, DbConnectionOptions previous)&#xD;&#xA;   at System.Data.ProviderBase.DbConnectionFactory.GetConnectionPoolGroup(DbConnectionPoolKey key, DbConnectionPoolGroupOptions poolOptions, DbConnectionOptions&amp; userConnectionOptions)&#xD;&#xA;   at System.Data.SqlClient.SqlConnection.ConnectionString_Set(DbConnectionPoolKey key)&#xD;&#xA;   at System.Data.SqlClient.SqlConnection.set_ConnectionString(String value)&#xD;&#xA;   at System.Data.Entity.Infrastructure.Interception.DbConnectionDispatcher.&lt;SetConnectionString&gt;b__18(DbConnection t, DbConnectionPropertyInterceptionContext`1 c)&#xD;&#xA;   at System.Data.Entity.Infrastructure.Interception.InternalDispatcher`1.Dispatch[TTarget,TInterceptionContext](TTarget target, Action`2 operation, TInterceptionContext interceptionContext, Action`3 executing, Action`3 executed)&#xD;&#xA;   at System.Data.Entity.Infrastructure.Interception.DbConnectionDispatcher.SetConnectionString(DbConnection connection, DbConnectionPropertyInterceptionContext`1 interceptionContext)&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalConnection.InitializeFromConnectionStringSetting(ConnectionStringSettings appConfigConnection)&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalConnection.TryInitializeFromAppConfig(String name, AppConfig config)&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalConnection.Initialize()&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalConnection.get_Connection()&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalContext.get_Connection()&#xD;&#xA;   at System.Data.Entity.Database.get_Connection()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3333&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)&#xD;&#xA;   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)&#xD;&#xA;   at System.Threading.Tasks.Task`1.get_Result()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.CallStoredProc(DbContext context, StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3156&#xD;&#xA;   at PPN.Entities.PPNContextSp.ExecSp(StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\StoredProcedures\PPNContext.cs:line 22&#xD;&#xA;   at PPN.Service.Scheduler.OrgPublicService.GetOrgPublicInfo(String ppnDomain, Nullable`1 orgId, Nullable`1 eventMetaId, String roolUrl) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Service\Scheduler\OrgPublicService.cs:line 36&#xD;&#xA;   at PPN.API.ViewModelService.OrgPublicViewModelService.GetOrgPublicInfo(String ppnDomain, Nullable`1 orgId, Nullable`1 eventMetaId) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\ViewModelService\OrgPublicViewModelService.cs:line 26&#xD;&#xA;   at PPN.API.Controllers.OrgPublicController.&lt;GetInfo&gt;d__2.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Controllers\OrgPublicController.cs:line 27&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Threading.Tasks.TaskHelpersExtensions.&lt;CastToObject&gt;d__3`1.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Controllers.ApiControllerActionInvoker.&lt;InvokeActionAsyncCore&gt;d__0.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Controllers.ActionFilterResult.&lt;ExecuteAsync&gt;d__2.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Controllers.AuthenticationFilterResult.&lt;ExecuteAsync&gt;d__0.MoveNext()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Web.Http.Dispatcher.HttpControllerDispatcher.&lt;SendAsync&gt;d__1.MoveNext()&#xD;&#xA;---&gt; (Inner Exception #0) System.ArgumentException: Keyword not supported: 'user      id'.&#xD;&#xA;   at System.Data.Common.DbConnectionOptions.ParseInternal(Hashtable parsetable, String connectionString, Boolean buildChain, Hashtable synonyms, Boolean firstKey)&#xD;&#xA;   at System.Data.Common.DbConnectionOptions..ctor(String connectionString, Hashtable synonyms, Boolean useOdbcRules)&#xD;&#xA;   at System.Data.SqlClient.SqlConnectionString..ctor(String connectionString)&#xD;&#xA;   at System.Data.SqlClient.SqlConnectionFactory.CreateConnectionOptions(String connectionString, DbConnectionOptions previous)&#xD;&#xA;   at System.Data.ProviderBase.DbConnectionFactory.GetConnectionPoolGroup(DbConnectionPoolKey key, DbConnectionPoolGroupOptions poolOptions, DbConnectionOptions&amp; userConnectionOptions)&#xD;&#xA;   at System.Data.SqlClient.SqlConnection.ConnectionString_Set(DbConnectionPoolKey key)&#xD;&#xA;   at System.Data.SqlClient.SqlConnection.set_ConnectionString(String value)&#xD;&#xA;   at System.Data.Entity.Infrastructure.Interception.DbConnectionDispatcher.&lt;SetConnectionString&gt;b__18(DbConnection t, DbConnectionPropertyInterceptionContext`1 c)&#xD;&#xA;   at System.Data.Entity.Infrastructure.Interception.InternalDispatcher`1.Dispatch[TTarget,TInterceptionContext](TTarget target, Action`2 operation, TInterceptionContext interceptionContext, Action`3 executing, Action`3 executed)&#xD;&#xA;   at System.Data.Entity.Infrastructure.Interception.DbConnectionDispatcher.SetConnectionString(DbConnection connection, DbConnectionPropertyInterceptionContext`1 interceptionContext)&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalConnection.InitializeFromConnectionStringSetting(ConnectionStringSettings appConfigConnection)&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalConnection.TryInitializeFromAppConfig(String name, AppConfig config)&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalConnection.Initialize()&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalConnection.get_Connection()&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalContext.get_Connection()&#xD;&#xA;   at System.Data.Entity.Database.get_Connection()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3333&lt;---&#xD;&#xA;" time="2021-07-07T15:45:55.4755010Z" statusCode="500" webHostHtmlMessage="&lt;!DOCTYPE html&gt;&#xD;&#xA;&lt;html&gt;&#xD;&#xA;    &lt;head&gt;&#xD;&#xA;        &lt;title&gt;Keyword not supported: 'user &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;id'.&lt;/title&gt;&#xD;&#xA;        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot; /&gt;&#xD;&#xA;        &lt;style&gt;&#xD;&#xA;         body {font-family:&quot;Verdana&quot;;font-weight:normal;font-size: .7em;color:black;} &#xD;&#xA;         p {font-family:&quot;Verdana&quot;;font-weight:normal;color:black;margin-top: -5px}&#xD;&#xA;         b {font-family:&quot;Verdana&quot;;font-weight:bold;color:black;margin-top: -5px}&#xD;&#xA;         H1 { font-family:&quot;Verdana&quot;;font-weight:normal;font-size:18pt;color:red }&#xD;&#xA;         H2 { font-family:&quot;Verdana&quot;;font-weight:normal;font-size:14pt;color:maroon }&#xD;&#xA;         pre {font-family:&quot;Consolas&quot;,&quot;Lucida Console&quot;,Monospace;font-size:11pt;margin:0;padding:0.5em;line-height:14pt}&#xD;&#xA;         .marker {font-weight: bold; color: black;text-decoration: none;}&#xD;&#xA;         .version {color: gray;}&#xD;&#xA;         .error {margin-bottom: 10px;}&#xD;&#xA;         .expandable { text-decoration:underline; font-weight:bold; color:navy; cursor:pointer; }&#xD;&#xA;         @media screen and (max-width: 639px) {&#xD;&#xA;          pre { width: 440px; overflow: auto; white-space: pre-wrap; word-wrap: break-word; }&#xD;&#xA;         }&#xD;&#xA;         @media screen and (max-width: 479px) {&#xD;&#xA;          pre { width: 280px; }&#xD;&#xA;         }&#xD;&#xA;        &lt;/style&gt;&#xD;&#xA;    &lt;/head&gt;&#xD;&#xA;&#xD;&#xA;    &lt;body bgcolor=&quot;white&quot;&gt;&#xD;&#xA;&#xD;&#xA;            &lt;span&gt;&lt;H1&gt;Server Error in '/' Application.&lt;hr width=100% size=1 color=silver&gt;&lt;/H1&gt;&#xD;&#xA;&#xD;&#xA;            &lt;h2&gt; &lt;i&gt;Keyword not supported: 'user &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;id'.&lt;/i&gt; &lt;/h2&gt;&lt;/span&gt;&#xD;&#xA;&#xD;&#xA;            &lt;font face=&quot;Arial, Helvetica, Geneva, SunSans-Regular, sans-serif &quot;&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt; Description: &lt;/b&gt;An unhandled exception occurred during the execution of the current web request. Please review the stack trace for more information about the error and where it originated in the code.&#xD;&#xA;&#xD;&#xA;            &lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt; Exception Details: &lt;/b&gt;System.ArgumentException: Keyword not supported: 'user &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;id'.&lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt;Source Error:&lt;/b&gt; &lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;table width=100% bgcolor=&quot;#ffffcc&quot;&gt;&#xD;&#xA;               &lt;tr&gt;&#xD;&#xA;                  &lt;td&gt;&#xD;&#xA;                      &lt;code&gt;&lt;pre&gt;&#xD;&#xA;&#xD;&#xA;Line 3331:&#xD;&#xA;Line 3332:            // handle to the database connection object&#xD;&#xA;&lt;font color=red&gt;Line 3333:            var connection = context.Database.Connection;&#xD;&#xA;&lt;/font&gt;Line 3334:            Boolean closeconnection = false;&#xD;&#xA;Line 3335:&lt;/pre&gt;                      &lt;/code&gt;&#xD;&#xA;&#xD;&#xA;                  &lt;/td&gt;&#xD;&#xA;               &lt;/tr&gt;&#xD;&#xA;            &lt;/table&gt;&#xD;&#xA;&#xD;&#xA;            &lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt; Source File: &lt;/b&gt; F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs&lt;b&gt; &amp;nbsp;&amp;nbsp; Line: &lt;/b&gt; 3333&#xD;&#xA;            &lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;b&gt;Stack Trace:&lt;/b&gt; &lt;br&gt;&lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;table width=100% bgcolor=&quot;#ffffcc&quot;&gt;&#xD;&#xA;               &lt;tr&gt;&#xD;&#xA;                  &lt;td&gt;&#xD;&#xA;                      &lt;code&gt;&lt;pre&gt;&#xD;&#xA;&#xD;&#xA;[ArgumentException: Keyword not supported: &amp;#39;user      id&amp;#39;.]&#xD;&#xA;   System.Data.Common.DbConnectionOptions.ParseInternal(Hashtable parsetable, String connectionString, Boolean buildChain, Hashtable synonyms, Boolean firstKey) +6066614&#xD;&#xA;   System.Data.Common.DbConnectionOptions..ctor(String connectionString, Hashtable synonyms, Boolean useOdbcRules) +100&#xD;&#xA;   System.Data.SqlClient.SqlConnectionString..ctor(String connectionString) +61&#xD;&#xA;   System.Data.SqlClient.SqlConnectionFactory.CreateConnectionOptions(String connectionString, DbConnectionOptions previous) +29&#xD;&#xA;   System.Data.ProviderBase.DbConnectionFactory.GetConnectionPoolGroup(DbConnectionPoolKey key, DbConnectionPoolGroupOptions poolOptions, DbConnectionOptions&amp;amp; userConnectionOptions) +169&#xD;&#xA;   System.Data.SqlClient.SqlConnection.ConnectionString_Set(DbConnectionPoolKey key) +63&#xD;&#xA;   System.Data.SqlClient.SqlConnection.set_ConnectionString(String value) +93&#xD;&#xA;   System.Data.Entity.Infrastructure.Interception.DbConnectionDispatcher.&amp;lt;SetConnectionString&amp;gt;b__18(DbConnection t, DbConnectionPropertyInterceptionContext`1 c) +12&#xD;&#xA;   System.Data.Entity.Infrastructure.Interception.InternalDispatcher`1.Dispatch(TTarget target, Action`2 operation, TInterceptionContext interceptionContext, Action`3 executing, Action`3 executed) +72&#xD;&#xA;   System.Data.Entity.Infrastructure.Interception.DbConnectionDispatcher.SetConnectionString(DbConnection connection, DbConnectionPropertyInterceptionContext`1 interceptionContext) +360&#xD;&#xA;   System.Data.Entity.Internal.LazyInternalConnection.InitializeFromConnectionStringSetting(ConnectionStringSettings appConfigConnection) +269&#xD;&#xA;   System.Data.Entity.Internal.LazyInternalConnection.TryInitializeFromAppConfig(String name, AppConfig config) +33&#xD;&#xA;   System.Data.Entity.Internal.LazyInternalConnection.Initialize() +130&#xD;&#xA;   System.Data.Entity.Internal.LazyInternalConnection.get_Connection() +13&#xD;&#xA;   System.Data.Entity.Internal.LazyInternalContext.get_Connection() +87&#xD;&#xA;   System.Data.Entity.Database.get_Connection() +13&#xD;&#xA;   CodeFirstStoredProcs.&amp;lt;ReadFromStoredProcAsync&amp;gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:3333&#xD;&#xA;&#xD;&#xA;[AggregateException: One or more errors occurred.]&#xD;&#xA;   System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions) +4247326&#xD;&#xA;   System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification) +12576612&#xD;&#xA;   System.Threading.Tasks.Task`1.get_Result() +34&#xD;&#xA;   CodeFirstStoredProcs.CodeFirstStoredProcs.CallStoredProc(DbContext context, StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:3156&#xD;&#xA;   PPN.Entities.PPNContextSp.ExecSp(StoredProc procedure, IEnumerable`1 parms) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\StoredProcedures\PPNContext.cs:22&#xD;&#xA;   PPN.Service.Scheduler.OrgPublicService.GetOrgPublicInfo(String ppnDomain, Nullable`1 orgId, Nullable`1 eventMetaId, String roolUrl) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Service\Scheduler\OrgPublicService.cs:36&#xD;&#xA;   PPN.API.ViewModelService.OrgPublicViewModelService.GetOrgPublicInfo(String ppnDomain, Nullable`1 orgId, Nullable`1 eventMetaId) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\ViewModelService\OrgPublicViewModelService.cs:26&#xD;&#xA;   PPN.API.Controllers.&amp;lt;GetInfo&amp;gt;d__2.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Controllers\OrgPublicController.cs:27&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Threading.Tasks.&amp;lt;CastToObject&amp;gt;d__3`1.MoveNext() +198&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Controllers.&amp;lt;InvokeActionAsyncCore&amp;gt;d__0.MoveNext() +262&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Controllers.&amp;lt;ExecuteAsync&amp;gt;d__2.MoveNext() +481&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Controllers.&amp;lt;ExecuteAsync&amp;gt;d__0.MoveNext() +954&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task) +102&#xD;&#xA;   System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task) +64&#xD;&#xA;   System.Web.Http.Dispatcher.&amp;lt;SendAsync&amp;gt;d__1.MoveNext() +561&#xD;&#xA;&lt;/pre&gt;                      &lt;/code&gt;&#xD;&#xA;&#xD;&#xA;                  &lt;/td&gt;&#xD;&#xA;               &lt;/tr&gt;&#xD;&#xA;            &lt;/table&gt;&#xD;&#xA;&#xD;&#xA;            &lt;br&gt;&#xD;&#xA;&#xD;&#xA;            &lt;/font&gt;&#xD;&#xA;&#xD;&#xA;    &lt;/body&gt;&#xD;&#xA;&lt;/html&gt;&#xD;&#xA;">
+  <serverVariables>
+    <item name="ALL_HTTP">
+      <value string="HTTP_CONNECTION:Keep-Alive&#xD;&#xA;HTTP_ACCEPT:application/json&#xD;&#xA;HTTP_HOST:localhost:1111&#xD;&#xA;" />
+    </item>
+    <item name="ALL_RAW">
+      <value string="Connection: Keep-Alive&#xD;&#xA;Accept: application/json&#xD;&#xA;Host: localhost:1111&#xD;&#xA;" />
+    </item>
+    <item name="APPL_MD_PATH">
+      <value string="/LM/W3SVC/2/ROOT" />
+    </item>
+    <item name="APPL_PHYSICAL_PATH">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\" />
+    </item>
+    <item name="AUTH_TYPE">
+      <value string="" />
+    </item>
+    <item name="AUTH_USER">
+      <value string="" />
+    </item>
+    <item name="AUTH_PASSWORD">
+      <value string="*****" />
+    </item>
+    <item name="LOGON_USER">
+      <value string="" />
+    </item>
+    <item name="REMOTE_USER">
+      <value string="" />
+    </item>
+    <item name="CERT_COOKIE">
+      <value string="" />
+    </item>
+    <item name="CERT_FLAGS">
+      <value string="" />
+    </item>
+    <item name="CERT_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SERIALNUMBER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CERT_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CONTENT_LENGTH">
+      <value string="0" />
+    </item>
+    <item name="CONTENT_TYPE">
+      <value string="" />
+    </item>
+    <item name="GATEWAY_INTERFACE">
+      <value string="CGI/1.1" />
+    </item>
+    <item name="HTTPS">
+      <value string="off" />
+    </item>
+    <item name="HTTPS_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="INSTANCE_ID">
+      <value string="2" />
+    </item>
+    <item name="INSTANCE_META_PATH">
+      <value string="/LM/W3SVC/2" />
+    </item>
+    <item name="LOCAL_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="PATH_INFO">
+      <value string="/api/OrgPublic/GetInfo/favicon.png" />
+    </item>
+    <item name="PATH_TRANSLATED">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\api\OrgPublic\GetInfo\favicon.png" />
+    </item>
+    <item name="QUERY_STRING">
+      <value string="" />
+    </item>
+    <item name="REMOTE_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_HOST">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_PORT">
+      <value string="50749" />
+    </item>
+    <item name="REQUEST_METHOD">
+      <value string="GET" />
+    </item>
+    <item name="SCRIPT_NAME">
+      <value string="/api/OrgPublic/GetInfo/favicon.png" />
+    </item>
+    <item name="SERVER_NAME">
+      <value string="localhost" />
+    </item>
+    <item name="SERVER_PORT">
+      <value string="1111" />
+    </item>
+    <item name="SERVER_PORT_SECURE">
+      <value string="0" />
+    </item>
+    <item name="SERVER_PROTOCOL">
+      <value string="HTTP/1.1" />
+    </item>
+    <item name="SERVER_SOFTWARE">
+      <value string="Microsoft-IIS/10.0" />
+    </item>
+    <item name="URL">
+      <value string="/api/OrgPublic/GetInfo/favicon.png" />
+    </item>
+    <item name="HTTP_CONNECTION">
+      <value string="Keep-Alive" />
+    </item>
+    <item name="HTTP_ACCEPT">
+      <value string="application/json" />
+    </item>
+    <item name="HTTP_HOST">
+      <value string="localhost:1111" />
+    </item>
+  </serverVariables>
+</error>

@@ -1,0 +1,118 @@
+﻿
+<div id="invoiceDetailsSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar noPrint" id="invoiceDetailsSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Invoice Details</div>
+                <div class="pull-right">
+                    <!--<span class="expandcompress" id="invoiceDetailsSliderCompExp" ng-click="invoiceDetailsSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="userStatusSliderCloseBtn" ng-click="invoiceDetailsSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="invoiceDetailsSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="col-xs-12 org-license-wrapper">
+                    <div class="row">
+                        <div class="col-xs-12 license-org-body yesPrint">
+                            <div class="row">
+                                <div class="col-xs-12 license-org-name-sec margin-top-15">
+                                    <div class="clearfix">
+                                        <span class="pull-left"><b>BILLING INVOICE</b></span>
+                                        <span class="pull-right info"><b>{{_orgName}}</b></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 license-org-date-sec">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div><label>Invoice Date : </label> <span class="info"><b>{{_selectedBillItem.InvoiceDate | date: 'MMM dd, yyyy' : 'UTC'}}</b></span></div>
+                                            <div><label>Invoice Number : </label> <span class="info"><b>{{_selectedBillItem.InvoiceNumber}}</b></span></div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 text-right noPrint">
+                                            <div ng-click="invoiceDetailPrint()" class="cursorPointer"><span><i class="fa fa-print margin-0 margin-right-5"></i>Print</span></div>
+                                            <div ng-click="downloadInvoicePdf()" class="cursorPointer"><span><i class="fa fa-download margin-0 margin-right-5"></i>Download PDF</span></div>
+                                            <div class="info hover-link">Terms & Conditions</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 license-org-main-sec">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-3">
+                                            <div class="nTitle title-th">Billing Summary</div>
+                                            <div class="license-item-div" style="padding-left:0px;padding-right:0px;">
+                                                <div class="title-tr">Bill Type</div>
+                                                <div class="title-tr-sub">
+                                                    <span>{{_selectedBillItem.BillType}}</span>
+                                                </div>
+                                                <div class="title-tr">License Type</div>
+                                                <div class="title-tr-sub">
+                                                    <span ng-show="_selectedBillItem.LicenseTypeName">{{_selectedBillItem.LicenseTypeName}}</span>
+                                                    <span ng-show="_selectedBillItem.LicenseSubTypeName">({{_selectedBillItem.LicenseSubTypeName}})</span>
+                                                </div>
+                                                <div class="title-tr">Remarks</div>
+                                                <div class="title-tr-sub">
+                                                    <span>{{_selectedBillItem.Remarks}}</span>
+                                                </div>
+                                                <div class="title-tr">Payment Date</div>
+                                                <div class="title-tr-sub">
+                                                    <span ng-show="_selectedBillItem.PaymentDate">{{_selectedBillItem.PaidDate | date: 'MMM dd, yyyy' : 'UTC'}}</span>
+                                                    <span ng-show="!_selectedBillItem.PaymentDate">Not paid</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-9">
+                                            <div class="clearfix">
+                                                <div class="col-xs-8 nTitle title-th">Item Description</div>
+                                                <div class="col-xs-4 nTitle title-th">Amount</div>
+                                                <div class="clearfix"></div>
+                                                <div class="col-xs-12 license-item-div">
+                                                    <div class="row">
+                                                        <div class="col-xs-8">
+                                                            <div class="row">
+                                                                <div class="col-xs-12 title-tr">Your Bill Payments</div>
+                                                                <div class="col-xs-12 title-tr-sub" ng-repeat="p in _lstOfInvoiceDetails track by $index">
+                                                                    <span>{{p.ItemName}}</span>
+                                                                    <span ng-show="p.Quantity>0">({{p.Quantity}})</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-4">
+                                                            <div class="row">
+                                                                <div class="col-xs-12 title-tr">&nbsp;</div>
+                                                                <div class="col-xs-12 info text-left title-tr-sub" ng-repeat="p in _lstOfInvoiceDetails track by $index">{{p.TotalAmt | currency}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 license-price-adj-div">
+                                                    <div class="row">
+                                                        <div class="col-xs-8">
+                                                            <div class="row">
+                                                                <div class="col-xs-12 info title-tr-sub"><b>Total Amount</b></div>
+                                                                <div class="col-xs-12 info title-tr-sub"><b>Due date</b></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-4">
+                                                            <div class="row">
+                                                                <div class="col-xs-12 info text-left title-tr-sub"><b>{{_selectedBillItem.TotalAmount | currency}}</b></div>
+                                                                <div class="col-xs-12 info text-left title-tr-sub"><b>{{_selectedBillItem.DueDate | date: 'MMM dd, yyyy' : 'UTC'}}</b></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

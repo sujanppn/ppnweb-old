@@ -1,0 +1,73 @@
+﻿
+<div id="enterpriseContactFormSlider" class="popupSlide" style="display:none;margin-right:0px !important" ng-controller="EnterpriseContactFormCtrl">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="enterpriseContactFormSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Contact Form</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="sendMessageToPPNAdmin()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>SEND</span>
+                    </span>
+                    <span class="expandcompress" id="enterpriseContactFormSliderCompExp" ng-click="enterpriseContactFormSliderCompExp()">
+                        <i class="fa fa-compress"></i>
+                    </span>
+                    <span class="callSlide" id="enterpriseContactFormSliderCloseBtn" ng-click="enterpriseContactFormSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="enterpriseContactFormSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row">
+                <div class=" col-sm-10 col-sm-offset-1 ">
+                    <div class="row">
+                        <div class="col-xs-12 ">
+                            <div class="alert alert-warning fade in" style="width: 100%; text-align: left; margin-top: 10px; font-size: 12px;">
+                                <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">×</a>
+                                <p>Please send a message to PPN for enterprise license deal. You will be contacted soon. Thank you!</p>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 " ng-show="showErrorMsg">
+                            <div class="alert alert-danger fade in" style="width: 100%; text-align: left; margin-top: 10px; font-size: 12px;">
+                                <p>Please fill out the required fields !!</p>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 ">
+                            <div class="row">
+                                <div class="col-xs-12"><label>Your name</label><span style="color:red">*</span></div>
+                                <div class="col-xs-12  form-group">
+                                    <input class="form-control" ng-model="contactForm.Name" />
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 ">
+                            <div class="row">
+                                <div class="col-xs-12"><label>Contact number</label><span style="color:red">*</span></div>
+                                <div class="col-xs-12  form-group">
+                                    <input type="text" class="form-control" ng-model="contactForm.ContactNumber" />
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 ">
+                            <div class="row">
+                                <div class="col-xs-12"><label>Drop us a message</label><span style="color:red">*</span></div>
+                                <div class="col-xs-12  form-group">
+                                    <textarea class="form-control" rows="12" ng-model="contactForm.Message"></textarea>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    
+                </div>
+        </div>
+        <div class="col-xs-12 enterpriseContactFormSliderFoot"></div>
+    </div>
+
+</div>

@@ -1,0 +1,226 @@
+﻿<style>
+    .alertError {
+        padding: 4px;
+        margin-bottom: 5px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+    }
+
+    button.save-edit[disabled] {
+        background: #95b0c3;
+    }
+
+        button.save-edit[disabled]:hover {
+            background: #95b0c3;
+        }
+
+    #AddMultiPlayerSliderBody .deleteIcon i.fa {
+        background: red;
+        color: #fff;
+        padding: 3px;
+        border-radius: 100%;
+        width: 20px;
+        height: 20px;
+    }
+</style>
+<div ng-controller="AddOrgPlayerFromAllPlayerCtrl">
+    <div id="AddMultiPlayerSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="modal fade" id="dialog_confirm_map" tabindex="-1" role="dialog" aria-labelledby="dialog_confirm_mapLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title" id="myModalLabel">Confirm !</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>This will add fee into your monthly invoice.</p>
+                        <p> Do you want to continue?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <a class="btn btn-success" ng-click="confirmOk()">OK</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="AddMultiPlayerSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{Heading}}</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_saveMultiplePlayerInfo()" data-toggle="modal" id="_orgId" data-target="#confirm-delete">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+                        <span class="expandcompress" id="AddMultiPlayerSliderCompExp" ng-click="AddMultiPlayerSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="AddMultiPlayerSliderCloseBtn" ng-click="AddMultiPlayerSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="AddMultiPlayerSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+                <div class="row">
+                    <form name="signup_form" class="myForm" novalidate>
+                        <div class="col-sm-12 form-group text-right" style="width:auto; float:right"><i>Note:</i> ( <span class="text-danger">*</span> fields are mandatory)</div>
+
+                        <div ng-if="_lookupSeasonList.length == 0">
+                            <p style="text-align: center; font-size: 16px;" ng-if="isShowMessage">No active Seasons (Current or Future)</p>
+                        </div>
+                        <!--<div class="panel-body wrap-accordian" ng-if="_lookupSeasonList.length > 0">-->
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="panel-body wrap-accordian padding-top-0">
+                                    <!--<div class="clearfix"></div>-->
+                                    <div class="row pro-info-field">
+                                        <div class="clearfix" style="margin-bottom:0px;">
+                                            <div class="col-sm-5 form-group teams-season" ng-if="_lookupSeasonList.length > 0">
+
+                                                <label>Season</label>
+                                                <select style="height: initial !important;  padding-top:5px !important" class="form-control" ng-options="s.SeasonId as s.SeasonName for s in _lookupSeasonList" ng-model="commonModel.SelectedSeasonId"></select>
+                                                <!--</div>-->
+                                            </div>
+                                            <div class="col-sm-6 form-group">
+                                                <label>Group</label>
+                                                <select class="form-control" ng-options="s.OrgGroupId as s.Name for s in groupList" ng-model="commonModel.OrgGroupId"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-sm-5">
+                                    <label for="uname">
+                                        Username <span class="text-danger">*</span>
+                                    </label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="fname">
+                                        First Name
+                                        <span class="text-danger" ng-show="!item.FirstName">*</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12" ng-repeat="item in MultiPlayers track by $index">
+                            <div class="row">
+                                <div class="col-md-5 form-group">
+                                    <input type="text"
+                                           name="username{{$index}}"
+                                           placeholder="Username"
+                                           class="form-control"
+                                           ng-model="item.UserName"
+                                           ng-minlength=3
+                                           ng-maxlength=30
+                                           required
+                                           ng-unique="{key: {{$index}}, property: 'username{{$index}}'}" />
+
+
+                                    <span ng-if="signup_form['username'+$index].$error.minlength">Must be at least 3 characters.</span>
+                                    <span ng-if="signup_form['username'+$index].$error.maxlength">Can't be more than 30 characters.</span>
+                                        <!--<span  ng-show="signup_form['username'+$index].$error.pattern">Username must be letters and numbers only.</span>
+                                        <span  ng-if="signup_form['username'+$index].$error.maxlength">Can't be more then 20 characters.</span>
+                                        <span  ng-show="signup_form['username'+$index].$error.unique">Username is already taken.</span>-->
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <input type="text" class="form-control" placeholder="First Name" ng-model="item.FirstName" required />
+                                </div>
+
+                                <div class="col-md-1 text-center padding-top-5 deleteIcon">
+                                    <i ng-click="removePlayer($index)" class="fa fa-times"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 form-group">
+                            <div class="alert alert-danger" id="dublicateUserId" ng-if="_dublicateUserList.length" style="float:right;">
+                                <span ng-repeat="item in _dublicateUserList track by $index">
+                                    <strong>{{item.UserName}}</strong> already exist.
+                                    <br />
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 form-group">
+                            <button class="btn btn-success" ng-click="addAnotherPlayer()" ng-disabled="signup_form.$invalid">Add Player</button>
+                        </div>
+
+
+                        <!--<div class="col-sm-12" ng-repeat="item in MultiPlayers track by $index">
+                            <div class="col-sm-3">
+
+                                <div class="clearfix form-group">
+                                    <div class="col-sm-4">
+                                        <label class="padding-top-10">
+                                            Username
+                                        </label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                            <input type="text"
+                                                   name="username{{$index}}"
+                                                   placeholder="Username"
+                                                   class="form-control"
+                                                   ng-model="item.UserName"
+                                                   ng-minlength=3
+                                                   ng-maxlength=20
+                                                   required
+                                                   ng-unique="{key: {{$index}}, property: 'username{{$index}}'}"
+                                                   ng-pattern="/^[a-zA-Z0-9]*$/" />
+                                            <span class="text-danger" ng-show="signup_form['username'+$index].$error.required">*</span>
+                                            <span  ng-show="signup_form['username'+$index].$error.pattern">Username must be letters and numbers only.</span>
+                                    <span  ng-if="signup_form['username'+$index].$error.minlength">Must be at least 3 characters.</span>
+                                    <span  ng-if="signup_form['username'+$index].$error.maxlength">Can't be more then 20 characters.</span>
+                                    <span  ng-show="signup_form['username'+$index].$error.unique">Username is already taken.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="clearfix form-group">
+                                    <div class="col-sm-4">
+                                        <label class="padding-top-10">
+                                            First Name
+                                        </label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input type="text" class="form-control" placeholder="First Name" ng-model="item.FirstName" required />
+                                        <span class="text-danger" ng-show="!item.FirstName">*</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="clearfix form-group">
+
+                                    <i ng-click="removePlayer($index)" class="fa fa-trash">Delete</i>
+
+                                </div>
+                            </div>
+
+                            <div style="float:right">
+
+
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="alert alert-danger" id="dublicateUserId" ng-if="_dublicateUserList.length" style="float:right;">
+                                <span ng-repeat="item in _dublicateUserList track by $index">
+                                    <strong>{{item.UserName}}</strong> already exist.
+                                    <br />
+                                </span>
+                            </div>
+                            <button class="save-edit" ng-click="addAnotherPlayer()" ng-disabled="signup_form.$invalid">Add Player</button>
+                        </div>-->
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

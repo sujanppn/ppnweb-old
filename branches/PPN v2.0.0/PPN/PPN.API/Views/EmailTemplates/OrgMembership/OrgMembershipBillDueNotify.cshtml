@@ -1,0 +1,33 @@
+﻿@using PPN.API.Helper
+@model PPN.Entities.StoredProcedures.Models.Org.OrgMembershipBillDetailModel
+
+<div style="font-family: 'Open Sans', sans-serif; max-width: 800px; margin: 0 auto; padding-top: 20px">
+    @{
+        Html.RenderPartial("~/Views/EmailTemplates/Common/DoNotReply.cshtml");
+    }
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="text-align: left; padding: 15px 6% 0">
+                <div style="color: #0b9dd9; margin-bottom: 20px; margin-top: 0; text-align: center; text-transform: uppercase;">IMPORTANT NOTICE</div>
+                <p style="font-size: 13px; margin-top: 0px;">
+                    <b>Hi @Model.PlayerName</b>
+                    <br ><br>
+                    Your Membership Invoice #@Model.OrgMembershipBillId is due for @Model.OrganizationName's Membership.<br/>
+                    This matter requires your immediate attention. Please remit payment as soon as possible.<br/>
+                    Invoice #@Model.OrgMembershipBillId Date Due @Model.BillDueDate.ToShortDateString()  Amount @CommonHelper.GetUsdAmount(Model.BillTotalAmt) <br/><br/>
+
+                    Please sign in to your <a href="@CommonHelper.GetWebRootUrl()">ppnsports.com</a> account to pay your bill.
+                    <br/>
+                    <br/>
+                    If you have any questions about this invoice or the balance due on your account, please contact us immediately.<br/>
+                    We will continue to reach you to resolve this matter.
+                </p>
+            </div>
+        </div>
+        @{
+            Html.RenderPartial("~/Views/EmailTemplates/Common/OrgAddressTemplate.cshtml", Model.OrganizationId);
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+
+</div>

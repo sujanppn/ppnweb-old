@@ -1,0 +1,40 @@
+﻿@using PPN.API.ViewModel.ModulePermission
+@model ModulePermissionViewModel
+@{
+    ViewBag.Title = "Update Module";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("CreateModule", "ModulePermission", FormMethod.Post))
+{
+    <h2>@ViewBag.Title</h2>
+    <hr />
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.ModuleId)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ModuleName, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.ModuleName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ModuleName)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsActive, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.IsActive)
+                @Html.ValidationMessageFor(model => model.IsActive)
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-9">
+                <input type="submit" value="Update" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+@Html.ActionLink("Back To List", "ModuleListing")

@@ -1,0 +1,73 @@
+﻿
+<style>
+    .k-datepicker .k-input, .k-timepicker .k-input {
+        background: #FFF;
+    }
+</style>
+
+<div class="main-content">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Activity Report</h1>
+        </div>
+    </div>
+
+    <div class="clearfix">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group tryoutreppage clearfix">
+                    <div class="col-sm-2">
+                        <label>Start Date</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filter.StartDate" style="width:100%;" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label>End Date</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filter.EndDate" style="width:100%;" />
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Activity type</label>
+                        <select class='form-control' ng-model="filter.ActivityTypeId" ng-options="a.Id as a.Value for a in _lookup.ActivityTypeList">
+                            <option value="">All</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Activity</label>
+                        <select class='form-control' ng-model="filter.ActivityId" ng-options="a.PBActivityId as a.ActivityName for a in _lookup.ActivityList">
+                            <option value="">All</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <br />
+                        <input type="button" class="btn btn-primary" value="Search" ng-click="_searchActivity()" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="col-xs-12">
+            <div class="table-responsive">
+                <div class="gridTable">
+                    <div class="maingrid"
+                         k-options="activityReportGridOptions"
+                         kendo-grid="activityReportGrid"
+                         k-ng-delay="activityReportGridOptions.dataSource"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!--Row template for Activity list-->
+<script type="text/x-kendo-template" id="activityRowTemplate">
+    <tr>
+        <td>{{dataItem.ActivityName}}</td>
+        <td>{{dataItem.ActivityTypeName}}</td>
+        <td>{{dataItem.TimesPerformed}}</td>
+        <td>{{dataItem.TotalReps}}</td>
+        <td>{{dataItem.AverageReps}}</td>
+        <td>{{dataItem.AverageMeasurement}} {{dataItem.UnitShortName}}</td>
+    </tr>
+</script>

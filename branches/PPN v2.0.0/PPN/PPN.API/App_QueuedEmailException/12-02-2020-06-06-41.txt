@@ -1,0 +1,7 @@
+Exception: 
+testamrit1003421asfsaf@test.com
+System.ArgumentOutOfRangeException: Specified argument was out of the range of valid values.
+Parameter name: value
+   at System.Net.Mail.SmtpClient.set_Port(Int32 value)
+   at PPN.API.Job.EmailSender.SendEmail(EmailAccount emailAccount, String subject, String body, String fromAddress, String fromName, String toAddress, String toName, String replyTo, String replyToName, IEnumerable`1 bcc, IEnumerable`1 cc, String attachmentFileName, String attachmentFilePath) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Job\SendQueueEmailJob.cs:line 271
+   at PPN.API.Job.SendQueueEmailJob.Execute(IJobExecutionContext context) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Job\SendQueueEmailJob.cs:line 85

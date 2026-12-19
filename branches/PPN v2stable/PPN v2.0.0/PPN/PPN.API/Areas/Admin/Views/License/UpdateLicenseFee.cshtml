@@ -1,0 +1,105 @@
+﻿@using PPN.Entities.StoredProcedures.Models.License
+@model LicenseFee
+@{
+    ViewBag.Title = "Update License";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("UpdateLicenseFee", "License", FormMethod.Post, new { @class="form-horizontal"}))
+{
+<div class="row">
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.LicenseTypeName, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.DropDownListFor(model => model.LicenseTypeId, new SelectList(ViewBag.LicenseTypeList, "LicensceTypeId", "LicensceTypeName", Model.LicenseTypeId), new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.LicenseTypeId)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.LicenseDescription, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.LicenseDescription, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.LicenseDescription)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.EffectiveDate, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.EffectiveDate,"{0: MM/dd/yyyy}", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.EffectiveDate)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.CutOffDays, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.CutOffDays, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.CutOffDays)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.PricePerAdditionPlayer, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.PricePerAdditionPlayer, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.PricePerAdditionPlayer)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.IsFree, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.EditorFor(model => model.IsFree, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.IsFree)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.PlayerMonthlyFee, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.PlayerMonthlyFee, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.PlayerMonthlyFee)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.YearlyFeePerPlayer, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.YearlyFeePerPlayer, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.YearlyFeePerPlayer)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.IsIntroductory, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.EditorFor(model => model.IsIntroductory, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.IsIntroductory)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.IntroductoryMonthlyFee, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.IntroductoryMonthlyFee, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.IntroductoryMonthlyFee)
+        </div>
+    </div>
+
+    <div class="form-group clearfix">
+        @Html.LabelFor(model => model.IntroductoryYearlyFee, new { @class = "control-label col-md-2" })
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.IntroductoryYearlyFee, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.IntroductoryYearlyFee)
+        </div>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Update" class="btn btn-default btn-primary" />
+    </div>
+</div>
+}

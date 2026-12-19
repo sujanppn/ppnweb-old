@@ -1,0 +1,107 @@
+﻿
+
+
+<div id="familyInformationSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="familyInformationSliderTitleBar">
+            <div class="row">
+                <div class="pull-left"> {{TitleName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="SummitCoachFamilyInfo()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="familyInformationSliderCompExp" ng-click="familyInformationSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="familyInformationSliderCloseBtn" ng-click="familyInformationSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="familyInformationSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div>
+                    <form name="familyForm">
+                        <div class="">
+                            <div class="">
+                                <div class="pro-info-field">
+                                    <div class='address-add'>
+                                        <div class="row">
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">First Name<span style="color:red" ng-show="familyForm.firstname.$error.required">*</span></label>
+                                                <input type="text" class="form-control" placeholder="First Name" ng-model="CoachFamilyInfo.FirstName" name="firstname" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Last Name<span style="color:red" ng-show="familyForm.lastname.$error.required">*</span></label>
+                                                <input type="text" class="form-control" placeholder="Last Name" ng-model="CoachFamilyInfo.LastName" name="lastname" required>
+                                            </div>
+                                        </div><div class="row">
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Phone Number</label>
+                                                <input type="text"  class="form-control" placeholder="Phone Number" ng-model="CoachFamilyInfo.PhoneNumber" name="phonenumber" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Cell Phone</label>
+                                                <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" placeholder="Cell Phone" ng-model="CoachFamilyInfo.CellNumber" name="phone" required>
+                                            </div>
+                                        </div><div class="row">
+
+                                            <div class="col-md-6 form-group">
+                                                <label for="city">Email<span style="color:red" ng-show="familyForm.email.$error.required">*</span></label>                                                
+                                                <input type="text" class="form-control" placeholder="Email" ng-model="CoachFamilyInfo.Email" name="email" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Relationship</label>
+                                                <select class="form-control" ng-model="CoachFamilyInfo.RelationId" ng-options="relation.Id as relation.Value for relation in GetRelationList" required></select>
+                                            </div>
+                                        </div><div class="row">
+                                            <div class="col-md-12 form-group">
+                                                
+                                                <label for="city">Address<span style="color:red" ng-show="familyForm.address.$error.required">*</span></label>
+                                                <input type="text" class="form-control form-group" placeholder="Street Address/P.O Box" ng-model="CoachFamilyInfo.Address1" name="address" required>
+
+                                                <input type="text" class="form-control" placeholder="Suite Apartment number" ng-model="CoachFamilyInfo.Address2" name="address2" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <!--<label>City<span style="color:red">*</span></label>-->
+                                                <label for="city">City<span style="color:red" ng-show="familyForm.city.$error.required">*</span></label>
+                                                <input type="text" class="form-control" placeholder="City" ng-model="CoachFamilyInfo.City" name="city" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label>Country</label>
+                                                <select class="form-control" ng-model="CoachFamilyInfo.CountryId" ng-options="country.Id as country.Value for country in GetCountryList" ng-change="CountrySelectedIndexChange()"></select>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-md-6 form-group">
+                                                <label>State</label>
+                                                <select class="form-control" ng-model="CoachFamilyInfo.StateId" ng-options="state.Id as state.Value for state in StateListByCountryID"></select>
+                                            </div>
+
+                                            <div class="col-md-6 form-group">
+                                                <label>Zip Code<span style="color:red" ng-show="familyForm.zip.$error.required">*</span></label>
+                                                <input type="text" class="form-control intValidation" placeholder="Zip Code" ng-model="CoachFamilyInfo.ZipCode" name="zip" required maxlength="10"><span id="errmsg"></span>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-md-12 grayBgchecked checkbox">
+                                                <input type="checkbox" id='{{$index+1}}' class="k-checkbox" ng-model="CoachFamilyInfo.IsEmergencyContact">
+                                                <label class="k-checkbox-label" for="{{$index+1}}"> Emergency Contact</label>
+                                            </div>
+                                        </div>
+                                        <!-- eo row1 -->
+                                        <!-- eo address add -->
+                                    </div>
+                                </div>
+                                <!--<div class="modal-footer">
+                                    <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                                    <button type="button" class="btn btn-save" ng-click="SummitCoachFamilyInfo()">Save</button>
+                                </div>-->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

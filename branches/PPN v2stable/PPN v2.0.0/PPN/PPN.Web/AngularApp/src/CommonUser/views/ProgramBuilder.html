@@ -1,0 +1,1702 @@
+﻿<style>
+    .km-pane-wrapper {
+        z-index: 1000;
+        min-height: 900px;
+        display: none;
+    }
+
+    .modal-backdrop {
+        z-index: 999 !important;
+    }
+
+    .EmailSuggestionButton {
+        border-radius: 40px;
+        width: 45px;
+        height: 45px;
+        text-align: center;
+        padding: 10px;
+        margin-top: -50px;
+    }
+</style>
+<link href="Content/scheduler.css" rel="stylesheet" />
+
+<div class="main-content" id="pb_content">
+
+    <div kendo-scheduler="scheduler" k-options="schedulerOptions" id="scheduler" style="display:none; min-height:600px;z-index:9999999!important;">
+        <span k-event-template class='custom-event'>{{dataItem.title}}</span>
+        <div k-all-day-event-template class='custom-all-day-event'>{{dataItem.title}}</div>
+    </div>
+
+    <script type="text/x-kendo-template" id="customEditorTemplate" class="editEventModal">
+        <ng-include src="'AngularApp/src/CommonUser/views/coachEventTemplate.html'" ng-if="isCoach"></ng-include>
+        <ng-include src="'AngularApp/src/CommonUser/views/playerEventTemplate.html'" ng-if="!isCoach"></ng-include>
+    </script>
+
+    <div class='r-below-header'>
+        <div class='col-xs-12 r-page-title'>
+            <h1>PROGRAM BUILDER</h1>
+        </div>
+    </div>
+    <div class="col-xs-12">
+        <div class="clearfix">
+            <ul class="tabs nav nav-pills" id="mainTabs">
+                <li><a class="clickherePrograms current text-capitalize">PROGRAMS</a></li>
+                <li><a class="clickhereActivities text-capitalize" ng-click="getActivitesLst()">ACTIVITIES</a></li>
+                <li><a class="clickhereMyDrills text-capitalize" ng-click="getMyDrills()" ng-show="isCoach==true && isSuperUser!=true">MY DRILLS</a></li>
+            </ul>
+
+            <!--Program Builder Tab-->
+            <div class="col-xs-12 clickhereProgramscont thisTab boxWrapper" style="display:block;">
+                <div class="row">
+                    <!--Program search bar-->
+                    <div class="col-xs-12 top10 addProgramsBar" style="display:block;">
+                        <div class="row" style="margin-bottom:10px;margin-top:-30px;">
+                            <a class="fs-14 not-this-class cursorPointer padding-left-5 padding-right-5 pull-right" ng-click="openCopyProgramToChildOrgSlider()" style="color:#777"><i class="fa fa-fw fa-clone" aria-hidden="true"></i>Copy To Organization</a></>
+                        </div>
+                        <div class="row">
+                            <button class="btn btn-add addPrograms callSlide pull-right" id="addProgramsBtn" style="margin-left: 15px;" ng-click="addProgramsBtn()"><i class="fa fa-plus"></i> ADD PROGRAM</button>
+                            <div class="search-wrap pull-right">
+                                <div class="search-all input-group pro-info-field" style="width:260px !important">
+                                    <input class="form-control" type="text" placeholder="Search" ng-model="_search.ProgramName" ng-enter="searchPrograms()" style="width:210px !important">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-submit SearchBtn" type="button" ng-click="searchPrograms()"><i class="fa fa-search"></i></button>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!--<div class="top5" style="margin-left:10px;float:left;">
+                                <input type="checkbox" id="1" class="k-checkbox"><label class="k-checkbox-label" for="1"> PPN Cloud</label>
+                            </div>-->
+                        </div>
+                    </div>
+
+                    <!--Program grid-->
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="table-responsive programeList">
+                                <div class="gridTable">
+                                    <div class="maingrid"
+                                         options="programGrid_kOptionsForBuilder"
+                                         kendo-grid="programGrid"
+                                         k-ng-delay="programGrid_kOptionsForBuilder.dataSource"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Program Add/Edit form-->
+                    <div id="addPrograms" class="popupSlide" style="display:none;">
+                        <div class="row">
+                            <div class="col-xs-12 popUpTitleBar" id="addProgramsTitleBar">
+                                <div class="row">
+                                    <div class="pull-left">
+                                        Program
+
+                                    </div>
+                                    <div style="color: #CC0000;float:left;margin-top:10px; padding-left:5px;" ng-if="_program.IsUsed==true">
+                                        Note: This template is already in use.
+                                    </div>
+                                    <div class="pull-right">
+
+
+                                        <span class="save-edit" ng-click="_saveProgram()">
+                                            <i class="fa fa-floppy-o pull-left"></i><span>SAVE</span>
+                                        </span>
+                                        <span class="save-edit" ng-if="_program.PBTemplateId>0" ng-click="_saveAsProgram()">
+                                            <i class="fa fa-floppy-o pull-left"></i><span>SAVE AS</span>
+                                        </span>
+                                        <span class="save-edit" ng-if="_program.IsPublished==true && _program.PBTemplateId>0" ng-click="_scheduleProgram(_program)"
+                                              permission-check permission-name="ProgramSchedule">
+                                            <i class="fa fa-floppy-o pull-left"></i><span>SCHEDULE</span>
+                                        </span>
+                                        <span class="expandcompress" id="addProgramsCompExp" ng-click="addProgramsCompExp()">
+                                            <i class="fa fa-expand"></i>
+                                        </span>
+                                        <span class="callSlide" id="addPrgCloseBtn" ng-click="addPrgCloseBtn()">
+                                            <i class="fa fa-times"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="addProgramsBody" class="col-xs-12 popupSlideBody">
+                                <div class="row">
+                                    <!--<div class="col-xs-12 form-group" style="color: #CC0000" ng-if="_program.IsUsed==true">
+                                        Note: This template is already in use.
+                                    </div>-->
+                                    <div class="clearfix"></div>
+                                    <!--Program Builder core form-->
+                                    <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+
+                                        <div class="panel">
+                                            <div class="panel-heading panel-default-heading" role="tab" id="headingOne">
+                                                <h4 class="panel-title this-panel-title">
+                                                    <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                                        Information
+                                                    </a>
+                                                </h4>
+                                            </div>
+                                            <div id="collapseOne" class="panel-collapse" role="tabpanel" aria-labelledby="headingOne">
+                                                <div class="panel-body clearfix padding-left-right-0">
+                                                    <div class="col-xs-12">
+                                                        <div class="row">
+                                                            <div class="col-xs-12 col-sm-6">
+                                                                <div class="row">
+                                                                    <div class="col-xs-5 col-md-4 top5 form-group"><label>Program Name</label><span style="color:red">*</span></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                                        <input type="text" class="form-control" ng-model="_program.PBTemplateName" />
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="col-xs-5 col-md-4 top5 form-group"><label>Category</label><span style="color:red">*</span></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                                        <select class='form-control' ng-model="_program.PBTemplateCategoryId"
+                                                                                ng-options="a.Id as a.Value for a in _lookupP.TemplateCategories"
+                                                                                ng-change="onChangePBCategory()">
+                                                                            <option value="">--- Select category ---</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="col-xs-5 col-md-4 top5 form-group" ng-show="isPBSports"><label>Sport</label><span style="color:red">*</span></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group" ng-show="isPBSports">
+                                                                        <select class='form-control' ng-model="_tempPBSportId"
+                                                                                ng-options="a.Id as a.Value for a in _lookupP.Sports | filter:{ LookupName: _sportsName }"
+                                                                                ng-change="getPBActivityGroupsBySports()">
+                                                                            <option value="">--- Select sport ---</option>
+                                                                        </select>
+                                                                    </div>
+
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-xs-5 col-md-4 top5 form-group"><label>Activity TAB</label><span style="color:red">*</span></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group add-new-items-hitter multiselct">
+                                                                        <!--<input kendo-multi-select="activityGroup_pMultiselect" k-options="kOptions_ActivityGroups" k-ng-model="_program.ActivityGroupIds"/>-->
+
+                                                                        <multi-select output-model="act"
+                                                                                      input-model="ActivityGroupsMultiSelect"
+                                                                                      button-label="Value"
+                                                                                      item-label="Value"
+                                                                                      tick-property="IsChecked"
+                                                                                      helper-elements="all none filter">
+                                                                        </multi-select>
+
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="top5" ng-if="isCoach==true">
+                                                                        <div class="col-xs-5 col-md-4 top5 form-group"><label>Use Player Evaluation Scoring</label></div>
+                                                                        <div class="col-xs-7 col-md-8 form-group">
+                                                                            <input class="pull-left" type="checkbox" kendo-mobile-switch ng-model="_program.UseScore" k-on-label="'YES'" k-off-label="'NO'" />
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                    </div>
+
+                                                                    <div class="col-xs-5 col-md-4 top5 form-group"><label>Program Description</label></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                                        <textarea class="form-control" rows="3" ng-model="_program.Description"></textarea>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-12 col-sm-6">
+                                                                <div class="row">
+                                                                    <div class="col-xs-5 col-sm-4 col-sm-offset-1 col-md-3 top5 form-group padding-right-0"><label>Program Type</label><span style="color:red">*</span></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                                        <select class='form-control' ng-model="_program.ProgramTypeId"
+                                                                                ng-options="a.Id as a.Value for a in _lookupP.ProgramTypes">
+                                                                            <option value="">--- Select program type ---</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="col-xs-5 col-sm-4 col-sm-offset-1 col-md-3 top5 form-group padding-right-0"><label>Age Level</label><span style="color:red">*</span></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                                        <select class='form-control' ng-model="_program.AgeGroupIds"
+                                                                                ng-options="a.Id as a.Value for a in _lookupAgeGroups">
+                                                                            <option value="">--- Select age level ---</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="col-xs-5 col-sm-4 col-sm-offset-1 col-md-3 top5 form-group padding-right-0"><label>Skill Level</label></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                                        <select class='form-control' ng-model="_program.PBSkillLevelId"
+                                                                                ng-options="a.Id as a.Value for a in _lookupP.SkillLevels">
+                                                                            <option value="">--- Select skill ---</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="col-xs-5 col-sm-4 col-sm-offset-1 col-md-3 top5 form-group padding-right-0"><label>Minimum Age</label></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group  modifiedNB programBuild-yearselect">
+                                                                        <input kendo-numeric-text-box k-min="0" k-max="50" k-format="'#'"
+                                                                               ng-model="_program.MinimumAge" style="margin-left: 13px;" />
+                                                                        <span style="display:inline-block;width:27px;text-align:left;">years</span>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="col-xs-5 col-sm-4 col-sm-offset-1 col-md-3 top5 form-group padding-right-0"><label>Security</label></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                                        <select class='form-control' ng-model="_program.SecurityType">
+                                                                            <option value="PR">Private</option>
+                                                                            <option ng-if="isCoach" value="OR">Organization</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="col-xs-5 col-sm-4 col-sm-offset-1 col-md-3 top5 form-group padding-right-0"><label>Publish</label></div>
+                                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                                        <input type="checkbox" class="k-checkbox" style="display:inline-block" ng-model="_program.IsPublished" id="programPublish" /><label class="k-checkbox-label" for="programPublish"></label>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="clearfix"></div>
+                                                            <div class="col-xs-12">
+                                                                <input type="button" class="btn btn-add" value="Generate Template" ng-click="generateActivityTabs()" ng-if="_program.IsUsed!=true" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                    <!--Dynamic Activity group tabs-->
+                                    <div class="activiterWrapDragSec"></div>
+                                    <div class="col-xs-7 form-group padding-right-0" ng-if="tabs.length>0" id="dynamicTabSection">
+                                        <ul class="tabs nav nav-pills" ng-sortable="_configPbTabs">
+                                            <li ng-repeat="tab in tabs track by $index" ng-click="onTabClick(tab.ActivityGroupId)">
+                                                <a href="" class="act-tab text-capitalize" id="tabs_{{tab.ActivityGroupId}}">{{tab.ActivityGroupName}}</a>
+                                            </li>
+                                        </ul>
+                                        <div class="col-xs-12 top10">
+                                            <div class="activiterWrap row">
+                                                <div>
+                                                    <!--<h4 style="padding:0;margin:0;">{{activeTab.ActivityGroupName}}</h4>-->
+                                                    <div class="prg-controlles clearfix pull-left">
+                                                        <div class="pull-left"><label class="top5">Sections:</label></div>
+                                                        <div class="pull-left">
+                                                            <ppn-counter value="activeTab.SituationCount"
+                                                                         min="0"
+                                                                         max="999"
+                                                                         onincrease="addSituationContainer()"
+                                                                         ondecrease="removeSituationContainer()"
+                                                                         decreaserule="removeSituationContainerValidation()"
+                                                                         hidebtnplus="true"></ppn-counter>
+                                                        </div>
+                                                        <div class="pull-left">
+                                                            <label class="top5">Activities:</label>
+                                                        </div>
+                                                        <div class="pull-left inline-block">
+                                                            <ppn-counter value="activeTab.ActivityCount"
+                                                                         min="0"
+                                                                         max="999"
+                                                                         onincrease="addActivityContainer()"
+                                                                         ondecrease="removeActivityContainer()"
+                                                                         increaserule="addActivityContainerValidation()"></ppn-counter>
+                                                        </div>
+                                                    </div>
+
+                                                    <span class="pb-total-duration pull-right"><label>Total duration (mins):&nbsp;</label>{{activeTab.Duration || 0}}</span>
+                                                    <div class="clearfix"></div>
+                                                    <hr />
+                                                </div>
+                                                <div class="col-xs-12 program-wrap-enscroll padding-left-right-0" style="width:100%">
+                                                    <!--Activity container for DND acc. to activity group tab-->
+                                                    <div class="program-wrap" ng-if="activeTab!=null" id="situations-wrapper"></div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--Activity Lists-->
+                                    <div class="col-xs-5 form-group" style="padding-top:46px;" ng-if="tabs.length>0&&activeTab!=null">
+                                        <div style="color: #CC0000; float: left; margin-top: 10px;padding-left: 5px;">* Indicates System Activity</div>
+
+                                        <div class="activiterWrap clearfix" id="activitiesFixed">
+                                            <div class="col-xs-12 padding-left-right-0 filter-search-wrapper">
+                                                <div class="row">
+                                                    <div class="col-xs-12 col-md-5">
+                                                        <select class='form-control' ng-model="_search.PBActivityTypeId"
+                                                                ng-options="a.Id as a.Value for a in _lookupA.ActivityTypes"
+                                                                ng-change="_searchPBActivityList()">
+                                                            <option value="">All</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-xs-12 col-md-7">
+                                                        <div class="nsearch-wrap">
+                                                            <div class="pull-left">
+                                                                <input class="form-control" type="text" placeholder="Search activities" ng-model="_search.PBActivityName" ng-enter="_searchPBActivityList()" style="width:100%">
+                                                            </div>
+                                                            <div class="pull-left" ng-click="_searchPBActivityList()"><i class="fa fa-search"></i></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                            </div>
+
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <ul class="break-wrapper" ng-sortable="_breakConfig()">
+                                                        <li class="programeIn" ng-repeat="b in breakList track by $index">
+                                                            <div class="break"><div>{{b.ActivityName}} (Drag drop &amp; set time)</div></div>
+                                                        </li>
+                                                    </ul>
+                                                    <div class="programeBuilderWrap">
+                                                        <ul class="programBuild selectPrograme programBuild-no-border" ng-sortable="_masterConfig()">
+                                                            <!--<li class="programeIn" ng-repeat="m in actListMaster | filter:_search.PBActivityName | orderBy: 'ActivityName' track by $index">-->
+                                                            <li class="programeIn" ng-repeat="m in actListMaster | orderBy: 'ActivityName' track by $index">
+                                                                <div class="activity-list-wrapper clearfix">
+                                                                    <div class="list-handel pull-left">
+                                                                        <i class="fa fa-fw fa-arrows"></i>
+                                                                    </div>
+                                                                    <div class="list-body pull-left">
+                                                                        <div class="list-title">
+                                                                            <span class="hover-link" ng-click="_previewActivity(m.PBActivityId)">{{m.ActivityName}}</span>
+                                                                            <span ng-if="m.SecurityTypeFullName=='SYSTEM'" style="color:#CC0000;">*</span>
+                                                                        </div>
+                                                                        <div class="list-extra clearfix">
+                                                                            <span class="pull-left act-time">{{m.SuggestedDuration}} mins</span>
+
+                                                                            <span class="pull-right act-rating">
+                                                                                <i class="fa fa-fw fa-star"></i>
+                                                                                <i class="fa fa-fw fa-star"></i>
+                                                                                <i class="fa fa-fw fa-star"></i>
+                                                                                <i class="fa fa-fw fa-star"></i>
+                                                                                <i class="fa fa-fw fa-star"></i>
+                                                                            </span>
+
+                                                                            <span class="pull-right act-media">
+                                                                                <!--<i class="fa fa-fw fa-film" title="Preview video" ng-click="loadVideo(m.VideoPath)" ng-if="m.VideoPath && m.VideoPath.length"></i>-->
+                                                                                <i class="fa fa-fw fa-film" title="Preview video" ng-click="loadVideo(m.VideoPath)" ng-if="m.VideoPath && m.VideoPath.length && m.VideoPath[0].IsUrl!=true"></i>
+                                                                                <i class="fa fa-fw fa-film" title="Preview video" ng-click="openVideoPlayer(m.VideoPath[0].FileUrl)" ng-if="m.VideoPath && m.VideoPath.length && m.VideoPath[0].IsUrl==true"></i>
+                                                                            </span>
+                                                                            <span class="pull-right act-media">
+                                                                                <i class="fa fa-fw fa-camera" title="Preview images" ng-click="previewImages(m.ImagePath)" ng-if="m.ImagePath.length && m.ImagePath.length"></i>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <i class="fa fa-fw fa-arrow-circle-o-down list-download pull-right"></i>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                    <div class="col-xs-12 col-sm-7">
+                                        <div class="row">
+                                            <div class="col-xs-3 form-group top5"><label>Program Notes</label></div>
+                                            <div class="col-xs-9 form-group"><textarea class="form-control" rows="3" ng-model="_program.Notes"></textarea></div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                    <div class="col-xs-12 addProgramFoot"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Activity Builder Tab-->
+            <div class="col-xs-12 clickhereActivitiescont thisTab boxWrapper" style="display:none;">
+                <div class="row">
+                    <!--Activity search bar-->
+                    <button class="btn btn-primary pull-right EmailSuggestionButton" ng-click="sendEmailSuggestion()" title="Activity Email Suggestion" style="margin-left: 15px;"><i class="fa fa-envelope-open"></i></button>
+                    <div class="col-xs-12 top10">
+                        <div class="row">
+                            <button class="btn btn-add pull-right addActivitiesButton callSlide" ng-if="isSuperUser==true" id="addActivitiesBtn" ng-click="addActivitiesBtn()" style="margin-left: 15px;"><i class="fa fa-plus"></i> Add Activity</button>
+                            <div class="search-wrap pull-right">
+                                <div class="search-all input-group pro-info-field" style="width:260px !important">
+                                    <input class="form-control" type="text" placeholder="Search" ng-model="_search.ActivityName" ng-enter="searchActivities(1)" style="width:210px !important">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-submit SearchBtn" type="button" ng-click="searchActivities(1)"><i class="fa fa-search"></i></button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Activity grid-->
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="table-responsive programeList" style="display:block;">
+                                <div class="gridTable">
+                                    <div class="maingrid"
+                                         options="activityGrid_kOptions"
+                                         kendo-grid="activityGrid"
+                                         k-ng-delay="activityGrid_kOptions.dataSource"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--My Drills Tab-->
+            <div class="col-xs-12 clickhereMyDrillscont thisTab boxWrapper" style="display:none;">
+                <div class="row">
+                    <!--Activity search bar-->
+                    <button class="btn btn-primary pull-right EmailSuggestionButton" ng-click="sendEmailSuggestion()" title="Activity Email Suggestion" style="margin-left: 15px;"><i class="fa fa-envelope-open"></i></button>
+                    <div class="col-xs-12 top10">
+                        <div class="row">
+                            <button class="btn btn-add pull-right addActivitiesButton callSlide" ng-if="isCoach==true && isSuperUser!=true" id="addActivitiesBtn" ng-click="addActivitiesBtn()" style="margin-left: 15px;"><i class="fa fa-plus"></i> Add Activity</button>
+                            <div class="search-wrap pull-right">
+                                <div class="search-all input-group pro-info-field" style="width:260px !important">
+                                    <input class="form-control" type="text" placeholder="Search" ng-model="_search.DrillActivityName" ng-enter="searchActivities(1)" style="width:210px !important">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-submit SearchBtn" type="button" ng-click="searchActivities(1)"><i class="fa fa-search"></i></button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Activity grid-->
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="table-responsive programeList" style="display:block;">
+                                <div class="gridTable">
+                                    <div class="maingrid"
+                                         options="activityGrid_kOptions"
+                                         kendo-grid="activityDrillGrid"
+                                         k-ng-delay="activityGrid_kOptions.dataSource"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!--Activity Add/Edit form-->
+    <div class="popupSlide boxWrapper paddingAll thisTab" id="addActivities" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="addActivitiesTitleBar">
+                <div class="row">
+                    <div class="pull-left">
+                        Activity
+                    </div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-if="_activity.PBActivityId>0" ng-click="_saveAsActivity()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>SAVE AS</span>
+                        </span>
+                        <span class="save-edit-contd" ng-click="_saveActivity(true)">
+                            <i class="fa fa-arrow-circle-right pull-left"></i><span>SAVE &amp; CONTINUE EDIT</span>
+                        </span>
+                        <span class="save-edit" ng-click="_saveActivity(false)">
+                            <i class="fa fa-floppy-o pull-left"></i><span>SAVE</span>
+                        </span>
+                        <span class="expandcompress" id="addActivitiesCompExp" ng-click="addActivitiesCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="addActivitiesCloseBtn" ng-click="addActivitiesCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 popupSlideBody" id="addActivitiesBody">
+                <div class="col-xs-12 form-group" style="color: #CC0000" ng-if="_activity.IsUsed==true">
+                    Note: This template is already in use.
+                </div>
+                <div class="clearfix">
+                    <div class="inner-tab-wrapper">
+                        <ul class="tabs nav nav-pills subTabUl">
+                            <li><a class="clickhereActivityInfo current text-capitalize">Information</a></li>
+                            <li><a class="clickhereActivityMedia text-capitalize">Media</a></li>
+                        </ul>
+
+                        <!--Activity info tab-->
+                        <div class="col-xs-12 clickhereActivityInfoArea thisSubTab boxWrapper" style="display:none;">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="row">
+                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Activity Name</label><span style="color:red">*</span></div>
+                                                <div class="col-xs-7 col-md-8 form-group"><input type="text" class="form-control" ng-model="_activity.ActivityName" /></div>
+                                                <div class="clearfix"></div>
+                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Category</label><span style="color:red">*</span></div>
+                                                <div class="col-xs-7 col-md-8 form-group">
+                                                    <span>
+                                                        <select class='form-control' ng-model="_activity.PBTemplateCategoryId"
+                                                                ng-options="a.Id as a.Value for a in _lookupA.TemplateCategories"
+                                                                ng-change="onChangeCategory()" ng-disabled="isMyDrillTab==true">
+                                                            <option value="">--- Select category ---</option>
+                                                        </select>
+                                                    </span>
+                                                </div>
+                                                <div ng-show="isSports">
+                                                    <div class="col-xs-5 col-md-4 top5 form-group"><label>Sport</label></div>
+                                                    <div class="col-xs-7 col-md-8 form-group">
+                                                        <span>
+                                                            <select class='form-control' ng-model="_tempActivitySportId"
+                                                                    ng-options="a.Id as a.Value for a in _lookupA.Sports  | filter:{ LookupName: _sportsName }"
+                                                                    ng-change="getActivityCategoryByType()">
+                                                                <option value="">--- Select sport ---</option>
+                                                            </select>
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Activity Type</label><span style="color:red">*</span></div>
+                                                <div class="col-xs-7 col-md-8 form-group">
+                                                    <span>
+                                                        <select class='form-control' ng-model="_activity.PBActivityTypeId"
+                                                                ng-options="a.Id as a.Value for a in _lookupA.ActivityTypes"
+                                                                ng-change="getActivityCategoryByType()" ng-disabled="isMyDrillTab==true">
+                                                            <option value="">--- Select activity type ---</option>
+                                                        </select>
+                                                    </span>
+                                                </div>
+
+                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Activity Category</label><span style="color:red">*</span></div>
+                                                <div class="col-xs-7 col-md-8 form-group">
+                                                    <span>
+                                                        <select class="form-control" ng-model="_activity.PBActivityCategoryId"
+                                                                ng-options="a.Id as a.Value for a in _lookupA.ActivityCategories">
+                                                            <option value="">--- Select activity category ---</option>
+                                                        </select>
+                                                    </span>
+                                                </div>
+
+                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Publish</label></div>
+                                                <div class="col-xs-7 col-md-8 form-group">
+                                                    <input type="checkbox" style="display:inline-block" ng-model="_activity.IsPublished" class="k-checkbox" id="activityPublish" />
+                                                    <label class="k-checkbox-label" for="activityPublish"></label>
+                                                </div>
+                                                <div class="clearfix"></div>
+
+                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Use in KPM</label></div>
+                                                <div class="col-xs-7 col-md-8 form-group">
+                                                    <input kendo-mobile-switch type="checkbox" data-ng-change="HasUseofKPMChanged()" ng-model="_activity.UseinKPM" k-on-label="'YES'" k-off-label="'NO'" />
+                                                </div>
+                                                <div class="clearfix"></div>
+
+                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Allow in players activity log</label></div>
+                                                <div class="col-xs-7 col-md-8 form-group">
+                                                    <input kendo-mobile-switch type="checkbox" ng-model="_activity.UseInPlayerActivityLog" k-on-label="'YES'" k-off-label="'NO'" />
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="col-xs-5 col-sm-4 top5 form-group"></div>
+                                                <div class="col-xs-7 col-sm-8 form-group" style="margin-top: -10px;">
+                                                    <span class="pull-left"><label class="info">(Will be visible for players to log activity data)</label></span>
+                                                </div>
+                                                
+                                                <div class="col-xs-5 col-md-4  form-group" ng-if="isMyDrillTab!=true"><label>Security</label></div>
+                                                <div class="col-xs-7 col-md-8 form-group" ng-if="isMyDrillTab!=true">
+                                                    <select class='form-control' ng-model="_activity.SecurityType" ng-if="isMyDrillTab!=true">
+                                                        <option value="null">-- Select security type --</option>
+                                                        <option value="PR">Private</option>
+                                                        <option ng-if="isCoach" value="OR">Organization</option>
+                                                        <option ng-if="isCoach" value="SY">System</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="row">
+                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 padding-right-0"><label>Measurement</label></div>
+                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                    <div class="row">
+                                                        <div class="col-xs-8">
+                                                            <select class="form-control" ng-model="_activity.MeasurementTypeId"
+                                                                    ng-options="a.Id as a.Value for a in _lookupA.MeasurementTypes"
+                                                                    ng-change="getMeasurementUnitByType('')">
+                                                                <option value="">Select type..</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-xs-4 padding-left-0">
+                                                            <select class='form-control' ng-model="_activity.MeasurementUnitId"
+                                                                    ng-options="a.Id as a.Value for a in _lookupA.MeasurementUnits">
+                                                                <option value="">Select unit..</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group">
+                                                </div>
+                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group" style="margin-top: -10px;">
+                                                    <span class="pull-left"><input type="checkbox" class="k-checkbox" id="activityLowest" ng-model="_activity.IsLowestBest1" /><label class="k-checkbox-label info" for="activityLowest">Lowest score is the best score</label></span><br />
+                                                    <span class="pull-left"><input type="checkbox" class="k-checkbox" id="allowNegNumb1" ng-model="_activity.AllowNegativeMeasurement1" /><label class="k-checkbox-label info" for="allowNegNumb1">Allow Negative Number</label></span>
+
+                                                    <br />
+                                                    <span class="pull-left" style="color:skyblue; float:right;" ng-if="_activity.MeasurementTypeId">
+                                                        <input type="checkbox" class="k-checkbox" id="IsMeasurementPrimary1" ng-model="_activity.IsMeasurementPrimary1" ng-click="getPrimaryValue(_activity.IsMeasurementPrimary1,'measurement1');" />
+                                                        <label class="k-checkbox-label info" for="IsMeasurementPrimary1"><b>Use as default for rankings</b>  </label>
+                                                    </span>
+                                                </div>
+
+                                                <div class="clearfix"></div>
+
+                                                <div class="col-xs-5 col-sm-4 col-md-3 padding-right-0"><label>Measurement (2)</label></div>
+                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                    <div class="row">
+                                                        <div class="col-xs-8">
+                                                            <select class="form-control " ng-model="_activity.MeasurementTypeId2"
+                                                                    ng-options="a.Id as a.Value for a in _lookupA.MeasurementTypes"
+                                                                    ng-change="getMeasurementUnitByType('2')">
+                                                                <option value="">Select type..</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-xs-4  padding-left-0">
+                                                            <select class='form-control' ng-model="_activity.MeasurementUnitId2"
+                                                                    ng-options="a.Id as a.Value for a in _lookupA.MeasurementUnits2">
+                                                                <option value="">Select unit..</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group">
+                                                </div>
+                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group" style="margin-top: -10px;">
+                                                    <span class="pull-left"><input type="checkbox" ng-model="_activity.IsLowestBest2" class="k-checkbox" id="activityLowestMes" /><label class="k-checkbox-label info" for="activityLowestMes">Lowest score is the best score</label></span><br />
+                                                    <span class="pull-left"><input type="checkbox" class="k-checkbox" id="allowNegNumb2" ng-model="_activity.AllowNegativeMeasurement2" /><label class="k-checkbox-label info" for="allowNegNumb2">Allow Negative Number</label></span>
+
+                                                    <br />
+                                                    <span class="pull-left" style="color:skyblue;" ng-if="_activity.MeasurementTypeId2">
+                                                        <input type="checkbox" class="k-checkbox" id="IsMeasurementPrimary2" ng-model="_activity.IsMeasurementPrimary2" ng-click="getPrimaryValue(_activity.IsMeasurementPrimary2,'measurement2');" />
+                                                        <label class="k-checkbox-label info" for="IsMeasurementPrimary2"><b>Use as default for rankings</b> </label>
+                                                    </span>
+
+
+
+                                                </div>
+
+                                                <div class="clearfix"></div>
+
+                                                <div class="col-xs-5 col-sm-4 col-md-3 padding-right-0"><label>Measurement (3)</label></div>
+                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                    <div class="row">
+                                                        <div class="col-xs-8">
+                                                            <select class="form-control" ng-model="_activity.MeasurementTypeId3"
+                                                                    ng-options="a.Id as a.Value for a in _lookupA.MeasurementTypes"
+                                                                    ng-change="getMeasurementUnitByType('3')">
+                                                                <option value="">Select type..</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-xs-4  padding-left-0">
+                                                            <select class='form-control' ng-model="_activity.MeasurementUnitId3"
+                                                                    ng-options="a.Id as a.Value for a in _lookupA.MeasurementUnits3">
+                                                                <option value="">Select unit..</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+
+                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group">
+                                                </div>
+                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group" style="margin-top: -10px;">
+                                                    <span class="pull-left"><input type="checkbox" ng-model="_activity.IsLowestBest3" id="activityLowestmesmes" class="k-checkbox" /><label for="activityLowestmesmes" class="k-checkbox-label info">Lowest score is the best score</label></span><br />
+                                                    <span class="pull-left"><input type="checkbox" class="k-checkbox" id="allowNegNumb3" ng-model="_activity.AllowNegativeMeasurement3" /><label class="k-checkbox-label info" for="allowNegNumb3">Allow Negative Number</label></span>
+
+                                                    <br />
+                                                    <span class="pull-left" style="color:skyblue;" ng-if="_activity.MeasurementTypeId3">
+                                                        <input type="checkbox" class="k-checkbox" id="IsMeasurementPrimary3" ng-model="_activity.IsMeasurementPrimary3" ng-click="getPrimaryValue(_activity.IsMeasurementPrimary3,'measurement3');" />
+                                                        <label class="k-checkbox-label info" for="IsMeasurementPrimary3"><b>Use as default for rankings</b> </label>
+                                                    </span>
+
+                                                </div>
+                                                <div class="clearfix"></div>
+
+                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group"><label>Tempo</label></div>
+                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                    <input type="text" class="form-control" ng-model="_activity.Tempo" placeholder="eg. 4-5-4-3" />
+                                                </div>
+                                                <div class="clearfix"></div>
+
+                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group"><label>Use Sets & Reps</label></div>
+                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                    <input kendo-mobile-switch type="checkbox" ng-model="_activity.UseSet" k-on-label="'YES'" k-off-label="'NO'" />
+                                                </div>
+                                                <div class="clearfix"></div>
+
+                                                <div ng-show="_activity.UseSet==true">
+                                                    <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group"><label>Sets</label></div>
+                                                    <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                        <select class='form-control' ng-model="_activity.TotalSets"
+                                                                ng-options="a.Id as a.Value for a in lookupStatic.Sets"></select>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+
+                                                    <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group"><label>Reps</label></div>
+                                                    <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                        <select class='form-control' ng-model="_activity.TotalReps"
+                                                                ng-options="a.Id as a.Value for a in lookupStatic.Reps"></select>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                                    <div class="panel">
+                                        <div class="panel-heading panel-default-heading" role="tab" id="headingOne">
+                                            <h4 class="panel-title this-panel-title">
+                                                <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo" class="collapsed">
+                                                    Information (Optional)
+                                                </a>
+                                            </h4>
+                                        </div>
+                                        <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingOne">
+                                            <div class="panel-body clearfix padding-left-right-0">
+                                                <div class="col-xs-12">
+                                                    <div class="row">
+                                                        <div class="col-xs-12 col-sm-6">
+                                                            <div class="row">
+                                                                <div class="col-xs-5 col-md-4  form-group"><label>Activity Description</label></div>
+                                                                <div class="col-xs-7 col-md-8 form-group">
+                                                                    <textarea class="form-control" rows="3" ng-model="_activity.Description"></textarea>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                                <div class="col-xs-5 col-md-4  form-group"><label>Security</label></div>
+                                                                <div class="col-xs-7 col-md-8 form-group">
+                                                                    <select class='form-control' ng-model="_activity.SecurityType" ng-if="isMyDrillTab!=true">
+                                                                        <option value="null">--select security type--</option>
+                                                                        <option value="PR">Private</option>
+                                                                        <option ng-if="isCoach" value="OR">Organization</option>
+                                                                        <option ng-if="isCoach" value="SY">System</option>
+                                                                    </select>
+                                                                    <select class='form-control' ng-model="_activity.SecurityType" ng-if="isMyDrillTab==true">
+                                                                        <option ng-if="isCoach" value="OR">Organization</option>
+                                                                        <option value="PR">Private</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                                <div class="col-xs-5 col-md-4  form-group"><label>Intensity</label></div>
+                                                                <div class="col-xs-7 col-md-8 form-group">
+                                                                    <select class='form-control' ng-model="_activity.IntensityId"
+                                                                            ng-options="a.Id as a.Value for a in _lookupA.Intensities">
+                                                                        <option value="">--- Select intensity ---</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Minimum Age</label></div>
+                                                                <div class="col-xs-7 col-md-8 form-group modifiedNB programBuild-yearselect">
+                                                                    <input kendo-numeric-text-box k-min="0" k-max="50" k-format="'#'"
+                                                                           ng-model="_activity.MinimumAge"
+                                                                           ng-focus="selectInputText($event)" style="margin-left: 9px;" />
+                                                                    <span style="display:inline-block;width:27px;text-align:left;">years</span>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                                <div class="col-xs-5 col-md-4 top5 form-group"><label>Duration Suggested</label></div>
+                                                                <div class="col-xs-7 col-md-8 form-group modifiedNB programBuild-yearselect">
+                                                                    <input kendo-numeric-text-box k-min="0" k-max="100000" k-format="'#'"
+                                                                           ng-model="_activity.SuggestedDuration"
+                                                                           ng-focus="selectInputText($event)" style="margin-left: 9px;" />
+                                                                    <span style="display:inline-block;width:27px;text-align:left;">minutes</span>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-12 col-sm-6">
+                                                            <div class="row">
+                                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group"><label>{{getActivityTypeNameById()}} Type</label></div>
+                                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                                    <select class="form-control" ng-model="_activity.ActivitySubTypeId"
+                                                                            ng-options="a.Id as a.Value for a in _lookupA.ActivitySubTypes">
+                                                                        <option value="">--- Select sub type ---</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group" ng-show="isExercise"><label>Body Parts</label></div>
+                                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group add-new-items-hitter multiselct" ng-show="isExercise">
+                                                                    <multi-select input-model="bodyPartsMultiSelect"
+                                                                                  button-label="Value"
+                                                                                  item-label="Value"
+                                                                                  tick-property="IsChecked"
+                                                                                  helper-elements="all none filter">
+                                                                    </multi-select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group"><label>Age Level</label></div>
+                                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group add-new-items-hitter multiselct">
+                                                                    <multi-select ng-model="selectdData"
+                                                                                  input-model="AgeGroupsMultiSelect"
+                                                                                  button-label="Value"
+                                                                                  item-label="Value"
+                                                                                  tick-property="IsChecked"
+                                                                                  helper-elements="all none filter">
+                                                                    </multi-select>
+
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group"><label>Skill Level</label></div>
+                                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group">
+                                                                    <select class='form-control' ng-model="_activity.PBSkillLevelId"
+                                                                            ng-options="a.Id as a.Value for a in _lookupA.SkillLevels">
+                                                                        <option value="">--- Select skill level ---</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                                <div class="col-xs-5 col-sm-4 col-md-3 top5 form-group"><label>Equipments</label></div>
+                                                                <div class="col-xs-7 col-sm-8 col-md-9 form-group add-new-items-hitter multiselct">
+                                                                    <!--<input kendo-multi-select="equipmentMultiselect"
+                                                                    k-options="mselect_kOptions.Equipments"
+                                                                    k-ng-model="_activity.EquipmentIds" />-->
+
+                                                                    <multi-select ng-model="selectdData"
+                                                                                  input-model="EquipmentsMultiSelect"
+                                                                                  button-label="Value"
+                                                                                  item-label="Value"
+                                                                                  tick-property="IsChecked"
+                                                                                  helper-elements="all none filter">
+                                                                    </multi-select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <!--<div class="col-xs-12 form-group padding-top-15">
+                                    <button type="button" class="btn btn-save pull-right closeAddActivities" ng-click="_saveActivity(false)">Save</button>
+                                    <button type="button" class="btn btn-save pull-right closeAddActivities" ng-click="_saveActivity(true)">Save &amp; continue edit</button>
+                                    <button type="button" class="btn btn-close pull-right closeAddActivities" ng-click="_resetActivity()">Cancel</button>
+                                </div>-->
+                            </div>
+                        </div>
+
+                        <!--Activity media tab-->
+                        <div class="col-xs-12 clickhereActivityMediaArea thisSubTab boxWrapper" style="display:none;">
+                            <div class="row">
+                                <div class="col-sm-3 top5 form-group info padding-right-0"><label>Video</label><br /> (max 5MB)</div>
+                                <div class="col-sm-9 form-group media-section">
+
+                                    <input name="video"
+                                           type="file"
+                                           kendo-upload="video"
+                                           k-options="_videoConfig"
+                                           accept="video/*" />
+
+                                    <div class="table-responsive">
+                                        <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table">
+                                            <tbody>
+                                                <tr ng-repeat="f in _activity.VideoPath | filter : {'IsUrl': false} track by $index">
+                                                    <td>{{f.FileName}}</td>
+                                                    <td class="ab-td-106">{{(f.FileSizeInBytes/1024) | number:0}} KB</td>
+                                                    <td class="ab-btn-right ab-td-230"><i class="fa fa-trash" ng-click="_deleteActivityFile(f.ActivityFileId, 'VideoPath')"> Delete</i></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 top5 form-group info padding-right-0"><label>Video URL</label></div>
+                                <div class="col-sm-9 form-group media-section">
+                                    <div class="row" ng-hide="_activity.VideoPath.length">
+                                        <div class="col-xs-12 col-sm-8 col-md-9">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-4 xs-margin-bottom-15"><input class="form-control" placeholder="Video title" ng-model="activityVideoUrlTitle" /></div>
+                                                <div class="col-xs-12 col-sm-8 xs-margin-bottom-15 padding-left-right-0">
+
+                                                    <!--<input class="form-control" placeholder="Video URL" ng-model="activityVideoUrl" />-->
+                                                    <input type="text" class="form-control" ng-pattern="/^(http[s]?:\/\/){0,1}(www\.){0,1}[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,5}[\.]{0,1}/" ng-model="activityVideoUrl">
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xs-12 col-sm-4 col-md-3 xs-margin-bottom-15">
+                                            <button class="btn btn-add" ng-click="saveActivityVideoURL()">Save URL</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table">
+                                            <tbody>
+                                                <tr ng-repeat="f in _activity.VideoPath | filter : {'IsUrl': true} track by $index">
+                                                    <td>{{f.FileTitle}}</td>
+                                                    <td><span class="hover-link" ng-click="openVideoPlayer(f.FileUrl)">{{f.FileUrl}}</span></td>
+                                                    <td class="ab-btn-right ab-td-230"><i class="fa fa-trash" ng-click="_deleteActivityFile(f.ActivityFileId, 'VideoUrl')"> Delete</i></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="clearfix"></div>
+                                <div class="col-sm-3 top5 form-group info padding-right-0"><label>Images</label><br /> (jpeg/png only, limit 5 images, max 200 KB each)</div>
+                                <div class="col-sm-9 form-group media-section">
+                                    <input name="images"
+                                           type="file"
+                                           kendo-upload="images"
+                                           k-options="_imagesConfig"
+                                           accept="image/jpeg,image/png" />
+                                    <div class="table-responsive">
+                                        <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table">
+                                            <tbody>
+                                                <tr ng-repeat="f in _activity.ImagePath track by $index">
+                                                    <td>{{f.FileName}}</td>
+                                                    <td class="ab-td-106">{{(f.FileSizeInBytes/1024)| number:0}} KB</td>
+                                                    <td class="ab-btn-right ab-td-230"><i class="fa fa-trash" ng-click="_deleteActivityFile(f.ActivityFileId, 'ImagePath')"> Delete</i></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="col-sm-3 top5 form-group info padding-right-0"><label>Instruction File</label><br /> (pdf only, max 2 MB)</div>
+                                <div class="col-sm-9 form-group media-section">
+                                    <input name="doc"
+                                           type="file"
+                                           kendo-upload="doc"
+                                           k-options="_docConfig"
+                                           accept="application/pdf" />
+                                    <div class="table-responsive">
+                                        <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table">
+                                            <tbody>
+                                                <tr ng-repeat="f in _activity.InstructionFilePath track by $index">
+                                                    <td>{{f.FileName}}</td>
+                                                    <td class="ab-td-106">{{(f.FileSizeInBytes/1024) | number:0}} KB</td>
+                                                    <td class="ab-btn-right ab-td-230"><i class="fa fa-trash" ng-click="_deleteActivityFile(f.ActivityFileId, 'InstructionFilePath')"> Delete</i></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy Program To Organization-->
+    <div id="copyProgramToChildOrgSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="copyToChildOrgSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Copy To Organization</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="copyProgramToChildOrgSliderCompExp" ng-click="copyProgramToChildOrgSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="copyProgramToChildOrgSliderCloseBtn" ng-click="copyProgramToChildOrgSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="copyProgramToChildOrgSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix margin-bottom-15">
+                    <div class="block-box">
+                        <div class="content-box">
+                            <div class="clearfix suscribe-list-wrap padding-bottom-10">
+                                <div class="col-sm-3 namecompany">
+                                    <label class="top5">To Organization</label>
+                                </div>
+                                <div class="col-sm-6 namecompany">
+                                    <select ng-options="c.OrganizationId as c.OrganizationName for c in childOrgModel.ChildOrgList" ng-model="childOrgModel.SelectedChildOrgId" ng-change="onChildOrgChange(childOrgModel.SelectedChildOrgId)" class="form-control"></select>
+                                </div>
+                                <div class="col-sm-3 optsubun text-right"><a class="btn btn-add" href="javascript:void(0)" ng-click="copyProgramToOrg()">Copy</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+
+                    <table class="table gridTableMimic table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Program Name</th>
+                                <th>Program Type</th>
+                                <th>Security Type</th>
+                                <th>Category</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in selectedProgramShowInSlider">
+                                <td>{{item.PBTemplateName}}</td>
+                                <td>{{item.ProgramTypeName}}</td>
+                                <td>{{item.SecurityTypeFullName}}</td>
+                                <td>{{item.PBTemplateCategoryName}}</td>
+                                <td>
+                                    <span class="hover-link" ng-click="removeFromSelectedList(item)">Remove</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--EmailSuggestionActivity form-->
+
+    <div class="popupSlide boxWrapper paddingAll thisTab" id="EmailSuggestionActivity" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="EmailSuggestionActivityTitleBar">
+                <div class="row">
+                    <div class="pull-left">
+                        Activity Suggestion
+                    </div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_SendAsActivitySuggestion()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Send Email</span>
+                        </span>
+                        <span class="expandcompress" id="EmailSuggestionActivityCompExp" ng-click="EmailSuggestionActivityCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="EmailSuggestionActivityCloseBtn" ng-click="EmailSuggestionActivityCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 popupSlideBody" id="EmailSuggestionActivityBody">
+                <div class="clearfix">
+                    <div class="row">
+                        <div class="clearfix xs-margin-bottom-15">
+                            <div class="col-xs-5 col-md-4 top5">
+                                <label>To</label>
+                            </div>
+                            <div class="col-xs-7 col-md-8 form-group">
+                                <input type="text" class="form-control" value="info@ppnsports.com" readonly />
+                            </div>
+                        </div>
+                        <div class="clearfix xs-margin-bottom-15">
+                            <div class="col-xs-5 col-md-4 top5 form-group">
+                                <label>Subject<span style="color:red">*</span></label>
+                            </div>
+                            <div class="col-xs-7 col-md-8 form-group">
+                                <input type="text" class="form-control" ng-model="_activity.Subject" />
+                            </div>
+                            <div class="clearfix"></div>
+
+                        </div>
+                        <div class="col-xs-5 col-md-4 top5 form-group"><label>Activity Name<span style="color:red">*</span></label></div>
+                        <div class="col-xs-7 col-md-8 form-group"><input type="text" class="form-control" ng-model="_activity.ActivityName" /></div>
+                        <div class="clearfix"></div>
+
+                        <div class="col-xs-5 col-sm-4 col-md-4 top5 padding-right-0"><label>Measurement Type</label></div>
+                        <div class="col-xs-7 col-sm-8 col-md-8 form-group">
+                            <input type="text" class="form-control" ng-model="_activity.Measurement" />
+
+                        </div>
+                        <div class="col-xs-5 col-sm-4 col-md-4 top5 padding-right-0"><label>Measurement Unit</label></div>
+                        <div class="col-xs-7 col-sm-8 col-md-8 form-group">
+                            <input type="text" class="form-control" ng-model="_activity.Unit" />
+
+                        </div>
+                        <div class="col-xs-5 col-md-4 top5 form-group"><label>Activity Description</label></div>
+                        <div class="col-xs-7 col-md-8 form-group">
+                            <span>
+                                <textarea type="text" class="form-control" ng-model="_activity.Description"></textarea>
+                            </span>
+                        </div>
+                        <div class="col-xs-5 col-md-4 top5 form-group"><label>Message</label></div>
+                        <div class="col-xs-7 col-md-8 form-group">
+                            <span>
+                                <textarea type="text" class="form-control" ng-model="_activity.Message"></textarea>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Activity Detail View-->
+    <div class="popupSlide boxWrapper paddingAll" id="previewActivities" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="previewActivitiesTitleBar">
+                <div class="row">
+                    <div class="pull-left">
+                        Activity Detail
+                    </div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="previewActivitiesCompExp" ng-click="previewActivitiesCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="previewActivitiesCloseBtn" ng-click="previewActivitiesCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 popupSlideBody" id="previewActivitiesBody">
+                <div class="clearfix">
+                    <div class="col-xs-12">
+                        <span class="pTitle">{{_activity.ActivityName}}</span>
+                    </div>
+                    <div class="clearfix"></div>
+
+                    <div class="profile-main-info profile-general-info col-xs-12 col-lg-9">
+                        <div class="clearfix">
+                            <ul class="col-xs-12 col-sm-6">
+                                <li class="clearfix"><label class="labelTagPC">Category</label><span> {{_activity.PBTemplateCategoryName}}</span></li>
+                                <li class="clearfix" ng-if="_activity.PBTemplateCategoryName=='Sports'"><label class="labelTagPC">Sport</label><span> {{_activity.ActivitySportsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Activity Type </label><span> {{_activity.ActivityTypeName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Activity Category</label><span>  {{_activity.ActivityCategoryName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Type</label><span> {{_activity.MeasurementTypeName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Unit</label><span>  {{_activity.MeasurementUnitName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Type(2)</label><span> {{_activity.MeasurementTypeName2}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Unit(2)</label><span>  {{_activity.MeasurementUnitName2}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Type(3)</label><span> {{_activity.MeasurementTypeName3}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Measurement Unit(3)</label><span>  {{_activity.MeasurementUnitName3}}</span></li>
+                            </ul>
+                            <ul class="col-xs-12 col-sm-6">
+                                <li class="clearfix"><label class="labelTagPC">{{_activity.ActivityTypeName}} Type</label><span>   {{_activity.ActivitySubTypeName}}</span></li>
+                                <li class="clearfix" ng-show="isExercise"><label class="labelTagPC">Body Parts</label><span> {{_activity.ActivityBodyPartsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Age Level</label><span> {{_activity.ActivityAgeGroupsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Intensity</label><span> {{_activity.IntensityName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Skill Level</label><span> {{_activity.PBSkillLevelName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Minimum Age</label><span> {{_activity.MinimumAge}} years</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Duration Suggested</label><span> {{_activity.SuggestedDuration}} minutes</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Security</label><span> {{_activity.SecurityTypeFullName}}</span></li>
+                                <li class="clearfix" ng-if="_activity.UseSet==true"><label class="labelTagPC">Sets</label><span> {{_activity.TotalSets}}</span></li>
+                                <li class="clearfix" ng-if="_activity.UseSet==true"><label class="labelTagPC">Reps</label><span> {{_activity.TotalReps}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Tempo</label><span> {{_activity.Tempo}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Owner</label><span> {{_activity.ActivityOwner}}</span></li>
+                            </ul>
+                            <div class="clearfix"></div>
+                            <hr />
+                            <div class="clearfix"></div>
+
+                            <ul class="col-xs-12">
+                                <li class="clearfix"><label>Equipments</label><br /><span class="info"> {{_activity.EquipmentName}}</span></li>
+                                <li class="clearfix"><label>Activity Description</label><br /><span class="info">  {{_activity.Description}}</span></li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!--Preview Activity media tab-->
+                    <div class="col-xs-12 col-lg-3">
+                        <div class="clearfix g-info">
+                            <div class="col-xs-12 top5">
+                                <label>Video</label>
+                                <i class="fa fa-film btn-media pull-right" title="Preview video" style="width:125px"
+                                   ng-click="loadVideo(_activity.VideoPath)"
+                                   ng-if="_activity.VideoPath && _activity.VideoPath.length && _activity.VideoPath[0].IsUrl!=true">&nbsp;Preview video</i>
+
+                                <span ng-repeat="f in _activity.VideoPath | filter : {'IsUrl': true} track by $index">
+                                    <i class="fa fa-film btn-media pull-right" title="{{f.FileUrl}}" style="width:125px"
+                                       ng-click="openVideoPlayer(f.FileUrl)">&nbsp;&nbsp;Video link</i>
+                                </span>
+
+                            </div>
+                            <hr />
+                            <div class="clearfix"></div>
+
+                            <div class="col-xs-12 top5">
+                                <label>Images</label>
+                                <i class="fa fa-camera btn-media pull-right" title="Preview images" style="width:125px"
+                                   ng-click="previewImages(_activity.ImagePath)"
+                                   ng-if="_activity.ImagePath && _activity.ImagePath.length > 0">&nbsp;Preview images</i>
+                            </div>
+                            <hr />
+                            <div class="clearfix"></div>
+
+                            <div class="col-xs-12 top5">
+                                <label>Instruction File</label>
+                                <i class="fa fa-file-pdf-o btn-media pull-right" title="Download file" style="width:125px"
+                                   ng-click="downloadPDF(_activity.InstructionFilePath)"
+                                   style=""
+                                   ng-if="_activity.InstructionFilePath && _activity.InstructionFilePath.length > 0">&nbsp;Download pdf</i>
+                            </div>
+                            <hr />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <!--Programs Detail View-->
+    <div class="popupSlide boxWrapper paddingAll" id="previewPrograms" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="previewProgramsTitleBar">
+                <div class="row">
+                    <div class="pull-left">Programs Detail</div>
+                    <div class="pull-right">
+                        <!--<span class="save-edit" ng-if="_program.IsPublished==true" ng-click="_scheduleProgram(_program)">
+                            <i class="fa fa-floppy-o pull-left"></i><span>SCHEDULE</span>
+                        </span>-->
+                        <span class="expandcompress" id="previewProgramsCompExp" ng-click="previewProgramsCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="previewProgramsCloseBtn" ng-click="previewProgramsCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 popupSlideBody" id="previewProgramsBody">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <span class="pTitle">{{_program.PBTemplateName}}</span>
+                    </div>
+                    <div class="clearfix"></div>
+
+                    <div class="profile-main-info profile-general-info col-xs-12">
+                        <div class="clearfix">
+                            <ul class="col-xs-12 col-sm-6">
+                                <li class="clearfix"><label class="labelTagPC">Category</label><span>{{_program.PBTemplateCategoryName}}</span></li>
+                                <li class="clearfix" ng-show="isPBSports"><label class="labelTagPC">Sport</label><span>{{_program.PBTemplateSportsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Activity Groups </label><span>{{_program.ActivityGroupName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Security</label><span>{{_program.SecurityTypeFullName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Publish</label><span>{{_program.IsPublished==true?'Yes':'No'}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Program Notes</label><span>{{_program.Notes}}</span></li>
+                            </ul>
+                            <ul class="col-xs-12 col-sm-6">
+                                <li class="clearfix"><label class="labelTagPC">Program Type</label><span>{{_program.ProgramTypeName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Age Level</label><span>{{_program.AgeGroupsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Skill Level</label><span>{{_program.SkillLevelName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Minimum Age</label><span>{{_program.MinimumAge}} years</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Use score</label><span>{{_program.UseScore==true?'Yes':'No'}}</span></li>
+                            </ul>
+                            <ul class="col-xs-12">
+                                <li class="clearfix"><label class="labelTagPC pdescLabel">Program Description</label><span>{{_program.Description}}</span></li>
+                            </ul>
+                            <div class="clearfix"></div>
+                        </div>
+
+                    </div>
+                    <div class="clearfix"></div>
+                    <br />
+                    <br />
+
+                    <div class="clearfix"></div>
+
+                    <!--Dynamic Activity group tabs-->
+                    <div class="col-xs-12 form-group" ng-if="tabs.length>0" id="dynamicTabSection">
+                        <ul class="tabs nav nav-pills">
+                            <li ng-repeat="tab in tabs track by $index" ng-click="onTabClickFromPBDetail(tab.ActivityGroupId)">
+                                <a href="" class="act-tab-detail text-capitalize" ng-class="$first?current:''" id="tabs_{{tab.ActivityGroupId}}">{{tab.ActivityGroupName}}</a>
+                            </li>
+                        </ul>
+
+                        <div class="col-xs-12  profile-general-info">
+                            <div class="row">
+                                <div class="col-xs-12  prg-controlles-detail">
+                                    <div class="pull-right">
+                                        <div class="pull-left"><label>Sections : </label><span> {{activeTab.SituationCount}}</span></div>
+                                        <div class="pull-left"><label>Activities : </label><span> {{activeTab.ActivityCount}}</span></div>
+                                        <div class="pull-left"><label>Total duration (mins) : </label><span> {{activeTab.Duration || 0}}</span></div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <!--Activity container for DND acc. to activity group tab-->
+                                    <div ng-if="activeTab!=null">
+                                        <div ng-repeat="s in activeTab.Situation track by $index" class="table-responsive  prgDetailTable">
+                                            <div class="activity-sec-name">{{s.SituationName}}</div>
+                                            <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table-bordered table" ng-if="s.Activity.length>0">
+                                                <thead>
+                                                    <tr>
+                                                        <th title="Activity Number">A.N.</th>
+                                                        <th>Activity</th>
+                                                        <th>Duration</th>
+                                                        <th>Measurements</th>
+                                                        <th>Sets &amp; Reps</th>
+                                                        <!--<th>Score</th>-->
+                                                        <!--<th>Accuracy</th>-->
+                                                        <th>Media</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-repeat="a in s.Activity track by $index" ng-if="a.length>0">
+                                                        <td style="width:30px">{{$index+1}}</td>
+                                                        <td>{{a[0].ActivityName}}</td>
+                                                        <td>{{a[0].SuggestedDuration}} mins</td>
+                                                        <td>
+                                                            <span ng-if="a[0].MeasurementTypeId>0">{{getMeasurementUnitById(a[0].MeasurementUnitId)}}&nbsp;({{getMeasurementTypeById(a[0].MeasurementTypeId)}})</span>
+                                                            <span ng-if="a[0].MeasurementTypeId2>0">, {{getMeasurementUnitById(a[0].MeasurementUnitId2)}}&nbsp;({{getMeasurementTypeById(a[0].MeasurementTypeId2)}})</span>
+                                                            <span ng-if="a[0].MeasurementTypeId3>0">, {{getMeasurementUnitById(a[0].MeasurementUnitId3)}}&nbsp;({{getMeasurementTypeById(a[0].MeasurementTypeId3)}})</span>
+                                                        </td>
+                                                        <td><span ng-if="a[0].UseSet==true">Sets: {{a[0].TotalSets}} &nbsp;&nbsp; Reps: {{a[0].TotalReps}}</span></td>
+
+                                                        <!--<td>{{a[0].IsEvaluationRequired}}</td>-->
+                                                        <!--<td>{{a[0].IsAccuracyRequired}}</td>-->
+                                                        <td>
+                                                            <!--<i class="fa fa-fw fa-film" title="Preview video" ng-click="loadVideo(a[0].VideoPath)" ng-if="a[0].VideoPath.length != null && a[0].VideoPath.length > 0"></i>-->
+                                                            <i class="fa fa-fw fa-film" title="Preview video" ng-click="loadVideo(a[0].VideoPath)" ng-if="a[0].VideoPath && a[0].VideoPath.length && a[0].VideoPath[0].IsUrl!=true"></i>
+                                                            <i class="fa fa-fw fa-film" title="Preview video" ng-click="openVideoPlayer(a[0].VideoPath[0].FileUrl)" ng-if="a[0].VideoPath && a[0].VideoPath.length && a[0].VideoPath[0].IsUrl==true"></i>
+                                                            <i class="fa fa-camera" title="Preview images" ng-click="previewImages(a[0].ImagePath)" ng-if="a[0].ImagePath.length != null && a[0].ImagePath.length > 0"></i>
+                                                            en
+                                                            <i class="fa fa-file-pdf-o" title="Download file" ng-click="downloadPDF(a[0].InstructionFilePath)" ng-if="a[0].InstructionFilePath.length != null && a[0].InstructionFilePath.length > 0"></i>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+
+                </div>
+            </div>
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <!--row template for activity list-->
+    <script type="text/x-kendo-template" id="activityRowTemplate">
+        <tr>
+            <td ng-click="_previewActivity(dataItem.PBActivityId)"><span class="hover-link">{{dataItem.ActivityName}}</span></td>
+            <td>{{dataItem.ActivityTypeName}}</td>
+            <td>{{dataItem.ActivityCategoryName}}</td>
+            <td>{{dataItem.MinimumAge}}</td>
+            <td>{{dataItem.SuggestedDuration}}</td>
+            <td>
+                <span ng-if="dataItem.SecurityType=='PR'">Private</span>
+                <span ng-if="dataItem.SecurityType=='OR'">Org</span>
+                <span ng-if="dataItem.SecurityType=='PU'">Public</span>
+                <span ng-if="dataItem.SecurityType=='SY'">System</span>
+            </td>
+            <td>
+                <!--<i class="fa fa-fw fa-film" title="Preview video" ng-click="loadVideo(dataItem.VideoPath)" ng-if="dataItem.VideoPath.length != null && dataItem.VideoPath.length > 0"></i>-->
+                <i class="fa fa-fw fa-film" title="Preview video" ng-click="loadOneVideo(dataItem.VideoPath[0].ActivityFileId)" ng-if="dataItem.VideoPath && dataItem.VideoPath.length && dataItem.VideoPath[0].IsUrl!=true"></i>
+                <i class="fa fa-fw fa-film" title="Preview video" ng-click="openVideoPlayer(dataItem.VideoPath[0].FileUrl)" ng-if="dataItem.VideoPath && dataItem.VideoPath.length && dataItem.VideoPath[0].IsUrl==true"></i>
+                <i class="fa fa-camera" title="Preview images" ng-click="previewImages(dataItem.ImagePath)" ng-if="dataItem.ImagePath.length != null && dataItem.ImagePath.length > 0"></i>
+                <i class="fa fa-file-pdf-o" title="Download file" ng-click="downloadPDF(dataItem.InstructionFilePath)" ng-if="dataItem.InstructionFilePath.length != null && dataItem.InstructionFilePath.length > 0"></i>
+            </td>
+            <td>
+                <i class="fa fa-pencil" ng-click="_editActivity(dataItem.PBActivityId)" ng-if="isSuperUser==true || (isMyDrillTab==true && dataItem.SecurityType != 'SY')"> Edit</i>
+                <i class="fa fa-trash" ng-click="_deleteActivity(dataItem.PBActivityId)" ng-if="isSuperUser==true || (isMyDrillTab==true && dataItem.SecurityType != 'SY')"> Delete</i>
+                <!--<i class="fa fa-pencil" ng-click="_editActivity(dataItem.PBActivityId)" ng-if="(_isOrgAdmin || _userId == dataItem.CreatedBy) && dataItem.SecurityType != 'SY'"> Edit</i>
+                <i class="fa fa-trash" ng-click="_deleteActivity(dataItem.PBActivityId)" ng-if="(_isOrgAdmin || _userId == dataItem.CreatedBy) && dataItem.SecurityType != 'SY'"> Delete</i>-->
+            </td>
+        </tr>
+    </script>
+
+    <!--Modal for Video player-->
+    <!--<div class="modal fade" id="videoPlayerModal" tabindex="-1" role="dialog" aria-labelledby="videoPlayerModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog" style="width:600px !important;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="videoPlayerModalLabel">Media Player</h4>
+                </div>
+                <div class="modal-body pro-info-field" id="videoPreview">
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+
+    <div id="programBuilderVideo" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="programBuilderVideoTitleBar">
+                <div class="row">
+
+                    <div class="pull-left">Media Player</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="programBuilderVideoCompExp" ng-click="programBuilderVideoCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="programBuilderVideoCloseBtn" ng-click="programBuilderVideoCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="programBuilderVideoBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix" style="background-color: white;">
+                    <!--<center>
+
+                    </center>-->
+
+                    <div id="videoPreview">
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <div>
+        <!--<ng-include src="'AngularApp/src/CommonUser/views/PBTemplateForScheduler.html'"></ng-include>-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PBTemplateForScheduler.html'></ng-include-partial>
+    </div>
+
+    <!--scheduler slider hack-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/schedulerSliderPartial.html'></ng-include-partial>
+
+    <div ng-if="isCoach">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/inviteesListForScheduler.html'></ng-include-partial>
+    </div>
+
+    <!--Coach Public Profile Section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+
+    <!-- player public profile section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+
+    <!--Location-->
+    <div class="col-xs-12" ng-if="isCoach">
+        <ng-include-partial src='AngularApp/src/CommonUser/views/saveLocationSlider.html'></ng-include-partial>
+        <ng-include-partial src="AngularApp/src/AdminCoach/views/Discount/discountListSlider.html"></ng-include-partial>
+    </div>
+    <!--end Location-->
+    <!--Event Recurrence Date Slider-->
+    <ng-include-partial src="AngularApp/src/CommonUser/views/RecurrenceEventDatesSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/CommonUser/views/addEventRecurrenceDateSlider.html"></ng-include-partial>
+
+
+    <!--event image uploader-->
+    <div id="uploadEventImageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="uploadEventImageSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Upload Event Image</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="uploadEventImage()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                        </span>
+                        <span class="expandcompress" id="uploadEventImageSliderCompExp" ng-click="uploadEventImageSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="uploadEventImageSliderCloseBtn" ng-click="uploadEventImageSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="uploadEventImageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class='col-xs-12 upload-message'>
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <span class="btn btn-primary btn-file">
+                                    Choose File <input type="file" id="eventImageUploadField" class="profileFile" accept="image/x-png, image/jpeg">
+                                </span>
+                            </span>
+                            <input type="text" class="form-control" readonly>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 margin-top-15">
+                        <div class="cropArea">
+                            <img-crop image="selectedEventImg" result-image="croppedEventImg.EventImg" result-image-size="{w:1170,h:400}" area-type="rectangle" style="width:100%;height:187px;"></img-crop>
+                        </div>
+                    </div>
+                    <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                    <div class="col-xs-12 margin-top-15 text-center">
+                        <div style="width: 100%; height: 210px; border: 2px dotted #ccc;">
+                            <img ng-src="{{croppedEventImg.EventImg}}" style="width:100%;" />
+                        </div>
+                        <span class="info"><label>Note :</label> An image of size, about 1600 X 553 px is better.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <!--youtube player-->
+    <!--<ng-include-partial src='AngularApp/src/CommonUser/views/playYoutubeVideoSlider.html'></ng-include-partial>-->
+    <!--row template for program list-->
+    <script type="text/x-kendo-template" id="programRowTemplate">
+        <tr>
+            <td class="text-center">
+                <input type='checkbox' class='k-checkbox' ng-if='dataItem.SecurityType !=="PR"' style="margin-left: 0px;" id="chk_prog{{dataItem.PBTemplateId}}" />
+                <input type='checkbox' class='k-checkbox' ng-if='dataItem.SecurityType =="PR"' style="margin-left: 0px;z-index:9999;" id="chk_prog{{dataItem.PBTemplateId}}" disabled /><label class="k-checkbox-label" for="chk_prog{{dataItem.PBTemplateId}}"></label>
+            </td>
+            <td class="hover-link" ng-click="previewProgram(dataItem.PBTemplateId)"><span> {{dataItem.PBTemplateName}} </span></td>
+            <td><span> {{dataItem.ProgramTypeName}} </span></td>
+            <td>{{dataItem.PBTemplateCategoryName}}</td>
+            <td>{{dataItem.AgeGroupsName}}</td>
+            <td>{{dataItem.MinimumAge}}</td>
+            <td>{{dataItem.SecurityType=='PR'?'Private':dataItem.SecurityType=='OR'?'Org':dataItem.SecurityType=='PU'?'Public':''}}</td>
+            <td>
+                <i class="fa fa-pencil" ng-click="_editProgram(dataItem.PBTemplateId)" ng-if="(_isOrgAdmin || _userId == dataItem.CreatedBy) && dataItem.SecurityType != 'SY'"> Edit</i>
+                <i class="fa fa-trash" ng-click="_deleteProgram(dataItem.PBTemplateId)" ng-if="(_isOrgAdmin || _userId == dataItem.CreatedBy) && dataItem.SecurityType != 'SY'"> Delete</i>
+            </td>
+            <td>
+                <button class="btn btn-save"
+                        ng-if="dataItem.IsPublished==true"
+                        ng-click="_scheduleProgram(dataItem)"
+                        permission-check permission-name="ProgramSchedule">
+                    Schedule
+                </button>
+            </td>
+        </tr>
+    </script>
+
+    <script>
+        $(document).ready(function () {
+
+            $(".closeAddActivities").click(function () {
+                $(".clickhereActivitiescont").show();
+                $(".clickhereProgramscont").hide();
+                $(".addActivities").hide();
+            });
+
+            $(".clickhereprogramType").click(function () {
+                $(".thisTabPop").hide();
+                $(".addActivities").hide();
+                $(".clickhereprogramTypecont").show();
+                $('.currentPop').removeClass('currentPop');
+                $(this).addClass('currentPop');
+            });
+            $(".clickhereTryoutEvaluation").click(function () {
+                $(".thisTabPop").hide();
+                $(".addActivities").hide();
+                $(".clickhereTryoutEvaluationcont").show();
+                $('.currentPop').removeClass('currentPop');
+                $(this).addClass('currentPop');
+            });
+            $(".clickhereWorkout").click(function () {
+                $(".thisTabPop").hide();
+                $(".addActivities").hide();
+                $(".clickhereWorkoutcont").show();
+                $('.currentPop').removeClass('currentPop');
+                $(this).addClass('currentPop');
+            });
+            $(".clickhereTryoutTrainingProgram").click(function () {
+                $(".thisTabPop").hide
+                $(".addActivities").hide();
+                $(".clickhereTryoutTrainingProgramcont").show();
+                $('.currentPop').removeClass('currentPop');
+                $(this).addClass('currentPop');
+            });
+            $(".clickhereInformation").click(function () {
+                $(".thisTabPop1").hide();
+                $(".clickhereInformationcont").show();
+                $('.currentPop').removeClass('currentPop');
+                $(this).addClass('currentPop');
+            });
+
+            $(".clickhereInstructions").click(function () {
+                $(".thisTabPop1").hide();
+                $(".clickhereInstructionscont").show();
+                $('.currentPop').removeClass('currentPop');
+                $(this).addClass('currentPop');
+            });
+
+            $(".clickherePrograms").click(function () {
+                $(".thisTab").hide();
+                $(".addActivities").hide();
+                $(".clickhereProgramscont").show();
+                $('.current').removeClass('current');
+                $(this).addClass('current');
+            });
+
+            $(".clickhereActivities").click(function () {
+                $(".thisTab").hide();
+                $(".addActivities").hide();
+                $(".clickhereActivitiescont").show();
+                $('.current').removeClass('current');
+                $(this).addClass('current');
+            });
+
+            $(".clickhereMyDrills").click(function () {
+                $(".thisTab").hide();
+                $(".addActivities").hide();
+                $(".clickhereMyDrillscont").show();
+                $('.current').removeClass('current');
+                $(this).addClass('current');
+            });
+
+            $(".clickhereActivityInfo").click(function () {
+                $(".thisSubTab").hide();
+                $(".clickhereActivityInfoArea").show();
+                $('.subTabUl .current').removeClass('current');
+                $(this).addClass('current');
+            });
+
+            $(".clickhereActivityMedia").click(function () {
+                $(".thisSubTab").hide();
+                $(".clickhereActivityMediaArea").show();
+                $('.subTabUl .current').removeClass('current');
+                $(this).addClass('current');
+            });
+
+            $(".preview-clickhereActivityInfo").click(function () {
+                $(".thisSubTab").hide();
+                $(".preview-clickhereActivityInfoArea").show();
+                $('.subTabUl .current').removeClass('current');
+                $(this).addClass('current');
+            });
+
+            $(".preview-clickhereActivityMedia").click(function () {
+                $(".thisSubTab").hide();
+                $(".preview-clickhereActivityMediaArea").show();
+                $('.subTabUl .current').removeClass('current');
+                $(this).addClass('current');
+            });
+
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('#user-info').html('').html(localStorage._Username);
+            //$('.modal').appendTo('body');
+
+            $('.ProgramWrrapper').enscroll({
+                showOnHover: true,
+                verticalTrackClass: 'track',
+                verticalHandleClass: 'handle'
+            });
+            $('.programeBuilderWrapPaid').enscroll({
+                showOnHover: true,
+                verticalTrackClass: 'track',
+                verticalHandleClass: 'handle'
+            });
+            $('#collapseOne').collapse({
+                toggle: true
+            });
+            $('#collapseTwo').collapse({
+                toggle: false
+            });
+            $('.programeBuilderWrap').collapse({
+                toggle: false
+            });
+        });
+    </script>
+
+</div>

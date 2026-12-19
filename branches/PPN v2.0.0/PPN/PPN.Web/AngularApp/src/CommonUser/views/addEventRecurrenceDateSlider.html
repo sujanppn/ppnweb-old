@@ -1,0 +1,41 @@
+﻿
+<div id="addEventRecurrenceDateSlider" class="popupSlide" style="display:none;margin-right:0px !important ;height:100%;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="addEventRecurrenceDateSlider">
+            <div class="row">
+                <div class="pull-left">Event Date</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="pushEventRecNewDate()">Add</span>
+
+                    <!--<span class="pull-right" style="margin-top:10px;"><button type="button" class="btn btn-save pull-right" ng-click="pushEventRecNewDate()">Save</button></span>-->
+                    <span class="expandcompress" ng-click="sliderMinMax('#addEventRecurrenceDateSlider', 'XS')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" ng-click="sliderClose('#addEventRecurrenceDateSlider', 'XS')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="addEventRecurrenceDateSlider" class="col-xs-12 popupSlideBody">
+            <div class="clearfix">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="col-xs-12">
+                                    <div class="demo-section k-content">
+                                        <h4>Start date:</h4>
+                                        <input kendo-date-time-picker ng-model="_recDate.StartDate" style="width:100%;"/>
+                                        <h4 style="margin-top: 2em">End date:</h4>
+                                        <input kendo-date-time-picker ng-model="_recDate.EndDate" style="width: 100%;"/>
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

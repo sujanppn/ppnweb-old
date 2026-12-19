@@ -1,0 +1,83 @@
+﻿<div class="main-content noPadding" ng-controller="CoachOrgGroupsCtrl">
+    <div class="container-fluid">
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <h1>
+                    Groups
+                </h1>
+            </div>
+        </div>
+
+        <div class="clearfix">
+            <div class="col-sm-6  xs-margin-bottom-15 clearfix">
+                <div class="search-all input-group pro-info-field pull-left">
+                    <input class="form-control" type="text" ng-model="_search.GroupName" placeholder="Group Name" ng-enter="reloadGroupsGridOptionsGrid()">
+                    <span class="input-group-btn">
+                        <button class="btn btn-submit mero-bttn" type="button" ng-click="reloadGroupsGridOptionsGrid()"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div>
+                    <button class="btn btn-add pull-right" ng-click="_createGroups()"><i class="fa fa-plus"></i>Add Group</button>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="table-responsive">
+                    <div class="table-responsive">
+                        <div class="gridTable">
+                            <div class="maingrid"
+                                 options="groupsGridOptions"
+                                 kendo-grid="groupsGridOptionsGrid"
+                                 k-ng-delay="groupsGridOptions.dataSource"></div>
+                        </div>
+                    </div>
+
+                    <!--Row template for org groups-->
+                    <script type="text/x-kendo-template" id="rptPLRankingBiometricRowTemplate">
+                        <tr>
+                            <td>{{dataItem.Name}}</td>
+
+                            <td>{{dataItem.ShortName}}</td>
+
+                            <td>
+                                <a href="javascript:void(0);" ng-click="_viewGroupMembers(dataItem)"><u>  {{dataItem.MemberCount}}</u></a>
+                            </td>
+
+                            <td>
+                                <a href="javascript:void(0);" ng-click="_viewURl(dataItem)">Public URL</a>
+                            </td>
+
+                            <td>
+                                <i class="fa fa-pencil" ng-click="_editGroupMembers(dataItem)" title="edit">Edit</i>
+                                <i class="fa fa-trash" ng-click="_deleteGroups(dataItem)" title="Delete"> Delete</i>
+                                <!--<i class="fa fa-comments" ng-click="openChatSlider(dataItem.OrgGroupId, dataItem.Name)" title="Chat"> Chat</i>-->
+                            </td>
+                        </tr>
+
+                    </script>
+                </div>
+                <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/CoachOrgGroup/addEditCoachOrgGroupsSlider.html'></ng-include-partial>
+
+                <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/CoachOrgGroup/GroupJoinUrlCopySlider.html'></ng-include-partial>
+            </div>
+            <div class="clearfix"></div>
+            <div>
+                <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/CoachOrgGroup/groupMemberSelectSlider.html'></ng-include-partial>
+            </div>
+            <div>
+                <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/CoachOrgGroup/membersViewSlider.html'></ng-include-partial>
+            </div>
+            <!-- Public profile for players-->
+            <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+            <!--Coach Public Profile Section-->
+            <div>
+                <ng-include src="'AngularApp/src/CommonUser/views/coachPublicProfile.html'"></ng-include>
+            </div>
+        </div>
+
+    </div>
+
+    <ng-include-partial src='AngularApp/src/CommonUser/views/Chat/orgGroupChatSlider.html'></ng-include-partial>
+
+</div>

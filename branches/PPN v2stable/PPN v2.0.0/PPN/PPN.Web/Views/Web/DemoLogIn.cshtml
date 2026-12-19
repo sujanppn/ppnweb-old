@@ -1,0 +1,325 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_LayoutWebSPA.cshtml";
+    var rootUrl = Url.Content("~/");
+}
+
+<div>
+    <br />
+    <br />
+    <br />
+    <br />
+    
+    <section id="feature" class="transparent-bg2" ng-app="AutoLogin" ng-controller="LoginCtrl">
+        <div class="container col-md4">
+            <div class="center wow fadeInDown">
+                <div class=" center login-header">
+                    <h2>Peak Performance Network &trade;  (PPN)</h2>
+                </div>
+                <!--<p class="lead">New Member Sign Up</p>-->
+
+                <div class=" signup">
+                    <div class=" center login-header">
+                        <div class=" center login-header">
+
+                            Please wait to continue...
+                            @*<div class="alert alert-info">
+
+                                    Please wait to continue...
+
+                                </div>*@
+                        </div><!--/.row-->
+                    </div><!--/.row-->
+
+                </div>
+            </div>
+        </div><!--/.container-->
+    </section><!--/#feature-->
+
+</div>
+
+
+
+
+<script>
+
+    var dependencies =
+        [
+        'ngRoute',
+        'blockUI',
+		'CommonModule',
+        'ngSanitize',
+        'inform',
+        'showdown',
+        'ngAnimate'
+        ];
+
+    angular.module('AutoLogin', dependencies);
+
+    var baseUrl = $("base").first().attr("href");
+    angular.module('AutoLogin').constant('baseUrl', baseUrl);
+
+
+    getQueryStringValue = function (key) {
+
+        return unescape(window.location.search.replace(new RegExp("^(?:.*[&\\?]" + escape(key).replace(/[\.\+\*]/g, "\\$&") + "(?:\\=([^&]*))?)?.*$", "i"), "$1"));
+    };
+
+
+    angular.module('AutoLogin').controller('LoginCtrl', ['$scope', '$http', 'blockUI', '$timeout', '$location', function ($scope, $http, blockUI, $timeout, $location) {
+
+
+        var userName = getQueryStringValue('username');
+        var userPassword = getQueryStringValue('password');
+
+        $scope.username = '';
+        $scope.password = '';
+        $scope.rememberMe = false;
+        $scope.modelErrors = [];
+
+
+        $scope.forgotPassword = function () {
+            $location.url('/forgotpassword');
+        }
+
+        $scope.resendVerificationLink = function () {
+            $location.url('/resendverificationLink');
+        }
+
+        $scope.gotoRegister = function () {
+            $location.url('/register');
+        }
+
+        $scope.handleRememberMe = function () {
+            $scope.rememberMe = $('#accPwd').prop('checked');
+        }
+
+        var cookie = global.docCookies.getItem('_Username');
+
+        if (cookie !== undefined && cookie !== null && cookie !== '') {
+            $scope.username = cookie;
+            $scope.rememberMe = true;
+            $('.checkbox').addClass('show');
+            $('#accPwd').focus();
+        }
+        else {
+            $('#username').focus();
+        }
+
+        var params = '';
+
+        $scope.login = function () {
+
+            $scope.username = userName;
+            $scope.password = userPassword;
+
+            try {
+                var commonBlock = blockUI.instances.get('commonBlockUI');
+                // $scope.shortmsg = "Please Wait....";
+                //blockUI.start('Checking User login..');
+                //    return;
+
+                //if (!global.isLocalStorageSupported()) {
+                //    var txtSafari = 'Your web browser does not support local storage. In Safari, ' +
+                //        'the most common cause is using "Private Browsing Mode". Please use normal mode instead for proper functionality.';
+                //    alert(txtSafari);
+                //    return;
+                //}
+
+                $scope.modelErrors = [];
+
+                if ($scope.username === '' || $scope.password === '') {
+                    $scope.modelErrors.push("Username/Password cannot be empty.");
+                    //  $scope.shortmsg = "";
+                    $(".error-msgLogin").show();
+                    return;
+                }
+
+                commonBlock.start('Checking User login..');
+
+                if (localStorage['_Token'] !== undefined && localStorage['_Token'] !== null) {
+                    //$scope.modelErrors.push("Invalid login request.");
+                    $(".error-msgLogin").show();
+                    commonBlock.stop();
+                    //return false;
+                }
+
+                var eventGuid = '';
+                if (localStorage._EventGuid !== undefined && localStorage._EventGuid !== null) {
+                    eventGuid = localStorage._EventGuid;
+                }
+
+                params = "grant_type=password&username=" + $scope.username + "&password=" + $scope.password + "&JoinEventGuid=" + eventGuid;
+
+                $timeout(function () { commonBlock.message('Authenticating user..'); }, 500);
+
+                $http({
+                    url: tokenURL,
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    data: params
+                })
+                .success(function (data, status, headers, config) {
+                    //console.log(data);
+                    //return;
+
+                    // alert(data['ProfileImage']);
+
+                 //   alert(JSON.stringify(data));
+
+                    localStorage._Token = data.access_token;
+                    localStorage._Username = data.userName;
+                    localStorage._RefreshToken = data.refresh_token;
+                    localStorage._UserType = (data.UserType != null && data.UserType != undefined) ? data.UserType : '';
+
+                    localStorage._TokenExpiresIn = data['expires_in'];
+                    localStorage._TokenIssued = data['.issued'];
+                    localStorage._TokenExpires = data['.expires'];
+                    localStorage._IsProfileFilled = data['IsProfileFilled'];
+                    localStorage._DaysLeft = data['DaysLeft'];
+                    //localStorage._UserName = $scope.username;
+                    localStorage._FirstName = data['FirstName'];
+                    localStorage._LastName = data['LastName'];
+
+                  
+
+                    if (data['ProfileImage'] != null && data['ProfileImage'] != '') {
+                        localStorage._ProfileImage = data['ProfileImage'];
+                    }
+                    else {
+                        localStorage._ProfileImage = baseURL + '/Content/assets/images/ppn/user.jpg';
+                    }
+
+                    // set cookie to remeber username
+                    if ($scope.rememberMe) {
+                        global.docCookies.setItem('_Username', $scope.username, Infinity);
+                    }
+                    else {
+                        global.docCookies.removeItem('_Username');
+                    }
+
+                    // redirect to dashboard
+                    console.log('login success');
+
+                    $timeout(function () {
+                        commonBlock.message('Authentication success..');
+
+                        if (localStorage['_UserType'] == 'Coach') {
+                            localStorage['_Roles'] = data['Roles'];
+                            var rolelist = JSON.parse(data['Roles'])['ROLELIST'];
+                            var currentRole = '';
+
+                            if (rolelist.length > 0) {
+                                var orgList = global.getMatchedListByProperty(rolelist, 'RoleName', 'Org_Admin');
+
+                                if (orgList !== undefined && orgList !== null) {
+
+                                    var org = global.getMatchedPropertyByProperty(rolelist, 'IsPrimary', true, null);
+                                    if (org !== null) {
+                                        //Load primary organization
+                                        localStorage['_OrgId'] = org['OrganizationId'];
+                                        localStorage['_GoverningOrg'] = org['GoverningOrganization'];
+                                        localStorage['_OrgTypeLookupName'] = org['OrgTypeLookupName'];
+                                        currentRole = org['RoleName'];
+                                    }
+                                    else if (orgList.length > 0) {
+                                        //Load 1st organizagtion with Org_Admin role
+                                        localStorage['_OrgId'] = orgList[0]['OrganizationId'];
+                                        localStorage['_GoverningOrg'] = orgList[0]['GoverningOrganization'];
+                                        localStorage['_OrgTypeLookupName'] = orgList[0]['OrgTypeLookupName'];
+                                        currentRole = orgList[0]['RoleName'];
+                                    }
+                                }
+                                else {
+                                    //Load 1st associate organization
+                                    localStorage['_OrgId'] = rolelist[0]['OrganizationId'];
+                                    localStorage['_GoverningOrg'] = rolelist[0]['GoverningOrganization'];
+                                    localStorage['_OrgTypeLookupName'] = rolelist[0]['OrgTypeLookupName'];
+                                    currentRole = rolelist[0]['RoleName'];
+                                }
+                            }
+
+                            if (data['IsProfileFilled']) {
+                                if (currentRole == '') {
+                                    currentRole = 'NotSet';
+                                }
+
+                                //global.docCookies.setItem('_CurrentRoleName', currentRole, Infinity);
+                                //window.location = baseURL + '/user-c#/home';
+
+                                $.get(baseURL + '/User/SetOrgRole/' + currentRole).success(function (data) {
+
+                                    //after coach login
+                                    //     $scope.shortmsg = "";
+
+                                    window.location = baseURL + '/admin-c#/home'
+                                    //  location.assign(baseURL + '/User/Home');
+                                });
+                            }
+                            else {
+                                //   $scope.shortmsg = "";
+                                location.assign(baseURL + '/Coach/BasicInfo');
+                            }
+                        }
+                        else {
+                            if (data['IsProfileFilled']) {
+
+                                var eventMetaId = localStorage._JoinToEventMetaId;
+                                localStorage._UserId = data['UserId'];
+                                // alert(eventMetaId);
+
+                                if (eventMetaId !== undefined && eventMetaId !== null && eventMetaId !== "") {
+                                    // location.assign(baseURL + '/Event/EventInformation?type=player&eid=' + eventMetaId);
+
+                                    //  $scope.shortmsg = "";
+                                    window.location = baseUrl + "user-p#/event?eid=" + eventMetaId;
+                                }
+                                else {
+
+                                    //after player login
+                                    //    $scope.shortmsg = "";
+                                    window.location = baseURL + '/user-p#/playerhome';
+                                    //location.assign(baseURL + '/User/PlayerHome');
+                                }
+                            }
+                            else {
+
+                                //  window.location = baseURL + '/Player/Index#/basicInfo';
+                                location.assign(baseURL + '/Player/BasicInfo');
+                            }
+                        }
+                    }, 500);
+                })
+                .error(function (r, s) {
+                    //console.log(r);
+                    $scope.password = '';
+
+                    $timeout(function () {
+                        commonBlock.message('Authentication failed..');
+
+                        location.assign(baseURL + '/account/#/login');
+
+                        if (r !== null) {
+                            $scope.modelErrors.push(r.error_description);
+                        }
+                        else {
+                            $scope.modelErrors.push("Internal server error");
+                        }
+
+                        commonBlock.stop();
+                        $(".error-msgLogin").show();
+                    }, 500);
+                });
+            } catch (e) {
+                console.log(e);
+            }
+        };
+
+        $scope.login();
+
+    }]);
+
+
+</script>
+
+

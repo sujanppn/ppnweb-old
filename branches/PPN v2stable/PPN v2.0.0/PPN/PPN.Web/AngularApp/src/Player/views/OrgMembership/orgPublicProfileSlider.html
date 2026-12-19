@@ -1,0 +1,300 @@
+﻿<style>
+    .short-profile__banner {
+        background: #3e93c9;
+        position: relative;
+        height: 250px;
+    }
+
+    .short-profile__logo {
+        width: 150px;
+        height: 150px;
+        position: absolute;
+        left: 10%;
+        bottom: -35px;
+    }
+
+        .short-profile__logo img {
+            width: 100%;
+            height: 100%;
+        }
+
+    .short-profile__name {
+        position: absolute;
+        left: calc(10% + 165px);
+        bottom: -30px;
+        text-transform: uppercase;
+    }
+
+    .short-profile__body {
+        height: 70px;
+        overflow: hidden;
+        margin-top: 50px;
+        position: relative;
+    }
+
+        /*.short-profile__body.open-body {
+            height: initial;
+            overflow: initial;
+        }*/
+
+        .short-profile__body.close-body:after {
+            content: '';
+            width: 100%;
+            height: 30px;
+            position: absolute;
+            background: rgba(255, 255, 255, 0.44);
+            bottom: 0;
+            left: 0;
+        }
+
+        .short-profile__body pre {
+            text-align: justify;
+        }
+
+    .short-profile__shared-list table tr > td:first-child {
+        padding-left: 10px !important;
+    }
+
+    .short-profile__shared-list table tr > td:last-child {
+        padding-right: 10px !important;
+    }
+
+    .short-profile__more > button.btn.show-more  {
+        width:130px;
+    }
+    .short-profile__more > button.btn.show-more > i.fa {
+        position:relative;
+    }
+    .short-profile__more > button.btn.show-more > i.fa.fa-chevron-circle-down:after {
+        position: absolute;
+        content:'VIEW MORE';
+        left:15px;
+    }
+    .short-profile__more > button.btn.show-more > i.fa.fa-chevron-circle-up:after {
+        position: absolute;
+        content: 'VIEW LESS';
+        left: 15px;
+    }
+ 
+    
+    .short-profile__membership-list label {
+        width: 200px;
+    }
+    .margin-of-label {
+        margin-left: 200px;
+    }
+    .show-this-in-small {
+        display: none;
+    }
+    .hide-this-in-small {
+        display: block;
+    }
+    .short-profile__shared-list table td {
+        max-width: 200px;
+        word-break: break-all;
+        word-wrap: break-word;
+    }
+    @media screen and (max-width:768px) {
+        .short-profile__logo {
+            width: 100px;
+            height: 100px;
+            left: 5%;
+        }
+
+        .short-profile__name {
+            left: calc(10% + 100px);
+        }
+    }
+    @media screen and (max-width:670px) {
+        .short-profile__membership-list > div > label {
+            width: 180px;
+        }
+        .show-this-in-small {
+            display:block;
+        }
+        .hide-this-in-small {
+            display: none;
+        }
+        .margin-of-label {
+            margin-left:0px;
+        }
+    }
+</style>
+<div id="orgPublicProfileSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="uploadPreviewSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Organization Profile</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="orgPublicProfileSliderCompExp" ng-click="orgPublicProfileSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="orgPublicProfileSliderCloseBtn" ng-click="orgPublicProfileSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="orgPublicProfileSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="short-profile" style="margin-bottom:70px;">
+                    <div class="short-profile__banner" style="background-image: url({{_orgProfile.BrandImage}});background-color:{{ _orgProfile.PrimaryColor}};">
+                        <div class="short-profile__logo">
+                            <img ng-src="{{_orgProfile.ProfilePhoto?_orgProfile.ProfilePhoto: 'Content/images/dummy-org-img.jpg'}}" class="thumbnail margin-0" alt="" />
+                        </div>
+                        <div class="short-profile__name nTitle margin-bottom-0">{{_orgProfile.OrganizationName}}</div>
+                    </div>
+                    <div class="short-profile__body padding-15">
+                        <pre>{{_orgProfile.OrgIntroduction}}</pre>
+                    </div>
+                    <div class="short-profile__more clearfix padding-right-15 padding-top-15">
+                        <button class="btn btn-capsule btn-capsule--general show-more pull-right text-left" style="width:107px;">
+                            <i class="fa fa-chevron-circle-down fs-12"></i>
+                        </button>
+                        <!--<button class="btn btn-capsule btn-capsule--general show-less pull-right">
+                            <i class="fa fa-chevron-circle-up fs-12 pull-right"> View less</i>
+                        </button>-->
+                    </div>
+
+                    <br />
+
+                    <div class="clearfix"></div>
+                    <!--<div class="col-xs-12" ng-show="_myMembership!=null && isMemberShipFound">
+                        <div class="mem-sub-avatar-wrapper notThisClass clearfix">
+                            <span class="pull-left nTitle margin-top-15 fs-16">Membership Detail</span>
+                        </div>
+                        <div class="mem-sub-list-wrapper" ng-show="isMemberShipFound">
+                            <div class="mem-sub-list clearfix">
+                                <div class="pull-left">
+                                    <label>Membership Type</label>
+                                </div>
+                                <div class="pull-left">
+                                    <span>{{_myMembership.MembershipTypeName}}</span>
+                                </div>
+                                <div class="clearfix" ng-if="!_myMembership.CancelFrom">
+                                    <div class="btn btn-danger" ng-click="cancleOrgMembership(_myMembership.OrgMembershipRegistrationId)">
+                                        <span>Cancel Membership</span>
+                                    </div>
+                                </div>
+                                <div class="pull-right">
+                                    <span class="xs-controls"><i class="fa fa-fw fa-edit"></i></span>
+                                </div>
+                            </div>
+                            <div class="mem-sub-list clearfix">
+                                <div class="pull-left">
+                                    <label>Fee</label>
+                                </div>
+                                <div class="pull-left">
+                                    <span class="margin-right-5 fs-15"><b>{{_myMembership.TotalAmt | currency}}</b></span>
+                                    <span ng-if="_myMembership.OrgMembershipBillId && _myMembership.IsBillPaid==true" class="btn-capsule btn-capsule--success">Paid</span>
+                                </div>
+                            </div>
+                            <div class="mem-sub-list clearfix">
+                                <div class="pull-left">
+                                    <label>Membership Date</label>
+                                </div>
+                                <div class="pull-left">
+                                    <span>{{_myMembership.EffectiveDate |date:'MM/dd/yyyy':'UTC'}}</span>
+                                </div>
+                            </div>
+                            <div class="mem-sub-list clearfix">
+                                <div class="pull-left">
+                                    <label>Membership Expire Date</label>
+                                </div>
+                                <div class="pull-left">
+                                    <span>{{_myMembership.EffectiveToDate |date:'MM/dd/yyyy':'UTC'}}</span>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="mem-sub-list clearfix" ng-if="!_myMembership.IsBillPaid &&_myMembership.TotalAmt>0">
+                                <div class="pull-left">
+                                    <label>Amount Due</label>
+                                </div>
+                                <div class="pull-left">
+                                    <span>{{_myMembership.TotalAmt | currency}} (due by {{_myMembership.BillFromDate|date:'MM/dd/yyyy':'UTC'}})</span>
+                                </div>
+
+                                <div class="clearfix">
+                                    <button class="btn btn-add" ng-click="goToInvoiceAndPayment();" style="min-width:100px;">
+                                        PAY NOW
+                                    </button>
+                                    <br />
+                                    automatic payment(next payment will be processed on {{_myMembership.BillToDate|date:'MM/dd/yyyy':'UTC'}})
+                                </div>
+                            </div>
+                        </div>
+                    </div>-->
+                    <div class="clearfix"></div>
+
+                    <div class="short-profile__membership highlight-div padding-15 padding-right-0" ng-show="_myMembership!=null && isMemberShipFound">
+                        <div class="nTitle  margin-bottom-15">MEMBERSHIP DETAIL</div>
+                        <div class="short-profile__membership-list" ng-show="isMemberShipFound">
+                            <div class="clearfix show-this-in-small margin-bottom-5" ng-if="!_myMembership.CancelFrom">
+                                <button class="btn btn-capsule btn-capsule--danger pull-right" ng-click="cancleOrgMembership(_myMembership.OrgMembershipRegistrationId)">Cancel membership</button>
+                            </div>
+                            <div class="clearfix">
+                                <label class="pull-left">Membership Type</label>
+                                <div class="pull-left margin-right-15" style="min-width:68px">{{_myMembership.MembershipTypeName}}</div>
+                                <div class="pull-left hide-this-in-small" style="margin-top:-3px" ng-if="!_myMembership.CancelFrom">
+                                    <button class="btn btn-capsule btn-capsule--danger" ng-click="cancleOrgMembership(_myMembership.OrgMembershipRegistrationId)">Cancel membership</button>
+                                </div>
+                            </div>
+                            <div class="clearfix">
+                                <label class="pull-left">Fee</label>
+                                <div class="pull-left margin-right-15 fs-15" style="min-width:68px"><strong>{{_myMembership.TotalAmt | currency}}</strong></div>
+                                <div class="pull-left" style="margin-top:-3px">
+                                    <span class="capsule-label capsule-label--success" ng-if="_myMembership.OrgMembershipBillId && _myMembership.IsBillPaid==true">Paid</span>
+                                </div>
+                            </div>
+                            <div class="clearfix">
+                                <label class="pull-left">Membership Date</label>
+                                <div class="pull-left">{{_myMembership.EffectiveDate |date:'MM/dd/yyyy':'UTC'}}</div>
+                            </div>
+                            <div class="clearfix">
+                                <label class="pull-left">Membership Expire Date</label>
+                                <div class="pull-left">{{_myMembership.EffectiveToDate |date:'MM/dd/yyyy':'UTC'}}</div>
+                            </div>
+                            <div class="clearfix" ng-if="!_myMembership.IsBillPaid &&_myMembership.BillAmount>0">
+                                <label class="pull-left">Amount Due</label>
+                                <div class="pull-left">
+                                    <div class="clearfix">
+                                        <span class="fs-15 red-text margin-right-5 pull-left"><strong>{{_myMembership.TotalAmt | currency}}</strong></span>
+                                        <button class="btn btn-capsule btn-capsule--success show-this-in-small pull-left margin-bottom-5 fs-12" ng-click="goToInvoiceAndPayment();">Pay Now</button>
+                                        <br class="show-this-in-small clearfix" />
+                                        <span class="info pull-left margin-right-5" style="margin-top:2px;">(Due by <b>{{_myMembership.BillFromDate|date:'MM/dd/yyyy':'UTC'}}</b>)</span>
+                                        <button class="btn btn-capsule btn-capsule--success hide-this-in-small pull-left fs-12" ng-click="goToInvoiceAndPayment();">Pay Now</button>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div ng-if="_myMembership.AutomaticPaymentDate"><span class="info margin-of-label"> <strong>Automatic payment</strong> &nbsp;(next payment will be processed on <strong>{{_myMembership.AutomaticPaymentDate|date:'MM/dd/yyyy':'UTC'}}</strong>)</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--<div class="short-profile__shared-list highlight-div padding-15" ng-show="orgSharedFiles.length">
+                        <div class="nTitle margin-bottom-15">SHARED FILES</div>
+                        <div class="table-responsive">
+                            <table width="800" class="table-condensed table-striped">
+                                <tr ng-repeat="f in orgSharedFiles track by $index">
+                                    <td><span class="fs-14"><strong>{{f.DocumentTypeName}}</strong></span></td>
+                                    <td><a class="hover-link fs-13" ng-href="{{f.FileLocation}}" target="_blank">{{f.Filename}}</a></td>
+                                    <td class="text-right"><label class="fs-12 margin-right-5">uploaded date : </label><span class="fs-12">{{f.UploadedOn | date: 'MM/dd/yyyy': 'UTC'}}</span></td>
+                                    <td class="text-right"><label class="fs-12 margin-right-5">uploaded by : </label><span class="fs-12">{{f.UploadedBy}}</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(window).load(function () {
+        //$('.short-profile__more .btn').on('click', function () {
+        //    $(this).parent('.short-profile__more').toggleClass('show-first-btn show-second-btn');
+        //    $('.short-profile__body').toggleClass('open-body');
+        //});
+    })
+</script>

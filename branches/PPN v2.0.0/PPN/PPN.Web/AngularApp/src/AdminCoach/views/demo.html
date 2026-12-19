@@ -1,0 +1,190 @@
+﻿<div class="main-content chatWrap" ng-controller="ChatCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Chat Room</h1>
+        </div>
+    </div>
+    <div class="clearfix">
+        <div class="col-sm-4 col-sm-push-8 col-md-3 col-md-push-9">
+            <!--Chat Player Name List-->
+            <div class="chatNameList">
+                <!-- Nav tabs -->
+                <ul class="nav nav-tabs" role="tablist">
+                    <li role="presentation" class="active"><a href="#recentChats" aria-controls="recentChats" role="tab" data-toggle="tab" ng-click="getRecentChat()">Recent Chats</a></li>
+                    <li role="presentation"><a href="#orgPlayers" aria-controls="orgPlayers" role="tab" data-toggle="tab" ng-click="getOrgPlayers()">Contacts</a></li>
+                </ul>
+
+                <!-- Tab panes -->
+                <div class="tab-content">
+                    <div role="tabpanel" class="tab-pane active" id="recentChats">
+                        <ul>
+                            <li>
+                                <div class="msg-data-user-avatar pull-left margin-right-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User">
+                                </div>
+                                <div class="msg-data msg-data-not-read">
+                                    <span class="msg-data-name">Manish</span>
+                                    <span class="msg-data-count pull-right">3</span>
+                                    <small class="chatSmallMsge pull-left">Hello, How r u?</small>
+                                    <small class="msg-data-time pull-right">10:12 AM, Today</small>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="msg-data-user-avatar pull-left margin-right-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                                </div>
+                                <div class="msg-data">
+                                    <span class="msg-data-name">Manish</span>
+                                    <small class="chatSmallMsge pull-left">Hello, How r u?</small>
+                                    <small class="msg-data-time pull-right">9:12 AM, Yesterday</small>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="msg-data-user-avatar pull-left margin-right-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                                </div>
+                                <div class="msg-data">
+                                    <span class="msg-data-name">Manish</span>
+                                    <small class="chatSmallMsge pull-left">Hello, How r u?</small>
+                                    <small class="msg-data-time pull-right">9:12 AM, Yesterday</small>
+                                </div>
+                            </li>
+                            <li ng-repeat="c in _recentChats" ng-click="viewChat(c)">
+                                <div class="msg-data-user-avatar pull-left margin-right-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                                </div>
+                                <div class="msg-data">
+                                    <span class="msg-data-name" ng-if="c.GroupName">{{c.GroupName}}</span>
+                                    <span class="msg-data-name" ng-if="!c.GroupName">{{c.ChatToUserName}}</span>
+
+                                    <small class="chatSmallMsge pull-left">{{c.Message}}</small>
+                                    <small class="msg-data-time pull-right">9:12 AM, Yesterday</small>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="orgPlayers">
+                        <div class="PlayerNameSearch">
+                            <input ng-model="searchName" class="form-control" placeholder="Browse Name" />
+                        </div>
+                        <ul>
+                            <li ng-repeat="c in orgPlayerList | filter: {'FullName' : searchName} track by $index" ng-click="startChat(c)">
+                                <div class="msg-data-user-avatar pull-left margin-right-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                                </div>
+                                <div class="msg-data">
+                                    <span>{{c.PlayerName}}</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-8 col-sm-pull-4 col-md-9 col-md-pull-3">
+            <!--Chat Group Box Area-->
+            <div class="chatHistoryBoxWrap">
+                <div class="chatBoxHeader">
+                    <div class="msg-data-user-avatar pull-left margin-right-10">
+                        <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                    </div>
+                    <div class="msg-data chatBoxHeader-msg-data">
+                        <span class="msg-data-name">Group Name / User Name</span>
+                        <small class="msg-data-time">10:12 AM, Today</small>
+                    </div>
+                </div>
+                <div class="chatBoxBody">
+                    <div class="chatHistoryBox">
+                        <ul>
+                            <li class="msg-wrap other-msg-wrap pull-left text-align-left">
+                                <div class="msg-data-user-avatar pull-left margin-right-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                                </div>
+                                <div class="msg-data align-left text-align-left other-msg-data-bg">
+                                    <div class="msg-data-name">
+                                        <span><!--<i class="fa fa-circle online"></i>--> Vincent</span>
+                                    </div>
+                                    <div class="msg other-msg pull-left">
+                                        <p>Are we meeting today? Project has been already finished and I have results to show you.</p>
+                                        <span class="msg-data-time">10:12 AM, Today</span>
+
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="msg-wrap my-msg-wrap pull-right align-right">
+                                <div class="msg-data-user-avatar pull-right margin-left-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                                </div>
+
+                                <div class="msg-data pull-right text-align-right my-msg-data-bg">
+                                    <!--<div class="msg-data-name">
+                                    <span><i class="fa fa-circle online"></i> Manish</span>
+                                </div>-->
+                                    <div class="msg my-msg pull-right">
+                                        <p>Are we meeting today? Project has been already finished and I have results to show you.</p>
+                                        <span class="msg-data-time">10:12 AM, Today</span>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="msg-wrap other-msg-wrap pull-left text-align-left">
+                                <div class="msg-data-user-avatar pull-left margin-right-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                                </div>
+                                <div class="msg-data align-left text-align-left other-msg-data-bg">
+                                    <div class="msg-data-name">
+                                        <span><!--<i class="fa fa-circle online"></i>--> Vincent</span>
+                                    </div>
+                                    <div class="msg other-msg pull-left">
+                                        <p>Are we meeting today? Project has been already finished and I have results to show you.</p>
+                                        <span class="msg-data-time">10:12 AM, Today</span>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="msg-wrap my-msg-wrap pull-right align-right">
+                                <div class="msg-data-user-avatar pull-right margin-left-10">
+                                    <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                                </div>
+
+                                <div class="msg-data pull-right text-align-right my-msg-data-bg">
+                                    <!--<div class="msg-data-name">
+                                    <span><i class="fa fa-circle online"></i> Manish</span>
+                                </div>-->
+                                    <div class="msg my-msg pull-right">
+                                        <p>Are we meeting today? Project has been already finished and I have results to show you.</p>
+                                        <span class="msg-data-time">10:12 AM, Today</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <ul>
+                            <li ng-repeat="c in _activeChatHistory track by $index">
+                                <span style="width:180px;"><b>{{c.Flag}}</b></span>
+                                <span>{{c.Message}}</span>
+                                <small class="pull-right chatSmallMsge" am-time-ago="c.ReplyDate" title="{{c.ReplyDate | date: 'MMM d, yyyy h:m a'}}"></small>
+                            </li>
+                        </ul>
+                    </div>
+                    <!--Chat Text Area-->
+                    <div class="chatInputAreaWrap">
+                        <div class="chatInputArea">
+                            <textarea class="form-control" ng-model="newMsg" placeholder="Type your message"></textarea>
+                            <div class="chatSendBtnWrap">
+                                <button class="btn btn-save chatSendBtn pull-right" ng-click="sendMsg()"><i class="fa fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="Content/assets/js/bootstrap/tab.js"></script>

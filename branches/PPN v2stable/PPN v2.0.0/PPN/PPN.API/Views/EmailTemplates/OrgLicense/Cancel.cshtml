@@ -1,0 +1,45 @@
+﻿@using System.Web.Mvc.Html
+@using PPN.Entities.StoredProcedures.Models.License
+@model OrgLicenseCancelResponseModel
+
+<div style="font-family: 'Open Sans', sans-serif; max-width: 800px; margin: 0 auto; padding-top: 20px">
+    @{
+        Html.RenderPartial("~/Views/EmailTemplates/Common/DoNotReply.cshtml");
+    }
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="text-align: left; padding: 15px 6% 0">
+                <div style="color: #0b9dd9; margin-bottom: 20px; margin-top: 0; text-align: center; text-transform: uppercase;">PPN License Cancelled</div>
+                <p style="font-size: 13px; margin-top: 0px;">
+                    <b>Hi @Model.Username</b>
+                    <br><br>
+                    @if (Model.InactivatedDate != null)
+                    {
+                        <span>We wanted to let you know that the license(@Model.OrganizationName) will be inactivated on <strong>@Model.InactivatedDate.Value.ToShortDateString()</strong></span>
+                        <br /><br />
+                        <span><strong>License Details:</strong></span>
+                        <br />
+                        <span>License Type: @Model.LicenseTypeName</span>
+                        <br />
+                        <span>Inactivated Date:</span>
+                        <span>@Model.InactivatedDate.Value.ToShortDateString()</span>
+                    }
+                    else
+                    {
+                        <span>We wanted to let you know that the license(@Model.OrganizationName) has been downgraded to <strong>basic plan</strong> from <strong>@DateTime.UtcNow.ToShortDateString()</strong></span>
+                        <br /><br />
+                        <span><strong>License Details:</strong></span>
+                        <br />
+                        <span>License Type: @Model.LicenseTypeName</span>
+                        <br />
+                        <span>Downgraded Date:</span>
+                        <span>@DateTime.UtcNow.ToShortDateString()</span>
+                    }
+                </p>
+            </div>
+        </div>
+        @{
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+</div>

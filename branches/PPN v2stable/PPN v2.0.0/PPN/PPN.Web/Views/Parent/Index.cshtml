@@ -1,0 +1,347 @@
+﻿@{
+    ViewBag.Title = "";
+    Layout = "~/Views/Shared/_LayoutParentSPA.cshtml";
+    bool useBundle = true;
+    try { useBundle = bool.Parse(System.Web.Configuration.WebConfigurationManager.AppSettings["UseBundle"]); }
+    catch (Exception) { }
+}
+
+
+@if (Request.Browser.IsMobileDevice || PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true))
+{
+    <style>
+        .k-scheduler-weekview .k-scheduler-header.k-state-default, .k-scheduler-agendaview .k-scheduler-header.k-state-default, .k-scheduler-dayview .k-scheduler-header.k-state-default, .k-scheduler-monthview .k-scheduler-header.k-state-default {
+            padding-right: 1px !important;
+        }
+
+        .repeatField .k-widget.k-dropdown {
+            width: 220px;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-widget {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            border-radius: 4px;
+        }
+
+        /*.k-widget.k-numerictextbox {
+            border: 1px solid #ccc !important;
+        }*/
+
+        /*.pro-info-field .k-numeric-wrap .k-select {
+            height: 2.214em !important;
+        }
+        .pro-info-field .k-picker-wrap .k-select {
+            height: 2.214em !important;
+        }*/
+        .km-pane-wrapper .k-mobile-list .k-widget {
+            float: none;
+        }
+
+        .for-special .k-widget.k-datepicker.k-header {
+            border: 1px solid #C1BDB8;
+            padding: 0px 12px !important;
+            width: 145px !important;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        .for-special .k-picker-wrap.k-state-default, .for-special .k-picker-wrap.k-state-default {
+            background-color: transparent !important;
+        }
+
+        .for-special .k-picker-wrap.k-state-default {
+            background-color: transparent !important;
+            margin: 0px !important;
+            height: 34px !important;
+            width: 83px !important;
+        }
+
+        .for-special .k-select {
+            line-height: 2.3em !important;
+        }
+
+        .TabEventInformation .k-datepicker, .TabEventInformation .k-timepicker {
+            border-bottom: 1px solid #ccc !important;
+        }
+
+        span.k-widget.k-timepicker.k-header, .k-widget.k-datepicker.k-header {
+            border: 1px solid #ccc;
+            padding: 0px 12px !important;
+        }
+
+        .pro-info-field .k-timepicker .k-input {
+            background-color: rgba(255, 255, 255, 0) !important;
+        }
+
+        .thisTab .k-picker-wrap.k-state-default > .k-select {
+            border-radius: 0px;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-widget, .km-pane-wrapper .k-edit-field > *:not([type="checkbox"]):not([type="radio"]):not(.k-button) {
+            /*min-width: 40%;*/
+            padding: 0px !important;
+            margin: 0;
+            border-radius: 4px;
+            border: 1px solid #f2f3f3;
+            background-color: #f2f3f3 !important;
+        }
+
+        .km-pane-wrapper .k-edit-field > *:not([type="checkbox"]):not([type="radio"]):not(.k-button) {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        .k-mobile-list .k-edit-field [type=radio] {
+            border: 1px solid #ccc !important;
+            font-size: inherit;
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+
+        .k-picker-wrap.k-state-disabled, .k-numeric-wrap.k-state-disabled {
+            border: none !important;
+        }
+
+        .repeatField #recurrenceEditor .k-header {
+            width: 112px !important;
+            height: 34px;
+            padding-left: 5px !important;
+        }
+
+        .repeatField #recurrenceEditor .k-reset li:last-child .k-recur-month-radio, .repeatField .k-reset li:last-child label {
+            margin-right: 16px;
+        }
+
+        .reminder .tabpush {
+            margin: 4px 0 0 52px;
+        }
+
+        .km-pane-wrapper .km-pane .k-mobile-list input {
+            float: none !important;
+        }
+
+        .k-formatted-value.k-recur-count.k-input {
+            padding-left: 5px !important;
+        }
+
+        .k-recur-weekday-checkbox {
+            border: 1px solid #ccc !important;
+        }
+
+        #popwrap {
+            height: auto;
+            overflow-y: initial;
+        }
+
+        .k-window widgetEvent {
+            margin-top: 0px;
+        }
+
+        .k-widget.k-multiselect.k-header {
+            clear: both;
+            display: table;
+            content: "";
+            padding: 4px 0px 1px !important;
+        }
+
+        .forTablet .k-datepicker input, .forTablet .k-timepicker input {
+            margin: 0px;
+        }
+
+        /*.k-widget.k-datepicker.k-header {
+            border-bottom: 1px solid #ccc !important;
+        }*/
+
+        .k-input {
+            height: 32px !important;
+        }
+
+        .k-select {
+            line-height: 2.2em !important;
+        }
+
+        .forTablet .k-numerictextbox {
+            height: 34px !important;
+        }
+
+        .forTablet .k-datepicker input, .forTablet .k-timepicker input {
+            margin-top: 0px !important;
+            margin-right: 0px !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-datepicker .k-select, .km-pane-wrapper .k-mobile-list .k-datetimepicker .k-select, .km-pane-wrapper .k-mobile-list .k-numerictextbox .k-select, .forTablet .k-picker-wrap .k-select, .forTablet .k-numeric-wrap .k-select, .forTablet .k-dropdown-wrap .k-select {
+            line-height: 1.6em !important;
+        }
+
+        .forTablet .k-timepicker {
+            width: 80px !important;
+        }
+
+        .forTablet .k-numerictextbox {
+            padding-top: 0px !important;
+        }
+
+        .tryoutPopupWrap {
+            height: 100% !important;
+            padding-bottom: 100px !important;
+        }
+
+        .km-pane-wrapper .km-switch {
+            float: none !important;
+            position: relative !important;
+        }
+
+        .mobile-fixs {
+            width: 155px !important;
+        }
+
+        .end-wrapper {
+            padding-left: 5px !important;
+        }
+
+        .padding-left-5 {
+            padding-left: 5px !important;
+        }
+
+        .k-recur-view ul.k-reset {
+            border-color: transparent !important;
+        }
+
+        span.k-icon.k-i-close {
+            position: absolute !important;
+            right: -1px !important;
+            top: 2px !important;
+        }
+
+        .ul[role='listbox'] li.k-button.ng-scope {
+            background-color: #fff !important;
+            border-color: rgba(73, 68, 68, 0.31) !important;
+            color: #4a4a4a !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-state-disabled {
+            height: 30px;
+            background-color: transparent;
+            border: none;
+        }
+
+        .km-pane-wrapper *:not(.k-state-default):not(.k-pager-input) > input:not([type="checkbox"]):not([type="radio"]) {
+            margin: 0px !important;
+        }
+
+        .k-scheduler-edit-form .repeat-wrapper .k-edit-field {
+            width: 100% !important;
+        }
+
+        .repeatField ul.k-reset li {
+            display: block !important;
+        }
+
+        .k-recur-view .k-edit-field label.k-check {
+            border: none !important;
+            float: left;
+            width: 54px !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-recur-view > .k-edit-field .k-check:first-child {
+            margin-top: 0 !important;
+        }
+
+        span.k-widget.k-dropdown.k-header.k-recur-month {
+            float: none !important;
+        }
+
+        ul[role='listbox'].k-reset li.k-button {
+            background-color: #fff !important;
+            border-color: #ccc !important;
+        }
+
+        .km-header-custom > div a {
+            display: inline-block !important;
+            min-width: 50px !important;
+        }
+
+        #btnAttendinglist, .k-edit-buttons, .k-header.km-header:not(.km-header-custom) {
+            display: none;
+        }
+
+        .selected-filters {
+            padding: 0 !important;
+        }
+
+        a.k-scheduler-update {
+            padding: 10px !important;
+        }
+
+        ul.km-widget.km-actionsheet li a {
+            color: #4a4a4a !important;
+            word-spacing: 0em;
+        }
+
+        .repeatField div[kendo-recurrence-editor] .k-recur-view > div:first-child + div {
+            margin-top: 0 !important;
+        }
+
+        .playerDetails > li .lastPosition + .js-remove, .clickhereTabHittingLineupCont .jiu-wraper .js-remove {
+            display: inline-block;
+        }
+
+        .date-time-wrapper .k-widget.k-datetimepicker.k-header input.k-input, .date-time-wrapper .k-widget.k-datepicker.k-header input.k-input, .this.pro-info-field .k-numeric-wrap .k-input {
+            width: 100% !important;
+            padding: 0 12px !important;
+        }
+
+        .pro-info-field .k-picker-wrap.k-state-default {
+            height: 34px;
+        }
+
+        .date-time-wrapper .k-widget.k-datetimepicker.k-header, .date-time-wrapper .k-widget.k-datepicker.k-header {
+            padding: 0 !important;
+        }
+
+        textarea.k-textbox, .k-multiselect.k-header {
+            border: 1px solid #f2f3f3 !important;
+        }
+    </style>
+}
+
+
+<div>
+    <div ng-controller="DuePaymentNotificationCtrl" ng-cloak>
+        <div class="ppn-float-notification-wrapper">
+            <div class="ppn-float-notification" ng-show="_totalPadingAmount>0">
+                <div class="pfn__close-btn">
+                    <i class="fa fa-fw fa-close fs-20"></i>
+                </div>
+                <div class="text-left pfn__text pfn__text--border"><span class="info" style="color: #f7f7f7;"><i class="fa fa-exclamation-circle fs-13 margin-0 margin-right-5" aria-hidden="true"></i> You have pending bills</span></div>
+                <div class="padding-top-5">
+                    <a class="clearfix text-left do-hover" style="padding-left:20px;display:block;color:#fff;text-decoration:underline;" ng-click="goToPlayerMembershipPayments(_totalPadingAmount);">
+                        Due Amount &nbsp; {{_totalPadingAmount|currency}}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div inform class="inform-fixed inform-animate inform-shadow"></div>
+    <div ng-view class="clearfix commonBlockUI"></div>
+</div>
+@if (Request.Browser.IsMobileDevice || PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true))
+{
+    <style>
+        .modifiedNB.modifiedNB2 .k-select .k-link:last-child {
+            top: -33px;
+        }
+    </style>
+}
+<script>
+    $(document).ready(function () {
+        $('#user-info').html('').html(localStorage._Username);
+        $('.pfn__close-btn').on('click', function () {
+            $(this).parent('.ppn-float-notification').hide(300);
+        });
+    });
+</script>

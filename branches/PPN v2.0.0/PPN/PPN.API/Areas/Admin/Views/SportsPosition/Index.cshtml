@@ -1,0 +1,54 @@
+﻿@model Int32
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddSportPosition")
+</p>
+<div class="form-group">
+    @*@Html.LabelFor(model => model.Sports, new { @class = "control-label col-md-2" })*@
+    <label class="control-label col-md-1">Sports</label>
+    <div class="col-md-11">
+        @Html.DropDownList("sports", new SelectList(ViewBag.Sports, "Key", "Value", Model), new { id = "ddlSports", data_url = Url.Action("LoadSportWisePositions") })
+        @*@Html.ValidationMessageFor(model => model.EmailAccountId)*@
+    </div>
+</div>
+<div class="form-group row" id="result" >
+    @Html.Action("LoadSportWisePositions", new { sportsId = Model })
+</div>
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('#ddlSports').change(function () {
+            var url = $(this).attr('data-url');
+            var value = $(this).val();
+            //console.log(value);
+            $('#result').load(url, { sportsId: value })
+        });
+
+        
+    });
+
+    function DeleteSportsPosition(obj) {
+        alert("test");
+        var params = $(obj).attr("id").split("_");
+        var sportsId = params[1];
+        var positionId = params[2];
+        alert(sportsId + " " + positionId);
+        console.log(sportsId + " " + positionId);
+        $.ajax({
+            type: "POST",
+            url: "/Admin/SportsPosition/DeleteSportPosition",
+            data: { sportsId: sportsId, positionId: positionId },
+            dataType: 'html',
+            success: function (data) {
+                $('#result').html(data);
+            }
+        })
+    }
+   
+</script>

@@ -1,0 +1,247 @@
+﻿@using System.Web.Configuration
+
+@{
+    var defaultGridPageSize = 20;
+    var gridPageSizes = 100;
+    //page title
+    ViewBag.Title = "Organization License List";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var weburl = WebConfigurationManager.AppSettings["WebURL"].ToString();
+}
+<script src='@(weburl)/Content/assets/kendo_new_new/kendo.all.min.js'></script>
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.dataviz.material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.dataviz.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.material.mobile.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.rtl.min.css" rel="stylesheet" />
+<style>
+    .form-control-in-inside-elem > input:not([type='submit']):not([type='checkbox']) {
+        display: block;
+        width: 100%;
+        height: 34px;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.428571429;
+        color: #555;
+        vertical-align: middle;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+        box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+        -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    }
+</style>
+
+@using (Html.BeginForm())
+{
+    <h2>@ViewBag.Title</h2>
+    <hr />
+
+    <div class="col-md-12">
+        <div class="col-md-8"></div>
+        <div class="col-md-3">
+            <input type="text" placeholder="Organization name" class="form-control" value="@ViewBag.OrganizationName" id="model" name="model" />
+        </div>
+        <div class="col-md-1">
+            <input type="button" id="btnSearch" class="btn btn-default" value="Search" />
+        </div>
+    </div>
+
+    <script type="text/x-kendo-template" id="orgLicenseRowTemplate">
+        <tr>
+            <td>#=OrganizationName#</td>
+            <td>#=OwnerName#</td>
+            <td>#=EmailAddress#</td>
+            <td>#=PhoneNumber == null ? "": PhoneNumber#</td>
+            <td> #=LicenseTypeName == null ? "-" : LicenseTypeName# #=IsTrial == true ? "(Trial)" : ""#</td>
+            <td>#=LicenseStatus# </td>
+            <td>
+                #if(InActivatedDate == null){#
+                <span>&nbsp;</span>
+                #} else{#
+                <span>#= kendo.toString(kendo.parseDate(InActivatedDate, 'yyyy-MM-dd'), 'MM/dd/yyyy') #</span>
+                #}#
+            </td>
+            <td>
+                # if (ConvertToLower(LicenseStatus) ==  "no license") { #
+                <span><a href="AddLicense?orgId=#=OrganizationId#">Add License</a></span>
+                # } else if(ConvertToLower(LicenseStatus) == "inactive"){ #
+                <span><a href="ViewLicenseHistory?orgId=#=OrganizationId#">View History</a></span>
+                # } else if(ConvertToLower(LicenseStatus) == "active"){ #
+                <span>
+                    <a href="ViewLicenseHistory?orgId=#=OrganizationId#">View History</a>
+                    #if(InActivatedDate == null && ConvertToLower(LicenseTypeName) != "basic" && !IsTrial){#
+                    | <a href="javascript:void(0);" onclick="CancelOrgLicense(#=OrgLicenseId#);">Cancel License</a>
+                    # } else if(IsTrial){#
+                    | <a href="javascript:void(0);" onclick="ExtendTrialPeriod(#=OrgLicenseId#);">Extend Trial</a>
+                    #} #
+                </span>
+                # } #
+        </tr>
+    </script>
+
+   
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Modal Header</h4>
+                </div>
+                <div class="modal-body">
+                    <p><input type="text"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <table class="adminContent">
+        <tr>
+            <td>
+                <div id="queuedEmails-grid"></div>
+
+                <script>
+                    function ConvertToLower(stringVal) {
+                        return stringVal.toLowerCase();
+                    }
+                    $(document).ready(function () {
+                        $("#queuedEmails-grid").kendoGrid({
+                            dataSource: {
+                                type: "json",
+                                transport: {
+                                    read: {
+                                        url: "@Html.Raw(Url.Action("OrgLicenseList", "License"))",
+                                        type: "POST",
+                                        dataType: "json",
+                                        data: additionalData
+                                    }
+                                },
+                                schema: {
+                                    data: "Data",
+                                    total: "Total",
+                                    errors: "Errors"
+                                },
+                                error: function(e) {
+                                    display_kendoui_grid_error(e);
+                                    // Cancel the changes
+                                    this.cancelChanges();
+                                },
+                                pageSize: 20,
+                                serverPaging: true,
+                                serverFiltering: true,
+                                serverSorting: true
+                            },
+                            rowTemplate: kendo.template($("#orgLicenseRowTemplate").html()),
+                            pageable: {
+                                refresh: true,
+                                pageSizes: [20, 50 , 100, 200]
+                            },
+                            scrollable: false,
+                            //dataBound: onDataBound,
+                            columns: [{
+                                    field: "OrganizationName",
+                                title: "Organization",
+                                width: 300
+                            }, {
+                                    field: "OwnerName",
+                                title: "Owner",
+                                width: 300
+                            }, {
+                                    field: "EmailAddress",
+                                title: "Email",
+                                width: 100
+                            },
+                            {
+                                field: "PhoneNumber",
+                                title: "Phone Number",
+                                width: 100
+                            },
+                            {
+                                field: "LicenseTypeName",
+                                title: "License Type",
+                                width: 100
+                            },{
+                                field: "LicenseStatus",
+                                title: "Status",
+                                width: 100,
+                            }, {
+                                field: "",
+                                title: "Cancelled",
+                                width: 100
+                            }
+                            ,{
+                                field: "",
+                                title: "Action",
+                                width: 300
+                            }]
+                        });
+                    });
+                </script>
+                <script type="text/javascript">
+                    //var selectedIds = [];
+
+                    $(document).ready(function () {
+
+                        //search button
+                        $('#btnSearch').click(function () {
+                            //search
+                            var grid = $('#queuedEmails-grid').data('kendoGrid');
+                            grid.dataSource.page(1); //new search. Set page size to 1
+                            //grid.dataSource.read();
+                            //we already loaded the grid above using "page" function
+                            //clear selected checkboxes
+                            //$('.checkboxGroups').attr('checked', false).change();
+                            //selectedIds = [];
+                            return false;
+                        });
+
+                        $("#model").keydown(function (event) {
+                            if (event.keyCode == 13) {
+                                $("#btnSearch").click();
+                                return false;
+                            }
+                        });
+                    });
+
+                    function additionalData() {
+                        var data = {
+                            SearchText: $("#model").val()
+                        };
+                        return data;
+                    }
+
+                    function CancelOrgLicense(licenseId) {
+                        if (confirm("Do you really want to cancel your license?")) {
+                            $.post("CancelOrgLicense", {licenseId: licenseId })
+                                .done(function (data) {
+                                    // here data returns if an error occurred or not.
+                                    //console.log(data);
+                                    if (data == "True"){ 
+                                        alert("License cancellation process failed.")
+                                    } else {
+                                        var grid = $('#queuedEmails-grid').data('kendoGrid');
+                                            grid.dataSource.read();
+                                        alert("License cancelled successfully");
+                                    }
+                                });
+                        }
+                    }
+
+                    function ExtendTrialPeriod(licenseId) {
+                        window.location = "ExtendTrial?licenseId=" + licenseId;
+                    }
+                </script>
+            </td>
+        </tr>
+    </table>
+}

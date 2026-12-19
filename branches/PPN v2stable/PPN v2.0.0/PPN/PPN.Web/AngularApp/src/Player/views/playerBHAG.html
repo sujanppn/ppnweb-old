@@ -1,0 +1,90 @@
+﻿<div class="clearfix">
+    <div class="col-xs-12 form-group">
+        <span class="goal-label">Set your Roadmap </span>
+    </div>
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12 col-md-6">
+                <div class="clearfix">
+                    <div class="urbhag-label pull-left"><label class="top5">Your Roadmap <span style="color:red;display:inline-block;">*</span></label><span>( I want to..)</span></div>
+                    <div class="urbhag-field pull-left">
+                        <input type="text" class="form-control" ng-model="_bhagViewModel.BhagName" />
+                        <div class="clearfix"></div>
+                        <div class="col-xs-12 form-group">
+                            <div class="row bhag-desc top5 info">
+                                To reach my Roadmap goal I must understand and define all the milestones I must achieve along the way. Define each milestone and approximate year.
+                              
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3 by-wy-btn-wrapper">
+                <div class="clearfix">
+                    <div class="urbhag-label pull-left"><label class="top5">By what year ?</label></div>
+                    <div class="pull-left"><ppn-counter value="_bhagViewModel.CompletionYearTarget" min="2015" max="3000"></ppn-counter></div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <button class="btn btn-save pull-right" ng-click="_saveBhag()">SAVE</button>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12 milestone-table-wrapper" ng-show="_bhagViewModel.BhagId>0">
+        <div class="row">
+            <div class="col-xs-12 text-center milestone-title">
+                Milestones (Roadmap)
+            </div>
+            <div class="col-xs-12 text-right">
+                <button class="btn btn-save pull-right" ng-click="_saveMilestoneList()">SAVE</button>
+                <button class="btn btn-add pull-right" ng-click="_addMilestone()">ADD MILESTONE</button>
+            </div>
+            <div class="col-xs-12">
+                <div class="table-responsive">
+                    <table class="light-table table">
+                        <thead>
+                            <tr>
+                                <!--<th width="55%">Milestone</th>
+                                <th width="15%">By What Year</th>
+                                <th width="15%">Status</th>
+                                <th width="15%">Action</th>-->
+                                <th width=10></th>
+                                <th width="220">Milestones</th>
+                                <th width=200>By What Year</th>
+                                <th width=180>Status</th>
+                                <th width=100>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="m in _milestoneList | orderBy:'-DisplayOrder' track by $index">
+                                <td>
+                                    <label class="pull-left milestone-table-label top5">{{m.DisplayOrder}}</label>
+                                </td>
+                                <td>
+                                    <div style="width:200px">
+                                        <input class="pull-left form-control milestone-table-input" type="text" ng-model="m.BhagMilestoneName">
+                                    </div>
+                                </td>
+                                <td><div style="width:115px"><ppn-counter value="m.CompletionYearTarget" min="2015" max="3000"></ppn-counter> </div></td>
+                                <td>
+                                    <div style="width:180px">
+                                        <select class='form-control' ng-model="m.Status">
+                                            <option value="N">New</option>
+                                            <option value="I">Incomplete</option>
+                                            <option value="C">Complete</option>
+                                        </select>
+                                    </div>
+
+                                </td>
+                                <td><i class="fa fa-trash" ng-click="_deleteBhagMilestone(m.BhagMilestoneId, m.DisplayOrder)"> Delete</i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

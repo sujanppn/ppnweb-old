@@ -1,0 +1,41 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_LayoutWebSPA.cshtml";
+    var rootUrl = Url.Content("~/");
+}
+
+<div>
+    <br />
+    <br />
+    <br />    
+    <section id="feature" class="transparent-bg2" ng-app="privatelogin" ng-controller="LoginCtrl">
+        <div class="container col-md4" style="height:520px;">
+            <div class="center wow fadeInDown">
+                <div class=" center login-header">
+                    <h2>Peak Performance Network &trade;  (PPN)</h2>
+                </div>
+                <!--<p class="lead">New Member Sign Up</p>-->
+
+                <div class=" signup">
+                    <div class=" center login-header">
+                        <div class=" center login-header">
+                            <b>  Please wait to continue...</b>
+                        </div><!--/.row-->
+                    </div><!--/.row-->
+                </div>
+
+            </div>
+        </div><!--/.container-->
+    </section><!--/#feature-->
+
+</div>
+
+
+@section scripts{
+
+    <script src="~/AngularApp/src/Web/PrivateLogin/PrivateLogInCtrl.js?v=3"></script>
+}
+
+
+
+

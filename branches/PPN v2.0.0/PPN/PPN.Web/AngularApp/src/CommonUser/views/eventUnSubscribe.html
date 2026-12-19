@@ -1,0 +1,30 @@
+﻿
+
+<div class="main-container">
+    <h1>Event Unsubscribe List</h1>
+
+    <div class="row form-group col-sm-12">
+        <table class="table responsive">
+            <tr>
+                <th>Event Name</th>
+                <th>UnSubscribe Date</th>
+                <th>
+
+                    <input type="checkbox" ng-model="_checkedAll" ng-change="onAttendanceCheckAllHandle()" style="display:block;" />
+
+                </th>
+            </tr>
+            <tr ng-repeat="item in EventUnSubscribeList">
+                <td>{{item.EventTitle}}</td>
+                <td>{{item.UnSubscribeDate | date:'MM/dd/yyyy'}}</td>
+
+                <td>
+                    <input type="checkbox" id="checkbox{{$index+1}}" ng-model="item.IsUnSubscribed" ng-click="checkUncleckedLength()" style="display:block;">
+                </td>
+            </tr>
+        </table>
+        <input type="button" class="btn btn-primary right" value="Subscribe" ng-click="subScribeEvent()" id="btnSubscribe"/>
+    </div>
+</div>
+
+

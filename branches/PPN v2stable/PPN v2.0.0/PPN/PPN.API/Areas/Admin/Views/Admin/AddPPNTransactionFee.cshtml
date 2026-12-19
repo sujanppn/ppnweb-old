@@ -1,0 +1,50 @@
+﻿@model PPN.API.Areas.Admin.Models.PPNTransactionFeeViewModel
+
+@{
+    ViewBag.Title = "Add PPN Transaction Fee";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add PPN Transaction Fee</h2>
+
+@using (Html.BeginForm()) 
+{
+    
+    <div class="form-horizontal">
+       
+        @Html.ValidationSummary(true)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.UpToCost, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.UpToCost)
+                @Html.ValidationMessageFor(model => model.UpToCost)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TransactionFee, new {@class = "control-label col-md-2"})
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TransactionFee)
+                @Html.ValidationMessageFor(model => model.TransactionFee)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrgCommissionPercent, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.OrgCommissionPercent)
+                @Html.ValidationMessageFor(model => model.OrgCommissionPercent)
+            </div>
+        </div>
+                
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "PPNTransactionFeeList")
+</div>

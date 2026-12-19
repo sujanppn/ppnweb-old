@@ -1,0 +1,313 @@
+﻿<!-- Cases For SignUp & Accept Event Button -->
+<!-- For single event -->
+<div ng-if="_eventDetail.EventStatusName == 'Scheduled'" class="clearfix">
+   
+    <!--Sign up required-->
+    <div class="pull-right xs-correction clearfix" ng-if="_eventDetail.IsSignUpRequired == true">
+
+        <!--Paid event-->
+        <span ng-if="_eventDetail.FeeAmount>0">
+
+            <!--Already paid for event-->
+            <span ng-if="_eventDetail.PaidForEvent==true">
+
+                <!--Already signed up-->
+                <span ng-if="_eventDetail.EventAcceptedFlag==true && _eventDetail.IsSeriesIndividual!=true && programStatus!='S'">
+                    <span style="float:right;margin-right:5px;">
+                        <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="cancelEvent('S')" id="cancelSignUp">CANCEL YOUR SIGN UP</button>
+                    </span>
+                </span>
+
+                <!--Not Signed up yet-->
+                <span ng-if="_eventDetail.EventAcceptedFlag!=true">
+
+                    <!--Waiting list allowed-->
+                    <span ng-if="_eventDetail.WaitingListAllowed==true">
+                        <!--Seats available-->
+                        <span ng-if="_eventDetail.SignupCount < _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                            <span style="float:right;margin-right:5px;">
+                                <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnPay">SIGN UP {{signUpBtnText}}</button>
+                            </span>
+                        </span>
+                        <!--Seats not available-->
+                        <span ng-if="_eventDetail.SignupCount >= _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                            <span style="float:right;margin-right:5px;" ng-show="_eventDetail.AcceptType!='W'">
+                                <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('W')" id="btnSignUpForWaiting">SIGN UP FOR WAITING LIST</button>
+                            </span>
+                        </span>
+                    </span>
+
+                    <!--Waiting list not allowed-->
+                    <span style="float:right;" ng-if="_eventDetail.WaitingListAllowed!=true">
+                        <!--Seats available-->
+                        <span ng-if="_eventDetail.SignupCount < _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                            <span style="float:right;margin-right:5px;">
+                                <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp">SIGN UP {{signUpBtnText}}</button>
+                            </span>
+                        </span>
+                        <!--Seats not available-->
+                        <span ng-if="_eventDetail.SignupCount >= _eventDetail.MaxMemberAllowed"></span>
+                    </span>
+
+                    <!--Always show if not signed up-->
+                    <span style="float:right;margin-right:5px;" ng-show="_eventDetail.AcceptType =='' || _eventDetail.AcceptType == null">
+                        <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="joinEvent('I')" id="btnInterested">NEED MORE INFO</button>
+                    </span>
+
+                </span>
+
+            </span>
+
+            <!--Not paid for event-->
+            <span ng-if="_eventDetail.PaidForEvent!=true">
+
+                <!--Already signed up-->
+                <span ng-if="_eventDetail.EventAcceptedFlag==true">
+
+                    <span style="float:right;" ng-if="_eventDetail.IsSeriesIndividual!=true">
+                        <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="cancelEvent('S')" id="cancelSignUp">CANCEL YOUR SIGN UP</button>
+                    </span>
+                    <span ng-if="_eventDetail.PaymentStatusLookupName!='refunded' && _eventDetail.PaymentStatusLookupName!='partiallyrefunded' && _eventDetail.PaymentStatusLookupName!='pending'">
+                        <span style="float:right;margin-right:5px;" ng-if="_eventDetail.IsSeriesIndividual!=true">
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="payAndSignUp(false)" id="btnPay" ng-if="_eventDetail.EnablePaymentSystem==true">PAY</button>
+                        </span>
+                    </span>
+
+                    <span style="float:right;margin-right:5px;" ng-show="_eventDetail.AcceptType =='' || _eventDetail.AcceptType == null">
+                        <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="joinEvent('I')" id="btnInterested">NEED MORE INFO</button>
+                    </span>
+
+                </span>
+
+                <!--Not Signed up yet-->
+                <span ng-if="_eventDetail.EventAcceptedFlag!=true">
+
+                    <!--Waiting list allowed-->
+                    <span ng-if="_eventDetail.WaitingListAllowed==true">
+                        <!--Seats available-->
+                        <span ng-if="_eventDetail.SignupCount < _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                            <span style="float:right;margin-right:5px;" ng-if="_eventDetail.PaymentStatusLookupName!='refunded' && _eventDetail.PaymentStatusLookupName!='partiallyrefunded'">
+                                <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="payAndSignUp()" id="btnPay" ng-if="_eventDetail.EnablePaymentSystem==true">PAY & SIGN UP {{signUpBtnText}}</button>
+                                <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp" ng-if="_eventDetail.EnablePaymentSystem!=true">SIGN UP {{signUpBtnText}}</button>
+                            </span>
+                        </span>
+                        <!--Seats not available-->
+                        <span ng-if="_eventDetail.SignupCount >= _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                            <span style="float:right;margin-right:5px;" ng-show="_eventDetail.AcceptType!='W'">
+                                <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('W')" id="btnSignUpForWaiting">SIGN UP FOR WAITING LIST</button>
+                            </span>
+                        </span>
+                    </span>
+
+                    <!--Waiting list not allowed-->
+                    <span style="float:right;" ng-if="_eventDetail.WaitingListAllowed!=true">
+                        <!--Seats available-->
+                        <span ng-if="_eventDetail.SignupCount < _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                            <span ng-if="_eventDetail.PaymentStatusLookupName!='refunded' && _eventDetail.PaymentStatusLookupName!='partiallyrefunded'">
+                                <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="payAndSignUp()" id="btnPay" ng-if="_eventDetail.EnablePaymentSystem==true">PAY & SIGN UP {{signUpBtnText}}</button>
+                                <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp" ng-if="_eventDetail.EnablePaymentSystem!=true">SIGN UP {{signUpBtnText}}</button>
+                            </span>
+                        </span>
+                        <!--Seats not available-->
+                        <span ng-if="_eventDetail.SignupCount >= _eventDetail.MaxMemberAllowed"></span>
+                    </span>
+
+                    <!--Always show if not signed up-->
+                    <span style="float:right;margin-right:5px;" ng-show="_eventDetail.AcceptType =='' || _eventDetail.AcceptType == null">
+                        <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="joinEvent('I')" id="btnInterested">NEED MORE INFO</button>
+                    </span>
+
+                </span>
+
+            </span>
+
+        </span>
+
+        <!--Free entry event-->
+        <span ng-if="_eventDetail.FeeAmount<=0">
+
+            <!--Already signed up-->
+            <span ng-if="_eventDetail.EventAcceptedFlag==true && _eventDetail.IsSeriesIndividual!=true && programStatus!='S'" style="float:right;">
+                <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="cancelEvent('S')" id="cancelSignUp">CANCEL YOUR SIGN UP {{signUpBtnText}}</button>
+            </span>
+
+            <!--Not Signed up yet-->
+            <span ng-if="_eventDetail.EventAcceptedFlag!=true">
+
+                <!--Waiting list allowed-->
+                <span ng-if="_eventDetail.WaitingListAllowed==true">
+                    <!--Seats available-->
+                    <span ng-if="_eventDetail.SignupCount < _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                        <span style="float:right;margin-right:5px;">
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp">SIGN UP {{signUpBtnText}}</button>
+                        </span>
+                    </span>
+                    <!--Seats not available-->
+                    <span ng-if="_eventDetail.SignupCount >= _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                        <span style="float:right;margin-right:5px;" ng-show="_eventDetail.AcceptType!='W'">
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('W')" id="btnSignUpForWaiting">SIGN UP FOR WAITING LIST</button>
+                        </span>
+                    </span>
+                </span>
+
+                <!--Waiting list not allowed-->
+                <span style="float:right;" ng-if="_eventDetail.WaitingListAllowed!=true">
+                    <!--Seats available-->
+                    <span ng-if="_eventDetail.SignupCount < _eventDetail.MaxMemberAllowed && _eventDetail.IsSeriesIndividual!=true">
+                        <span style="float:right;margin-right:5px;">
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp">SIGN UP {{signUpBtnText}}</button>
+                        </span>
+                    </span>
+                    <!--Seats not available-->
+                    <span ng-if="_eventDetail.SignupCount >= _eventDetail.MaxMemberAllowed"></span>
+                </span>
+
+            </span>
+
+        </span>
+
+    </div>
+
+    <!--Sign up not required-->
+    <!--<div class="pull-right xs-correction clearfix" ng-if="_eventDetail.IsSignUpRequired != true && _eventDetail.IsSeriesIndividual!=true">
+
+        <span ng-if="_eventDetail.EventAcceptedFlag==true" class="pull-right">
+            <button id="btnAttend" ng-click="cancelEvent('A')" class="btn btn-cancel" style="min-width:140px;">CANCEL YOUR SIGN UP</button>
+        </span>
+
+        <span ng-if="_eventDetail.EventAcceptedFlag!=true" class="pull-right">
+            <button id="btnAttend" ng-click="joinEvent('A')" class="btn btn-primary" style="min-width:140px;">SIGN UP {{signUpBtnText}}</button>
+        </span>
+
+    </div>-->
+
+</div>
+
+<div ng-if="_eventDetail.IsSeriesIndividual==true && _selectedGroupEvents.length" style="margin:15px 0;" />
+
+<!-- For Multiple individual series -->
+<div ng-if="_eventDetail.IsSeriesIndividual==true && _selectedGroupEvents.length && _eventDetail.SingleFeeForGroupEvent!=true" class="clearfix">
+
+    <!--Sign up required-->
+    <div class="pull-right xs-correction clearfix" ng-if="_eventDetail.IsSignUpRequired == true">
+
+        <!--Paid event-->
+        <span ng-if="_selectedGroupEvents[0].EventFee>0">
+
+            <!--Already paid for event-->
+            <span ng-if="_selectedGroupEvents[0].PaidForEvent==true">
+
+                <!--Already signed up-->
+                <span ng-if="_selectedGroupEvents[0].EventAcceptedFlag==true">
+                    <span style="float:right;margin-right:5px;">
+                        <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="cancelEvent('S')" id="cancelSignUp">CANCEL YOUR SIGN UP</button>
+                    </span>
+                </span>
+
+                <!--Not Signed up yet-->
+                <span ng-if="_selectedGroupEvents[0].EventAcceptedFlag!=true">
+
+                    <!--Seats available-->
+                    <span ng-if="_selectedGroupEvents[0].QuotaLimitReached==false">
+                        <span style="float:right;margin-right:5px;">
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnPay">SIGN UP</button>
+                        </span>
+                    </span>
+
+                </span>
+
+            </span>
+
+            <!--Not paid for event-->
+            <span ng-if="_selectedGroupEvents[0].PaidForEvent!=true">
+
+                <!--Already signed up-->
+                <span ng-if="_selectedGroupEvents[0].EventAcceptedFlag==true">
+
+                    <span style="float:right;">
+                        <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="cancelEvent('S')" id="cancelSignUp">CANCEL YOUR SIGN UP</button>
+                    </span>
+
+                    <span ng-if="_selectedGroupEvents[0].PaymentStatusLookupName!='refunded' && _selectedGroupEvents[0].PaymentStatusLookupName!='partiallyrefunded'">
+                        <span style="float:right;margin-right:5px;">
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="payAndSignUp(false)" id="btnPay" ng-if="_eventDetail.EnablePaymentSystem==true">PAY</button>
+                        </span>
+                    </span>
+                </span>
+
+                <!--Not Signed up yet-->
+                <span ng-if="_selectedGroupEvents[0].EventAcceptedFlag!=true">
+
+                    <!--Seats available-->
+                    <span ng-if="_selectedGroupEvents[0].QuotaLimitReached==false">
+                        <span style="float:right;margin-right:5px;" ng-if="_selectedGroupEvents[0].PaymentStatusLookupName!='refunded' && _selectedGroupEvents[0].PaymentStatusLookupName!='partiallyrefunded'">
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="payAndSignUp()" id="btnPay" ng-if="_eventDetail.EnablePaymentSystem==true">PAY & SIGN UP</button>
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp" ng-if="_eventDetail.EnablePaymentSystem!=true">SIGN UP</button>
+                        </span>
+                    </span>
+                    <span ng-if="_selectedGroupEvents[0].QuotaLimitReached==true">
+                        <span style="float:right;margin-right:5px;" ng-if="_selectedGroupEvents[0].PaymentStatusLookupName!='refunded' && _selectedGroupEvents[0].PaymentStatusLookupName!='partiallyrefunded'">
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="payAndSignUp()" id="btnPay" ng-if="_eventDetail.EnablePaymentSystem==true">PAY & SIGN UP</button>
+                            <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp" ng-if="_eventDetail.EnablePaymentSystem!=true">SIGN UP</button>
+                        </span>
+                    </span>
+
+                </span>
+
+            </span>
+
+        </span>
+
+        <!--Free entry event-->
+        <span ng-if="_selectedGroupEvents[0].EventFee<=0">
+            <!--Already signed up-->
+            <span ng-if="_selectedGroupEvents[0].EventAcceptedFlag==true" style="float:right;">
+                <button class="btn btn-cancel pull-right" style="min-width:140px;" ng-click="cancelEvent('S')" id="cancelSignUp">CANCEL YOUR SIGN UP</button>
+            </span>
+
+            <!--Seats available-->
+            <span ng-if="_selectedGroupEvents[0].EventAcceptedFlag!=true">
+                <span style="float:right;margin-right:5px;">
+                    <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp">SIGN UP</button>
+                </span>
+            </span>
+        </span>
+
+    </div>
+
+    <!--Sign up not required-->
+    <!--<div class="pull-right xs-correction clearfix" ng-if="_eventDetail.IsSignUpRequired != true">
+        <span ng-if="_selectedGroupEvents[0].EventAcceptedFlag==true" class="pull-right">
+            <button id="btnAttend" ng-click="cancelEvent('A')" class="btn btn-cancel" style="min-width:140px;">CANCEL YOUR SIGN UP</button>
+        </span>
+        <span ng-if="_selectedGroupEvents[0].EventAcceptedFlag!=true" class="pull-right">
+            <button id="btnAttend" ng-click="joinEvent('A')" class="btn btn-primary" style="min-width:140px;">SIGN UP</button>
+        </span>
+    </div>-->
+
+</div>
+
+
+<div ng-if="_eventDetail.IsSeriesIndividual==true && _selectedGroupEvents.length && _eventDetail.SingleFeeForGroupEvent==true" class="clearfix">
+
+    <!--Sign up required-->
+    <div class="pull-right xs-correction clearfix" ng-if="_eventDetail.IsSignUpRequired == true">
+
+        <span>
+            <span>
+                <span style="float:right;margin-right:5px;" ng-if="_eventDetail.PaymentStatusLookupName!='refunded' && _eventDetail.PaymentStatusLookupName!='partiallyrefunded'">
+                    <span ng-if="_eventDetail.EventAcceptedFlag!=true">
+                        <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="payAndSignUp()" id="btnPay" ng-if="_eventDetail.EnablePaymentSystem==true && _eventDetail.PaidForEvent==false &&  !_eventDetail.WillPayByCash">PAY & SIGN UP</button>
+                    </span>
+                    <span ng-if="_eventDetail.EventAcceptedFlag==true">
+                        <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="payAndSignUp()" id="btnPay" ng-if="_eventDetail.EnablePaymentSystem==true && _eventDetail.PaidForEvent==false &&  !_eventDetail.WillPayByCash">PAY</button>
+                    </span>
+                    <button class="btn btn-primary pull-right" style="min-width:140px;" ng-click="joinEvent('S')" id="btnSignUp" ng-if="_eventDetail.PaidForEvent==true || _eventDetail.WillPayByCash">SIGN UP</button>
+                </span>
+            </span>
+
+        </span>
+
+    </div>
+
+</div>

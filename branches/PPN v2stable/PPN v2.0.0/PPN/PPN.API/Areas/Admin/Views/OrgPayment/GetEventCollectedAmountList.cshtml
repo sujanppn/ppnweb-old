@@ -1,0 +1,93 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.Org.EventAmountCollectedModel>
+
+@{
+    ViewBag.Title = "GetEventCollectedAmountList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Event's Amount Collected</h2>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.Label("labelOrgName", "Organization Id")
+                    @Html.DropDownList("OrganizationId", String.Empty)
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <input type="button" id="SearchButton" value="Search">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.Label("labelStartDate", "StartDate")
+                    @Html.TextBox("StartDate", DateTime.Now)
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.Label("labelEndDate", "EndDate")
+                    @Html.TextBox("EndDate", DateTime.Now.AddMonths(1))
+                </div>
+            </div>
+        </div>
+        
+        @*<div class="col-md-4">
+            <input type="button" id="SearchButton" value="Search">
+        </div>*@
+    </div>
+</div>
+<br />
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.EventTitle)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FeeAmount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AmountCollected)
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.EventTitle)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FeeAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AmountCollected)
+            </td>
+        </tr>
+    }
+
+</table>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#SearchButton").click(function () {
+            var val1 = $("#OrganizationId").val();
+            var val2 = $("#StartDate").val();
+            var val3 = $("#EndDate").val();
+            var d = new Date();
+            var n = d.getTimezoneOffset() *-1;
+            //val2 = $("#OrganizationId").val();
+            window.location.href = '@Url.Action("GetEventCollectedAmountList", "Admin")?orgId=' + val1 + "&StartDate=" + val2 + "&EndDate=" + val3 + "&TimeZoneIdentifier=" + n;
+
+        });
+    });
+</script>

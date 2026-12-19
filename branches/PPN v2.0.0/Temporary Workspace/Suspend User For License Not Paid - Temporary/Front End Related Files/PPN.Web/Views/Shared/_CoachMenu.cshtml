@@ -1,0 +1,747 @@
+﻿@{
+    var rootUrl = Url.Content("~/");
+
+    string orgRole = "";
+    string licenseType = "";
+    string packages = "";
+
+    bool isOrgAdmin = false;
+    bool isOrgExecutive = false;
+    //bool isNormalCoach = true;
+
+    bool isUserSuspended = false;
+
+
+    bool isBasicLicense = false;
+    bool hasPlayerMembership = false;
+    bool hasRentalReservation = false;
+    bool hasRecruiting = false;
+    bool hasEventPayment = false;
+    bool hasLeagueManagement = false;
+
+    try
+    {
+        orgRole = HttpContext.Current.Session["CurrentRoleName"].ToString();
+        licenseType = HttpContext.Current.Session["Session_LicenseType"].ToString();
+        packages = HttpContext.Current.Session["Session_Packages"].ToString();
+        isUserSuspended = (bool)HttpContext.Current.Session["Session_IsSuspended"];
+
+        isOrgAdmin = new[] { "org_admin", "org_executive" }.Contains(orgRole);
+        isOrgExecutive = new[] { "org_executive" }.Contains(orgRole);
+        //isNormalCoach = new[] { "org_coach", "org_guest_coach" }.Contains(orgRole);
+        isBasicLicense = (licenseType == "coachbasic") ? true : false;
+        //isBasicLicense = (licenseType == "coachbasic" || string.IsNullOrEmpty(licenseType)) ? true : false;
+
+        hasPlayerMembership = packages.Contains("playermembership");
+        hasRentalReservation = packages.Contains("rentalreservation");
+        hasRecruiting = packages.Contains("recruiting");
+        hasEventPayment = packages.Contains("eventpayment");
+        hasLeagueManagement = packages.Contains("leaguemanagement");
+
+        //var filename = "CoachLicense-" + licenseType + "-" + packages + "-" + DateTime.UtcNow.ToString("yyyy-dd-M--HH-mm-ss") + ".txt";
+        //var dataFile = Server.MapPath("~/App_Data/" + filename);
+        //File.Create(dataFile);
+    }
+    catch (Exception ex)
+    {
+        isOrgAdmin = false;
+        //isNormalCoach = false;
+        hasPlayerMembership = false;
+        hasRentalReservation = false;
+        hasRecruiting = false;
+        hasEventPayment = false;
+        hasLeagueManagement = false;
+        //var filename = "Error-SessionRole " + DateTime.UtcNow.ToString("yyyy-dd-M--HH-mm-ss") + ".txt";
+        //var dataFile = Server.MapPath("~/App_Data/" + filename);
+        //File.Create(dataFile);
+    }
+}
+
+<div class="menu-wraper clear noPrint">
+    <div class="mybtn noPrint"><i class="fa fa-bars"></i></div>
+    <div class="clear"></div>
+    <div class="cssmenu-wraper">
+        <div id='cssmenu'>
+
+            <ul>
+                @if (!isUserSuspended)
+                {
+                    <li><a href="@(rootUrl+"admin-c#/home")"><i class="fa fa-tachometer"></i><span>Performance Center</span></a></li>
+                    <li><a href="@(rootUrl + "admin-c#/coachcalendar")"><i class="fa fa-calendar"></i><span>Calendar</span></a></li>
+                    <li class="hide-my-team"><a href="@(rootUrl + "admin-c#/coachmyteams")"><i class="fa fa-users"></i><span>My Team</span></a></li>
+                }
+                else
+                {
+                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')"><i class="fa fa-tachometer"></i><span>Performance Center</span></a></li>
+                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')"><i class="fa fa-calendar"></i><span>Calendar</span></a></li>
+                    <li class="hide-my-team"><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')"><i class="fa fa-users"></i><span>My Team</span></a></li>
+                }
+
+
+                @if (isOrgAdmin)
+                {
+                    <li class="has-sub" id="linkOrg">
+                        <a href='#' class="not-teacher-student"><i class="fa fa-cog"></i><span>Organization Players</span></a>
+                        <ul>
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/allplayers")">All Players</a></li>
+                                <li><a href="@(rootUrl + "admin-c#/playertracker")">Player Tracker</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">All Players</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Player Tracker</a></li>
+                            }
+
+                            @if (!isBasicLicense)
+                            {
+                                if (!isUserSuspended)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/evaluation")">Tryouts & Evaluations</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Tryouts & Evaluations</a></li>
+                                }
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Tryouts & Evaluations</a></li>
+                            }
+
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/playerActivityLog")">Player Activity Log</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Player Activity Log</a></li>
+                            }
+                        </ul>
+                    </li>
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-object-group"></i><span>Group Management</span></a>
+                        <ul>
+                            @if (!isBasicLicense)
+                            {
+                                if (!isUserSuspended)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/groups")">Groups</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Groups</a></li>
+                                }
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Groups</a></li>
+                            }
+                        </ul>
+                    </li>
+
+                    if (hasLeagueManagement)
+                    {
+                        <li class="has-sub">
+                            <a href="#"><i class="fa fa-podcast"></i><span>League Information</span></a>
+                            <ul>
+                                @if (!isBasicLicense)
+                                {
+                                    if (!isUserSuspended)
+                                    {
+                                        <li><a href="@(rootUrl + "admin-c#/working")">Standings</a></li>
+                                    }
+                                    else
+                                    {
+                                        <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Standings</a></li>
+                                    }
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Standings</a></li>
+                                }
+
+                                @if (!isBasicLicense)
+                                {
+                                    if (!isUserSuspended)
+                                    {
+                                        <li><a href="@(rootUrl + "admin-c#/working")">Playoffs</a></li>
+                                    }
+                                    else
+                                    {
+                                        <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Playoffs</a></li>
+
+                                    }
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Playoffs</a></li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    <li class="has-sub hide-my-team">
+                        <a href="#"><i class="fa fa-user"></i><span>Team Management</span></a>
+                        <ul>
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/teamManagement")">Teams & Rosters (By Season)</a></li>
+                                <li><a href="@(rootUrl + "admin-c#/rosterapproval")">Roster Approval (Team)</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Teams & Rosters (By Season)</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Roster Approval (Team)</a></li>
+                            }
+
+                        </ul>
+                    </li>
+
+                    <li class="has-sub hide-my-team">
+                        <a href="javascript:void(0)"><i class="fa fa-cogs"></i><span>Game Management</span></a>
+                        <ul>
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/gamemanagement")">Games (By Season)</a></li>
+                                <li><a href="@(rootUrl + "admin-c#/gamerosterapproval")">Roster Approval (Games)</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Games (By Season)</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Roster Approval (Games)</a></li>
+                            }
+
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-object-group"></i><span>Group Management</span></a>
+                        <ul>
+                            @if (!isBasicLicense)
+                            {
+                                if (!isUserSuspended)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/groups")">Groups</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Groups</a></li>
+                                }
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Groups</a></li>
+                            }
+                        </ul>
+                    </li>
+
+                    if (hasLeagueManagement)
+                    {
+                        <li class="has-sub">
+                            <a href="#"><i class="fa fa-object-group"></i><span>League Information</span></a>
+                            <ul>
+                                @if (!isBasicLicense)
+                                {
+                                    if (!isUserSuspended)
+                                    {
+                                        <li><a href="@(rootUrl + "admin-c#/working")">Standings</a></li>
+                                    }
+                                    else
+                                    {
+                                        <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Standings</a></li>
+
+                                    }
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Standings</a></li>
+                                }
+
+                                @if (!isBasicLicense)
+                                {
+                                    if (!isUserSuspended)
+                                    {
+                                        <li><a href="@(rootUrl + "admin-c#/working")">Playoffs</a></li>
+                                    }
+                                    else
+                                    {
+                                        <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Playoffs</a></li>
+                                    }
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Playoffs</a></li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    <li class="has-sub hide-my-team">
+                        <a href="#"><i class="fa fa-user"></i><span>Team Management</span></a>
+                        <ul>
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/teamManagement")">Teams (By Season)</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Teams (By Season)</a></li>
+                            }
+                        </ul>
+                    </li>
+
+                    <li class="has-sub hide-my-team">
+                        <a href="#"><i class="fa fa-cogs"></i><span>Game Management</span></a>
+                        <ul>
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/gamemanagement")">Games (By Season)</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Games (By Season)</a></li>
+                            }
+                        </ul>
+                    </li>
+                }
+
+                @if (isOrgAdmin && !isOrgExecutive)
+                {
+                    <li class="has-sub" id="OrgManagementDisplayId">
+                        <a href="#"><i class="fa fa-shield cust-fa-account-setting"></i><span>Org Management & Setup</span></a>
+                        <ul>
+                            @if (!isUserSuspended)
+                            {
+                                <li onclick="gotoOrgInfo();"><span>Organization Profile</span></li>
+                            }
+                            
+                            @if (!isBasicLicense)
+                            {
+                                if (!isUserSuspended)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/organizationsuborg")">Child Organizations</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Child Organizations</a></li>
+                                }
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Child Organizations</a></li>
+                            }
+
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/coachmanagement")">Coach & Roles</a></li>
+                                <li><a href="@(rootUrl + "admin-c#/orgseasons")">Seasons</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Coach & Roles</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Seasons</a></li>
+                            }
+
+                            @if (!isBasicLicense)
+                            {
+                                if (!isUserSuspended)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/discount")">Discount Codes</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Discount Codes</a></li>
+                                }
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Discount Codes</a></li>
+                            }
+
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/orgoccasion")">Holiday Calendar</a></li>
+
+                                <li class="notThisClass"><a style="cursor:initial">&nbsp;</a></li>
+
+                                <li><a href="@(rootUrl + "admin-c#/orgrulesandsettings")">Rules & Settings</a></li>
+                                @*<li><a href="@(rootUrl + "admin-c#/location")">Rental & Event Locations</a></li>*@
+
+                                @*<li><a href="@(rootUrl + "admin-c#/location")">Facilities & Event Locations</a></li>*@
+
+                                @*<li><a href="@(rootUrl + "admin-c#/location")">Reservations</a></li>*@
+
+                                <li><a href="@(rootUrl + "admin-c#/location")">Locations</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Holiday Calendar</a></li>
+
+                                <li class="notThisClass"><a style="cursor:initial">&nbsp;</a></li>
+
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Rules & Settings</a></li>
+
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Locations</a></li>
+                            }
+
+
+
+                            <li><a href="@(rootUrl + "admin-c#/licenseDetail")">PPN License</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/billing")">PPN License & Payments</a></li>
+
+                            @if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/orgqueuedemail")">Email Logs</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Email Logs</a></li>
+                            }
+                        </ul>
+                    </li>
+                }
+
+                <li class="has-sub">
+                    <a href='#'><i class="fa fa-comment"></i><span>Messages & Notifications</span></a>
+                    @if (!isUserSuspended)
+                    {
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/messages")">Messages</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/allnotification")">Notifications</a></li>
+
+                            @if (isOrgAdmin)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/invite")">Invitations</a></li>
+                            }
+                            <li><a href="@(rootUrl + "admin-c#/coachunsubscribe")">Unsubscribe</a></li>
+                            @if (isOrgAdmin)
+                            {
+                                @*<li><a href="@(rootUrl + "admin-c#/emailtorecruiters")">Email To Recruiting Contacts</a></li>*@
+                            }
+
+                        </ul>
+                    }
+                    else
+                    {
+                        <ul>
+                            <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Messages</a></li>
+                            <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Notifications</a></li>
+
+                            @if (isOrgAdmin)
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Invitations</a></li>
+                            }
+                            <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Unsubscribe</a></li>
+
+
+                        </ul>
+                    }
+                </li>
+
+                <li class="has-sub hideProgramBuilder">
+                    <a href="#"><i class="fa fa-list-alt"></i><span>Program Builder</span></a>
+                    <ul>
+                        @if (!isBasicLicense)
+                        {
+                            if (!isUserSuspended)
+                            {
+                                <li><a href='@(rootUrl + "admin-c#/programbuilder")'>Design Studio @isUserSuspended </a></li>
+                                <li><a href="@(rootUrl + "admin-c#/programs")">Programs @isUserSuspended</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Design Studio @isUserSuspended</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Programs @isUserSuspended</a></li>
+                            }
+
+                        }
+                        else
+                        {
+                            <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Design Studio @isUserSuspended </a></li>
+                            <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Programs @isUserSuspended</a></li>
+                        }
+                    </ul>
+                </li>
+
+                @if (isOrgAdmin)
+                {
+                    <li class="has-sub">
+                        <a href="#" class="not-teacher-student"><i class="fa fa-shield cust-fa-account-payment"></i><span>Player Management</span></a>
+                        <ul>
+                            @if (hasPlayerMembership)
+                            {
+                                if (!isUserSuspended)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/orgmembership")">Player Membership</a></li>
+                                    <li><a href="@(rootUrl + "admin-c#/membershipPaymentReport")">Membership Payments</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Player Membership</a></li>
+                                    <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Membership Payments</a></li>
+                                }
+
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Player Membership</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Membership Payments</a></li>
+                            }
+                        </ul>
+                    </li>
+                }
+
+                <li class="has-sub">
+                    <a href='#'><i class="fa fa-anchor"></i><span>Facility Management</span></a>
+                    <ul>
+                        @if (hasRentalReservation)
+                        {
+                            if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/reservation")">Reservation Calendar</a></li>
+                                if (isOrgAdmin)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/reservationApproval")">Reservation Requests</a></li>
+                                    <li><a href='@(rootUrl + "admin-c#/reservationReport")'>Reservation Report</a></li>
+                                }
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Reservation Calendar</a></li>
+                                if (isOrgAdmin)
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Reservation Requests</a></li>
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Reservation Report</a></li>
+                                }
+                            }
+
+                        }
+                        else
+                        {
+                            <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Reservation Calendar</a></li>
+                            if (isOrgAdmin)
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Reservation Requests</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Reservation Report</a></li>
+                            }
+                        }
+
+                    </ul>
+                </li>
+
+                @if (isOrgAdmin)
+                {
+                    <li class="has-sub">
+                        <a href='#'><i class="fa fa-handshake-o"></i><span>Recruiting</span></a>
+                        <ul>
+                            @if (hasRecruiting)
+                            {
+                                if (!isUserSuspended)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/emailtorecruiters")">Players Connect</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Players Connect</a></li>
+                                }
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Players Connect</a></li>
+                            }
+                        </ul>
+                    </li>
+                }
+
+                <li class="has-sub">
+                    <a href="#"><i class="fa fa-signal"></i><span>Reports</span></a>
+                    <ul>
+                        @if (isOrgAdmin)
+                        {
+                            if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/paymenteventreport")">Account-Monthly</a></li>
+                                <li><a href="@(rootUrl + "admin-c#/paymentandbalance")">Revenue Settlement</a></li>
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Account-Monthly</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Revenue Settlement</a></li>
+                            }
+
+
+                            if (!isBasicLicense)
+                            {
+                                if (!isUserSuspended)
+                                {
+                                    <li><a href="@(rootUrl + "admin-c#/reportsurvey")">Survey Report</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Survey Report</a></li>
+                                }
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.noLicenseDialog('show')">Survey Report</a></li>
+                            }
+                        }
+
+                        @if (!isUserSuspended)
+                        {
+                            <li><a href='@(rootUrl + "admin-c#/injuryReport")'>Availability Report</a></li>
+
+                            <li><a href='@(rootUrl + "admin-c#/gameinjuryreport")'>Game Injury Report</a></li>
+                        }
+                        else
+                        {
+                            <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Availability Report</a></li>
+
+                            <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Game Injury Report</a></li>
+                        }
+
+
+                        @if (isOrgAdmin)
+                        {
+                            if (!isUserSuspended)
+                            {
+                                <li><a href="@(rootUrl + "admin-c#/reportactivity")">Ranking Report - Activity</a></li>
+                                <li><a href="@(rootUrl + "admin-c#/reportactivitycomparison")">Comparison Report - Activity</a></li>
+
+                                <li><a href='@(rootUrl + "admin-c#/reportTryout")'>Evaluation Report</a></li>
+                                <li><a href="@(rootUrl + "admin-c#/reportbiometrics")">Ranking Report - Biometric</a></li>
+                                <li><a href="@(rootUrl + "admin-c#/reportheightandweight")">Ranking Report - Ht./Wt.</a></li>
+
+
+                                <li id="HHReportShowHideId" style="display:none;"><a href="@(rootUrl + "admin-c#/reportHH")">Hitter Handicap Report</a></li>
+
+
+
+                                @*<li><a href='@(rootUrl + "admin-c#/paymenteventreport")'>Event Payment Report</a></li>*@
+                            }
+                            else
+                            {
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Ranking Report - Activity</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Comparison Report - Activity</a></li>
+
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Evaluation Report</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Ranking Report - Biometric</a></li>
+                                <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Ranking Report - Ht./Wt.</a></li>
+
+                                <li id="HHReportShowHideId" style="display:none;"><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')">Hitter Handicap Report</a></li>
+
+                            }
+
+                        }
+                    </ul>
+                </li>
+
+
+                @if (!isUserSuspended)
+                {
+                    <li class="has-sub" id="coachMenuIdDataRecallId">
+                        <a href="#"><i class="fa fa-tablet"></i><span>Devices & Apps</span></a>
+                        <ul id="OrgAppId" style="border-bottom: 1px solid #DDDDDD;"></ul>
+                        <ul id="CoachMyAppId"></ul>
+                    </li>
+
+                    <li><a href="@(rootUrl + "admin-c#/partners")"><i class="fa fa-globe"></i><span>Partners</span></a></li>
+                    <li><a href="@(rootUrl + "admin-c#/help")"><i class="fa fa-question-circle"></i><span>Help</span></a></li>
+                }
+                else
+                {
+                    <li class="has-sub" id="coachMenuIdDataRecallId">
+                        <a href="#"><i class="fa fa-tablet"></i><span>Devices & Apps</span></a>
+                        <ul id="OrgAppId" style="border-bottom: 1px solid #DDDDDD;"></ul>
+                        <ul id="CoachMyAppId"></ul>
+                    </li>
+
+                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')"><i class="fa fa-globe"></i><span>Partners</span></a></li>
+                    <li><a href="javascript:void(0)" onclick="global.suspendUserDialog('show')"><i class="fa fa-question-circle"></i><span>Help</span></a></li>
+                }
+            </ul>
+
+            <a href="/user-p#/playerhome" class="menu-logo-wrapper"></a>
+
+        </div>
+
+        @*<div id="ppn-logo-wrapper">
+                <img id="dashLogo" class='dash-logo' src='~/Content/assets/images/ppn/logo-invert.png'>
+                <div class="fs-12">Powered by : : PPN</div>
+            </div>*@
+    </div>
+</div>
+
+<script>
+
+    function getOrgId() {
+        return localStorage['_OrgId'];
+    };
+
+    function gotoOrgInfo(tab) {
+        var orgUrl = baseURL + '/admin-c#/organization?orgid=' + localStorage['_OrgId'];
+        if (tab) {
+            orgUrl = orgUrl + '&tab=' + (tab ? tab : "");
+        }
+        window.location = orgUrl;
+    }
+
+    global.getOrganizationAppList();
+    global.getCoachMyAppList();
+
+    //var isEnableMembershipMenu = global.getOrgMembershipEnableFlage();
+    //if (isEnableMembershipMenu && isEnableMembershipMenu !== '0') {
+    //    $('.isShowOrgMembershipCls').show();
+    //} else {
+    //    $('.isShowOrgMembershipCls').hide();
+    //}
+
+    //global.getOrgReservationEnableFlag().done(function (res) {
+    //    var rolelist = res.data.ROLELIST;
+    //    var currentOrg = global.getMatchedPropertyByProperty(rolelist, 'OrganizationId', parseInt(localStorage['_OrgId']), null);
+    //    var enableReservation = currentOrg ? currentOrg.EnableStationReservation : 0;
+
+    //    if (enableReservation && enableReservation !== '0') {
+    //        $('.isHideShowReservationMenuCls').show();
+    //    } else {
+    //        $('.isHideShowReservationMenuCls').hide();
+    //    }
+    //});
+
+
+
+    function showHideHHReportMenu() {
+        var _orgId = parseInt(getOrgId());
+        if (localStorage._UserId == 944 && (localStorage._OrgSportsName == 'baseball' || localStorage._OrgSportsName == 'softball')) {
+            $('#HHReportShowHideId').show();
+        } else {
+            $('#HHReportShowHideId').hide();
+        }
+    }; showHideHHReportMenu();
+
+
+    if (global.hideProgramBuilder()) {
+        $('.hideProgramBuilder').hide();
+    } else {
+        $('.hideProgramBuilder').show();
+    }
+
+
+    if (global.isOrgExecutive()) {
+        $('#OrgManagementDisplayId').hide();
+    } else {
+        $('#OrgManagementDisplayId').show();
+    }
+
+    // hide teams for physical education sports
+    setTimeout(function () {
+        global.hideMyTeam();
+    }, 999);
+
+
+</script>
+

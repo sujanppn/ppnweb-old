@@ -1,0 +1,39 @@
+﻿
+<!--Available players-->
+<div class="thisTab clickhereTabPlayerCont">
+    <div class="radio">
+        <label>Sort By &nbsp;</label>
+        <select ng-model="_orderBy.forAvailablePlayers"
+                kendo-drop-down-list
+                k-data-text-field="'Label'"
+                k-data-value-field="'Value'"
+                k-data-source="orderByDataSourceForAvailablePlayers"
+                style="width: 150px"></select>
+        <span class="me-line"></span>
+    </div>
+    <div class="radio">
+        <input type="text" class="form-control" ng-model="availableSearch" placeholder="Search players by name" />
+        <span class="me-line"></span>
+    </div>
+    <div style="min-width: 100% !important; height: 691px; display: block;overflow-y:scroll; padding-right: 15px;">
+        <ul class="playerDetails" ng-sortable="_availablePlayerConfig">
+            <li class="clearfix me-li {{$index==0?'me-li-0':''}} {{p.AvailableState!='Available'?'unavailable-player':''}}"
+                ng-repeat="p in _availablePlayers | orderBy : _orderBy.forAvailablePlayers | filter: availableSearch track by $index"
+                id="player-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContentA(p)" k-auto-hide="true">
+
+                <div class="tauko-wraper">
+                    <span style="float: left; margin-right: 5px; width:35px; text-align: center;">
+                        <span>{{$index+1}}.</span></span>
+                    <div class="teamImg">
+                        <img class="img-max" ng-src="{{p.UserProfileImage!=''?p.UserProfileImage:dummyUserPhoto}}" />
+                    </div>
+                </div>
+                <div class="jiu-wraper">
+                    <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div>
+                    <div class="clearfix"></div>
+                    <div class="lastteamName">{{p.LastSeasonTeamName}} &nbsp;&nbsp; {{p.LastPosition}}</div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>

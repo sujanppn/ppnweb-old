@@ -1,0 +1,223 @@
+﻿@using PPN.API.ViewModel.SalesAgent
+@using PPN.Entities.StoredProcedures.Models.SalesAgent
+@model SalesAgentAddViewModel
+
+@{
+    ViewBag.Title = "Add Agent";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h4>@ViewBag.Title</h4>
+@Html.Partial("_PartialKendoUI")
+@using (Html.BeginForm("Create", "SalesAgent", FormMethod.Post))
+{
+    <div class="form-horizontal">
+        <hr/>
+        @if (ViewData.ModelState.Any(x => x.Value.Errors.Any()))
+        {
+        <div class="alert alert-danger alert-error">
+            <a class="close" data-dismiss="alert">&times;</a>
+            @Html.ValidationSummary(true, "Errors: ")
+        </div>
+        }
+        <div class="form-group">
+            <div class="col-md-4">
+                @Html.HiddenFor(model => model.UserIds)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("OrganizationId", new { @class = "control -label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownList("OrganizationId", new SelectList(ViewBag.OrganizationId, "Value", "Text"), "", new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Select Agent", new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                <span id="undo" class="k-button hide-on-narrow open-button" onclick="">Select User</span>
+                @Html.ValidationMessageFor(model => model.UserIds)
+                <h3 id="selectedName"></h3>
+            </div>
+        </div>
+        
+        <hr/>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-2">
+                <input type="submit" value="Save" class="btn btn-default btn-primary"/>
+            </div>
+            <div class="col-md-offset-1 col-md-2">
+                @Html.ActionLink("Back to Agent List", "Index")
+            </div>
+        </div>
+    </div>
+}
+<script>
+    $(document).ready(function () {
+        var myWindow = $("#window"),
+             undo = $("#undo");
+        undo.click(function () {
+            myWindow.data("kendoWindow").open();
+            undo.fadeOut();
+            reloadUserList();
+        });
+        function onClose() {
+            $(".open-button").show();
+            undo.fadeIn();
+        }
+        if (!myWindow.data("kendoWindow")) {
+            myWindow.kendoWindow({
+                modal: true,
+                title: "Create",
+                close: onClose,
+                visible: false
+            }).data("kendoWindow").maximize();
+        }
+        $(".close-button").click(function () {
+            myWindow.data("kendoWindow").close();
+        });
+        myWindow.data("kendoWindow").close();
+        var salesAgentId = $('#SalesAgentId').val();
+        if (salesAgentId && salesAgentId != '0') {
+            $('#selectedName').text('@ViewBag.userName');
+        }
+
+    });
+</script>
+<div id="window">
+    <div class="row">
+        <div class="col-xs-4"><label>Name: </label><input class="form-control" id="nameFilter" style="height: 24px"/>
+        </div>
+        <div class="col-xs-4"><label></label><br/><button class="btn btn-primary" onclick=" reloadUserList() ">Search</button>
+        </div>
+    </div>
+    <br />
+    <table class="adminContent">
+        <tr>
+            <td>
+                <div id="userList-grid"></div>
+                <script>
+                    function toDateDisplayFormat(value) {
+                        var dateRegExp = /^\/Date\((.*?)\)\/$/;
+                        var date = dateRegExp.exec(value);
+                        return new Date(parseInt(date[1]));
+                    }
+
+                    function LoadGrid() {
+                        $("#userList-grid").kendoGrid({
+                            dataSource: {
+                                type: "json",
+                                transport: {
+                                    read: {
+                                        url: "@Html.Raw(Url.Action("UserList", "UserManager"))",
+                                        type: "POST",
+                                        dataType: "json",
+                                        data: additionalData
+                                    }
+                                },
+                                schema: {
+                                    data: "Data",
+                                    total: "Total",
+                                    errors: "Errors"
+                                },
+                                error: function(e) {
+                                    console.log(e);
+                                    this.cancelChanges();
+                                },
+                                pageSize: 100,
+                                serverPaging: true,
+                                serverFiltering: true,
+                                serverSorting: false
+                            },
+                            pageable: {
+                                refresh: true,
+                                pageSizes: [100, 200, 500]
+                            },
+                            sortable: true,
+                            scrollable: false,
+                            columns: [
+                                {
+                                    field: "",
+                                    headerAttributes: {
+                                        style: "text-align:center"
+                                    },
+                                    attributes: {
+                                        style: "text-align:center"
+                                    },
+                                    template: '<button type="button" class="btn-success" onclick="getSelectedUser(\'' + '#=UserId#' + '\',\'' + '#=FirstName#' + '\',\'' + '#=LastName#' + '\')">Select</button>',
+                                    width: 50,
+                                    sortable: false
+                                },
+                                {
+                                    field: "UserId",
+                                    title: "Id",
+                                    width: 50
+                                }, {
+                                    field: "FirstName",
+                                    title: "First Name",
+                                    width: 300
+                                }, {
+                                    field: "LastName",
+                                    title: "Last Name",
+                                    width: 300
+                                }, {
+                                    field: "UserName",
+                                    title: "User Name",
+                                    width: 300
+                                }, {
+                                    field: "UserEmail",
+                                    title: "Email",
+                                    width: 300
+                                },
+                                {
+                                    field: "OrganizationName",
+                                    title: "Organization",
+                                    width: 100
+                                }
+                            ]
+
+                        });
+                    };
+                </script>
+                <script type="text/javascript">
+                    var selectedIds = [];
+                    $("#EffectiveFrom").kendoDatePicker();
+                    $("#EffectiveTo").kendoDatePicker();
+
+                    function getSelectedUser(item, fName, lName) {
+                        var myWindow = $("#window");
+                        $("#UserIds").val(item);
+                        var name = fName + " " + lName;
+                        $('#selectedName').text(name);
+                        $('#SalesAgentName').val(name);
+                        myWindow.data("kendoWindow").close();
+                    }
+                    function additionalData() {
+                        var data = {
+                            OrganizationId: $("#OrganizationId").val(),
+                            UserType: 'CO',
+                            SearchText: $("#nameFilter").val()
+                        };
+                        return data;
+                    }
+                    function onDataBound(e) {
+                        $('#userList-grid input[type=checkbox][id!=mastercheckbox]').each(function () {
+                            var currentId = $(this).val();
+                            var checked = jQuery.inArray(currentId, selectedIds);
+                            $(this).attr('checked', checked > -1);
+                        });
+
+                    }
+                    function reloadUserList() {
+                        var kendoGrid = $("#userList-grid").data("kendoGrid");
+                        if (kendoGrid) {
+                            $('#userList-grid').data('kendoGrid').dataSource.read();
+                        } else {
+                            LoadGrid();
+                        }
+                    }
+                </script>
+            </td>
+        </tr>
+    </table>
+
+</div>

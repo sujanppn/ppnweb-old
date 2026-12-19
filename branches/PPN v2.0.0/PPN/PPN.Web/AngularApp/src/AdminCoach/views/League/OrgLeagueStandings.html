@@ -1,0 +1,88 @@
+﻿<style>
+    .summary-top-wrapper .summary-div-wrapper img {
+        background: #fff !important;
+    }
+
+    .summary-div-wrapper > div {
+        padding: 15px 30px;
+    }
+
+    .summary-div-img {
+        max-width: 34px;
+        margin-top: 4px;
+        padding: 4px;
+    }
+
+    .summary-div-info label {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+</style>
+<div class="main-content noPadding" id="orgMemSettting" ng-controller="OrgLeagueStandingsCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title margin-bottom-15'>
+            <h1>League Standings</h1>
+        </div>
+    </div>
+
+    <div class="row margin-left-15 margin-bottom-10">
+        <div class="col-xs-6 col-sm-3 form-group teams-season margin-bottom-0">
+            <div class="row" style="display:inline-block">
+                <span style="margin-left:5px;"><strong>Organization</strong> </span>
+                <select style="height: initial !important;" class="form-control" ng-options="s.OrgCode as s.OrgName for s in _lookupLeagueOrgList" ng-model="_searchParamsOrg.OrgCode" ng-change="listSeasonsOnOrgChange()">
+                   <!-- <option value="">Select Organization</option>-->
+                    <option value='' ng-show="!_lookupLeagueOrgList.length">Select Organization</option>
+
+                </select>
+
+            </div>
+        </div>
+
+
+        <div class="col-xs-6 col-sm-3 form-group teams-season margin-bottom-0">
+            <div class="row" style="display:inline-block">
+                <span style="margin-left:5px;"><strong>Season</strong> </span>
+                <select style="height: initial !important;" class="form-control" ng-options="s.SeasonId as s.SeasonName for s in _lookupSeasonList" ng-model="_searchParams.SeasonId" ng-change="orgLeagueStandingBySeasonId()">
+                    <!--<option value="">Select Season</option>-->
+                    <option value='' ng-show="!_lookupSeasonList.length">Select Season</option>
+
+                </select>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel-body wrap-accordian" style="padding-top: 0;">
+        <div class="row lesspadding  pro-info-field">
+            <div class="gridTable">
+                <div class="maingrid"
+                     id="orgLeagueStandingGrid"
+                     options="orgLeagueStandingGrid_kOptions"
+                     kendo-grid="orgLeagueStandingGrid"
+                     k-ng-delay="orgLeagueStandingGrid_kOptions.dataSource"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="text/x-kendo-template" id="orgLeagueStandingGrid_RowTemplate">
+        <tr>
+            <td>{{dataItem.SeasonTeamName}}</td>
+            <td>{{dataItem.GamesPlayed}}</td>
+            <td>{{dataItem.Win}}</td>
+            <td>{{dataItem.Lose}}</td>
+
+            <td>{{dataItem.Tie}}</td>
+            <td>{{dataItem.WinPercentage |number:3}}</td>
+
+            <td>{{dataItem.RunsFor}}</td>
+            <td>{{dataItem.RunsAgainst}}</td>
+
+            <!--<td>{{dataItem.GamesBack}}</td>-->
+
+
+        </tr>
+    </script>
+
+</div>

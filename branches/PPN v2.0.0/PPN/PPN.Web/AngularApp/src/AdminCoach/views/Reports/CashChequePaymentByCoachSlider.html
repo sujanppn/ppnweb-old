@@ -1,0 +1,81 @@
+﻿<style>
+    .CashChequePaymentByCoachHeader{
+        border-bottom: 1px solid #ccc;
+    }
+</style>
+
+<div id="CashChequePaymentByCoachSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">{{cashChequePaymentModel.PlayerName}}</div>
+                <div class="pull-right">
+                    <!--<span class="save-edit"></span>-->
+                    <span class="expandcompress" id="CashChequePaymentByCoachSliderCompExp" ng-click="CashChequePaymentByCoachSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="CashChequePaymentByCoachSliderCloseBtn" ng-click="CashChequePaymentByCoachSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="CashChequePaymentByCoachSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="CashChequePaymentByCoachHeader padding-bottom-10 text-center">
+                    <img class='img-thumbnail' ng-src='{{cashChequePaymentModel.ProfileImage || defaultUserImage}}' alt='' style="width:15%;" />
+                    <h4>{{cashChequePaymentModel.PlayerName}}</h4>
+                </div>
+
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="clearfix">
+                            <div class="fs-30 col-sm-12 due-amount-text text-right">
+                                <span>Amount Due</span>
+
+                                <div class="inline-block">
+                                    <div class="inline-block">
+                                        <span style="font-size:34px;"><b>$</b></span><span style="font-size:34px;"><b>{{cashChequePaymentModel.PendingAmount | currency: ''}}</b></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12">
+
+                            <div ng-show="cashChequePaymentModel.IsEnableMakePartialPaymentCheckBox">
+                                <input type="checkbox" name="checkbox" id="checkbox_id" ng-model="cashChequePaymentModel.IsEnablePartialPayment" ng-click="getIsEnablePartialPayment(_partialPaymentModel.IsEnablePartialPayment)">
+                                <label for="checkbox_id">Make Partial payment</label>
+                            </div>
+                            <div class="" ng-show="cashChequePaymentModel.IsEnablePartialPayment">
+                                <label class="pull-left margin-top-10 margin-right-10" for="amount">Partial Amount($) <span style="color:red">*</span> <span class="margin-left-5">:</span></label>
+                                <div class="partialAmountInputField pull-left">
+                                    <input name="number" is-number ng-model="cashChequePaymentModel.EnteredAmount" class="form-control" style="width: 80px !important;">
+                                    <span style="color:orangered;display:none; position: absolute; font-size: 13px" id="errorMessageCoachSide">Entered amount cannot be greater than due amount.</span>
+                                </div>
+                                <span class="fs-16 pull-right margin-top-5 margin-bottom-5" ng-show="cashChequePaymentModel.EnteredAmount && cashChequePaymentModel.EnteredAmount<cashChequePaymentModel.PendingAmount">
+                                    >> Remaining Due Amount will be: {{cashChequePaymentModel.EnteredAmount-cashChequePaymentModel.PendingAmount|currency}}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!--<div class="col-xs-12 col-md-4 col-md-offset-4 text-center" ng-show="cashChequePaymentModel.IsEnablePartialPayment">
+                            <label>Amount <span class="fs-16">($)</span></label>
+                            <input type="text" class="form-control text-center" ng-model="cashChequePaymentModel.PendingAmount" valid-number />
+                        </div>-->
+
+                        <div class="col-xs-12 margin-top-15">
+                            <label class="margin-bottom-10">Check Number :<span class="fs-16"></span></label>
+                            <input type="text" class="form-control" ng-model="cashChequePaymentModel.ChequeNumber" style="width: 50% !important;" />
+
+                            <button class="btn btn-save margin-top-10" ng-click="saveCashChequePaymentByCoach()" style="float:none;">Save</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+                
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewBag.Title = "OrganizationPlayers";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+}
+
+<div class="main-content" ng-controller="PlayerReportHubCtrl">
+
+    <div class='r-below-header'>
+
+        <div class='col-md-12 r-page-title'>
+            <h1>Organization Players</h1>
+            <div class="clearfix"></div>
+        </div>
+        <div class="clearfix"></div>
+
+        <div class="col-xs-12 clearfix">
+            <div class="search-all input-group pro-info-field">
+                <input class="form-control" type="text" ng-model="_search.PlayerName" placeholder="First Name or Last Name" />
+                <span class="input-group-btn">
+                    <button class="btn btn-submit mero-bttn" type="button"><i class="fa fa-search"></i></button>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+
+    <div class="row paddingAllBig bodyCont">
+        <!--Org Players-->
+        <div class="top10" style="display:block;">
+            <div class="table-responsive">
+                <div class="gridTable">
+                    <div class="maingrid"
+                         options="playerGrid_kOptions"
+                         kendo-grid="playerGrid"
+                         k-ng-delay="playerGrid_kOptions.dataSource"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#user-info").html(localStorage._Username);
+        var windowheight = $(window).height();
+        if (windowheight > 450) {
+            var calendarHeight = windowheight - 250;
+        } else {
+            var calendarHeight = 300;
+        }
+        setTimeout(function () {
+            $('.k-grid-content').css('height', calendarHeight);
+        }, 800);
+    });
+</script>

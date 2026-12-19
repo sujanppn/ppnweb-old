@@ -1,0 +1,115 @@
+﻿
+(function (module) {
+
+
+    module.controller('UniformSettingCtrl', ['$scope', 'API', '$rootScope', 'localStorageService', function ($scope, API, $rootScope, localStorageService) {
+
+        var userTimezone = new Date().getTimezoneOffset() * (-1);
+        var _sportsID = 0;
+        if (localStorage['_SelectedSportsId'] && localStorage['_SelectedSportsId'] !== '0') {
+            _sportsID = localStorage['_SelectedSportsId'];
+        }
+
+
+        // if parent 
+        if (localStorage._UserType) {
+            $scope._userType = localStorage._UserType;
+        }
+        var _selectedChildUserId = 0;
+        var _selectedSportsId = 0;
+        var _isParent = false;
+        if ($scope._userType === "Parent") {
+            _isParent = true;
+            _selectedChildUserId = localStorageService.getSelectdChildUserId();
+            _selectedSportsId = localStorage['_SelectedSportsId'];
+        }
+
+        var getSportsType = function () {
+
+            API.get("/SportsType").then(function (data) {
+
+                var SportsId = (data.length > 0) ? data[0].Id : '';
+                GetUniformLookUpList(SportsId);
+
+            });
+
+        };
+        //getSportsType();
+
+        var GetUniformLookUpList = function () {
+            API.get("/PlayerSettings/GetUnifromLookUp/" + _sportsID, false).then(function (data) {
+
+                $scope.UniformList = data.Data;
+                getUniformMesermentData();
+            });
+        };
+
+        if (_sportsID) {
+            GetUniformLookUpList();
+        }
+
+        $scope.SaveUniform = function () {
+            var playerUserMesermentList = [];
+            var model = {};
+            angular.forEach($scope.UniformList, function (item) {
+                model = {};
+                model.UniformId = item.Id;
+                model.SizeMeasurement = item.SizeMeasurement;
+                model.UserUniformId = item.UserUniformId;
+                playerUserMesermentList.push(model);
+            });
+
+            var sendToObj = {
+                UserId: 0,
+                modelsList: []
+            };
+            sendToObj.modelsList = playerUserMesermentList;
+            if (_isParent)
+                sendToObj.UserId = _selectedChildUserId;
+            API.post("/PlayerSettings/SavePlayerUniformData", sendToObj, false).then(function (data) {
+
+            });
+        };
+
+        var getUniformMesermentData = function () {
+            var url = "/PlayerSettings/GetUserUniform/" + _sportsID;
+            if (_isParent)
+                url = "/PlayerSettings/GetUserUniform/" + _selectedSportsId + "/" + _selectedChildUserId;
+            API.get(url, false).then(function (data) {
+
+                if ($scope.UniformList.length > 0 && data.Data != null && data.Data.length > 0 && data.Data != 'undefined') {
+                    for (var i = 0; i < $scope.UniformList.length; i++) {
+
+                        for (var j = 0; j < data.Data.length; j++) {
+
+                            if ($scope.UniformList[i].Id == data.Data[j].UniformId) {
+                                $scope.UniformList[i].SizeMeasurement = data.Data[j].SizeMeasurement;
+                                $scope.UniformList[i].UserUniformId = data.Data[j].UserUniformId;
+                                break;
+                            }
+                        }
+
+                    }
+                }
+            });
+        };
+
+        var sizeType = [
+                    { Id: 'S', Value: 'S' },
+                    { Id: 'M', Value: 'M' },
+                    { Id: 'L', Value: 'L' },
+                    { Id: 'XL', Value: 'XL' },
+                    { Id: 'XXL', Value: 'XXL' },
+                    { Id: 'XXXL', Value: 'XXXL' },
+                    { Id: 'Y-S', Value: 'Y-S' },
+                    { Id: 'Y-M', Value: 'Y-M' },
+                    { Id: 'Y-L', Value: 'Y-L' },
+                    { Id: 'Y-XL', Value: 'Y-XL' }
+        ];
+
+        $scope.sizeTypeList = sizeType;
+
+    }]);
+
+})(angular.module('PlayerModuleSPA'));
+

@@ -1,0 +1,159 @@
+﻿@using PPN.API.Helper
+@using PPN.Entities.StoredProcedures.Models.SalesAgent
+@model IEnumerable<SalesAgentTransactionSummaryModel>
+@{
+    ViewBag.Title = "Commission Detail";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int userId = 0;
+    if (Request.QueryString["userId"] != null)
+    {
+        userId = Convert.ToInt32(Request.QueryString["userId"]);
+    }
+}
+
+<style type="text/css">
+    .validation-summary-errors {
+        color: #b94a48;
+        background-color: #f2dede;
+        border-color: #eed3d7;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid transparent;
+    }
+
+        .validation-summary-errors ul, .validation-summary-errors ol {
+            list-style: none;
+            color: red;
+        }
+</style>
+
+
+<form method="get" class="form-horizontal">
+    @Html.ValidationSummary(true)
+    <div class="form-group">
+        <div class="col-md-6">
+            <span><strong>Commission Detail: @ViewBag.AgentName</strong></span>
+        </div>
+        <div class="col-md-6">
+            <div class="col-md-5">
+                <input type="hidden" id="userId" name="userId" value="@userId" />
+                <input type="hidden" id="agentName" name="agentName" value="@ViewBag.AgentName" />
+                <input type="text" placeholder="Start Date" value="@ViewBag.StartDate" name="startDate" id="startDate" class="form-control datepicker" />
+            </div>
+            <div class="col-md-5">
+                <input type="text" placeholder="End Date" value="@ViewBag.EndDate" name="endDate" id="endDate" class="form-control datepicker" />
+            </div>
+            <div class="col-md-2 ">
+                <button type="submit" value="Search" class="btn btn-default">Search</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<span style="float:left;">
+    @Html.ActionLink("Download", actionName: "GetAgentCommissionTransactionSummaryDownload", controllerName: "SalesAgent", routeValues: new { userId = userId, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, agentName = ViewBag.AgentName }, htmlAttributes: new { @class = "btn btn-default" })
+</span>
+
+<span style="padding-left:10px;">
+    <input type='button' id='btn' value='Print' onclick='printDiv();' class="btn btn-default"><br />
+</span>
+
+<div id="DivIdToPrint">
+
+    <div class="col-md-12">
+        <span id="CommisionDetailId"></span>
+        <span id="dateId" style="float:right;"> </span>
+    </div><br />
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Organization</th>
+                <th>License Revenue</th>
+                <th>Event Fee Revenue</th>
+                <th>Discount Applied</th>
+                <th>Transaction Fee Revenue</th>
+                <th>Cr Card Fee Paid</th>
+                <th>License Commission(%)</th>
+                <th>Txn Commission(%)</th>
+                <th>Commission Amount</th>
+                <th class="lstColCls">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@ViewBag.StartDate</td>
+                        <td>@ViewBag.EndDate</td>
+                        @*<td>@DateTimeHelperV2.ToShortDateString(item.EffectiveDate) </td>
+                        <td>@DateTimeHelperV2.ToShortDateString(item.EffectiveToDate) </td>*@
+                        <td>@item.OrganizationName</td>
+                        <td>@CommonHelper.GetUsdAmount(item.PPNLicense)</td>
+                        <td>@CommonHelper.GetUsdAmount(item.EventFee)</td>
+                        <td>@CommonHelper.GetUsdAmount(item.DiscountAmount)</td>
+                        <td>@CommonHelper.GetUsdAmount(item.TransactionFee)</td>
+                        <td>@CommonHelper.GetUsdAmount(item.CreditCardFee)</td>
+                        <td>@item.LicenseCommissionPercent</td>
+                        <td>@item.TxnCommissionPercent</td>
+                        <td>@CommonHelper.GetUsdAmount(item.Commission)</td>
+                        <td class="lstColCls">
+
+
+                           @Html.ActionLink("Edit", "OrgSalesAgentUpdate", new { orgSalesAgentId = item.OrgSalesAgentId }) ||
+                            @Html.ActionLink("Payment History", "PaymentHistory", "SalesAgent", new { salesAgentId = item.SalesAgentId, orgId = item.OrganizationId, agentName = @ViewBag.AgentName, orgName = item.OrganizationName }, null) |
+                            @Html.ActionLink("Pay", "Pay", "SalesAgent", new {orgId = item.OrganizationId, agentId = item.SalesAgentId}, null)
+                        </td>
+                    </tr>
+                }
+             <tr>
+                <td colspan="12">
+                <span style="float:right;margin-right:1%;"> Total Commission:@CommonHelper.GetUsdAmount(Model.Sum(x => x.Commission))</span>
+                </td>
+            </tr>
+            }
+            else
+            {
+            <tr>
+                <td colspan="11">No records found.</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".datepicker").datepicker();
+        });
+        function printDiv() {
+            $('.lstColCls').hide();
+            var htmlText = "<strong>Commission Detail: @ViewBag.AgentName</strong><br>";
+            $("#CommisionDetailId").html(htmlText);
+            if ("@ViewBag.StartDate" && "@ViewBag.EndDate") {
+                var htmlDates = "Date : <span>@ViewBag.StartDate</span> - <span>@ViewBag.EndDate</span>";
+                $("#dateId").html(htmlDates);
+            }
+            var divToPrint = document.getElementById('DivIdToPrint');
+
+            var newWin = window.open('', 'Print-Window');
+
+            newWin.document.open();
+
+            newWin.document.write('<html> <style> table, td, th {border: 1px solid black;} table {border-collapse: collapse;width: 100%;}th {text-align: left;}</style> <body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+
+            newWin.document.close();
+
+            setTimeout(function () {
+                $("#CommisionDetailId").html(" ");
+                $("#dateId").html(" ");
+                newWin.close();
+            }, 10);
+        }
+    </script>
+}

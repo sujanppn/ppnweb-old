@@ -1,0 +1,184 @@
+﻿<error errorId="40e8743c-a885-4bec-872f-324ed97fc9f4" application="/LM/W3SVC/2/ROOT" host="DESKTOP-1F7TJ8Q" type="System.Exception" message="The server principal &quot;ppn_april8&quot; is not able to access the database &quot;PPNChat&quot; under the current sec" detail="System.Exception: The server principal &quot;ppn_april8&quot; is not able to access the database &quot;PPNChat&quot; under the current sec" user="demo10" time="2021-04-08T12:12:56.4877620Z">
+  <serverVariables>
+    <item name="ALL_HTTP">
+      <value string="HTTP_CONNECTION:keep-alive&#xD;&#xA;HTTP_CONTENT_LENGTH:70&#xD;&#xA;HTTP_CONTENT_TYPE:application/json;charset=UTF-8&#xD;&#xA;HTTP_ACCEPT:application/json, text/plain, */*&#xD;&#xA;HTTP_ACCEPT_ENCODING:gzip, deflate, br&#xD;&#xA;HTTP_ACCEPT_LANGUAGE:en-US,en;q=0.9&#xD;&#xA;HTTP_AUTHORIZATION:Bearer tRpwmEJ9SkNx1irn0pnIB0fdSJktW_WrtABHaC5wL-JLKtQLdtK0pL4DfyX2sYfQbTaSCP9oQaYwe2GDNeneCwPFIaj9kt1E0tJlOEIhTBWyoMv3ey7J6HVan_G2w7Vm28t4qUabbHNIwNKIg59lZ05pdMJxVDGcS0x0BRV3QlhHIklQ8r3DavYJ_-6wUaZFtEr6muiZojlzKHjYAfLtlaQRzWdAtlZ8lq99ZzLSGFHN-b4Xbn-3cAkrGLH5b5RiSdqw2dXsTb55DhAg8iIwrZSSF744PlO0cAa2FmdyTDTHcfJBOqTPWEwn61FtlfBizhPIQ5-gN4VVHSMXykrPkHvJCzsMW9MugEqngmC12YpqIw5BhHms2DAU5je2b3gPMaamOWplEw3U5_CG0cZBFkAbJwf6ZtjvKwZLl6nTDtFBMkG-cnxihPgQbRGEVSVh&#xD;&#xA;HTTP_HOST:localhost:1111&#xD;&#xA;HTTP_REFERER:http://localhost:5989/&#xD;&#xA;HTTP_USER_AGENT:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36&#xD;&#xA;HTTP_SEC_CH_UA:&quot;Google Chrome&quot;;v=&quot;89&quot;, &quot;Chromium&quot;;v=&quot;89&quot;, &quot;;Not A Brand&quot;;v=&quot;99&quot;&#xD;&#xA;HTTP_DNT:1&#xD;&#xA;HTTP_SEC_CH_UA_MOBILE:?0&#xD;&#xA;HTTP_ORIGIN:http://localhost:5989&#xD;&#xA;HTTP_SEC_FETCH_SITE:same-site&#xD;&#xA;HTTP_SEC_FETCH_MODE:cors&#xD;&#xA;HTTP_SEC_FETCH_DEST:empty&#xD;&#xA;" />
+    </item>
+    <item name="ALL_RAW">
+      <value string="Connection: keep-alive&#xD;&#xA;Content-Length: 70&#xD;&#xA;Content-Type: application/json;charset=UTF-8&#xD;&#xA;Accept: application/json, text/plain, */*&#xD;&#xA;Accept-Encoding: gzip, deflate, br&#xD;&#xA;Accept-Language: en-US,en;q=0.9&#xD;&#xA;Authorization: Bearer tRpwmEJ9SkNx1irn0pnIB0fdSJktW_WrtABHaC5wL-JLKtQLdtK0pL4DfyX2sYfQbTaSCP9oQaYwe2GDNeneCwPFIaj9kt1E0tJlOEIhTBWyoMv3ey7J6HVan_G2w7Vm28t4qUabbHNIwNKIg59lZ05pdMJxVDGcS0x0BRV3QlhHIklQ8r3DavYJ_-6wUaZFtEr6muiZojlzKHjYAfLtlaQRzWdAtlZ8lq99ZzLSGFHN-b4Xbn-3cAkrGLH5b5RiSdqw2dXsTb55DhAg8iIwrZSSF744PlO0cAa2FmdyTDTHcfJBOqTPWEwn61FtlfBizhPIQ5-gN4VVHSMXykrPkHvJCzsMW9MugEqngmC12YpqIw5BhHms2DAU5je2b3gPMaamOWplEw3U5_CG0cZBFkAbJwf6ZtjvKwZLl6nTDtFBMkG-cnxihPgQbRGEVSVh&#xD;&#xA;Host: localhost:1111&#xD;&#xA;Referer: http://localhost:5989/&#xD;&#xA;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36&#xD;&#xA;sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;89&quot;, &quot;Chromium&quot;;v=&quot;89&quot;, &quot;;Not A Brand&quot;;v=&quot;99&quot;&#xD;&#xA;DNT: 1&#xD;&#xA;sec-ch-ua-mobile: ?0&#xD;&#xA;Origin: http://localhost:5989&#xD;&#xA;Sec-Fetch-Site: same-site&#xD;&#xA;Sec-Fetch-Mode: cors&#xD;&#xA;Sec-Fetch-Dest: empty&#xD;&#xA;" />
+    </item>
+    <item name="APPL_MD_PATH">
+      <value string="/LM/W3SVC/2/ROOT" />
+    </item>
+    <item name="APPL_PHYSICAL_PATH">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\" />
+    </item>
+    <item name="AUTH_TYPE">
+      <value string="Bearer" />
+    </item>
+    <item name="AUTH_USER">
+      <value string="demo10" />
+    </item>
+    <item name="AUTH_PASSWORD">
+      <value string="*****" />
+    </item>
+    <item name="LOGON_USER">
+      <value string="demo10" />
+    </item>
+    <item name="REMOTE_USER">
+      <value string="demo10" />
+    </item>
+    <item name="CERT_COOKIE">
+      <value string="" />
+    </item>
+    <item name="CERT_FLAGS">
+      <value string="" />
+    </item>
+    <item name="CERT_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SERIALNUMBER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CERT_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CONTENT_LENGTH">
+      <value string="70" />
+    </item>
+    <item name="CONTENT_TYPE">
+      <value string="application/json;charset=UTF-8" />
+    </item>
+    <item name="GATEWAY_INTERFACE">
+      <value string="CGI/1.1" />
+    </item>
+    <item name="HTTPS">
+      <value string="off" />
+    </item>
+    <item name="HTTPS_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="INSTANCE_ID">
+      <value string="2" />
+    </item>
+    <item name="INSTANCE_META_PATH">
+      <value string="/LM/W3SVC/2" />
+    </item>
+    <item name="LOCAL_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="PATH_INFO">
+      <value string="/api/organization/saveseasonteamcoach" />
+    </item>
+    <item name="PATH_TRANSLATED">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\api\organization\saveseasonteamcoach" />
+    </item>
+    <item name="QUERY_STRING">
+      <value string="" />
+    </item>
+    <item name="REMOTE_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_HOST">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_PORT">
+      <value string="56821" />
+    </item>
+    <item name="REQUEST_METHOD">
+      <value string="POST" />
+    </item>
+    <item name="SCRIPT_NAME">
+      <value string="/api/organization/saveseasonteamcoach" />
+    </item>
+    <item name="SERVER_NAME">
+      <value string="localhost" />
+    </item>
+    <item name="SERVER_PORT">
+      <value string="1111" />
+    </item>
+    <item name="SERVER_PORT_SECURE">
+      <value string="0" />
+    </item>
+    <item name="SERVER_PROTOCOL">
+      <value string="HTTP/1.1" />
+    </item>
+    <item name="SERVER_SOFTWARE">
+      <value string="Microsoft-IIS/10.0" />
+    </item>
+    <item name="URL">
+      <value string="/api/organization/saveseasonteamcoach" />
+    </item>
+    <item name="HTTP_CONNECTION">
+      <value string="keep-alive" />
+    </item>
+    <item name="HTTP_CONTENT_LENGTH">
+      <value string="70" />
+    </item>
+    <item name="HTTP_CONTENT_TYPE">
+      <value string="application/json;charset=UTF-8" />
+    </item>
+    <item name="HTTP_ACCEPT">
+      <value string="application/json, text/plain, */*" />
+    </item>
+    <item name="HTTP_ACCEPT_ENCODING">
+      <value string="gzip, deflate, br" />
+    </item>
+    <item name="HTTP_ACCEPT_LANGUAGE">
+      <value string="en-US,en;q=0.9" />
+    </item>
+    <item name="HTTP_AUTHORIZATION">
+      <value string="Bearer tRpwmEJ9SkNx1irn0pnIB0fdSJktW_WrtABHaC5wL-JLKtQLdtK0pL4DfyX2sYfQbTaSCP9oQaYwe2GDNeneCwPFIaj9kt1E0tJlOEIhTBWyoMv3ey7J6HVan_G2w7Vm28t4qUabbHNIwNKIg59lZ05pdMJxVDGcS0x0BRV3QlhHIklQ8r3DavYJ_-6wUaZFtEr6muiZojlzKHjYAfLtlaQRzWdAtlZ8lq99ZzLSGFHN-b4Xbn-3cAkrGLH5b5RiSdqw2dXsTb55DhAg8iIwrZSSF744PlO0cAa2FmdyTDTHcfJBOqTPWEwn61FtlfBizhPIQ5-gN4VVHSMXykrPkHvJCzsMW9MugEqngmC12YpqIw5BhHms2DAU5je2b3gPMaamOWplEw3U5_CG0cZBFkAbJwf6ZtjvKwZLl6nTDtFBMkG-cnxihPgQbRGEVSVh" />
+    </item>
+    <item name="HTTP_HOST">
+      <value string="localhost:1111" />
+    </item>
+    <item name="HTTP_REFERER">
+      <value string="http://localhost:5989/" />
+    </item>
+    <item name="HTTP_USER_AGENT">
+      <value string="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36" />
+    </item>
+    <item name="HTTP_SEC_CH_UA">
+      <value string="&quot;Google Chrome&quot;;v=&quot;89&quot;, &quot;Chromium&quot;;v=&quot;89&quot;, &quot;;Not A Brand&quot;;v=&quot;99&quot;" />
+    </item>
+    <item name="HTTP_DNT">
+      <value string="1" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_MOBILE">
+      <value string="?0" />
+    </item>
+    <item name="HTTP_ORIGIN">
+      <value string="http://localhost:5989" />
+    </item>
+    <item name="HTTP_SEC_FETCH_SITE">
+      <value string="same-site" />
+    </item>
+    <item name="HTTP_SEC_FETCH_MODE">
+      <value string="cors" />
+    </item>
+    <item name="HTTP_SEC_FETCH_DEST">
+      <value string="empty" />
+    </item>
+  </serverVariables>
+</error>

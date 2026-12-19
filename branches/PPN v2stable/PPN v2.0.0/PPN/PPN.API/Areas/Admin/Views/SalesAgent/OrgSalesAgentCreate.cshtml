@@ -1,0 +1,88 @@
+﻿@model OrgSalesAgentUpdateModelViewModel
+@using PPN.API.ViewModel.SalesAgent
+@using PPN.Entities.StoredProcedures.Models.SalesAgent
+
+@{
+    ViewBag.Title = "OrgSalesAgentCreate";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@Html.Partial("_PartialKendoUI")
+
+<h2>Add Organization Commission Detail</h2>
+@using (Html.BeginForm())
+{
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.UserId)
+        @Html.HiddenFor(model => model.SalesAgentId)
+        @Html.HiddenFor(model => model.OrgSalesAgentId)
+        @Html.HiddenFor(model => model.UserFullName)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.UserFullName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.UserFullName)
+                @Html.ValidationMessageFor(model => model.UserFullName)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrganizationId, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownListFor(model => model.OrganizationId, new SelectList(ViewBag.OrganizationId, "Value", "Text"), "", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.OrganizationId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EffectiveDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.EffectiveDate)
+                @Html.ValidationMessageFor(model => model.EffectiveDate)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EffectiveToDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.EffectiveToDate)
+                @Html.ValidationMessageFor(model => model.EffectiveToDate)
+            </div>
+        </div>
+
+        <div class="form-group">
+            <h4 class="col-md-2" style="text-decoration: underline;">Packages: </h4>
+        </div>
+        @if (ViewBag.CommissionTypeList != null && new List<CommissionTypeModel>(ViewBag.CommissionTypeList).Count > 0)
+        {
+            foreach (var item in new List<CommissionTypeModel>(ViewBag.CommissionTypeList))
+            {
+                var ct = Model.Commissions.FirstOrDefault(x => x.Id == item.Id);
+                var chk = new CommissionTypeInputViewModel { Id = item.Id, Checked = false, CommissionPercent = 0, Value = item.Value };
+                if (ct != null)
+                {
+                    chk.CommissionPercent = ct.CommissionPercent;
+                    chk.Checked = true;
+                }
+                Html.RenderPartial("_PartialCommissionType", chk);
+            }
+
+        }
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#EffectiveDate").kendoDatePicker();
+        $("#EffectiveToDate").kendoDatePicker();
+
+    });
+
+</script>

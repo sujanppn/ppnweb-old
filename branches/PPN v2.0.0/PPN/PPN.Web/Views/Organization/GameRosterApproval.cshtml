@@ -1,0 +1,109 @@
+﻿
+@{
+    ViewBag.Title = "GameRosterApproval";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+}
+
+<div class="main-content" ng-controller="GameRosterApprovalCtrl">
+
+    <div class='r-below-header'>
+        <!-- eo club name -->
+        <div class='col-md-12 r-page-title'>
+            <h1>
+                Game Roster Approval<br />
+                <span>Friday  April, 17 2015</span>
+            </h1>
+            <div class="GameType">[BASEBALL]</div>
+        </div>
+        <!-- eo list carousel -->
+    </div>
+
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-4 form-group" ng-repeat="d in _seasonTeamList track by $index">
+                <div class="popupwrap">
+                    <h4 class="text-center rosterApprovalTitle">
+                        <a href="#" style="margin-right:10px;"><img src="~/Content/assets/images/ppn/barchartup.png" /></a> USSSA McKinney Marshalls Tournament<br />
+                        <span>McKinney, Tx Rodgers Field</span>
+                    </h4>
+                    <hr />
+                    <div class="col-lg-3 col-sm-3 col-md-12">1 of 4</div>
+                    <div class="col-lg-6 col-sm-6 col-md-12">Date: <br />11/12/2014</div>
+                    <div class="col-lg-3 col-sm-3 col-md-12">Time:  <br />09:00 Am</div>
+                    <div class="clearfix"></div>
+                    <hr />
+                    <div ng-repeat="c in d.OrgCoachConfigList track by $index">
+                        <div class="col-lg-2 col-xs-2 col-md-2 form-group">{{c.CoachTitle}}</div>
+                        <div class="col-lg-10 col-xs-10 col-md-10 form-group">: {{c.FullName}}</div>
+                    </div>
+                    
+                    <div class="clearfix"></div>
+                    <div class="col-md-12">
+                        Roster Status<br />
+                        <select class="form-control" style="width:80% !important" ng-options="r.Id as r.Value for r in rosterStatusList" ng-model="rosterStatus" ng-change="OnRosterStatusChange()"></select>
+                    </div>
+                    <div class="clearfix"></div>
+                    <hr />
+                    <div class="col-lg-6 col-xs-6 col-md-12">Updated: 11/12/2014</div>
+                    <div class="col-lg-6 col-xs-6 col-md-12">By : Sean McManaman</div>
+                    <div class="clearfix"></div>
+                    <hr />
+                    <div>
+                        <span class="evaluation" style="float:left;background-color:{{d.OrgSeasonTeam.TeamColor}}"></span>
+                        <span style="margin-left:10px;float:left;"><b>{{d.OrgSeasonTeam.SeasonTeamName}}</b> Roster</span>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="enscroll">
+                        <ul class="playerDetails yesma-lines">
+                            <li class="clearfix me-li playerNameList">
+                                <div class="pull-left sn">&nbsp;</div>
+                                <div class="pull-left playerName">Player Name</div>
+                                <div class="pull-left positions">Positions</div>
+                                <div class="pull-left shoots">Bats/Throws</div>
+                            </li>
+                        </ul>
+                        <ul class="playerDetails yesma-lines">
+                            <li class="clearfix me-li" ng-repeat="s in d.OrgRosterPositionList track by $index">
+                                <div class="pull-left sn">{{$index + 1}}. </div>
+                                <div class="pull-left playerName">#{{s.JerseyNumber}} {{s.UserFullName}}</div>
+                                <div class="pull-left positions">{{s.ShortName}}</div>
+                                <div class="pull-left shoots"><span ng-repeat="x in s.DominantJSON track by $index">{{x.DominantType}}{{$last?'':'/'}}</span></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal for Approval Note roster-->
+    <div class="modal fade" id="rosterStatusNoteModal" tabindex="-1" role="dialog" aria-labelledby="rosterStatusNoteModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog" style="width:600px !important;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="rosterStatusNoteModalLabel">Roster Status Note</h4>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row form-group">
+                        <div class="col-md-12 form-group">
+                            <label>Note</label><br />
+                            <textarea id="note-div" rows="6" cols="60" class="k-textbox"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-save" ng-click="_saveRosterStatusNote()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+    $(document).ready(function () {
+        $("#user-info").html(localStorage._Username);
+    });
+</script>

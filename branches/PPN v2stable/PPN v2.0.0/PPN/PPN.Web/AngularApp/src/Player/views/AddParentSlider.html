@@ -1,0 +1,50 @@
+﻿
+<div id="AddParentSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="AddParentSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Add Parent</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveParentAndSendRequest()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="AddParentSliderCompExp " ng-click="AddParentSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="AddParentSliderCloseBtn" ng-click="AddParentSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="AddParentSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div>
+                    <div>
+                        <div class="pro-info-field">
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="fname">First Name<span style="color:red;">*</span> </label>
+                                    <input type="text" class="form-control" placeholder="First Name" ng-model="_saveParentViewModel.FirstName" id="FirstName">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="lname">Last Name <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Last Name" ng-model="_saveParentViewModel.LastName" id="LastName">
+                                </div>
+                            </div>
+                            <div class="row">
+
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>Email <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Email" ng-model="_saveParentViewModel.Email" id="Email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>

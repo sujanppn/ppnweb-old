@@ -1,0 +1,268 @@
+﻿
+<div>
+
+
+    <div id="creditCardInfoPESlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="creditCardInfoPESliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Payment</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="creditCardInfoPESliderCompExp" ng-click="creditCardInfoPESliderCompExp()">
+                            <i class="fa fa-compress"></i>
+                        </span>
+                        <span class="callSlide" id="creditCardInfoPESliderCloseBtn" ng-click="creditCardInfoPESliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="creditCardInfoPESliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-top:0px;">
+                <div class="row">
+
+                    <div class="col-xs-12">
+                        <div class="alert alert-warning fade in" style="width: 100%; text-align: left; margin-top: 10px; margin-bottom:5px;font-size: 12px;">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">×</a>
+                            <div class="clearfix">
+                                <div class="col-xs-4 col-sm-2 padding-left-right-0">
+                                    <div class="pull-right  countdown-clock">
+                                        <span class="countdown-minute pull-left">{{_timer}}</span>
+                                    </div>
+                                </div>
+                                <div class="countdown-info col-xs-8  col-sm-10">Please complete your registration within 10 minutes.<br />After 10 minutes, seat we're holding will be released to others.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <div class="col-xs-12 col-sm-offset-1 col-sm-11" ng-show="showErrorMsg">
+                        <div class="alert alert-danger fade in" style="width: 100%; text-align: left; margin-top: 10px; font-size: 12px;">
+                            <p>Please fill out the required fields !!</p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 col-sm-10 col-sm-offset-1" style="margin-bottom:50px;">
+                        <div class="row">
+
+                            <form name="ccForm">
+                                <div class="col-xs-12">
+                                    <div class="clearfix">
+                                        <div class="col-xs-12">
+                                            <div class="row">
+                                                <div class="clearfix text-center">
+                                                    <div class="fs-30  due-amount-text">
+                                                        <span class="margin-right-15">Amount Due</span>
+
+                                                        <div class="inline-block">
+                                                            <!--use class text-line-through to cross the amount-->
+                                                            <div class="inline-block text-line-through margin-right-15" ng-hide="dCode.ShowAddDiscountCoupon">
+                                                                <span style="font-size:34px;"><b></b></span><span style="font-size:34px;"><b>{{dCode.TotalAmountBeforeDiscount | currency}}</b></span>
+                                                            </div>
+
+                                                            <div class="inline-block">
+                                                                <span style="font-size:34px;"><b></b></span><span style="font-size:34px;"><b>{{cc.TotalAmount | currency}}</b></span>
+                                                            </div>
+                                                        </div>
+
+
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix" style=" line-height: 45px;margin-top:5px;" ng-hide="eventParams.HideWillPayByCashBtn==1">
+                                                    <button class="btn btn-success pull-right" ng-click="cashOrChequePayment()">Will pay by check or cash</button>
+                                                </div>
+
+                                                <div class="clearfix"></div>
+                                                <hr />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xs-12 margin-bottom-15">
+                                            <div class="row">
+                                                <div ng-show="dCode.ShowAddDiscountCoupon" class="pull-right" style="width:280px">
+                                                    <div class="margin-bottom-5 clearfix"><strong class="hover-link add-coupon pull-right"><u>Add A Discount Coupon <i class="fa fa-fw fa-chevron-circle-down" aria-hidden="true"></i></u></strong></div>
+                                                    <div class="add-coupon-body clearfix" style="display:none;">
+                                                        <div class="pull-right">
+                                                            <span class="inline-block margin-right-5 pull-left" style="width:200px;">
+                                                                <input class="form-control" type="text" ng-enter="_applyDiscountCoupon()" placeholder="Discount Coupon Code" ng-model="dCode.CouponCode" />
+                                                            </span>
+                                                            <button class="btn btn-primary pull-right" ng-click="_applyDiscountCoupon()">Apply</button>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <div ng-hide="dCode.ShowAddDiscountCoupon" class="pull-right">
+                                                    <div><strong class="margin-right-5">Coupon Code : </strong> <label class="margin-bottom-0">{{dCode.CouponCode}}</label></div>
+                                                    <div class="fs-14  due-amount-text"><span><b>Discount Amount : </b></span><span class="fs-16"><b>$</b></span><span class="fs-16"><b>{{dCode.DiscountAmount}}</b></span></div>
+                                                    <div class="margin-bottom-5 info "><strong class="hover-link" ng-click="_applyDiscountCoupon(true)"><u>Remove Discount Coupon <i class="fa fa-fw fa-times-circle-o" aria-hidden="true"></i></u></strong></div>
+                                                </div>
+                                                <br />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <section class="col-xs-12 col-sm-12 credit-detail" style="margin: 0 auto;">
+
+                                    <div class="clearfix">
+
+                                        <header class="credit-detail-header clearfix" style="height:auto !important;">
+                                            <div class="col-xs-8">
+                                                <div class="row">
+                                                    <span><i class="fa fa-fw fa-lock margin-0"></i><b>Secure Online Payment</b></span><br />
+                                                    <span class="info fs-11">Your data is protected with 256-bit SSL encryption.</span>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-xs-4">
+                                                <div class="row">
+                                                    <img class="img-responsive" src="/Content/assets/images/ppn/godady.png" alt="authorize.net" />
+                                                </div>
+                                            </div>
+                                        </header>
+                                        <div class="credit-detail-body clearfix padding-bottom-0">
+                                            <div class="col-xs-12 form-group">
+                                                <div class="row">
+                                                    <div class="col-xs-12">
+                                                        <label for="ccNumber">Card Number <span style="color:red">*</span></label>
+                                                    </div>
+                                                    <div class="col-xs-12 col-sm-6">
+                                                        <div class="clearfix">
+                                                            <input type="text" class="form-control" id="cardNumberINFO" cc-number cc-eager-type name="ccNumber" ng-model="cc.CreditCardNumber">
+                                                            <span style="display:none;">{{cc.isCreditCardNumberValid = ccForm.ccNumber.$valid}}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-12 col-sm-6 text-center">
+                                                        <div class="clearfix text-center credit-card-type">
+                                                            <span ng-class="ccForm.ccNumber.$ccType=='Visa'?'card-show':''">
+                                                                <img src="/Content/assets/images/ppn/visa.png" alt="Visa" />
+                                                            </span>
+                                                            <span ng-class="ccForm.ccNumber.$ccType=='MasterCard'?'card-show':''">
+                                                                <img src="/Content/assets/images/ppn/masterCard.png" alt="MasterCard" />
+                                                            </span>
+                                                            <span ng-class="ccForm.ccNumber.$ccType=='Discover'?'card-show':''">
+                                                                <img src="/Content/assets/images/ppn/discoverNtw.png" alt="Discover" />
+                                                            </span>
+                                                            <span ng-class="ccForm.ccNumber.$ccType=='American Express'?'card-show':''">
+                                                                <img src="/Content/assets/images/ppn/americanExp.png" alt="American Express" />
+                                                            </span>
+                                                            <div class="credit-card-overlay"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-xs-12 col-sm-6 form-group">
+                                                <div class="clearfix">
+                                                    <label for="ccExpMonth">Expiration <span style="color:red">*</span></label>
+                                                    <div class="row" cc-exp>
+                                                        <div class="col-xs-6  padding-right-0">
+                                                            <!--<input placeholder="MM" type="text" class="form-control" cc-exp-month name="ccExpMonth" ng-model="cc.CardExpirationMonth">-->
+                                                            <select class="form-control" ng-model="cc.CardExpirationMonth" name="ccExpMonth">
+                                                                <option value="">Select</option>
+                                                                <option value="1">January</option>
+                                                                <option value="2">February</option>
+                                                                <option value="3">March</option>
+                                                                <option value="4">April</option>
+                                                                <option value="5">May</option>
+                                                                <option value="6">June</option>
+                                                                <option value="7">July</option>
+                                                                <option value="8">August</option>
+                                                                <option value="9">September</option>
+                                                                <option value="10">October</option>
+                                                                <option value="11">November</option>
+                                                                <option value="12">December</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-xs-6">
+                                                            <!--<input placeholder="YY" type="text" class="form-control" cc-exp-year name="ccExpYear" ng-model="cc.CardExpirationYear">-->
+                                                            <select class="form-control" ng-model="cc.CardExpirationYear" name="ccExpYear" ng-options="c.Id as c.Value for c in validYearLookupForCC">
+                                                                <option value="">Select</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-4 form-group">
+                                                <div class="clearfix">
+                                                    <label for="ccCvc">CVC <span style="color:red">*</span></label>
+                                                    <input type="tel" pattern="[0-9]*" class="form-control" id="cvcInfoPE" name="ccCvc" ng-model="cc.CardCvv2" maxlength="5">
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-xs-12 form-group">
+                                                <div class="clearfix">
+                                                    <label for="cchn">Card Holder Name <span style="color:red">*</span></label>
+                                                    <input type="text" class="form-control" name="cchn" placeholder="Card Holder Name" ng-model="cc.CardName">
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 form-group">
+                                                <div class="clearfix">
+                                                    <label for="billingAddressId">Billing Address <span style="color:red">*</span></label>
+                                                    <select class="form-control credit-billing-address" ng-model="cc.BillingAddressId" name="billingAddressId" ng-options="b.Id as b.Value for b in addressList"
+                                                            ng-change="onSelectedAddressChange()">
+                                                        <option value="">Select..</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="credit-detail-footer clearfix margin-top-15">
+                                            <div class="col-xs-12  form-group">
+                                                <input type="checkbox" ng-model="chkTermsPolicies" ng-click="getchkTermsPolicies(chkTermsPolicies);" />
+                                                <label>
+                                                    Click here to accept the <a href="#termsNCond" class="hover-link moreLink" data-toggle="modal">terms & conditions</a>.
+                                                </label>
+                                            </div>
+                                            <div class="col-xs-12">
+                                                <hr />
+                                            </div>
+                                            <div class="col-xs-12">
+                                                <div class="clearfix text-center">
+                                                    <!--<button ng-click="paymentSuccessMsgSlider()" class="btn btn-cancel pull-left">Success Msg</button>-->
+                                                    <button class="btn btn-primary liSlNxt pull-right" ng-click="creditCardPayment()">Pay Now</button>
+                                                    <button class="btn  k-scheduler-cancel pull-right margin-right-15" ng-click="creditCardInfoSliderCloseBtn()">Cancel</button>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 top5">
+                                                <div class="info pull-right">Your card will be charged <b><span class="fs-16">$</span><span class="fs-14">{{cc.TotalAmount | currency: ''}}</span></b></div>
+                                            </div>
+                                            <div class="col-xs-12" style="display:none;">
+                                                <div class="clearfix">
+                                                    <p class="payment-errors"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+            <div class="col-xs-12 creditCardInfoSliderFoot"></div>
+        </div>
+
+    </div>
+
+    <!--Address slider-->
+    <ng-include-partial src="AngularApp/src/CommonUser/views/commonAddressSlider.html"></ng-include-partial>
+
+    <!--Payment success msg-->
+    <ng-include-partial src="AngularApp/src/CommonUser/views/eventPaymentSuccessMsg.html"></ng-include-partial>
+
+    <!--terms and conditions-->
+    <ng-include-partial src="AngularApp/src/CommonUser/views/termsAndConditions.html"></ng-include-partial>
+
+</div>
+<script>
+    $(document).ready(function () {
+        $('.add-coupon').on('click', function () {
+            $(this).find('i.fa').toggleClass('fa-chevron-circle-down fa-chevron-circle-up')
+            $('.add-coupon-body').toggle(100);
+        });
+    });
+</script>
+
+

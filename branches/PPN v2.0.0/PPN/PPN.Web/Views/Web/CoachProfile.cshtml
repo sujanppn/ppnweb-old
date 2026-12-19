@@ -1,0 +1,564 @@
+﻿@{
+    ViewBag.Title = "CoachProfile";
+    Layout = "~/Views/Shared/_LayoutPublicProfile.cshtml";
+}
+<style>
+    #footer {
+        padding-top: 15px;
+        padding-bottom: 15px;
+        color: #fff;
+        background: #1072a3;
+        border-top: 1px solid #00476a;
+        position: fixed;
+        width: 100%;
+        bottom: 0;
+    }
+
+        #footer img {
+            width: 50px;
+            -webkit-filter: grayscale(100%);
+            filter: grayscale(100%);
+        }
+
+            #footer img:hover {
+                filter: grayscale(0%);
+                -webkit-filter: grayscale(0%);
+            }
+
+        #footer a {
+            color: #fff;
+        }
+
+            #footer a:hover {
+                color: #45aed6;
+            }
+
+        #footer ul {
+            list-style: none;
+            padding: 16px 0px 0px 0px;
+            margin: 0 -7.5px;
+        }
+
+            #footer ul > li {
+                display: inline-block;
+                margin: 0 4px;
+            }
+
+    @@media only screen and (min-width: 768px) {
+        #footer .social-icons {
+            float: right;
+        }
+    }
+</style>
+
+<div ng-app="CoachProfileApp" ng-cloak block-ui="commonBlockUI">
+
+    @*<div class="main-content noPadding" ng-controller="CoachProfileFromURlCtrl">*@
+    <div class="noPadding" ng-controller="CoachProfileFromURlCtrl">
+        <div class="player-pro noPadding" style="padding:4px 7px 2px 4px;">
+
+            <div class='r-below-header'>
+                <div class='col-md-12 r-page-title'>
+                    <h1>Profile</h1>
+                    <span class="info pull-right" style="position:absolute;right:0;top:12px;"><label>Sport</label> [{{_userInfo.SportsName}}]</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <div class="clearfix">
+                                <div class="normalised-avatar avatar-w text-center">
+                                    <img ng-src="{{imgSrc}}" alt="" class="img-max nav-user-photo" style="max-width:200px;margin-right:15px;">
+                                    <br />
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-4">
+                            <div class="clearfix">
+                                <div class="r-page-title-wraper">
+                                    <div class="r-page-title-firstspan">{{_userInfo.FirstName}} {{_userInfo.LastName}}</div><br />
+                                    <div ng-if="_userInfo.CoachTitle!=null && _userinfo.CoachTitle!=''"><span>{{_userInfo.CoachTitle}}</span></div><span ng-if="_userInfo.CoachTitle!=null && _userinfo.CoachTitle!=''"><br /><br /><br /></span>
+                                    <div class="address">{{_userInfo.City}}<span ng-if="_userInfo.StateName!=null && _userInfo.StateName!=''">, </span>{{_userInfo.StateName}}</div>
+                                </div>
+
+                                <div class="profile-main-info clearfix">
+                                    <ul>
+                                        <li class="clearfix"><label class="labelTagPC">Born</label> {{_userInfo.DateOfBirth}} ({{_userInfo.DateOfBirth | date:'MM/dd/yyyy':'UTC' | age }} yrs)</li>
+                                        <li class="clearfix"><label class="labelTagPC">Height </label> {{_userInfo.HeightFeet}}</li>
+                                        <li class="clearfix"><label class="labelTagPC">Weight</label> {{_userInfo.Weight}}  {{_userInfo.WeightUnitShortName}}</li>
+                                        <li class="clearfix">
+                                            <label class="labelTagPC">Teams </label>
+                                            <div class="prf-teams">{{_userInfo.SeasonTeamNames}}</div>
+                                        </li>
+
+                                        <!--<li><label class="labelTagPC">Teams </label><span>:</span> {{_userInfo.SeasonTeamNames}}</li>-->
+                                        <!--<li><label class="labelTagPC">Teams </label><span class="pull-left">:</span><span class="performance-teams"> {{_userInfo.SeasonTeamNames}}</span></li>-->
+                                    </ul>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-5">
+                            <div class="clearfix">
+
+
+                                <div class="bio-wrap">
+                                    <label class="labelTagPC bio-label" style="width:77px;">Biography</label>
+
+                                    <!--<div class="pull-left r-page-title-firstspan">Biography:</div>-->
+                                    <div class="clearfix"></div>
+                                    <div class="pull-left bio">
+                                        <div class="hideDetail"> {{_userInfo.Biography}}</div>
+                                        <a href="#bioghaphyc" class="moreLink" data-toggle="modal" ng-if="_userInfo.Biography.length > 500">read more &rarr;</a>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-xs-12" style="margin:40px 0px;" ng-if="_userType=='coach'">
+
+                    <div class="row">
+                        <div class="col-xs-12" style="background-color: #808080; margin: 2px; box-shadow: 0px 0px 0px 0px #888888; padding-top: 15px; margin-bottom: 78px;">
+                            <div class="clearfix tab">
+                                <ul class="tabs nav nav-pills2 pull-left col-xs-12 customtab">
+                                    <li style="width:100%;"><a href="" class="statsInformationTab current2">Team Statistics</a></li>
+                                    <!--<li style="width:50%;"><a href="" class="kpmInformationTab">KPM</a></li>-->
+                                </ul>
+                                <div class="form-group" style="min-height:150px;">
+                                    <div class="statsInformation">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="widget-body">
+                                                    <div class="widget-main table-responsive" ng-if="_sportsName=='baseball'">
+                                                        <table class="table table-striped table-bordered width100">
+                                                            <thead style="background-color:#bfbdbd;">
+                                                                <tr>
+                                                                    <th style="width:15%;">Teams</th>
+                                                                    <th style="width:6.0714%;">AB</th>
+                                                                    <th style="width:6.0714%;">H</th>
+                                                                    <th style="width:6.0714%;">QAB</th>
+                                                                    <th style="width:6.0714%;">AVG</th>
+                                                                    <th style="width:6.0714%;">P</th>
+                                                                    <th style="width:6.0714%;">HITS</th>
+                                                                    <th style="width:6.0714%;">BB</th>
+                                                                    <th style="width:6.0714%;">K</th>
+                                                                    <th style="width:6.0714%;">RUN</th>
+                                                                    <th style="width:6.0714%;">IP</th>
+                                                                    <th style="width:6.0714%;">ER</th>
+                                                                    <th style="width:6.0714%;">ASST</th>
+                                                                    <th style="width:6.0714%;">CHANCES</th>
+                                                                    <th style="width:6.0714%;">WIN</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr ng-repeat="item in GameStatFieldList">
+                                                                    <td class="center" ng-click="OrganizationBaseballStatGameWise(item.SeasonTeamId,item.TeamName)" style="cursor:pointer;"><a>{{item.TeamName}}</a></td>
+                                                                    <td class="center">{{item.AtBat}}</td>
+                                                                    <td class="center">{{item.BatHits}}</td>
+                                                                    <td class="center">{{item.QABs}}</td>
+                                                                    <td class="center">{{item.Average}}</td>
+                                                                    <td class="center">{{item.PitchCount}}</td>
+                                                                    <td class="center">{{item.PitchHits}}</td>
+                                                                    <td class="center">{{item.BB}}</td>
+                                                                    <td class="center">{{item.K}}</td>
+                                                                    <td class="center">{{item.Runs}}</td>
+                                                                    <td class="center">{{item.Innings}}</td>
+                                                                    <td class="center">{{item.Errors}}</td>
+                                                                    <td class="center">{{item.Assists}}</td>
+                                                                    <td class="center">{{item.TotalChanges}}</td>
+                                                                    <td class="center">{{item.Win}}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+
+                                                    <div class="widget-main table-responsive" ng-if="_sportsName=='soccer'">
+                                                        <!--<ng-include src="'AngularApp/src/CommonUser/views/soccerGameStatCoachTemplate.html'"></ng-include>-->
+                                                        <ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/teamStatsCoachPcSoccer.html"></ng-include-partial>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="kpmInformation" style="display: none; ">
+                                        <!--KMP INFORMATION-->
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div ng-if="_sportsName=='baseball'">
+            <ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/orgGameStatsDetailsGameWise.html"></ng-include-partial>
+            <ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/orgGameStatsDetailsPlayerLst.html"></ng-include-partial>
+        </div>
+        <div ng-if="_sportsName=='soccer'">
+            <ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/gameStatsDetailSoccer.html"></ng-include-partial>
+            <ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/gameStatsPlayerListSoccer.html"></ng-include-partial>
+        </div>
+
+        <div class="features-modal modal fade" id="bioghaphyc" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="close-modal" data-dismiss="modal">
+                    <div class="lr">
+                        <div class="rl">
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="modal-body textalign-left">
+                                <h4><i class="fa fa-user fa-2x pull-left"></i><div class="pull-left">{{_userInfo.FirstName}} {{_userInfo.LastName}}<br /><span style="font-size: 12px; color: #4A4A4A;">Coach Biography</span></div></h4>
+                                <div class="clearfix"></div>
+                                <hr class="star-primary">
+                                <pre style="padding:10px;">{{_userInfo.Biography}}</pre>
+
+                                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <footer id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-7" style="font-size:13px;">
+                    <div class="clearfix">
+                        <div style=" display: inline-block; float: left; width: 13%; max-width: 55px; min-width: 55px;">
+                            <a href="/"><img src="~/WebContent/Assets/images/logo-sm.png" alt="logo" /></a>
+                        </div>
+                        <div style="display: inline-block; float: left; width: 80%; margin-top: 15px; ">
+                            &copy; @DateTime.Now.Year  <a target="_blank" href="@Href("~")" title="Peak Performance Network">Peak Performance Network</a>
+                            <a class="privacy-policy-link" href="#privacyPolicy" data-toggle="modal">Privacy Policy</a>
+                            <a class="privacy-policy-link" href="#writtenPolicy" data-toggle="modal">Return Policy</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-5">
+                    <ul class="social-icons text-center">
+                        <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                        <li><a href="#"><i class="fa fa-pinterest"></i></a></li>
+                        <li><a href="#"><i class="fa fa-flickr"></i></a></li>
+                        <li><a href="#"><i class="fa fa-youtube"></i></a></li>
+                        <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+@Html.Partial("_PartialPolicy")
+
+@section scripts{
+
+    <script>
+
+        //$(document).ready(function () {
+        //    if (localStorage._OrgLogo) {
+        //        $("#dashLogo").attr("src", apiBaseURL + localStorage._OrgLogo);
+        //        $('.page-header .logo').css({ 'background': '#fff', 'border-bottom': '1px solid #fff' });
+        //    }
+        //});
+        getQueryStringValue = function (key) {
+
+            return unescape(window.location.search.replace(new RegExp("^(?:.*[&\\?]" + escape(key).replace(/[\.\+\*]/g, "\\$&") + "(?:\\=([^&]*))?)?.*$", "i"), "$1"));
+        };
+
+
+        (function () {
+            var app = angular.module('CoachProfileApp', [
+                'blockUI',
+                'CommonModule',
+                'ui.knob',
+                'ngAnimate',
+                'mgcrea.ngStrap.tooltip',
+            ]);
+
+            app.run(['$http', function ($http) {
+                $http.defaults.headers.common.Authorization = 'Bearer ' + localStorage._Token;
+            }]);
+
+            app.controller('CoachProfileFromURlCtrl', ['$scope', 'API', 'blockUI', '$timeout', '$window', '$location', '$rootScope', function ($scope, API, blockUI, $timeout, $window, $location, $rootScope) {
+
+                // var UserId = 0;
+                var _orgId = 0;
+                var _orgSeasonId = 0;
+
+                var dummyUserImage = baseURL + '/Content/images/dummy-profile-img.png';
+
+                if (localStorage._OrgId > 0 && localStorage._OrgId != undefined) {
+                    _orgId = localStorage._OrgId;
+                }
+                if (localStorage._OrgSeasonId > 0 && localStorage._OrgSeasonId != undefined) {
+                    _orgSeasonId = localStorage._OrgSeasonId;
+                }
+
+                $scope._userType = "";
+                if (localStorage._UserType) {
+                    $scope._userType = localStorage._UserType.toLowerCase();
+                }
+
+                //Check org sports
+                $scope._sportsName = '';
+                if (localStorage._UserType == 'Coach') {
+                    if (localStorage._OrgSportsId && localStorage._OrgSportsId !== '0') {
+                        _sportsID = parseInt(localStorage._OrgSportsId);
+                        $scope._sportsName = localStorage._OrgSportsName;
+                    }
+                }
+                else if (localStorage._UserType == 'Player') {
+                    if (localStorage._SelectedSportsId && localStorage._SelectedSportsId !== '0') {
+                        _sportsID = localStorage._SelectedSportsId;
+                        $scope._sportsName = localStorage._SelectedSportsName.toLowerCase();
+                    }
+                }
+
+                var teamStatsUrl = "", gameStatsUrl = "", playerStatsUrl = "";
+                var setStatsUrl = function () {
+                    if ($scope._sportsName === 'baseball') {
+                        teamStatsUrl = "/gamemanagement/OrganizationBaseballTeamStat/";
+                        gameStatsUrl = "/gamemanagement/OrganizationBaseballStatGameWise/";
+                        playerStatsUrl = "/gamemanagement/GamePlayerBaseballStatGet/";
+                    }
+                    else if ($scope._sportsName === 'soccer') {
+                        teamStatsUrl = "/gamemanagement/OrganizationSoccerTeamStat/";
+                        gameStatsUrl = "/gamemanagement/OrganizationSoccerStatGameWise/";
+                        playerStatsUrl = "/gamemanagement/GetRosterSoccerStats/";
+                    }
+                    else {
+                        teamStatsUrl = "";
+                        gameStatsUrl = "";
+                        playerStatsUrl = "";
+                    }
+                };
+                setStatsUrl();
+
+                var getUserInfo = function (userId, orgId) { //userid is Guid
+                    API.get("/Profile/GetCoachPublicProfileByGuid/" + userId + "/" + orgId, { ShowLoader: true }).then(function (data) {
+
+                        if (data.Data.OrganizationLogo) {
+                            $("#dashLogo").attr("src", data.Data.OrganizationLogo);
+                            $('.page-header .logo').css({ 'background': '#fff', 'border-bottom': '1px solid #fff' });
+                        }                       
+                        setUserInfoCoach(data.Data);
+                        //if ($scope._userType === 'coach') {
+                        //    getOrgTeamStats();
+                        //}
+                    });
+                };
+
+                //  getUserInfo();
+
+                var setUserInfoCoach = function (coachData) {
+                    var data = coachData;
+                    if (data != null && data != undefined) {
+
+                        if (data.UserProfileImage !== "") {
+                            $scope.imgSrc = data.UserProfileImage;
+                        }
+                        else {
+                            $scope.imgSrc = dummyUserImage;
+                        }
+
+                        $scope._userInfo = data;
+
+                        if (data['HeightFeet'] != null && data['HeightFeet'] != 0) {
+                            data['HeightFeet'] = data['HeightFeet'] + "' " + data['HeightInch'] + '"';
+                        }
+                        else {
+                            data['HeightFeet'] = '';
+                        };
+
+                        // StatusSwitch();
+                        if ($scope._userInfo.Age != 0 && $scope._userInfo.Age != null) {
+                            $scope._userInfo.Age = "[" + "Age" + " " + $scope._userInfo.Age + "]";
+                        }
+                        else {
+                            $scope._userInfo.Age = '';
+                        };
+
+                        $scope._userInfo.DateOfBirth = moment($scope._userInfo.BirthDate).format('MMM DD ,YYYY');
+                        if (data.UserAbsence != null) {
+                            $scope._newNote = data.UserAbsence;
+                        }
+
+                    }
+                }
+
+                $rootScope.getCoachPublicProfile = function (userId, orgId) {
+                    orgId = orgId;
+                    var commonBlock = blockUI.instances.get('commonBlockUI');
+                    commonBlock.start('Requesting..');
+                    getUserInfo(userId, orgId);
+                    global.slideModalShow('#CoachPublicProfile', '.page-header');
+                    $timeout(function () {
+                        commonBlock.stop();
+                    }, 1000);
+                };
+
+                $scope.getCoachPublicProfileFromURL = function (userId, orgId) { //userId is GuId
+                  
+                    var commonBlock = blockUI.instances.get('commonBlockUI');
+                    commonBlock.start('Requesting..');
+                    getUserInfo(userId, orgId);
+                    $timeout(function () {
+                        commonBlock.stop();
+                    }, 1000);
+                };
+                //popupSlideClose and
+
+                $scope.CoachPublicProfileCloseBtn = function () {
+                    //slideOn('#performanceCenter', '.page-header');
+                    global.slideModalShow('#CoachPublicProfile', '.page-header');
+
+                };
+
+                $scope.CoachPublicProfileCompExp = function () {
+                    //slideExpand('#performanceCenter', '.page-header');
+                    global.slideModalMinMax('#CoachPublicProfile', '.page-header');
+
+                };
+
+
+                //Organization Game Stats
+
+                var getOrgTeamStats = function () {
+                    if (!teamStatsUrl) {
+                        return;
+                    }
+                    API.get(teamStatsUrl + _orgSeasonId).then(function (data) {
+                        if (data != null && data.Data) {
+                            $scope.GameStatFieldList = data.Data;
+                        }
+                    });
+                };
+
+                var OrganizationBaseballStatGameWise = function (seasonTeamId) {
+                    if (!gameStatsUrl) {
+                        return;
+                    }
+
+                    API.get(gameStatsUrl + seasonTeamId).then(function (data) {
+                        if (data != null && data.Data) {
+                            $scope.GameStatOrgGameWiseList = data.Data;
+                        }
+                        global.slideModalShow('#OrgGameStat', '.page-header', 'L');
+                    });
+
+                };
+
+                var GamePlayerBaseballStat = function (gameRosterId) {
+                    if (!playerStatsUrl) {
+                        return;
+                    }
+
+                    API.get(playerStatsUrl + gameRosterId, { ShowLoader: true }).then(function (data) {
+                        if (data != null && data.Data) {
+                            $scope.GameStatOrgGamePlayerListTest = data.Data;
+                            global.slideModalShow('#OrgGameStatPlayerLst', '.page-header', 'L');
+                        }
+                    });
+                };
+
+                $scope.GetAllPlayerListWithStatsData = function (gameRosterId, gameEventName) {
+                    $scope.SelectedGameName = gameEventName;
+                    GamePlayerBaseballStat(gameRosterId);
+                };
+
+                $scope.OrganizationBaseballStatGameWise = function (seasonTeamId, teamName) {
+
+                    $scope.SelectedTeamName = teamName;
+                    OrganizationBaseballStatGameWise(seasonTeamId);
+                }
+
+                $scope.OrgGameStatPlayerLstCloseBtn = function () {
+                    //slideOn('#performanceCenter', '.page-header');
+                    global.slideModalShow('#OrgGameStatPlayerLst', '.page-header', 'L');
+                    $('#OrgGameStatPlayerLst.popupSlide').removeAttr('size');
+
+                };
+
+                $scope.OrgGameStatPlayerLstCompExp = function () {
+                    //slideOn('#performanceCenter', '.page-header');
+                    global.slideModalMinMax('#OrgGameStatPlayerLst', '.page-header');
+                };
+
+                $scope.OrgGameStatCloseBtn = function () {
+                    global.slideModalShow('#OrgGameStat', '.page-header', 'L');
+                    $('#OrgGameStat.popupSlide').removeAttr('size');
+                };
+
+                $scope.OrgGameStatCompExp = function () {
+                    global.slideModalMinMax('#OrgGameStat', '.page-header');
+                };
+
+                //End Organization Game Stats
+
+                var expandState = false;
+
+                $(window).resize(function () {
+                    var winHeight = $(window).height(),
+                        winWidth = $(window).width(),
+                        size = $('.popSlide').attr('size'),
+                        slideWidth;
+
+                    if (size == 'L') {
+                        slideWidth = '95%';
+                    } else if (size == 'M') {
+                        slideWidth = '75%';
+                    } else {
+                        slideWidth = '50%';
+                    }
+
+                    $('.popupSlide').each(function (elem) {
+                        if ($(this).find('.expandcompress i.fa').hasClass('fa-expand')) {
+                            $(this).css({ 'width': slideWidth, 'height': winHeight });
+                            $(this).find('.popupSlideBody').css({ 'height': winHeight, 'width': 100 + '%' });
+                        } else {
+                            $(this).css({ 'width': winWidth, 'height': winHeight });
+                            $(this).find('.popupSlideBody').css({ 'width': winWidth, 'height': winHeight });
+                        }
+                    });
+                });
+
+                var path = window.location.pathname;
+                var guid = path.substring(path.lastIndexOf("/") + 1, path.length);
+
+
+                var guId = getQueryStringValue('id');
+                var orgId = getQueryStringValue('orgid');
+                var sportsId = getQueryStringValue('sportsid');
+
+                if (guId && orgId && sportsId && orgId != '0' && sportsId != '0') {
+                    _orgId = orgId;
+                    _sportsID = sportsId;
+                }
+                $scope.getCoachPublicProfileFromURL(guId, _orgId);
+
+            }]);
+
+
+
+        })();
+
+    </script>
+}

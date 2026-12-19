@@ -1,0 +1,53 @@
+﻿@model string
+@{
+    ViewBag.Title = "ActivateAccount";
+    Layout = "~/Views/Shared/_LayoutWebSPA.cshtml";
+    var rootUrl = Url.Content("~/");
+}
+
+<section id="feature" class="transparent-bg2">
+    <div class="container col-md4">
+        <div class="center wow fadeInDown">
+            <div class=" center login-header">
+                <h2>Peak Performance Network &trade;  (PPN)</h2>
+            </div>
+            <!--<p class="lead">New Member Sign Up</p>-->
+
+            <div class=" signup">
+                <div class=" center login-header">
+                    <div class=" center login-header">
+                        <div class="alert alert-info">
+                            Thank you !! Your email account has been verified.<br />
+                            Please login to continue...
+                            <p>
+                                <a class="btn btn-primary" href="account/#/login">
+                                    <i class="fa fa-sign-in"></i>&nbsp;Log in
+                                </a>
+                            </p>
+                        </div>
+                    </div><!--/.row-->
+                </div><!--/.row-->
+
+            </div>
+        </div>
+    </div><!--/.container-->
+</section><!--/#feature-->
+@section scripts{
+    <script>
+        $(document).ready(function () { var a = "@Model"; console.log(a), $.get(apiURL + "/Register/ActivateAccount/" + a).success(function (a) { console.log(a) }).error(function (a) { console.log(a) }), $("#nav").addClass("affix") });
+
+        @*$(document).ready(function () {
+            var mod = '@Model';
+            console.log(mod);
+            $.get(apiURL + "/Register/ActivateAccount/" + mod)
+            .success(function (r) {
+                console.log(r);
+            })
+            .error(function (r) {
+                console.log(r);
+            });
+            $('#nav').addClass("affix");
+        });*@
+
+    </script>
+}

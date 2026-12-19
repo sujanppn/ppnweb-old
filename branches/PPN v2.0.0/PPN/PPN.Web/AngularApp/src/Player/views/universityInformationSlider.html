@@ -1,0 +1,84 @@
+﻿
+
+<div id="UniversityInformationSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="UniversityInformationSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{TitleName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveTopTenCollege()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+
+                    <span class="expandcompress" id="UniversityInformationSliderCompExp" ng-click="UniversityInformationSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="UniversityInformationSliderCloseBtn" ng-click="UniversityInformationSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="UniversityInformationSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="clearfix">
+
+                <div id="add-top10" tabindex="-1" role="dialog" aria-labelledby="topTemClg" aria-hidden="true" data-backdrop="static">
+                    <div>
+                        <div>
+
+                            <form name="top10form">
+                                <div class="pro-info-field row">
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">University Name<span style="color:red" ng-show="top10form.CollegeName.$error.required">*</span></label>
+                                        <input type="text" class="form-control" placeholder="University Name" name="CollegeName" ng-model="CollegeUniversity.CollegeName" required>
+                                    </div>
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">University Priority</label>
+                                        <select ng-model="CollegeUniversity.CollegePriority" class="form-control">
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7</option>
+                                            <option value="8">8</option>
+                                            <option value="9">9</option>
+                                            <option value="10">10</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Financial Aid</label>
+                                        <input type="text" class="form-control" placeholder="Financial Aid" name="FinancialAid" ng-model="CollegeUniversity.FinancialAid">
+                                    </div>
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Major Subject<span style="color:red" ng-show="top10form.MajorSubject.$error.required">*</span></label>
+                                        <input type="text" class="form-control" placeholder="Major Subject" name="MajorSubject" ng-model="CollegeUniversity.MajorSubject" required>
+                                    </div>
+
+                                    <div class="col-md-6 form-group">
+                                        <label for="fname">Visibility Mode</label>
+                                        <select class="form-control" ng-model="CollegeUniversity.VisibilityMode" ng-options="visibalmode.Id as visibalmode.Value for visibalmode in GetVisibilityModeList"></select>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="modal-footer" style="display:none;">
+                                <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                                <button type="button" class="btn btn-save" ng-click="saveTopTenCollege()">Save</button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

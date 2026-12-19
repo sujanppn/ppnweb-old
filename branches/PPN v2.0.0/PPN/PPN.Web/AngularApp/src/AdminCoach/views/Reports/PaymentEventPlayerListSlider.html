@@ -1,0 +1,250 @@
+﻿<style>
+    table:not(.sm-table) {
+        border-collapse: collapse;
+        border-spacing: 0;
+        width: 100%;
+        border: 1px solid #ddd;
+    }
+
+    th, td {
+        border: none;
+        text-align: left;
+        padding: 8px;
+    }
+
+    table.sm-table td {
+        padding: 0;
+    }
+    /*tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }*/
+</style>
+
+<div id="PaymentEventPlayerListSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar noPrint" id="OrgSeasonSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{lstTitle}}</div>
+                <div class="pull-right">
+                    <span class="callSlide" id="PaymentEventPlayerListSliderCloseBtn" ng-click="PaymentEventPlayerListSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="PaymentEventPlayerListSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-top:8px;">
+            <div class="clearfix" id="paymentEventPlayerId">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="inline-block clearfix"><span class="pull-left"><img style="width: 45px; height: 45px;margin-right:10px;" ng-src="{{_org.Logo}}" alt="org logo" /></span><span class="nTitle inline-block pull-left" style="margin-top:12px;"><h2 style="margin-top:0;"><b> {{eventInfo.OrganizationName}}</b></h2></span></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-7 yesPrint fa-margin-left-0">
+                    <div class="row">
+                        <div>
+                            <label class="margin-bottom-0">
+                                <i class="fa fa-calendar fa-fw" aria-hidden="true"></i>
+                                <span class="fs-14" ng-click="showEventInfo(eventInfo)">
+                                    <a href="javascript:void(0);" class="hover-link">{{eventInfo.EventTitle}}  </a>
+                                </span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="margin-bottom-0">
+                                <span>
+                                    <span><i class="fa fa-fw fa-trophy  margin-left-0" aria-hidden="true"></i>Season:</span>
+                                    <span> {{eventInfo.SeasonName}}  </span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div>
+                            <label class="margin-bottom-0"><i class="fa fa-clock-o fa-fw" aria-hidden="true"></i></label>
+                            <!-- date already filtered from controller -->
+                            <span class="fs-13">
+                                {{eventInfo.StartDateWithTimeZone}}
+                            </span>
+                            <span class="fs-13" ng-show='eventInfo.TimeZoneDisplayName'>
+                                , {{eventInfo.TimeZoneDisplayName}}
+                            </span>
+                        </div>
+
+                        <div ng-if="eventInfo.Location !== null">
+                            <label class="margin-bottom-0"><i class="fa fa-map-marker fa-fw"></i> </label>
+                            <span class="fs-13">{{eventInfo.Location}}</span>
+                        </div>
+                        <div>
+                            <label class="margin-bottom-0"><i class="fa fa-money fa-fw" aria-hidden="true"></i> Event Fee : </label>
+                            <span class="fs-13"><b>{{eventInfo.FeeAmount}}</b></span>
+                        </div>
+                        <div>
+                            <label class="margin-bottom-0"><i class="fa fa-calendar-check-o fa-fw" aria-hidden="true"></i> Scheduled By : </label>
+                            <span class="fs-13">{{eventInfo.ScheduledBy}}</span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-5">
+                    <div class="row">
+                        <div class="yesPrint"><label><i class="fa fa-users fa-fw" aria-hidden="true"></i>Coaches : </label><span class="fs-13"> {{eventInfo.Coaches}}</span></div>
+                        <div class="clearfix"></div>
+                        <div class="pull-right margin-top-15 noPrint" id="printButtonInPlayerListId">
+                            <a class="k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="printPaymentEventPlayerList()">
+                                <i class="fa fa-print"> </i> print
+                            </a>
+                            <a class="k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" onclick="fnExcelReport()">
+                                <i class="fa fa-file-excel-o"> </i> export
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 margin-top-15 yesPrint">
+                    <div class="row">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered eventPaymentPlayerListCss" id="playerListTable">
+                                <thead>
+                                    <tr style="border-bottom:2px solid gray;">
+                                        <th>#</th>
+                                        <th width="50px">Image</th>
+                                        <th>Name</th>
+                                        <th>Payment Method</th>
+                                        <th>Payment Status</th>
+                                        <th>Amount Collected </th>
+                                        <th>Refund</th>
+                                        <th>
+                                            Organization Receives <br />
+                                            <span style="font-size:11px;">(including commission)</span>
+                                        </th>
+                                        <th>PPN Receives</th>
+                                        <th>PPN Pays To Organization</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="L in listOfEventPlayers track by $index">
+                                        <td>{{$index+1}}</td>
+                                        <td class='k-hierarchy-cell kendo-row-count text-center'><img class='img-thumbnail' style="width:45px;" ng-src='{{L.Profileimage||defaultUserImage}}' alt='' /></td>
+                                        <td>
+                                            <a href="javascript:void(0);">  <span ng-if="L.Category=='Coach'" ng-click="getCoachPublicProfile(L.UserId)"> {{L.PlayerName}}</span> </a>
+                                            <a href="javascript:void(0);">  <span ng-if="L.Category=='Player'" ng-click="getPlayerPublicProfile(L.UserId)">{{L.PlayerName}}</span>  </a>
+                                        </td>
+                                        <td>{{L.PaymentMethodSystemName}}</td>
+                                        <td>{{L.PaymentStatus}}</td>
+                                        <td>{{L.CollectedAmtFromPlayer|currency}}</td>
+                                        <td>{{L.RefundedAmount|currency}}</td>
+                                        <td>{{L.OrganizationReceives|currency}}</td>
+                                        <td>{{L.PPNReceives|currency }}</td>
+                                        <td>{{L.PPNToOrgAmount|currency}}</td>
+                                        <td>
+                                            <span ng-if="L.IsSettled!=true">
+                                                <a href="javascript:void(0);" ng-if="L.PaymentMethodSystemName=='CreditCard' && L.PaymentStatus=='Paid'" class="margin-5 hover-link">
+                                                    <span ng-click="openRefundSlider(L)">Refund</span>
+                                                </a>
+                                                <a href="javascript:void(0);" ng-if="L.PaymentMethodSystemName=='CashCheck' && L.PaymentStatus=='Pending'">
+                                                    <span class="editTest"><i class="fa fa-pencil" ng-click="openCashChequeUpdateSlider(L, eventInfo.FeeAmount)"> Edit </i></span>
+                                                </a>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                       
+                                            <td colspan="5"><span style="float:right;"> <b> Total:</b></span></td>
+
+                                            <td><b> {{listOfEventPlayers | sumOfWitTwoDecimalPlaces: 'CollectedAmtFromPlayer' |currency}}</b></td>
+                                            <td><b> {{listOfEventPlayers | sumOfWitTwoDecimalPlaces: 'RefundedAmount'|currency }}</b></td>
+                                            <td><b>{{listOfEventPlayers | sumOfWitTwoDecimalPlaces: 'OrganizationReceives' |currency }}</b></td>
+                                            <td><b>{{listOfEventPlayers | sumOfWitTwoDecimalPlaces: 'PPNReceives' |currency }}</b></td>
+                                            <td><b>{{listOfEventPlayers | sumOfWitTwoDecimalPlaces: 'PPNToOrgAmount' |currency }}</b></td>
+                                            <td></td>
+                                      
+                                    </tr>
+                                    <tr style="border-top:2px solid #ccc;">
+                                        <td class="clearfix" colspan="9">
+                                            <div class="pull-left margin-right-20">
+                                                <label class="margin-bottom-0">Seats available  : </label>
+                                                <span class="fs-13">{{eventInfo.SeatsAvailable}}</span>
+                                            </div>
+                                            <div class="pull-left margin-right-20">
+                                                <label class="margin-bottom-0">Players signed up : </label>
+                                                <span class="fs-13">{{eventInfo.SignedUp}}</span>
+                                            </div>
+                                            <!--<div class="pull-left margin-right-20">
+                                                <label class="margin-bottom-0">Cash/Check payment : </label>
+                                                <span class="fs-13">{{eventInfo.DidNotPay}}</span>
+                                            </div>-->
+                                        </td>
+                                        <td colspan="5">
+                                            <table border="0" class="sm-table">
+                                                <!--<tr>
+                                                    <td style="width: 205px; border: 1px solid transparent; padding: 0px;" class="info">Total Amount Collected By PPN</td>
+                                                    <td class="info" style="border: 1px solid transparent; padding: 0px;">{{paymentEventFee.CollectedAmtFromPlayer | currency}}</td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td style="width: 205px; border: 1px solid transparent; padding: 0px;" class="info">Refund Amount</td>
+                                                    <td class="info" style="border: 1px solid transparent; padding: 0px; ">({{paymentEventFee.RefundedAmount | currency}})</td>
+                                                </tr>-->
+
+                                                <tr>
+                                                    <td style="width: 205px; margin-top: 10px; border: 1px solid transparent; padding: 0px; " class="info fs-16"><label><b>Event Total(PPN pays to organization)</b></label></td>
+                                                    <td style="margin-top: 10px; border: 1px solid transparent; padding: 0px; " class="info fs-16"><b><span class="fs-18">{{paymentEventFee.PPNToOrgAmount | currency}}</span></b></td>
+
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    function fnExcelReport() {
+        var tab_text = '<table border="1px" style="font-size:15px" ">';
+        var textRange;
+        var j = 0;
+        var tab = document.getElementById('playerListTable'); // id of table
+        var lines = tab.rows.length;
+
+        // the first headline of the table
+        if (lines > 0) {
+            tab_text = tab_text + '<tr bgcolor="#DFDFDF">' + tab.rows[0].innerHTML + '</tr>';
+        }
+
+        // table data lines, loop starting from 1
+        for (j = 1; j < lines; j++) {
+            tab_text = tab_text + "<tr>" + tab.rows[j].innerHTML + "</tr>";
+        }
+
+        tab_text = tab_text + "</table>";
+        tab_text = tab_text.replace(/<A[^>]*>|<\/A>/g, "");             //remove if u want links in your table
+        tab_text = tab_text.replace(/<img[^>]*>/gi, "");                 // remove if u want images in your table
+        tab_text = tab_text.replace(/<input[^>]*>|<\/input>/gi, "");    // reomves input params
+        // console.log(tab_text); // aktivate so see the result (press F12 in browser)
+
+        var ua = window.navigator.userAgent;
+        var msie = ua.indexOf("MSIE ");
+
+        // if Internet Explorer
+        if (msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./)) {
+            txtArea1.document.open("txt/html", "replace");
+            txtArea1.document.write(tab_text);
+            txtArea1.document.close();
+            txtArea1.focus();
+            sa = txtArea1.document.execCommand("SaveAs", true, "DataTableExport.xls");
+        }
+        else // other browser not tested on IE 11
+            sa = window.open('data:application/vnd.ms-excel,' + encodeURIComponent(tab_text));
+        return (sa);
+    };
+
+</script>

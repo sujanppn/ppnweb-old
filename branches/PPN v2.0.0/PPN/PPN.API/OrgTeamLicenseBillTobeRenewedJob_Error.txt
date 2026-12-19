@@ -1,0 +1,1 @@
+Error Id15 MsgText:Bill for the next period is already generated.

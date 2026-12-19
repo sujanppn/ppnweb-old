@@ -1,0 +1,32 @@
+﻿  <!--scheduler slider hack-->
+<style>
+    .k-scheduler-edit-form .k-edit-buttons .k-scheduler-delete {
+        float: right;
+    }
+    .k-scheduler-edit-form .k-edit-form-container .k-edit-buttons {
+        position: fixed;
+        top: -17px;
+        right: 8px;
+        width: auto;
+    }
+
+    .k-popup-edit-form.k-scheduler-edit-form.k-window-content.k-content {
+        height: auto !important;
+    }
+
+</style>
+<div id="reservationEventSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="reservationEventSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Reservation</div>
+                <div class="pull-right scheduler-btn-set"></div>
+            </div>
+        </div>
+        <div id="reservationEventSliderBody" class="col-xs-12 popupSlideBody padding-left-right-0">
+            <div class="row">
+
+            </div>
+        </div>
+    </div>
+</div>

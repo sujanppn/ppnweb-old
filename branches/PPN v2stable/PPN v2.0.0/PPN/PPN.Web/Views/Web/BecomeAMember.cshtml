@@ -1,0 +1,99 @@
+﻿@{
+    ViewBag.Title = "BecomeAMember";
+    Layout = "~/Views/Shared/_LayoutWeb.cshtml";
+}
+
+<div class="container" data-wow-duration="1000ms" data-wow-delay="600ms" ng-controller="MembershipPlanCtrl">
+
+    <section id="pricing" class='zero'>
+        <div class="container">
+
+            <div class="section-header">
+                <h2 class="section-title text-center wow fadeInDown" style="font-size:32px;">Peak Performance Membership Plans</h2>
+                <p class="text-center wow fadeInDown">Pick the right plan for your team. Choose a member type below to get started</p>
+                <h3 ng-hide="showmembertypedropdown" align="center">{{_usertype}} </h3>
+
+                <div ng-show="showMemberTypeDropdown">
+                    <div class="row ddown">                        
+                        @*<button type="button" class="btn btn-info" ng-model="_m.EditionCatId" data-html="1" ng-options="x.EditionCatId as x.EditionCatName for x in _d" ng-change="getEditionsByMemberType()" bs-select>
+                            Action <span class="caret"></span>
+                        </button>>*@
+                        <div class="btn-group">
+                            <span ng-repeat="x in _d track by $index" style="margin-left: 20px;"><input style="width:30px;" ng-model="_m.EditionCatId" value="{{x.EditionCatId}}" type="radio" name="radio" ng-change="getEditionsByMemberType()"><label>{{x.EditionCatName}}</label></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row index-1" ng-repeat="edition in _m.MemberTypeObject" ng-if="$index % 3 == 0">
+
+                <div class="col-sm-6 col-md-3 {{edition.Class}}" ng-repeat='edition in _m.MemberTypeObject.Editions track by edition.EditionId'>
+                    <h4 class="section-title text-center wow fadeInDown">{{edition.EditionType}} - {{edition.EditionName}}</h4>
+
+                    <div class="wow zoomIn" data-wow-duration="1500ms" data-wow-delay="1000ms">
+                        <ul class="pricing">
+                            <li class="plan-header">
+                                <div class="duration-block">
+                                    <span class="price">${{edition.Cost | number:0}}<span class="membership"> /month</span></span>
+                                    <span class="duration">for each player/coach</span>
+                                </div>
+                                <div class="plan-name">
+                                    {{edition.PriceDescription}} <br />
+                                    {{edition.EditionDescription}}
+                                </div>
+                            </li>
+                            <li class="textalign-left" ng-repeat="f in edition.Features.split(',') track by $index"><i class="fa fa-check-square"></i>&nbsp;&nbsp; {{f}}</li>
+                            <li><strong></strong><hr /></li>
+                            <li><strong>{{edition.Storage}}MB</strong> DISK SPACE</li>
+                            <li><strong>UNLIMITED</strong> BANDWIDTH</li>
+                            <li class="plan-purchase">
+                                <a href="#">
+                                    <input type="button" class="btn btn-primary" name="next" value="Sign Up" editionid="{{edition.EditionId}}" memtypeid="{{_m.EditionCatId}}" onclick="gotoRegister(this)" ng-disabled="{{!edition.IsActive}}">
+                                </a>
+                            </li>
+                            <li class="plan-desc">
+                                <div>
+                                    <span>
+                                        No Credit Card Required
+                                    </span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><!--/#pricing-->
+
+</div><!--/container-->
+<!--/pricing-page-->
+
+<script type="text/javascript">
+
+    function fixPricingCSS() {
+        $(".m-admin").find(".section-title").addClass('font-blue');
+        $(".m-admin").find(".pricing").addClass('featured');
+        $(".m-admin").find(".duration-block").addClass('price-duration2');
+
+        $(".m-normal").find(".section-title").addClass('charcoal');
+        $(".m-normal").find(".duration-block").addClass('price-duration');
+    }
+
+    $(document).ready(function () {
+
+        $("#nav li.active").removeClass('active');
+        $("#linkRegister").addClass('active');
+
+        $('.option2').css({
+            'height': $('.option2').height()
+        });
+
+        $('#nav').addClass("affix");
+
+        setTimeout(function () {
+            fixPricingCSS();
+        }, 1000);
+    });
+
+</script>
+

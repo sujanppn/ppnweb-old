@@ -1,0 +1,37 @@
+﻿<div id="PartialSuccessedErrorDisplaySlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">Payment Details </div>
+                <div class="pull-right">
+
+                    <span class="expandcompress" id="PartialSuccessedErrorDisplaySliderCompExp" ng-click="PartialSuccessedErrorDisplaySliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="PartialSuccessedErrorDisplaySliderCloseBtn" ng-click="PartialSuccessedErrorDisplaySliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="PartialSuccessedErrorDisplaySliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="col-xs-12">
+
+                <div class="alert alert-success" style="margin-top: 0px;" id="partialSuccessMsgId">
+                    <p>Payment was partially successful.</p> 
+                </div>
+
+                <div class="alert alert-warning" role="alert" style="margin-top: 0px;">
+                    <span><b> Unsucessful Payments</b> <br /></span>
+                    <ul style="padding-top:10px;">
+                        <li ng-repeat="item in _partiallySuccesPaymentError track by $index">
+                            <p>{{item.Key}} <span> : </span> {{item.Value}}</p>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

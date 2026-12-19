@@ -1,0 +1,191 @@
+﻿<link href="WebContent/assets/css/login.css" rel="stylesheet">
+<style>
+    html, body, #login-page {
+        height: 100%;
+    }
+
+    body {
+        padding-top: 0px !important;
+    }
+
+    .reg-date-wrapper input {
+        border: none;
+        width: 100%;
+    }
+
+    .errorMsg {
+        display: block;
+        padding: 20px;
+        background: rgb(249, 27, 27);
+        color: #FFF !important;
+        border-radius: 7px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        width: 96%;
+    }
+
+    .no-padding {
+        padding: 0;
+    }
+
+    .front-register {
+        min-height: 588px;
+    }
+
+    .btn .caret {
+        margin-left: 0;
+        float: right;
+        margin-top: 8px;
+    }
+
+    .datepicker.ng-invalid > form > .btn-group {
+        border: 1px solid red;
+        border-radius: 5px;
+    }
+
+    .datepicker .selectedval a {
+        font-weight: 600;
+        font-size: 1.1em;
+    }
+
+    .date-btn-wrapper > .date-btn-group:first-of-type > button {
+        border-radius: 4px 0 0 4px;
+    }
+
+    .date-btn-wrapper > .date-btn-group:last-of-type > button {
+        border-radius: 0 4px 4px 0;
+    }
+
+    .date-btn-wrapper > .date-btn-group:nth-of-type(2) .dropdown-menu, .date-btn-wrapper > .date-btn-group:nth-of-type(3) .dropdown-menu {
+        height: 325px;
+        overflow-y: scroll;
+    }
+
+    .cust-date-controls .btn.btn-default.dropdown-toggle span:first-child {
+        float: left;
+    }
+</style>
+<div>
+    <section class="front-register" ng-cloak>
+        <div class="container">
+            <div class="row">
+                <div id="DisableDivTwo">
+                    <div class="reg-section-wrapper">
+                        <div class="alert alert-danger fade in" id="errorMsg" ng-if="isError">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">&times;</a>
+                            <strong><span ng-bind-html="errorHtml"></span></strong>
+                        </div>
+                        <div>
+                            <h3 class="section-title text-center wow fadeInDown" style="color:white;text-transform:uppercase">NEW MEMBER SIGN UP <span ng-if="UserType !== undefined">(</span><span style="color: rgb(48, 179, 244); "> {{UserType}}</span><span ng-if="UserType !== undefined">)</span></h3>
+                        </div>
+                        <div class="reg-wrapper" style="height:650px;">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-8 col-sm-offset-2">
+                                    <div class="row" ng-if="isRegForm">
+                                        <div class="col-xs-12 col-sm-6 form-group">
+                                            <label for="fname">First Name <span style="color:red">*</span></label>
+                                            <input type="text" class="form-control" placeholder="First Name" ng-model="_m.FirstName" id="FirstName">
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6  form-group">
+                                            <label for="lname">Last Name <span style="color:red">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Last Name" ng-model="_m.LastName" id="LastName">
+                                        </div>
+
+                                        <div class="col-xs-12 col-sm-6  form-group">
+                                            <label class="control-label">User Name <span style="color:red">*</span></label>
+                                            <div class="top5"><input type="text" class="form-control" placeholder="User Name" required ng-model="_m.UserName"></div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 form-group">
+                                            <label class="control-label">Email <span style="color:red">*</span></label>
+                                            <div class="top5"><input type="email" class="form-control" placeholder="andrew@creative-tim.com" required ng-model="_m.Email"></div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 form-group">
+                                            <label class="control-label">Your Password <span style="color:red">*</span></label>
+                                            <div class="top5"><input type="password" class="form-control" placeholder="eg. xlkaf7&" required id="password" ng-model="_m.Password"></div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 form-group">
+                                            <label class="control-label">Confirm Password <span style="color:red">*</span></label>
+                                            <div class="top5"><input type="password" class="form-control" placeholder="eg. xlkaf7&" required id="confirm_password" ng-model="_m.ConfirmPassword"></div>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label>Phone Number <span style="color:red">*</span></label>
+                                            <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" placeholder="Phone Number" ng-model="_m.PhoneNumber" maxlength="10" />
+                                        </div>
+                                        <div class="clearfix"></div>
+
+                                        <div class="col-xs-12 col-sm-6 form-group" id="dob">
+                                            <label class="control-label">Date of Birth (MM/DD/YYYY)<span style="color:red">*</span></label>
+                                            <div class="controls cust-date-controls">
+                                                <div customdatepicker ng-model="_m.dob" min-date="-75" max-date="maxDobDate"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 form-group">
+                                            <div class="row">
+                                                <div class="col-xs-4 col-md-3"><label>Gender</label></div>
+                                                <div class="col-xs-12">
+                                                    <input id="ml" type="radio" ng-model="_m.Gender" value="M" name="gender" /> <label for="ml" style="margin-right:15px;">Male</label>
+                                                    <input id="fml" type="radio" ng-model="_m.Gender" value="F" name="gender" /> <label for="fml">Female</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="clearfix"></div>
+                                        <div class="col-xs-12 form-group" style="padding-left:4%;">
+                                            <div class="row">
+                                                <input type="checkbox" ng-model="_m.Stayinformed"> <span style="color: rgba(255, 255, 255, 0.74);">Stay informed about PPN products and fitness trends.</span><a href="" style="color: rgb(54, 177, 236); text-decoration: none; font-weight: 500;">Learn more.</a>
+                                                <div class="g-recaptcha" data-sitekey="6Lczlv8SAAAAAMFSqs4Ezxh2mIBiol_Gcw9V1k5D"></div>
+                                            </div>
+                                        </div>
+                                        <center style="margin-top:10px;">
+                                            <div class="control-label" style="display:inline-block;">
+                                                <button class="btn btn-save" style="margin-top:5px;margin-left:5px;" ng-click="registerParent();">Register</button>
+                                                <a class="btn btn-save" style="color: black; margin-top: 5px;" onclick="history.go(0)">Cancel</a>
+                                            </div>
+                                        </center>
+                                    </div>
+
+                                    <div class="col-xs-12" ng-if="!isRegForm">
+                                        <div class="center wow fadeInDown">
+                                            <div class=" center login-header">
+                                                <h2>Peak Performance Network &trade;  (PPN)</h2>
+                                            </div>
+                                            <div class="signup">
+                                                <div class=" center login-header">
+                                                    <div class=" center login-header">
+                                                        <div class="alert alert-info">
+                                                            <div>
+                                                                Thank you <span id="username"><span>(</span>{{TempUserName}}<span>)</span></span> for signing up with Peak Performance Network. Check your email <span id="userEmail"><span>(</span>{{TempEmail}}<span>)</span></span> for further instructions to complete your PPN membership.<br />
+                                                                If you do not receive a verification email, please check your spam folder and change your settings to allow emails from ppnsports.com (no-reply@ppnsports.com).
+                                                                <br />
+                                                                <!--<span ng-show="UserType==='Parent'">
+                                                                    <span ng-if="hasJoinEventMetaId != true"><span class="btn btn-save" ng-click="gotoPlayerPerformanceCenter()">Click here</span> to go to dashboard page</span>
+                                                                    <span ng-if="hasJoinEventMetaId == true"><span class="btn btn-save" ng-click="gotoEventDetailPage()">Click here</span> to see the event to register</span>
+                                                                </span>-->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<script src='//www.google.com/recaptcha/api.js' async defer></script>
+<script>
+    $(window).load(function () {
+        $('.front-register').css({ 'min-height': $(window).height() - 78 });
+    });
+    $(window).resize(function () {
+        $('.front-register').css({ 'min-height': $(window).height() - 78 });
+    });
+    setTimeout(function () {
+        $('#register2').css({ 'visibility': 'visible' });
+    }, 1000);
+</script>

@@ -1,0 +1,30 @@
+﻿
+<!--Roster positions-->
+<div class="clearfix">
+    <div class="col-xs-12 col-sm-3 col-sm-push-9 col-md-4 col-md-push-8 form-group">
+        <div class="alert my-alert" style=" margin: 0 -10px;">
+            <p>Build roster by drag and drop players from the available player list into the positions below. </p>
+            <!--@*OR <button class="btn btn-close" style="margin-top:-3px;">Copy Roster</button> (from a current season team)*@-->
+            <!--<i class="fa fa-print btn-media pull-right" ng-click="printTeamRoster()"> </i>-->
+            <div class="text-center">
+                <button class="btn btn-save" ng-click="_saveRoster('SAVE')" style="margin-top: 10px; min-width: 100px; "
+                        ng-show="_seasonTeam.RosterStatus=='new' || _seasonTeam.RosterStatus=='saved'">
+                    Save
+                </button>
+                <button class="btn btn-save ng-hide" ng-click="_saveRoster('SUBMIT')" ng-show="_seasonTeam.RosterStatus!='approved' || isOrgAdmin" style="margin-top: 10px; min-width: 100px;">{{rosterSubmitButtonText}}</button>
+                <a class="k-button k-scheduler-cancel text-center" href="javascript:alert('We are working on it.');" style="margin-top: 10px;  min-width: 100px !important;">
+                    <i class="fa fa-print"> </i> print
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="ground soccer-ground team-roster-general-ground col-xs-12 col-sm-9 col-sm-pull-3 col-md-8 col-md-pull-4 block__list" style="background-image:none">
+        <div class="row">
+            <div class="ground-in"></div>
+            <div class="soccer-pos-wrapper clearfix" id="roster-positions">
+
+            </div>
+
+        </div>
+    </div>
+</div>

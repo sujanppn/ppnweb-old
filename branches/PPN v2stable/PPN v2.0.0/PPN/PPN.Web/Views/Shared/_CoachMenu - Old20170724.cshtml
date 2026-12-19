@@ -1,0 +1,237 @@
+﻿@{
+    var rootUrl = Url.Content("~/");
+
+    string orgRole = "";
+    bool isOrgAdmin = false;
+
+    try
+    {
+        orgRole = HttpContext.Current.Session["CurrentRoleName"].ToString();
+        isOrgAdmin = new[] { "org_admin", "org_executive" }.Contains(orgRole);
+    }
+    catch (Exception ex)
+    {
+        isOrgAdmin = false;
+        //var filename = "Error-SessionRole " + DateTime.UtcNow.ToString("yyyy-dd-M--HH-mm-ss") + ".txt";
+        //var dataFile = Server.MapPath("~/App_Data/" + filename);
+        //File.Create(dataFile);
+    }
+}
+
+<div class="menu-wraper clear noPrint">
+    <div class="mybtn noPrint"><i class="fa fa-bars"></i></div>
+    <div class="clear"></div>
+    <div class="cssmenu-wraper">
+        <div id='cssmenu'>
+
+            <ul>
+                @*<li><a href="@(rootUrl + "admin-c#/licenseDetail")"><i class="fa fa-upload"></i><span>Upgrade License</span></a></li>*@
+                <li><a href="@(rootUrl+"admin-c#/home")"><i class="fa fa-tachometer"></i><span>Performance Center</span></a></li>
+                <li><a href="@(rootUrl + "admin-c#/coachcalendar")"><i class="fa fa-calendar"></i><span>Calendar</span></a></li>
+                <li><a href="@(rootUrl + "admin-c#/coachmyteams")"><i class="fa fa-users"></i><span>My Team</span></a></li>                
+
+                @if (isOrgAdmin)
+                {
+                    <li class="has-sub" id="linkOrg">
+                        <a href='#'><i class="fa fa-cog"></i><span>Organization Players</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/allplayers")">All Players</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/playertracker")">Player Tracker</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/evaluation")">Tryouts & Evaluations</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/playerActivityLog")">Player Activity Log</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-object-group"></i><span>Group Management</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/groups")">Groups</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-user"></i><span>Team Management</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/teamManagement")">Teams & Rosters (By Season)</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/rosterapproval")">Roster Approval (Team)</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-sub">
+                        <a href="javascript:void(0)"><i class="fa fa-cogs"></i><span>Game Management</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/gamemanagement")">Games (By Season)</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/gamerosterapproval")">Roster Approval (Games)</a></li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-user"></i><span>Team Management</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/teamManagement")">Teams (By Season)</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-cogs"></i><span>Game Management</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/gamemanagement")">Games (By Season)</a></li>
+                        </ul>
+                    </li>
+                }
+
+                @if (isOrgAdmin)
+                {
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-shield cust-fa-account-setting"></i><span>Org Management & Setup</span></a>
+                        <ul>
+                            <li onclick="gotoOrgInfo();"><span>Organization Profile</span></li>
+                            <li><a href="@(rootUrl + "admin-c#/organizationsuborg")">Child Organizations</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/coachmanagement")">Coach & Roles</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/orgseasons")">Seasons</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/licenseDetail")">PPN License</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/billing")">PPN License & Payments</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/orgrulesandsettings")">Rules & Settings</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/location")">Rental & Event Locations</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/discount")">Discount Codes</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/orgqueuedemail")">Email Logs</a></li>
+                        </ul>
+                    </li>
+                }
+                
+                <li class="has-sub">
+                    <a href='#'><i class="fa fa-comment"></i><span>Messages & Notifications</span></a>
+                    <ul>
+                        <li><a href="@(rootUrl + "admin-c#/messages")">Messages</a></li>
+                        <li><a href="@(rootUrl + "admin-c#/allnotification")">Notifications</a></li>
+
+                        @if (isOrgAdmin)
+                        {
+                            <li><a href="@(rootUrl + "admin-c#/invite")">Invitations</a></li>
+                        }
+                        <li><a href="@(rootUrl + "admin-c#/coachunsubscribe")">Unsubscribe</a></li>
+                        @if (isOrgAdmin)
+                        {
+                            @*<li><a href="@(rootUrl + "admin-c#/emailtorecruiters")">Email To Recruiting Contacts</a></li>*@
+                        }
+                        
+                    </ul>
+                </li>
+                
+                <li class="has-sub">
+                    <a href="#"><i class="fa fa-list-alt"></i><span>Program Builder</span></a>
+                    <ul>
+                        <li><a href='@(rootUrl + "admin-c#/programbuilder")'>Design Studio</a></li>
+                        <li><a href="@(rootUrl + "admin-c#/programs")">Programs</a></li>
+                    </ul>
+                </li>
+
+                @if (isOrgAdmin)
+                {
+                    <li class="has-sub isShowOrgMembershipCls">
+                        <a href="#"><i class="fa fa-shield cust-fa-account-payment"></i><span>Player Management</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/orgmembership")">Player Membership</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/membershipPaymentReport")">Membership Payments</a></li>
+                        </ul>
+                    </li>
+                }
+
+                <li class="has-sub isHideShowReservationMenuCls">
+                    <a href='#'><i class="fa fa-anchor"></i><span>Facility Management</span></a>
+                    <ul>
+                        <li><a href="@(rootUrl + "admin-c#/reservation")">Reservation Calendar</a></li>
+                        @if (isOrgAdmin)
+                        {
+                            <li><a href="@(rootUrl + "admin-c#/reservationApproval")">Reservation Requests</a></li>
+                                <li><a href='@(rootUrl + "admin-c#/reservationReport")'>Reservation Report</a></li>
+                        }
+                    </ul>
+                </li>
+
+
+
+                @if (isOrgAdmin)
+                {
+                    <li class="has-sub">
+                        <a href='#'><i class="fa fa-handshake-o"></i><span>Recruiting</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/emailtorecruiters")">Players Connect</a></li>
+                        </ul>
+                    </li>
+                }
+
+                @if (isOrgAdmin)
+                {
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-signal"></i><span>Reports</span></a>
+                        <ul>
+                            <li><a href="@(rootUrl + "admin-c#/paymenteventreport")">Account-Monthly</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/paymentandbalance")">Revenue Settlement</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/reportsurvey")">Survey Report</a></li>
+                            <li><a href='@(rootUrl + "admin-c#/injuryReport")'>Injury Report</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/reportactivity")">Ranking Report - Activity</a></li>
+                            <li><a href='@(rootUrl + "admin-c#/reportTryout")'>Evaluation Report</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/reportbiometrics")">Ranking Report - Biometric</a></li>
+                            <li><a href="@(rootUrl + "admin-c#/reportheightandweight")">Ranking Report - Ht./Wt.</a></li>
+                            @*<li><a href='@(rootUrl + "admin-c#/paymenteventreport")'>Event Payment Report</a></li>*@
+                            <li><a href='@(rootUrl + "admin-c#/eventreportofplayer")'>Players Event & Payment Report</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="has-sub" id="coachMenuIdDataRecallId">
+                        <a href="#"><i class="fa fa-tablet"></i><span>Devices & Apps</span></a>
+                        <ul id="OrgAppId" style="border-bottom: 1px solid #DDDDDD;"></ul>
+                        <ul id="CoachMyAppId"></ul>
+                    </li>
+                }
+                <li><a href="@(rootUrl+"admin-c#/help")"><i class="fa  fa-question-circle"></i><span>Help</span></a></li>
+                
+            </ul>
+
+            <a href="/user-p#/playerhome" class="menu-logo-wrapper"></a>
+
+        </div>
+
+        @*<div id="ppn-logo-wrapper">
+            <img id="dashLogo" class='dash-logo' src='~/Content/assets/images/ppn/logo-invert.png'>
+            <div class="fs-12">Powered by : : PPN</div>
+        </div>*@
+    </div>
+</div>
+
+<script>
+
+    function gotoOrgInfo(tab) {
+        var orgUrl = baseURL + '/admin-c#/organization?orgid=' + localStorage['_OrgId'];
+        if (tab) {
+            orgUrl = orgUrl + '&tab=' + (tab ? tab : "");
+        }
+        window.location = orgUrl;
+    }
+
+    global.getOrganizationAppList();
+    global.getCoachMyAppList();
+
+    var isEnableMembershipMenu = global.getOrgMembershipEnableFlage();
+    if (isEnableMembershipMenu && isEnableMembershipMenu !== '0') {
+        $('.isShowOrgMembershipCls').show();
+    } else {
+        $('.isShowOrgMembershipCls').hide();
+    }
+
+    global.getOrgReservationEnableFlag().done(function (res) {
+        var rolelist = res.data.ROLELIST;
+        var currentOrg = global.getMatchedPropertyByProperty(rolelist, 'OrganizationId', parseInt(localStorage['_OrgId']), null);
+        var enableReservation = currentOrg ? currentOrg.EnableStationReservation : 0;
+
+        if (enableReservation && enableReservation !== '0') {
+            $('.isHideShowReservationMenuCls').show();
+        } else {
+            $('.isHideShowReservationMenuCls').hide();
+        }
+    });
+
+</script>

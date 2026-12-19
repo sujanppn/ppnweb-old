@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+
+@{
+    var rootUrl = Url.Content("~/");
+
+    bool useBundle = true;
+    try { useBundle = bool.Parse(System.Web.Configuration.WebConfigurationManager.AppSettings["UseBundle"]); }
+    catch (Exception) { }
+
+}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>@ViewBag.Title</title>
+
+
+    <base href="@rootUrl" />
+
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,700italic,700,500italic,500,400italic,300italic,300' rel='stylesheet' type='text/css'>
+
+    <!--[if lt IE 9]>
+    <script src="~/WebContent/assets/js/html5shiv.js"></script>
+    <script src="~/WebContent/assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <link rel="shortcut icon" href="~/WebContent/assets/images/ico/ppn.ico">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="~/WebContent/assets/images/ico/apple-touch-icon-144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="~/WebContent/assets/images/ico/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="~/WebContent/assets/images/ico/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="~/WebContent/assets/images/ico/apple-touch-icon-57-precomposed.png">
+
+    @Styles.Render("~/bundles/webLayoutCss")
+
+    @*   @if (useBundle)
+        {
+            @Styles.Render("~/bundles/webLayoutCss")
+
+        }
+        else
+        {
+
+            <!-- core CSS -->
+            <link href="~/WebContent/assets/css/bootstrap.min.css" rel="stylesheet">
+            <link href="~/WebContent/assets/css/font-awesome.min.css" rel="stylesheet">
+            <link href="~/WebContent/assets/css/animate.min.css" rel="stylesheet">
+            <link href="~/WebContent/assets/css/owl.carousel.css" rel="stylesheet">
+            <link href="~/WebContent/assets/css/owl.transitions.css" rel="stylesheet">
+            <link href="~/WebContent/assets/WebCss/main.css" rel="stylesheet" />
+            <link href="~/WebContent/assets/WebCss/quick-fixes.css" rel="stylesheet" />
+            <link href="~/WebContent/demo/animate-custom.css" rel="stylesheet" />
+        }
+    *@
+
+
+</head>
+<body id="home" class="homepage">
+
+    @Html.Partial("_AppArea")
+    @RenderSection("slider", false)
+
+    @Scripts.Render("~/bundles/WebLayoutJs")
+
+    <!-- Navbar -->
+    <div id="nav">
+        <nav id="main-menu3" class="navbar navbar-default navbar-fixed-top2" role="banner">
+            
+            <a class="navbar-brand" href="@Href("~")"><img src="~/WebContent/Assets/images/logo-sm.png" alt="logo" class="img-responsive" style="margin:0;"></a>
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse navbar-right clearfix" ng-controller="LogoutCtrl" id="webmenu">
+                <ul class="nav navbar-nav">
+                    <li class="scroll active"><a href="#home"><i class="fa fa-home"></i>&nbsp;HOME</a></li>
+                    <li class="scroll"><a href="#cta2"><i class="fa fa-wrench"></i>&nbsp;FEATURES</a></li>
+                    <li class="scroll"><a href="#about"><i class="fa fa-trophy"></i>&nbsp;ABOUT US</a></li>
+                    <li class="scroll"><a href="#licenseplans"><i class="fa fa-money"></i>&nbsp;LICENSE PLANS</a></li>
+                    <li class="scroll"><a href="#get-in-touch"><i class="fa fa-envelope"></i>&nbsp;CONTACT</a></li>
+
+                    <li class="scroll" id="linkProfile" ng-hide="isLoggedIn()" ng-click="gotoProfile()">
+                        <a href=""><i class="ace-icon fa fa-user"></i>&nbsp;MY PROFILE</a>
+                    </li>
+                    <li class="scroll" id="linkLogout" ng-hide="isLoggedIn()" ng-click="logout()">
+                        <a href="#"><i class="ace-icon fa fa-power-off"></i>&nbsp;LOGOUT</a>
+                    </li>
+                    <li class="scroll" id="registerli" ng-show="isLoggedIn()">
+                        <a href="account/#/register">
+                            <i class=" fa fa-user"></i>
+                            <span>&nbsp;REGISTER</span>
+                        </a>
+                    </li>
+                    <li class="scroll" ng-show="isLoggedIn()" id="ProfilePic">
+                        <a href="account/#/login"><i class=" fa fa-sign-in"></i>&nbsp;LOGIN</a>
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+        </nav><!--/nav-->
+
+        <div>
+
+        </div>
+
+    </div>
+
+
+    @RenderBody()
+
+
+    <!--#footer-->
+   
+    <footer id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-6 col-md-4 footer-logo-wrapper">
+                    <div class="clearfix">
+                        <span class="footer-logo"> <img src="~/WebContent/Assets/images/logo-sm.png" alt="logo" /></span>
+                        <span class="white-color margin-top-5">&copy; @DateTime.Now.Year <a  href="@Href("~")" title="Peak Performance Network">Peak Performance Network</a></span>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-4 col-md-push-4 social-links-wrapper  clearfix">
+                    <ul class="social-icons margin-top-5 clearfix pull-right">
+                        <li><a href="https://www.facebook.com/ppnsports" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="https://twitter.com/ppnsports1" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="https://www.instagram.com/ppnsports/" target="_blank"><i class="fa fa-instagram"></i></a></li>
+                        <!-- <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                        <li><a href="#"><i class="fa fa-pinterest"></i></a></li>
+                        <li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+                        <li><a href="#"><i class="fa fa-behance"></i></a></li>
+                        <li><a href="#"><i class="fa fa-flickr"></i></a></li>
+                        <li><a href="#"><i class="fa fa-youtube"></i></a></li>
+                        <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                        <li><a href="#"><i class="fa fa-github"></i></a></li> -->
+
+                    </ul>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-md-pull-4 copy-right-wrapper">
+                    <div class="clearfix text-center margin-top-15">
+                        <span><a class="white-color" href="#privacyPolicy" data-toggle="modal">Privacy Policy</a></span>
+                        <span> <a class="white-color" href="#writtenPolicy" data-toggle="modal">Return Policy</a></span>
+                        <span> <a class="white-color" href="/Web/PressRelease">Media</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/WebLayoutAppJs")
+
+    @*
+        @if (useBundle)
+        {
+            <script src="@Scripts.Url("~/bundles/WebLayoutJs")"></script>
+            <script src="@Scripts.Url("~/bundles/WebLayoutAppJs")"></script>
+        }
+        else
+        {
+
+            <script src="@Url.Content("~/WebContent/js/jquery.js")"></script>
+            <script src="@Url.Content("~/Scripts/angular.min.js")"></script>
+            <script src="@Url.Content("~/WebContent/js/bootstrap.min.js")"></script>
+            <script src="@Url.Content("~/Content/js/moment.min.js")"></script>
+            <script src="@Url.Content("~/Components/Common/GlobalFunctions.js")"></script>
+
+            <script src="@Url.Content("~/WebContent/assets/js/owl.carousel.min.js")"></script>
+            <script src="@Url.Content("~/WebContent/assets/js/mousescroll.js")"></script>
+            <script src="@Url.Content("~/WebContent/assets/js/smoothscroll.js")"></script>
+            <script src="@Url.Content("~/WebContent/assets/js/jquery.prettyPhoto.js")"></script>
+            <script src="@Url.Content("~/WebContent/assets/js/jquery.isotope.min.js")"></script>
+            <script src="@Url.Content("~/WebContent/assets/js/jquery.inview.min.js")"></script>
+            <script src="@Url.Content("~/WebContent/assets/js/wow.min.js")"></script>
+            <script src="@Url.Content("~/WebContent/assets/js/main.js")"></script>
+
+            <script src="@Url.Content("~/Content/angular-strap/modules/dimensions.min.js")"></script>
+            <script src="@Url.Content("~/Content/angular-strap/modules/parse-options.min.js")"></script>
+            <script src="@Url.Content("~/Content/angular-strap/modules/tooltip.min.js")"></script>
+            <script src="@Url.Content("~/Content/angular-strap/modules/select.min.js")"></script>
+
+            //Web layout app start
+            <script src="@Url.Content("~/AngularApp/src/Web/WebLayout/HomeContactusApp.js?v=1")"></script>
+            <script src="@Url.Content("~/AngularApp/src/Web/WebLayout/WebLayoutApp.js?v=1")"></script>
+
+            //Web layout app end
+        }
+    *@
+
+    @RenderSection("scripts", false)
+
+    <script src='//www.google.com/recaptcha/api.js' async defer></script>
+
+    @Html.Partial("_PartialPolicy")
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+﻿
+<style>
+    .org-license-wrapper label {
+        margin-bottom: 0px;
+    }
+
+    .org-license-wrapper {
+        border: 1px solid #ccc;
+        margin-bottom: 25px;
+    }
+
+    .org-license-wrapper header {
+        background: #e8e8e8;
+        padding: 15px 15px 10px;
+        margin-bottom: 15px;
+    }
+
+    .summary-info-sec {
+        border-bottom: 3px solid red;
+        padding: 0px 15px 5px;
+        margin-bottom: 15px;
+    }
+
+    .license-org-name-sec {
+        margin-bottom: 15px;
+    }
+
+    .license-org-date-sec {
+        background: #e8e8e8;
+        padding: 15px;
+        border-top: 1px solid #e8e8e8;
+        border-bottom: 1px solid #e8e8e8;
+    }
+
+        .license-org-date-sec > div.row > div:last-child {
+            padding-top: 23px;
+        }
+
+    .license-org-main-sec > div.row {
+        display: -webkit-flex; /* Safari */
+        -webkit-flex-flow: row-reverse wrap; /* Safari 6.1+ */
+        display: flex;
+        flex-flow: row-reverse wrap;
+    }
+
+    .license-org-main-sec {
+        padding: 15px;
+    }
+
+    .title-th {
+        background: #ff8c21;
+        padding: 5px 15px;
+        color: #fff;
+        border: 1px solid #ff8c21;
+    }
+
+    .title-tr {
+        padding: 0px 15px 5px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #847777;
+    }
+
+    .license-item-div {
+        border: 1px solid #ccc;
+        margin-top: 1px;
+        padding: 5px 15px 10px;
+        background: rgb(242, 242, 242);
+    }
+
+    .title-tr-sub {
+        font-weight: 400;
+        color: #646464;
+        display: inline-block;
+        font-size: 13px;
+        padding: 1px 15px;
+    }
+
+    .license-price-adj-div {
+        border: 1px solid #ccc;
+        padding: 5px 15px;
+        margin-top: 1px;
+        margin-bottom: 15px;
+    }
+</style>
+
+
+<div id="PaymentDetailsSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar noPrint" id="PaymentDetailsSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Payment Details</div>
+                <div class="pull-right">
+                    <!--<span class="expandcompress" id="PaymentDetailsSliderCompExp" ng-click="PaymentDetailsSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="PaymentDetailsSliderCloseBtn" ng-click="PaymentDetailsSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="PaymentDetailsSliderBody" class="col-xs-12 popupSlideBody" style="min-height:480px;">
+            <div class="clearfix">
+                    <div class="col-xs-12 org-license-wrapper">
+                        <div class="row">
+                            <div class="col-xs-12 license-org-body ">
+                                <div class="row yesPrint">
+                                    <div class="col-xs-12 license-org-name-sec margin-top-15">
+                                        <div class="clearfix">
+                                            <span class="pull-left"><b>PAYMENT INVOICE</b></span>
+                                            <span class="pull-right info"><b>{{_orgName}}</b></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 license-org-date-sec">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div><label>Payment Date : </label> <span class="info"><b>{{_selectedPaymentItem.PaidDate | date: 'MMM dd, yyyy' : 'UTC'}}</b></span></div>
+                                                <div><label>Paid By : </label> <span class="info"><b>{{_selectedPaymentItem.PaidByFullName}}</b></span></div>
+                                                <div><label>Credit Card : </label> <span class="info"><b>{{_selectedPaymentItem.MaskedCreditCardNumber}}</b></span></div>
+                                                <div><label>Payment Status : </label> <span class="info"><b>{{_selectedPaymentItem.PaymentStatusName}}</b></span></div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 text-right noPrint">
+                                                <div ng-click="invoiceDetailPrint()" class="cursorPointer"><span><i class="fa fa-print margin-0 margin-right-5"></i>Print</span></div>
+                                                <div ng-click="downloadPaymentPdf()" class="cursorPointer"><span><i class="fa fa-download margin-0 margin-right-5"></i>Download PDF</span></div>
+                                                <div class="info hover-link">Terms & Conditions</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 license-org-main-sec">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-3 margin-bottom-5">
+                                                <div class="nTitle title-th">Payment Summary</div>
+                                                <div class="license-item-div" style="padding-left:0px;padding-right:0px;">
+                                                    <div class="title-tr">
+                                                        Payment Date
+                                                    </div>
+                                                    <div class="title-tr-sub">
+                                                        <span>{{_selectedPaymentItem.PaidDate | date: 'MMM dd, yyyy' : 'UTC'}}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-9 margin-bottom-5">
+                                                <div class="clearfix">
+                                                    <div class="col-xs-8 nTitle title-th">Item Description</div>
+                                                    <div class="col-xs-4 nTitle title-th">Amount</div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="col-xs-12 license-item-div">
+                                                        <div class="row">
+                                                            <div class="col-xs-8">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 title-tr">Your Bill Payments</div>
+                                                                    <div class="col-xs-12 title-tr-sub" ng-repeat="p in _lstOfPaymentDetails track by $index">Bill Number : {{p.BillId}} ({{p.BillType}})</div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-4">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 title-tr">&nbsp;</div>
+                                                                    <div class="col-xs-12 info text-left title-tr-sub" ng-repeat="p in _lstOfPaymentDetails track by $index">{{p.PaidAmount | currency}}</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-12 license-price-adj-div">
+                                                        <div class="row">
+                                                            <div class="col-xs-8">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 info title-tr-sub"><b>Total Paid Amount</b></div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-4">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 info text-left title-tr-sub"><b>{{_selectedPaymentItem.TotalAmount | currency}}</b></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+        </div>
+    </div>
+</div>

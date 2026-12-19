@@ -1,0 +1,249 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_LayoutWebSPA.cshtml";
+    var rootUrl = Url.Content("~/");
+}
+<style>
+    .clear {
+        clear: both;
+    }
+    .unsubscribe{
+        margin-top:80px;
+    }
+
+    .unsubscribe h2 {
+        text-align: center;
+        color: #1072a3;
+        text-transform: uppercase;
+        font-size: 24px;
+        margin: 30px 0;
+    }
+    .block-box h3 {
+        background: #e6e7e8;
+        padding: 10px 15px;
+        font-weight: normal;
+        font-size: 18px;
+        color: #525252;
+        letter-spacing: .5px;
+        margin-bottom:0;
+    }
+    .block-box{
+        margin-bottom:40px;
+    }
+    .content-box {
+        padding: 0 15px;
+    }
+    .unsubscribeItemList{
+        padding: 12px 0;
+        border-bottom:1px solid #eee;
+    }
+    .unsubscribeItemList .namecompany {
+        line-height: 36px;
+        text-transform:capitalize;
+    }
+    .unsubscribeItemList .btn {
+        width: 100%;
+        text-transform:uppercase;
+        padding-top:10px;
+        padding-bottom:10px;
+    }
+    @@media (max-width:480px){
+        .unsubscribe h2{
+            font-size:18px;
+        }
+        .block-box h3{
+            font-size:15px;
+        }
+        .unsubscribeItemList .col-xs-4.col-sm-3 {
+            padding-left: 5px;
+        }
+        .unsubscribeItemList .col-xs-8.col-sm-9 {
+            padding-right: 5px;
+        }
+        .unsubscribeItemList .namecompany{
+            font-size:12px;
+        }
+        .unsubscribeItemList .btn{
+            font-size:10px;
+        }
+    }
+</style>
+
+
+<div ng-app="UnsubscribeApp">
+    <section class="unsubscribe" ng-controller="UnsubscribeCtrl">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+
+                    <h2>Unsubscribe</h2>
+                    <center>
+                        <div class="alert alert-warning fade in" style="width:100%;" ng-if="IsShow">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:red;padding-top:1%;">&times;</a>
+                            <strong>{{UnsubscribeMsg}}</strong>
+                        </div>
+                    </center>
+                    <div class="block-box">
+                        <h3>Unsubscribe Me From:</h3>
+                        <div class="content-box">
+                            <div class="row">
+                                <div ng-repeat="item in LstOfOrg track by $index" class="unsubscribeItemList">
+                                    <div class="col-xs-8 col-sm-9">
+                                        <div class="namecompany">{{item.OrganizationName}}</div>
+                                    </div>
+                                    <div class="col-xs-4 col-sm-3">
+                                        <div class="optsubun" ng-if="!item.IsUnsubscribed">
+                                            <a class="btn btn-danger" href="javascript:void(0)" ng-click="getOrgDetails(item)">Unsubscribe</a>
+                                        </div>
+                                        <div ng-if="item.IsUnsubscribed">
+                                            <a class="btn btn-info" href="javascript:void(0)">Unsubscribed</a>
+                                        </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </div>
+
+
+
+                                @*<div class="col-sm-8 namecompany">Dallas Coach</div>
+                            <div class="col-sm-4 optsubun"><a class="btn btn-primary" href="#">Subscribe</a></div>
+                            <div class="clear"></div>
+                            <div class="col-sm-8 namecompany">Dallas Coach</div>
+                            <div class="col-sm-4 optsubun"><a class="btn btn-danger" href="#">Subscribe</a></div>
+                            <div class="clear"></div>
+                            <div class="col-sm-8 namecompany">Dallas Coach</div>
+                            <div class="col-sm-4 optsubun"><a class="btn btn-primary" href="#">Subscribe</a></div>
+                            <div class="clear"></div>
+                            <div class="col-sm-8 namecompany">Dallas Coach</div>
+                            <div class="col-sm-4 optsubun"><a class="btn btn-primary" href="#">Subscribe</a></div>
+                            <div class="clear"></div>
+                            <div class="col-sm-8 namecompany">Dallas Coach</div>
+                            <div class="col-sm-4 optsubun"><a class="btn btn-danger" href="#">Subscribe</a></div>
+                            <div class="clear"></div>
+                            <div class="col-sm-8 namecompany">Dallas Coach</div>
+                            <div class="col-sm-4 optsubun"><a class="btn btn-primary" href="#">Subscribe</a></div>
+                            <div class="clear"></div>*@
+                                @*<div class="col-sm-8 namecompany wsmall">Dallas Coach <small>Lorem Ipsum Dolor Set Amet.</small></div>
+                            <div class="col-sm-4 optsubun"><a class="btn btn-primary" href="#">Subscribe</a></div>*@
+                                <div class="clear"></div>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+<div class="clear"></div>
+
+
+<script>
+    
+    var emailCode = '@ViewBag.emailCode';
+    var dependencies = [];
+
+    angular.module('UnsubscribeApp', dependencies);
+
+    var baseUrl = $("base").first().attr("href");
+    angular.module('UnsubscribeApp').constant('baseUrl', baseUrl);
+
+
+    getQueryStringValue = function (key) {
+
+        return unescape(window.location.search.replace(new RegExp("^(?:.*[&\\?]" + escape(key).replace(/[\.\+\*]/g, "\\$&") + "(?:\\=([^&]*))?)?.*$", "i"), "$1"));
+    };
+
+
+    angular.module('UnsubscribeApp').controller('UnsubscribeCtrl', ['$scope', '$http', '$timeout', '$location', '$window', function ($scope, $http, $timeout, $location, $window) {
+
+      $window.document.title = "Unsubscribe";
+
+        var userName = getQueryStringValue('userid');
+        var userPassword = getQueryStringValue('onetimepass');
+        $scope.IsShow = false;
+
+        $scope.username = '';
+        $scope.password = '';
+        $scope.rememberMe = false;
+        $scope.modelErrors = [];
+
+
+        $scope.forgotPassword = function () {
+            $location.url('/forgotpassword');
+        }
+
+        $scope.resendVerificationLink = function () {
+            $location.url('/resendverificationLink');
+        }
+
+        $scope.gotoRegister = function () {
+            $location.url('/register');
+        }
+
+        $scope.handleRememberMe = function () {
+            $scope.rememberMe = $('#accPwd').prop('checked');
+        }
+
+        var getUnsubscribeDetails = function () {
+
+            if (emailCode) {
+
+                $http.get(apiURL + '/Notification/GetUserOrgSubscriptions?id=' + emailCode).then(function (result) {
+                   
+                    $scope.LstOfOrg = result.data.Data;
+
+                }, function (r, s) {
+                    console.log(r);
+
+                });
+            }
+
+        };
+
+        getUnsubscribeDetails();
+
+        var unsubscribeFromOrg = function (orgId, organizationName) {
+
+            $http.get(apiURL + '/Notification/UnsubscribeEmail?id=' + emailCode + '&orgId=' + orgId).then(function (result) {
+
+                console.log(result);              
+            
+                $scope.UnsubscribeMsg = "You are successfully unsubscribed from  " + organizationName+' !';
+                $scope.IsShow = true;
+                getUnsubscribeDetails();
+
+            }, function (r, s) {
+                console.log(r);
+
+            });
+
+        };
+
+
+        $scope.getOrgDetails = function (item) {
+
+            if (item.IsUnsubscribed === false) {
+
+
+                if (item.OrganizationId === null || typeof item.OrganizationId == 'undefined' || item.OrganizationId == "") {
+                    item.OrganizationId = 0;
+                    unsubscribeFromOrg(item.OrganizationId,item.OrganizationName);
+                } else {
+
+                    unsubscribeFromOrg(item.OrganizationId,item.OrganizationName);
+                }
+            }
+        };
+
+
+
+
+    }]);
+
+
+</script>

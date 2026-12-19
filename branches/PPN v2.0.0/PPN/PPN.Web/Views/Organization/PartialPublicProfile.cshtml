@@ -1,0 +1,75 @@
+﻿
+
+
+
+<div class="modal fade" id="playerPublicProfile" tabindex="-1" role="dialog" aria-labelledby="playerPublicProfilelabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="close()">
+                    <span aria-hidden="true" ng-click="close()">×</span>
+                </button>
+                <h4 class="modal-title" id="personalAddress">
+                    Basic Information
+                </h4>
+            </div>
+            <div class="modal-body pro-info-field">
+                <div class='address-add'>
+                    <div class="row">
+
+                        <div class="col-xs-4"><label class="labelTagPC labelTagEI">Full Name</label><span>:</span></div>
+                        <div class="col-xs-8">{{_userInfo.FirstName}} {{_userInfo.LastName}}</div>
+
+                        <div class="clearfix"></div>
+
+                        <div class="col-xs-4"><label class="labelTagPC labelTagEI">Address</label><span>:</span></div>
+                        <div class="col-xs-8"><span class="address">{{_userInfo.City}} <span ng-if="_userInfo.StateName!=null && _userInfo.StateName!=''"> , </span> {{_userInfo.StateName}}</span></div>
+
+                        <div class="clearfix"></div>
+
+                        <div class="col-xs-4"><label class="labelTagPC labelTagEI">Born</label><span>:</span></div>
+                        <div class="col-xs-8">{{_userInfo.DateOfBirth}} {{_userInfo.Age}}</div>
+
+                        <div class="clearfix"></div>
+                        <div class="col-xs-4"><label class="labelTagPC labelTagEI">Height</label><span>:</span></div>
+                        <div class="col-xs-8">{{_userInfo.HeightFeet}}</div>
+
+                        <div class="clearfix"></div>
+                        <div class="col-xs-4"><label class="labelTagPC labelTagEI">Weight</label><span>:</span></div>
+                        <div class="col-xs-8">{{_userInfo.Weight}}  {{_userInfo.WeightUnitShortName}}</div>
+                        <div class="clearfix"></div>
+
+                        <div ng-if="_userInfo.UserEmail!=null && _userInfo.UserEmail!=''">
+                            <div class="col-xs-4"><label class="labelTagPC labelTagEI">Email</label><span>:</span></div>
+                            <div class="col-xs-8">{{_userInfo.UserEmail}}</div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div ng-if="_userInfo.PhoneNumber!=null && _userInfo.PhoneNumber!=''">
+                            <div class="col-xs-4"><label class="labelTagPC labelTagEI">Contact Number</label><span>:</span></div>
+                            <div class="col-xs-8">{{_userInfo.PhoneNumber}}</div>
+                        </div>
+                        <div class="clearfix" ng-repeat="m in _userInfo.DominantPlaceList">
+                            <div ng-if="m.Value=='L'">
+                                <div class="col-xs-4"><label class="labelTagPC labelTagEI">{{m.Name}}</label><span>: </span></div>
+                                <div class="col-xs-8">Left</div>
+                            </div>
+                            <div  ng-if="m.Value=='R'">
+                                <div class="col-xs-4"><label class="labelTagPC labelTagEI">{{m.Name}}</label><span>: </span></div>
+                                <div class="col-xs-8">Right</div>
+                             </div>
+                            <div  ng-if="m.Value=='B'">
+                                <div class="col-xs-4"><label class="labelTagPC labelTagEI">{{m.Name}}</label><span>: </span></div>
+                                <div class="col-xs-8">Both</div> 
+                            </div>
+                        </div>
+
+                        <div class="clearfix"></div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,39 @@
+﻿
+<!--Roster players-->
+<div class="thisTab thisTabRosterCont" style="display:none;">
+    <div class="radio">
+        <label>Sort By &nbsp;</label>
+        <select ng-model="_orderBy.forRoster"
+                kendo-drop-down-list
+                k-data-text-field="'Label'"
+                k-data-value-field="'Value'"
+                k-data-source="orderByDataSourceForRoster"
+                style="width: 150px;height:27px;"></select>
+        <span class="me-line"></span>
+    </div>
+
+    <div style="min-width: 100% !important; height: 691px; display: block; overflow-y: scroll; padding-right: 15px;">
+        <ul class="playerDetails" ng-sortable="_rosterConfig">
+
+            <li class="clearfix me-li {{$index==0?'me-li-0':''}}" ng-repeat="p in _roster | orderBy : _orderBy.forRoster track by $index" playerid="{{p.PlayerId}}" bs-tooltip="_tooltipR(p)">
+                <div class="tauko-wraper">
+                    <span style="float:left;margin-right:5px; width:35px; text-align: center;">
+                        <span>{{$index+1}}.</span></span>
+                    <div class="teamImg">
+                        <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                    </div>
+                </div>
+                <div class="jiu-wraper">
+                    <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div>
+                    <div class="clearfix"></div>
+                    <div class="lastPosition">{{p.PlayerPosition}}</div>
+                    <i class="fa fa-times js-remove" title="Remove"></i>
+                </div>
+            </li>
+
+        </ul>
+        <ul class="clearfix me-li" ng-show="_roster.length==0" style="border-bottom:none">
+            <li style="text-align:center;opacity:0.5;">No Player On Roster</li>
+        </ul>
+    </div>
+</div>

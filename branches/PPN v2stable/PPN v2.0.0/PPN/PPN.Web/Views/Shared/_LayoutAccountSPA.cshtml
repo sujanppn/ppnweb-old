@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+@{
+    var rootUrl = Url.Content("~/");
+    bool useBundle = true;
+    try { useBundle = bool.Parse(System.Web.Configuration.WebConfigurationManager.AppSettings["UseBundle"]); }
+    catch (Exception) { }
+}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="@ViewBag.metaDescription">
+    <meta name="keywords" content="@ViewBag.metaKeywords" />
+    <meta name="author" content="">
+    <title>@ViewBag.Title</title>  
+    <base href="@rootUrl" />
+    <link rel="shortcut icon" href="~/WebContent/assets/images/ico/ppn.ico">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="~/WebContent/assets/images/ico/apple-touch-icon-144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="~/WebContent/assets/images/ico/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="~/WebContent/assets/images/ico/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="~/WebContent/assets/images/ico/apple-touch-icon-57-precomposed.png">
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,700italic,700,500italic,500,400italic,300italic,300' rel='stylesheet' type='text/css'>
+    <!--[if lt IE 9]>
+    <script src="~/WebContent/assets/js/html5shiv.js"></script>
+    <script src="~/WebContent/assets/js/respond.min.js"></script>
+    <![endif]-->
+    @Styles.Render("~/bundles/accountLayoutCss")
+
+
+    @*  @if (useBundle)
+            {
+                @Styles.Render("~/bundles/accountLayoutCss")
+            }
+            else
+            {
+            <!-- core CSS -->
+            <link href="~/WebContent/assets/css/bootstrap.min.css" rel="stylesheet">
+            <link href="~/WebContent/assets/css/font-awesome.min.css" rel="stylesheet">
+            <link href="~/Content/block-ui/Content/angular-block-ui.css" rel="stylesheet" />
+            <link href="~/WebContent/assets/WebCss/main.css" rel="stylesheet" />
+            <link href="~/WebContent/assets/WebCss/quick-fixes.css" rel="stylesheet" />
+            }
+    *@
+</head>
+<body id="home" class="homepage">
+    @Html.Partial("_AppArea")
+    @RenderBody()
+    <!--#footer-->
+    <footer id="footer" style="visibility:hidden;">
+        <div class="container">
+            <div class="row">
+                @*<div class="col-sm-8" style="font-size:13px;">
+                    <div class="clearfix">
+                        <div style=" display: inline-block; float: left; width: 13%; max-width: 55px; min-width: 55px;">
+                            <a href="/"><img src="~/WebContent/Assets/images/logo-sm.png" alt="logo" /></a>
+                        </div>
+                        <div style="display: inline-block; float: left; width: 80%; margin-top: 15px; ">
+                            &copy; @DateTime.Now.Year  <a target="_blank" href="@Href("~")" title="Peak Performance Network">Peak Performance Network</a>
+                            <a class="privacy-policy-link" href="#privacyPolicy" data-toggle="modal">Privacy Policy</a>
+                            <a class="privacy-policy-link" href="#writtenPolicy" data-toggle="modal">Return Policy</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <ul class="social-icons text-center">
+                        <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                        <li><a href="#"><i class="fa fa-pinterest"></i></a></li>
+                        <li><a href="#"><i class="fa fa-flickr"></i></a></li>
+                        <li><a href="#"><i class="fa fa-youtube"></i></a></li>
+                        <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                    </ul>
+                </div>*@
+
+                <div class="col-xs-6 col-md-4 footer-logo-wrapper">
+                    <div class="clearfix">
+                        <span class="footer-logo"> <a href="/"><img src="~/WebContent/Assets/images/logo-sm.png" alt="logo" /></a></span>
+                        <span class="white-color margin-top-5 fs-13"> &copy; @DateTime.Now.Year  <a target="_blank" href="@Href("~")" title="Peak Performance Network">Peak Performance Network</a></span>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-4 col-md-push-4 social-links-wrapper  clearfix">
+                    <ul class="social-icons clearfix pull-right">
+                        <li><a href="https://www.facebook.com/ppnsports" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                        <li><a href="#"><i class="fa fa-pinterest"></i></a></li>
+                        <!-- <li><a href="#"><i class="fa fa-dribbble"></i></a></li> -->
+                        <!-- <li><a href="#"><i class="fa fa-behance"></i></a></li> -->
+                        <li><a href="#"><i class="fa fa-flickr"></i></a></li>
+                        <li><a href="#"><i class="fa fa-youtube"></i></a></li>
+                        <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                        <!-- <li><a href="#"><i class="fa fa-github"></i></a></li> -->
+                    </ul>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-md-pull-4 copy-right-wrapper">
+                    <div class="clearfix text-center padding-top-15 fs-13">
+                        <span><a class="white-color privacy-policy-link" href="#privacyPolicy" data-toggle="modal">Privacy Policy</a></span> |
+                        <span> <a class="white-color privacy-policy-link" href="#writtenPolicy" data-toggle="modal">Return Policy</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/accountLayoutJs")
+    @*  @if (useBundle)
+        {
+            <script src="@Scripts.Url("~/bundles/accountLayoutJs")"></script>
+        }
+        else
+        {
+            <script src="@Url.Content("~/WebContent/js/jquery.js")"></script>
+            <script src="@Url.Content("~/Scripts/angular.min.js")"></script>
+            <script src="@Url.Content("~/WebContent/js/bootstrap.min.js")"></script>
+            <script src="@Url.Content("~/Content/js/moment.min.js")"></script>
+            <script src="@Url.Content("~/Components/Common/GlobalFunctions.js")"></script>
+            <script src="@Url.Content("~/Scripts/angular-route.js")"></script>
+            <script src="@Url.Content("~/Scripts/angular-sanitize.min.js")"></script>
+            <script src="@Url.Content("~/Scripts/angular-block-ui.js")"></script>
+            <script src="@Url.Content("~/Content/angular-inform/angular-animate.min.js")"></script>
+            <script src="@Url.Content("~/Content/angular-inform/angular-inform.js")"></script>
+            <script src="@Url.Content("~/Content/angular-inform/angular-showdown.js")"></script>
+            <script src="@Url.Content("~/Content/angular-select/angular-bootstrap-select.min.js")"></script>
+            <script src="@Url.Content("~/Components/Common/angular-common.js")"></script>
+        }
+    *@
+
+    @RenderSection("scripts", false)
+    <script src='//www.google.com/recaptcha/api.js' async defer></script>
+    <script>
+        // Handle pre-filled old token
+
+        if (localStorage._Token !== undefined && localStorage._Token !== null) {
+            $.get(apiURL + '/Values/GetCurrentDate').success(function (data) {
+                if (moment(data) > moment(localStorage._TokenExpires)) {
+                    if (global.requestRefreshToken) {
+                        global.requestRefreshToken = false;
+                        global.renewToken();
+                    }
+                }
+            });
+        }
+        setTimeout(function () {
+            $('#footer').css({ 'visibility': 'visible' });
+        }, 1000);
+    </script>
+    @Html.Partial("_PartialPolicy")
+</body>
+</html>
+

@@ -1,0 +1,93 @@
+﻿
+<style>
+    .page-header {
+        display: none;
+    }
+
+    .menu-wraper {
+        display: none;
+    }
+
+    .roster-bld-right {
+        padding-top: 20px !important;
+    }
+
+    .ch-image {
+        width: 45px;
+        margin-right: 15px;
+    }
+
+    .coach-content, .player-content {
+        box-sizing: border-box;
+        padding-left: 35px;
+    }
+
+    .margin-top-40 {
+        margin-top: 40px;
+    }
+
+    .margin-bottom-40 {
+        margin-bottom: 40px;
+    }
+
+    .player-content {
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+
+    .table-print th, .table-print td {
+        text-align: left;
+    }
+</style>
+
+
+<div class="main-content noPadding" ng-controller="ReportRankingBiometricCtrl">
+
+    <div class='r-below-header row paddingAllBig'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Player Ranking Report(Biometric)</h1>
+        </div>
+        <div class="clearfix"></div>
+
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <table class="table table-striped table-bordered table-print">
+                    <thead>
+                        <tr>
+                            <th>S.N.</th>
+                            <th>Player Name</th>
+                            <th>Wingspan</th>
+                            <th>Body Fat %</th>
+                            <th>HR (bpm)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                       
+                        <tr ng-repeat="item in _listPlayerRankingBiometrics">
+                            <td>{{$index + 1}}</td>
+                            <td>
+                                {{item.PlayerName}}
+                            </td>
+                            <td>{{item.Wingspan}}</td>
+                            <td>{{item.BodyFatPercentage}}</td>
+                            <td>{{item.HeartRate}}</td>
+
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="clearfix"></div>
+
+        </div>
+    </div>
+
+    <!--Row template for org players-->
+    
+</div>

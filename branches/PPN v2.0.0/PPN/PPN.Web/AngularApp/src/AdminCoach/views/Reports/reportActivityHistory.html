@@ -1,0 +1,210 @@
+﻿<style>
+    .nTitle {
+        margin-bottom: 10px;
+    }
+
+
+    table.mytable,
+    table.mytable th, td {
+        border: none !important;
+    }
+</style>
+<div ng-controller="ReportActivityHistoryCtrl">
+
+    <div class="main-content noPadding" id="rs_content">
+
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <i class="fa fa-print btn-media pull-right" style=" padding-top: 20px; margin: -5px;" ng-click="printReport()"></i>
+                <h1> Activity History Report</h1>
+                <br /><br />
+            </div>
+        </div>
+
+        <div class="clearfix pro-info-field">
+
+            <div class="col-xs-12 form-group">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <label>From</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filter.FromDate" style="width:100%;" />
+                    </div>
+                    <div class="col-xs-3">
+                        <label>To</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filter.ToDate" style="width:100%;" />
+                    </div>
+                    <div class="col-xs-3">
+                        <!--<button class="btn btn-action" style="margin-top:26px" ng-click="getEventList()">Find events</button>-->
+                        <button class="btn btn-submit SearchBtn" type="button" ng-click="getEventList()" style="margin-top: 28px; width: 138px;"><i class="fa fa-search"></i> Find events</button>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-xs-12 form-group" ng-show="_lookupEvents.length>0">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <label>Events</label>
+                        <select class="form-control" ng-options="s.EventMetaId as s.EventName for s in _lookupEvents" ng-model="filter.EventMetaId" ng-change="getActivityLookUP(filter.EventMetaId)">
+                            <option value="">None..</option>
+
+                        </select>
+                    </div>
+                    <div class="col-xs-3">
+                        <label>Activity</label>
+                        <select class="form-control" ng-options="s.Id as s.Value for s in _lookupActivity" ng-model="filter.ActivityId" ng-change="getActivityMeasurementType(filter.ActivityId)">
+                            <option value="">None..</option>
+
+                        </select>
+                    </div>
+                    <div class="col-xs-3">
+                        <label>Season</label>
+                        <select style="height: initial !important;" class="form-control" ng-options="s.SeasonId as s.SeasonName for s in _lookupSeasonList" ng-model="seasonId" ng-change="changeSeasion(seasonId)">
+                            <option value="">All Season </option>
+                        </select>
+                    </div>
+                    <div class="col-xs-3" ng-if="seasonId>0">
+                        <label>Season Team</label>
+                        <select style="height: initial !important;" class="form-control" ng-options="st.SeasonTeamId as st.SeasonTeamName for st in _lookupSeasonTeamList" ng-model="seasonTeamId" ng-change="changeSeasionTeam(seasonTeamId)">
+                            <option value="">All Team</option>
+                        </select>
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            <div class="col-xs-12 form-group">
+
+                <div class="row">
+                    <div class="col-xs-3 add-new-items-hitter multiselct">
+                        <label>Players</label>
+                        <multi-select output-model="_selectedPlayers"
+                                      input-model="_lookupPlayerList"
+                                      button-label="UserFullName"
+                                      item-label="UserFullName"
+                                      tick-property="IsChecked"
+                                      helper-elements="all none filter" class="multiselectHeightControl">
+                        </multi-select>
+                    </div>
+
+
+                    <div class="col-xs-2">
+
+                        <button class="btn btn-submit SearchBtn" type="button" ng-click="_searchReports()" style="margin-top: 25px; width: 138px;"><i class="fa fa-search"></i> Search</button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <hr />
+
+        <div class="row" style="height:300px;" ng-show="_avtivityReportHistory.PlayerActivityMeasurementList.length>0">
+            <div style="padding-left:2%;">
+                <div class="col-sm-3">
+                   
+
+                    <label>Measurment Type</label>
+                    <select class="form-control" ng-options="mt.DisplayId as mt.TypeName for mt in lookUpMeasurmentTypeList" ng-model="mesurmentTypeId" ng-change="displayMeasurmentTypeValue(mesurmentTypeId)">
+                        <option value="">None</option>
+                    </select>
+              
+                    <label>Chart Type</label>
+                    <select class="form-control" ng-model="chartType" ng-change="SelectChartType(chartType)">
+                        <option value="bar">Bar Chart</option>
+                        <option value="line">Line Chart</option>
+                    </select>
+                </div>
+                   
+            </div>
+
+
+
+            <div>
+                <!--<div class="col-sm-6">
+                    <div kendo-chart k-options="chartOptions" k-data-source="" id="ActivityRptChart"></div>
+                </div>-->
+
+                <div class="col-sm-6" id="ActivityRptChartWrap">
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="row" ng-if="_avtivityReportHistory.PlayerActivityMeasurementList.length>0">
+            <div class="col-xs-12">
+                <div class="col-xs-12" id="toNewWindow">
+
+                    <div ng-repeat="item in _avtivityReportHistory.PlayerActivityMeasurementList track by $index">
+
+                        <table class="accor-tables footable table table-striped table-bordered report-footable-table mytable" data-page-size="{{_avtivityReportHistory.PlayerActivityMeasurementList.length}}" style="margin: 0; padding: 0; border:none !important;" border="0">
+                            <thead class="">
+                                <tr class="theadcls">
+                                    <th style="background-color:gray; color:white;" ng-if="$index==0">Team</th>
+                                    <th style="background-color:gray; color:white; " ng-if="$index==0"><span>Player Name</span></th>
+                                    <!--<th style="background-color:gray; color:white; " ng-if="$index==0"><span>Activity Date</span></th>-->
+                                    <th style="background-color:gray; color:white; text-align:center;" ng-if="$index==0" colspan="5"><span>Activity Measurement</span></th>
+                                </tr>
+                                <tr>
+                                    <th style="width: 90px !important"> <span ng-if="$index==0">U18 Johnson</span></th>
+                                    <th>{{item.PlayerName}}</th>
+                                    <th><span>Activity Date</span></th>
+                                    <th ng-if="_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue!=null && _avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue!='' "><span> {{_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue}} ({{_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValueUnit}})</span></th>
+                                    <th ng-if="_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue2!=null && _avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue2!='' "><span> {{_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue2}} ({{_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValueUnit2}}) </span></th>
+                                    <th ng-if="_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue3!=null && _avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue3!='' "> <span>{{_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue3}} ({{_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValueUnit3}}) </span></th>
+                                    <th> <span>Evaluation</span></th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+
+                                <tr ng-repeat="itemInner in item.playerActivityHistoryMeasurement track by $index">
+                                    <td></td>
+                                    <td></td>
+                                    <td>{{itemInner.CreatedDate | date:'MM/dd/yyyy'}}</td>
+                                    <td ng-if="_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue!=null && _avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue!='' ">{{ itemInner.MeasuredValue }}</td>
+                                    <td ng-if="_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue2!=null && _avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue2!='' ">{{ itemInner.MeasuredValue2 }}</td>
+                                    <td ng-if="_avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue3!=null && _avtivityReportHistory.activityReportMeasurementUnits.MeasuredValue3!='' ">{{ itemInner.MeasuredValue3 }}</td>
+                                    <td>{{ itemInner.EvaluationPoint }}</td>
+                                </tr>
+
+                            </tbody>
+
+                            <!--<tfoot ng-if="item.ActivityReportMeasurements.length<=0 ||item.ActivityReportMeasurements.length==null ">
+                                <tr> <th align=LEFT colspan=7>Records Not Found !</th>  </tr>
+                            </tfoot>-->
+
+                        </table>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    //$(".theadcls").on("click", function () {
+    //    alert('clickedk');
+    //    $(this).parents("table").find("tbody").toggle();
+    //});
+
+    $(document).on('click', 'table.accor-tables', function () {
+        //alert(1222);
+        $(this).find('tbody').toggle();
+    });
+
+</script>

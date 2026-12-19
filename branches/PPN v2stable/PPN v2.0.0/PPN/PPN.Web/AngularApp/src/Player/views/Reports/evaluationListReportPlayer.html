@@ -1,0 +1,68 @@
+﻿
+<style>
+    #tryoutPlayerGridWrapper table th, #tryoutPlayerGridWrapper table td {
+        font-size: 12px;
+        padding: 2px 1px !important;
+        text-overflow: initial;
+        white-space: normal;
+        vertical-align: initial;
+    }
+</style>
+
+<script src="Content/isotop/isotope.pkgd.min.js"></script>
+<div class="main-content" ng-controller="EvaluationListReportPlayerCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Player Evaluation Report</h1>
+            <br />
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+
+            <!--Event filters-->
+            <div class="col-xs-12 col-sm-4 col-md-3">
+                <div class="form-group tryoutreppage border-wrap pro-info-field clearfix">
+                    <div class="col-xs-12">
+                        <label>Event Name</label>
+                        <input type="text" class="form-control customfield" placeholder="Event Name" ng-model="FilterModel.SearchText" />
+                    </div>
+                    <div class="col-xs-12">
+                        <label>Start Date <span style="color:red;">*</span></label>
+
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="FilterModel.StartDate" style="width:100%;" class="" />
+                    </div>
+                    <div class="col-xs-12">
+                        <label>End Date <span style="color:red;">*</span></label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="FilterModel.EndDate" style="width:100%;" class="" />
+                    </div>
+
+                    <div class="col-xs-12 margin-top-15">
+                        <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="reloadtryOutReportGrid()"><i class="fa fa-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <!--event list grid-->
+            <div class="col-xs-12 col-sm-8 col-md-9">
+                <div class="clearfix">
+                    <div class="table-responsive">
+                        <div class="gridTable">
+                            <div class="maingrid"
+                                 k-options="tryOutReportGridOptions"
+                                 kendo-grid="tryOutReportGridName"
+                                 k-ng-delay="tryOutReportGridOptions.dataSource"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!--tryout Details report per player-->
+    <ng-include-partial src='AngularApp/src/Player/views/Reports/evaluationDetailReportPlayerSlider.html'></ng-include-partial>
+
+</div>

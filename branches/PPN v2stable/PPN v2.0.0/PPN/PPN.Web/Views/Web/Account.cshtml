@@ -1,0 +1,43 @@
+﻿@{
+    /**/
+
+    ViewBag.Title = "Account";
+    Layout = "~/Views/Shared/_LayoutAccountSPA.cshtml";
+    bool useBundle = true;
+    try { useBundle = bool.Parse(System.Web.Configuration.WebConfigurationManager.AppSettings["UseBundle"]); }
+    catch (Exception) { }
+}
+
+@section scripts
+{
+
+    <script src="~/Scripts/captcha/angular-recaptcha.js"></script>
+
+    @if (useBundle)
+    {
+        <script src="@Scripts.Url("~/bundles/accountAppJs")"></script>
+    }
+    else
+    {
+        <script src="~/AngularApp/src/Account/app.js"></script>
+        <script src="~/AngularApp/src/Account/config.route.js"></script>
+        <script src="~/AngularApp/src/Account/controller/LoginCtrl.js"></script>
+        <script src="~/AngularApp/src/Account/controller/LoginV2Ctrl.js"></script>
+        <script src="~/AngularApp/src/Account/controller/RegisterFormWizard.js"></script>
+        <script src="~/AngularApp/src/Account/controller/RegisterFormWizardV2.js"></script>
+        <script src="~/AngularApp/src/Account/controller/ForgotPwdCtrl.js"></script>
+        <script src="~/AngularApp/src/Account/controller/ResendVerificationLinkCtrl.js"></script>
+        <script src="~/AngularApp/src/Account/controller/JoinGroupCtrl.js"></script>
+        <script src="~/AngularApp/src/Account/controller/ParentRegisterCtrl.js"></script>
+    }
+
+}
+
+
+<div data-ng-app="AccountModule" block-ui="commonBlockUI" ng-cloak>
+
+    <div inform class="inform-fixed inform-animate inform-shadow"></div>
+
+    <div ng-view></div>
+
+</div>

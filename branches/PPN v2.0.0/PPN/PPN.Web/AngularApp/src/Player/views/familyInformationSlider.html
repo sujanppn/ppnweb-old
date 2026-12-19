@@ -1,0 +1,141 @@
+﻿
+
+<div id="FamilyInformationSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="FamilyInformationSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{TitleName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="SummitFamilyInfo()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+
+                    <span class="expandcompress" id="FamilyInformationSliderCompExp" ng-click="FamilyInformationSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="FamilyInformationSliderCloseBtn" ng-click="FamilyInformationSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="FamilyInformationSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="clearfix">
+                <div class="" id="add-fam" aria-labelledby="myModalLabel" data-backdrop="static">
+                    <form name="familyForm">
+                        <div class="">
+                            <div class="">
+
+                                <div class="error-msg" style="color:red; display:none;">
+                                    <ul>
+                                        <li ng-repeat="err in modelErrors track by $index">{{err}}</li>
+                                    </ul>
+                                </div>
+                                <div class="modal-body pro-info-field">
+                                    <div class='address-add'>
+                                        <div class="row">
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">First Name<span style="color:red" ng-show="familyForm.firstname.$error.required">*</span></label>
+                                                <input type="text" class="form-control" placeholder="First Name" ng-model="FamilyInfo.FirstName" name="firstname" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Last Name<span style="color:red" ng-show="familyForm.lastname.$error.required">*</span></label>
+                                                <input type="text" class="form-control" placeholder="Last Name" ng-model="FamilyInfo.LastName" name="lastname" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Phone Number</label>
+                                                <input type="text" class="form-control" placeholder="Phone Number" ng-model="FamilyInfo.PhoneNumber" name="phonenumber" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Cell Phone</label>
+                                                <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" placeholder="Cell Phone" ng-model="FamilyInfo.CellNumber" name="phone" required>
+                                            </div>
+                                        </div><div class="row">
+
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Email<span style="color:red">*</span></label>
+                                                <input type="text" class="form-control" placeholder="Email" ng-model="FamilyInfo.Email" name="email">
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Relationship <span style="color:red" ng-show="familyForm.zip.$error.required">*</span></label>
+                                                <select class="form-control" ng-model="FamilyInfo.RelationId" ng-options="relation.Id as relation.Value for relation in GetRelationList" required ng-change="changeOnRelation(FamilyInfo.RelationId)"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-3 checkboxalign" style="padding-bottom:10px;">
+                                                    <input type="checkbox" class="k-checkbox" id="EmmergencyContact" ng-model="FamilyInfo.IsEmergencyContact">
+                                                    <label class="k-checkbox-label" for="EmmergencyContact">Emergency Contact</label>
+                                                </div>
+
+                                                <div class="col-md-3 checkboxalign" style="padding-bottom:10px;">
+                                                    <input type="checkbox" class="k-checkbox" id="uag" ng-model="FamilyInfo.UseAsGuardian">
+                                                    <label class="k-checkbox-label" for="uag">Use As Guardian</label>
+                                                </div>
+
+                                                <div class="col-md-3 checkboxalign" style="padding-bottom:10px;">
+                                                    <input type="checkbox" class="k-checkbox" id="amp" ng-model="FamilyInfo.AllowManageProfile">
+                                                    <label class="k-checkbox-label" for="amp">Allow View & Manage Profile</label>
+                                                </div>
+                                                <div class="col-md-3 checkboxalign" style="padding-bottom:10px;" ng-show="isReceiveNotification">
+                                                    <input type="checkbox" class="k-checkbox" id="rn" ng-model="FamilyInfo.ReceiveNotification" ng-click="checkAlsoInUseAsGuardian(FamilyInfo.ReceiveNotification)">
+                                                    <label class="k-checkbox-label" for="rn">Receive Notification</label>
+                                                </div>
+                                            </div>
+                                        </div>                                        
+                                        
+                                        <div class="row">
+                                            <div class="col-md-12 form-group">
+                                                <label for="fname">Address<span style="color:red" ng-show="familyForm.address.$error.required"></span></label>
+
+                                                <input type="text" class="form-control form-group" placeholder="Street Address/P.O Box" ng-model="FamilyInfo.Address1" name="address" required>
+
+                                                <input type="text" class="form-control" placeholder="Suite Apartment number" ng-model="FamilyInfo.Address2" name="address2" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label>City</label>
+                                                <input type="text" class="form-control" placeholder="City" ng-model="FamilyInfo.City" name="city" required>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label>Country</label>
+                                                <select class="form-control" ng-model="FamilyInfo.CountryId" ng-options="country.Id as country.Value for country in GetCountryList" ng-change="CountrySelectedIndexChange()"></select>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-md-6 form-group">
+                                                <label>State</label>
+                                                <select class="form-control" ng-model="FamilyInfo.StateId" ng-options="state.Id as state.Value for state in StateListByCountryID"></select>
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label>Zip Code<span style="color:red" ng-show="familyForm.zip.$error.required"></span></label>
+                                                <input type="text" class="form-control intValidation" placeholder="Zip Code" ng-model="FamilyInfo.ZipCode" name="zip" required maxlength="10">
+                                            </div>
+
+                                         
+
+
+
+                                        </div>
+                                        <!-- eo row1 -->
+                                        <!-- eo address add -->
+                                    </div>
+                                </div>
+                                <!--<div class="modal-footer">
+                                    <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                                    <button type="button" class="btn btn-save" ng-click="SummitFamilyInfo()">Save</button>
+
+                                </div>-->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

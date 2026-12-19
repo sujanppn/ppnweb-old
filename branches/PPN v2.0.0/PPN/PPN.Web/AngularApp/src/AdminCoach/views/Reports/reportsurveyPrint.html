@@ -1,0 +1,129 @@
+﻿
+<style>
+    .page-header {
+        display: none;
+    }
+
+    .menu-wraper {
+        display: none;
+    }
+
+    .roster-bld-right {
+        padding-top: 20px !important;
+    }
+
+    .ch-image {
+        width: 45px;
+        margin-right: 15px;
+    }
+
+    .coach-content, .player-content {
+        box-sizing: border-box;
+        padding-left: 35px;
+    }
+
+    .margin-top-40 {
+        margin-top: 40px;
+    }
+
+    .margin-bottom-40 {
+        margin-bottom: 40px;
+    }
+    .footable-row-detail-name, .footable-row-detail-value {
+        font-size: 13px;
+    }
+</style>
+
+<div ng-controller="ReportSurveyPrintCtrl" id="rs_content">
+    <div class="main-content noPadding">
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <h1>{{surveyName}}</h1>
+                <label><b><span>Event : </span>{{_selectedEventName}}</b></label>
+            </div>
+        </div>
+        <div class="clearfix">
+            <div class="clearfix">
+          
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 form-group">
+                            <div class="row">
+                                <div class="col-xs-6 add-new-items-hitter multiselct">
+                                    <label><b>Players</b></label>
+                                    <div>
+                                        <div ng-repeat="item in _selectedInvitees" class="inline-block capsule-label margin-right-5">
+                                            <span ng-show="item.IsChecked" class="fs-12 margin-right-15">{{item.UserFullName}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             
+                <!--Summary data-->
+                <div class="col-xs-12 visible-xs visible-sm">
+                    <hr style="margin-top:10px;margin-bottom:10px;" />
+                </div>
+                <div class="col-xs-12 margin-bottom-15 yesPrint">
+                    <div ng-show="_showReport" class="clearfix summary-top-wrapper">
+                        <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                            <div class="clearfix">
+                                <img class="pull-left summary-div-img noPrint" src="Content/assets/images/ppn/injury.png" alt="Total Injuries" />
+                                <div class="pull-left summary-div-info">
+                                    <div><label>{{_surveyTotals.TotalInjured}}</label></div>
+                                    <div><span>Total Injuries</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                            <div class="clearfix">
+                                <img class="pull-left summary-div-img noPrint" src="Content/assets/images/ppn/muscle.png" alt="Total Muscle Injuries" />
+                                <div class="pull-left summary-div-info">
+                                    <div><label>{{_surveyTotals.MuscleInjuries}}</label></div>
+                                    <div><span>Total Muscle Injuries</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                            <div class="clearfix">
+                                <img class="pull-left summary-div-img noPrint" src="Content/assets/images/ppn/compliance.png" alt="Compliance" />
+                                <div class="pull-left summary-div-info">
+                                    <div><label>{{_surveyTotals.Compliance}} %</label></div>
+                                    <div><span>Compliance</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                            <div class="clearfix">
+                                <img class="pull-left summary-div-img noPrint" src="Content/assets/images/ppn/intensity-difference.png" alt="Intensity Difference" />
+                                <div class="pull-left summary-div-info">
+                                    <div><label>N/A</label></div>
+                                    <div><span>Intensity Difference</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-xs-12 yesPrint">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="clearfix">
+                                <div ng-show="_showReport">
+                                    <!--Footable report data-->
+                                    <div id="tblSurveyDataWrapper">
+                                        <table class="footable table table-striped table-bordered" id="tblSurveyData"></table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

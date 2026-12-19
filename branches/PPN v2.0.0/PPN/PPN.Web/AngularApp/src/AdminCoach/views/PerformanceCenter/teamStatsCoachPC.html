@@ -1,0 +1,92 @@
+﻿<div class="row">
+    <div class="col-lg-12">
+        <section class="panel">
+            <header class="panel-heading"><i class="fa fa-book"></i> Stats</header>
+            <div class="table-responsive table-striped">
+
+                <!--Baseball Stats-->
+                <table class="table" ng-if="_sportsName=='baseball'">
+                    <thead>
+                        <tr>
+                            <th style="width:15%;">Teams</th>
+                            <th style="width:6.0714%;">AB</th>
+                            <th style="width:6.0714%;">H</th>
+                            <th style="width:6.0714%;">QAB</th>
+                            <th style="width:6.0714%;">AVG</th>
+                            <th style="width:6.0714%;">P</th>
+                            <th style="width:6.0714%;">HITS</th>
+                            <th style="width:6.0714%;">BB</th>
+                            <th style="width:6.0714%;">K</th>
+                            <th style="width:6.0714%;">RUN</th>
+                            <th style="width:6.0714%;">IP</th>
+                            <th style="width:6.0714%;">ER</th>
+                            <th style="width:6.0714%;">ASST</th>
+                            <th style="width:6.0714%;">CHANCES</th>
+                            <th style="width:6.0714%;">WIN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in GameStatFieldList">
+                            <td class="center" ng-click="OrganizationBaseballStatGameWise(item.SeasonTeamId,item.TeamName)" style="cursor:pointer;"><a>{{item.TeamName}}</a></td>
+                            <td class="center">{{item.AtBat}}</td>
+                            <td class="center">{{item.BatHits}}</td>
+                            <td class="center">{{item.QABs}}</td>
+                            <td class="center">{{item.Average}}</td>
+                            <td class="center">{{item.PitchCount}}</td>
+                            <td class="center">{{item.PitchHits}}</td>
+                            <td class="center">{{item.BB}}</td>
+                            <td class="center">{{item.K}}</td>
+                            <td class="center">{{item.Runs}}</td>
+                            <td class="center">{{item.Innings}}</td>
+                            <td class="center">{{item.Errors}}</td>
+                            <td class="center">{{item.Assists}}</td>
+                            <td class="center">{{item.TotalChances}}</td>
+                            <td class="center">{{item.Win}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!--Soccer Stats-->
+                <table class="table" ng-if="_sportsName=='soccer'">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Teams</th>
+                            <th>Games Played</th>
+                            <th>Win</th>
+                            <th>Draw</th>
+                            <th>Loss</th>
+                            <th>Goal For</th>
+                            <th>Goal Against</th>
+                            <th>Goal Diff</th>
+                            <th>Yellow Cards</th>
+                            <th>Red Cards</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in GameStatFieldList">
+                            <th>{{$index+1}}</th>
+                            <td class="center" ng-click="OrganizationBaseballStatGameWise(item.SeasonTeamId,item.TeamName)" style="cursor:pointer;"><a>{{item.TeamName}}</a></td>
+                            <td class="center">{{item.Win + item.Draw + item.Loss}}</td>
+                            <td class="center">{{item.Win}}</td>
+                            <td class="center">{{item.Draw}}</td>
+                            <td class="center">{{item.Loss}}</td>
+                            <td class="center">{{item.GoalsFor}}</td>
+                            <td class="center">{{item.GoalsAgainst}}</td>
+                            <td class="center">{{item.GoalsFor - item.GoalsAgainst}}</td>
+                            <td class="center">{{item.YellowCards}}</td>
+                            <td class="center">{{item.RedCards}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+    </div>
+</div>
+
+<!--stats slider-->
+<ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/orgGameStatsDetailsGameWise.html" ng-if="_sportsName=='baseball'"></ng-include-partial>
+<ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/orgGameStatsDetailsPlayerLst.html" ng-if="_sportsName=='baseball'"></ng-include-partial>
+<ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/gameStatsDetailSoccer.html" ng-if="_sportsName=='soccer'"></ng-include-partial>
+<ng-include-partial src="AngularApp/src/AdminCoach/views/PerformanceCenter/gameStatsPlayerListSoccer.html" ng-if="_sportsName=='soccer'"></ng-include-partial>

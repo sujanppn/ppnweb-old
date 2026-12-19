@@ -1,0 +1,62 @@
+﻿@model PPN.Entities.StoredProcedures.Models.License.LicenseFeeRangeModel
+
+@{
+    ViewBag.Title = "EditLicenseFeeRange";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>EditLicenseFeeRange</h2>
+
+@using (Html.BeginForm("EditLicenseFeeRange", "License"))
+{
+    
+    <div class="form-horizontal">
+        <h4>LicenseFeeRangeViewModel</h4>
+        <hr />
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(x => x.PlayerRangeFeeId)
+      
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.LicenseSubTypeId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("LicenseSubTypeId")
+                @Html.ValidationMessageFor(model => model.LicenseSubTypeId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MinPlayer, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.MinPlayer)
+                @Html.ValidationMessageFor(model => model.MinPlayer)
+            </div>
+        </div>
+
+       
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MaxPlayer, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.MaxPlayer)
+                @Html.ValidationMessageFor(model => model.MaxPlayer)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.LicenseFee, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.LicenseFee)
+                @Html.ValidationMessageFor(model => model.LicenseFee)
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+

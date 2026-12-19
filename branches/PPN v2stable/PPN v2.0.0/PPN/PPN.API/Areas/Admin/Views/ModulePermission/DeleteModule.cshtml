@@ -1,0 +1,25 @@
+﻿@using PPN.API.ViewModel.ModulePermission
+@model ModulePermissionViewModel
+@{
+    ViewBag.Title = "Delete Module";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("DeleteModule", "ModulePermission", FormMethod.Post))
+{
+    @Html.HiddenFor(model=> model.ModuleId)
+    <div class="form-horizontal">
+        <h4>Are you sure you want to delete?</h4>
+        <div class="form-group">
+            <div class="col-md-3">
+                <strong>@Html.DisplayNameFor(model => model.ModuleName):</strong> @Model.ModuleName
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-9">
+                <input type="submit" value="Delete" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+@Html.ActionLink("Back To List", "ModuleListing")

@@ -1,0 +1,20 @@
+﻿
+@{
+    var webUrl = System.Configuration.ConfigurationManager.AppSettings["WebURL"];
+    var ppnLogoUrl = webUrl + "/landing/img/logo.png";
+    var unsubscribeUrl = webUrl + "/Unsubscribe?Id=%UnsubEmail%";
+}
+
+<div style="background-color: #2b2b2b; padding: 5px; text-align: center; color: #bdbdbd; font-size: 12px; padding: 15px 6%; min-height: 17px;">
+    <div style="float:left;">
+        <a target="_blank" href="@webUrl" style="float:left">
+            <img src="@ppnLogoUrl" alt="ppn logo" style="width:20px;height:20px;margin-top:0px">
+        </a>
+        <div style="float:left;margin-left:15px;font-size:13px;color: #e8e7e7;">
+            <span>Powered by</span> <a href="@webUrl" style="color:#0b9dd9" target="_blank"><u>Peak Performance Network</u></a>
+        </div>
+        <div style="clear: both"></div>
+    </div>
+    <div style="float:right">Don't want to receive email from us? <a href="@unsubscribeUrl" style="color:#0b9dd9;" target="_blank"><u>Unsubscribe</u></a></div>
+    <div style="clear: both"></div>
+</div>

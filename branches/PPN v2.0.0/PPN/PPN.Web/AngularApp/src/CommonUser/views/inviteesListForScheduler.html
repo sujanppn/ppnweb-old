@@ -1,0 +1,180 @@
+﻿<div id="inviteesSetting" class="popupSlide" style="display:none;height:100%;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="inviteesSettingTitleBar">
+            <div class="row">
+                <div class="pull-left">
+                    Add Invitees
+                </div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveAllInvitees()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>OK</span>
+                    </span>
+                    <span class="expandcompress" id="inviteesSettingCompExp" ng-click="inviteesSettingCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="inviteesSettingCloseBtn" ng-click="closeInvittesSlider()">
+                        <i class="fa fa-times"></i>
+                    </span>
+
+                </div>
+            </div>
+        </div>
+        <div id="inviteesSettingBody" class="col-xs-12 popupSlideBody">
+            <div class="row">
+                <div class="col-xs-12 col-md-4 form-group">
+
+                    <div class="adv-search-wrapper clearfix">
+                        <div class="col-xs-12 padding-left-0">
+                            <label class="pull-left margin-right-5">Filter from current season only</label>
+                            <div class="">
+                                <input type="checkbox" checked="checked" class="k-checkbox" id="filterFromCurrSeason" ng-model="inviteeFilter.CurrentSeasonOnly">
+                                <label class="k-checkbox-label" for="filterFromCurrSeason"></label>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-xs-12 padding-left-0" ng-show="isTryoutFlag">
+                            <label class="pull-left margin-right-5">Include non members (players from previous tryouts)</label>
+                            <div class="select-wrap">
+                                <input type="checkbox" class="k-checkbox" ng-model="inviteeFilter.TryoutNonMembers" id="tryoutNonMembers">
+                                <label class="k-checkbox-label" for="tryoutNonMembers"></label>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="border-wrap clearfix">
+                            <div class="col-xs-6 col-md-12">
+                                <label>Name</label>
+                                <input class="form-control" type="text" placeholder="Search by name (coach/player)"
+                                       ng-model="inviteeFilter.Name" id="inviteesplayerAndTeamNameId" ng-enter="searchByInviteesName(false)">
+                            </div>
+                            <div class="col-xs-6 col-md-12">
+                                <label>By Type (Players,Group, teams or coaches)</label>
+                                <div class="select-wrap">
+                                    <select class="form-control" ng-model="inviteeFilter.Type">
+                                        <option value="">All</option>
+                                        <option value="C" class="yes-teacher-student">Coach</option>
+                                        <option value="P" class="yes-teacher-student">Player</option>
+                                        <option value="T">Team</option>
+                                        <option value="G">Group</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-12">
+                                <label>Graduation Year</label>
+                                <!--<input class="form-control" type="text" placeholder="Search by graduation year" ng-model="GraduationYear" id="graduationYearId">-->
+                                <select kendo-multi-select
+                                        k-data-source="gradYearLookup"
+                                        k-data-text-field="'Value'"
+                                        k-data-value-field="'Id'"
+                                        ng-model="inviteeFilter.GradYears"
+                                        k-auto-close="false"></select>
+                            </div>
+
+                            <div class="col-xs-6 col-md-12">
+                                <label>Age Level</label>
+                                <div class="select-wrap">
+                                    <select kendo-multi-select
+                                            k-data-source="ageLevelList"
+                                            k-data-text-field="'Value'"
+                                            k-data-value-field="'Id'"
+                                            ng-model="inviteeFilter.AgeGroupIds"
+                                            k-auto-close="false"></select>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-6 col-md-12">
+                                <label>Position</label>
+                                <div class="select-wrap">
+                                    <select kendo-multi-select
+                                            k-data-source="positionList"
+                                            k-data-text-field="'Value'"
+                                            k-data-value-field="'Id'"
+                                            ng-model="inviteeFilter.positionIds"
+                                            k-auto-close="false"></select>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 margin-top-15">
+                                <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="searchByInviteesName(false)"><i class="fa fa-search"></i> Search</button>
+                            </div>
+                        </div>
+
+                        <div class="border-wrap clearfix pro-info-field">
+                            <div class="col-xs-12">
+                                <label>Search by Date Of Birth </label>
+                                <div class="select-wrap">
+                                    <input kendo-date-picker style="width:45%" ng-model="inviteeFilter.DobStart" />
+                                    <span style="margin:0 5px;line-height:39px;"> - </span>
+                                    <input kendo-date-picker style="width:45%" ng-model="inviteeFilter.DobEnd" />
+                                </div>
+                            </div>
+                            <div class="col-xs-12 margin-top-15">
+                                <button class="btn btn-submit SearchBtn pull-right" type="button" ng-click="searchByInviteesName(true)"><i class="fa fa-search"></i> Search</button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-xs-12 col-md-8">
+                    <div class="clearfix">
+                        <div id="secondpopup" class="clearfix">
+                            <div class="col-xs-12 added-invities-wrapper">
+                                <div class="added-invities-section">
+                                    <div class="selected-items-wrap inline-block" ng-repeat="invitees in invitessListPush">
+                                        <span class="selected-items ng-binding ng-scope" ng-click="removeInvitees(invitees)">
+                                            {{invitees.Name}}<span class="k-scheduler-mark"></span>
+                                            <i class="fa fa-times"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12">
+                                <span class="added-invities-section-toggle hover-link">view All <i class="fa fa-chevron-circle-down"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix margin-top-15">
+                        <div class="table-responsive programeList" style="display:block;">
+                            <div class="gridTable">
+                                <div class="maingrid" id="inviteesTemplateGrid"
+                                     options="attendees_kOptions"
+                                     kendo-grid="inviteesPlayerId"
+                                     k-ng-delay="attendees_kOptions.dataSource"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/x-kendo-template" id="initeesListTemplate">
+        <tr>
+            <td>
+                <input type="checkbox" class="k-checkbox" id="invitees{{dataItem.ID | replacecolon}}" ng-checked="{{dataItem.IsChecked}}"
+                       ng-click="checkboxChecked(dataItem,isTrue)" ng-model="isTrue" />
+                <label class="k-checkbox-label" for="invitees{{dataItem.ID | replacecolon}}"></label>
+            </td>
+            <td>
+
+                <a href="javascript:void(0);">  <span ng-if="dataItem.InviteeType=='Coach'" ng-click="getCoachPublicProfile(dataItem.UserId)"> {{dataItem.NameWithTeam}}</span> </a>
+                <a href="javascript:void(0);">  <span ng-if="dataItem.InviteeType=='Player'" ng-click="getPlayerPublicProfile(dataItem.UserId)">{{dataItem.NameWithTeam}}</span>  </a>
+                <span ng-if="dataItem.InviteeType=='Team'"> {{dataItem.NameWithTeam}}</span>
+                <a href="javascript:void(0);"><span ng-if="dataItem.InviteeType=='Group'" ng-click="_viewGroupMembers(dataItem)">{{dataItem.NameWithTeam}}</span></a>
+
+            </td>
+
+            <td>{{dataItem.InviteeType}}</td>
+            <td>{{dataItem.BirthDate}}</td>
+            <td>{{dataItem.GraduationYear}}</td>
+            <td>{{dataItem.PlayerPosition}}</td>
+        </tr>
+    </script>
+  
+</div>
+<!--group member view slider-->
+<div>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/CoachOrgGroup/membersViewSlider.html'></ng-include-partial>
+</div>

@@ -1,0 +1,112 @@
+﻿@using PPN.API.ViewModel.License
+@model OrgLicensePendingBillPayViewModel
+@{
+    ViewBag.Title = "Pending Bill Payment";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    var listItems = new List<SelectListItem>
+    {
+        new SelectListItem
+        {
+            Text = "Cash Check",
+            Value = "CashCheck",
+            Selected = true
+        },
+        new SelectListItem
+        {
+            Text = "Credit Card",
+            Value = "CreditCard"
+        }
+    };
+}
+<style type="text/css">
+    .validation-summary-errors {
+        color: #b94a48;
+        background-color: #f2dede;
+        border-color: #eed3d7;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid transparent;
+    }
+
+        .validation-summary-errors ul, .validation-summary-errors ol {
+            list-style: none;
+            color: red;
+        }
+</style>
+
+<h4>@ViewBag.Title</h4>
+<hr />
+@*@Html.LabelFor(model => model.OrganizationName): @Model.OrganizationName
+<br />
+@Html.LabelFor(model => model.FromDate): @Model.FromDate
+<br />
+@Html.LabelFor(model => model.ToDate): @Model.ToDate*@
+
+@using (Html.BeginForm("PayBill", "License", FormMethod.Post))
+{
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model => model.BillId)
+    @Html.HiddenFor(model => model.OrganizationId)
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentMethod, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownListFor(model => model.PaymentMethod, listItems, new { @class = "form-control", @id = "divDdlPaymentType" })
+                @Html.ValidationMessageFor(model => model.PaymentMethod)
+            </div>
+        </div>
+        <div id="divCheque">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ChequeNumber, new { @class = "control-label col-md-2" })
+                <div class="col-lg-4">
+                    @Html.TextBoxFor(model => model.ChequeNumber, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ChequeNumber)
+                </div>
+            </div>
+        </div>
+        <div id="divCard" style="display:none;">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ConfirmationNumber, new { @class = "control-label col-md-2" })
+                <div class="col-lg-4">
+                    @Html.TextBoxFor(model => model.ConfirmationNumber, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ConfirmationNumber)
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.BillTotal, new { @class = "control-label col-md-2" })
+            <div class="col-lg-4">
+                @Html.TextBoxFor(model => model.BillTotal, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.BillTotal)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Remarks, new { @class = "control-label col-md-2" })
+            <div class="col-lg-4">
+                @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Remarks)
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="col-md-offset-10 col-md-2">
+                <input type="submit" value="Pay" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    $("#divDdlPaymentType").on("change", function () {
+        var value = $(this).val();
+        if (value == "CashCheck") {
+            $("#divCheque").show();
+            $("#divCard").hide();
+        } else if ((value == "CreditCard")) {
+            $("#divCheque").hide();
+            $("#divCard").show();
+        }
+    });
+</script>
+
+

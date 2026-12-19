@@ -1,0 +1,502 @@
+﻿<!--@{
+    ViewBag.Title = "My Team";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+
+}-->
+<link href="Content/scheduler.css" rel="stylesheet" />
+
+<style>
+    .k-scheduler-timecolumn .k-icon.k-i-arrow-e, .k-scheduler-timecolumn .k-icon.k-i-arrow-w, .k-task .k-event-delete {
+        display: none !important;
+    }
+
+    .k-scheduler-content {
+        height: 218px !important;
+    }
+
+    .k-scheduler-toolbar {
+        line-height: 37px;
+        margin-bottom: 6px;
+    }
+
+    .my-agenda-wrapper {
+        margin-bottom: 0px !important;
+    }
+</style>
+
+<div id="teamRosterContent">
+
+
+
+    <div class="main-content player-pro noPadding">
+        <div class='r-below-header'>
+            <div class='col-xs-12 r-page-title'>
+                <h1>
+                    My Team<br />
+                </h1>
+            </div>
+        </div>
+        <div class='r-below-header' ng-if="msz">
+            <div class='col-xs-12 r-page-title'>
+                <h3>
+                    Team Not Found !<br />
+                </h3>
+            </div>
+        </div>
+        <div class="col-xs-12">
+            <div class="row">
+                <div class="col-xs-12 col-md-6 make-it-hide">
+                    <div id="printEventList" style="display:none;">
+                        <div style="clear: both;">
+                            <div style="text-align: center;">
+                                <div class="OrgLogo">
+                                    <img src="{{_orgLogo}}" style="width: 80px; height: auto; border: 2px solid #bdbdbd; padding: 5px;" /><br />
+                                </div>
+                            </div>
+                            <div style="text-align: center; margin-top: 15px;">
+                                <div style="font-size: 22px; color: #4a4a4a; font-weight: bold; text-transform: uppercase;">{{TeamAgenda[0].OrganizationName}}</div>
+                                <div>
+                                    <span style=" font-size: 14px; color: #757575;"><strong>Season:</strong> {{TeamAgenda[0].SeasonName}}</span>
+                                </div>
+                                <div>
+                                    <span style=" font-size: 14px; color: #757575;"><strong>Team:</strong> {{TeamAgenda[0].SeasonTeamName}}</span>
+                                </div>
+                            </div>
+                            <div style="clear:both;"></div>
+                            <table id="EventListTable" style="margin-top:50px;">
+                                <thead>
+                                    <tr ng-if="ExportExcelSelect">
+                                        <td colspan="5" align="center" style="font-size: 22px;  border: 0px !important; font-weight: bold; text-transform: uppercase;">
+                                            {{TeamAgenda[0].OrganizationName}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ExportExcelSelect" style="">
+                                        <td colspan="5" align="center" style="border: 0px !important;">
+                                            <b>Season:</b>&nbsp;&nbsp;{{TeamAgenda[0].SeasonName}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ExportExcelSelect">
+                                        <td colspan="5" align="center" style="border: 0px !important;">
+                                            <b>Team:</b>&nbsp;&nbsp;{{TeamAgenda[0].SeasonTeamName}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ExportExcelSelect">
+                                        <td colspan="5" style="border: 0px !important;"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>S.N</th>
+                                        <th>Event Title</th>
+                                        <th>Event Type</th>
+                                        <!--<th>Start Date</th>
+                                    <th>End Date</th>-->
+                                        <th> Event Duration</th>
+                                        <th>Location</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="item in TeamAgenda">
+                                        <td>{{ $index+1 }}</td>
+                                        <td>{{item.EventTitle}}</td>
+                                        <td>{{item.EventType}}</td>
+                                        <!--<td>{{item.StartDateWithEventTimezone| timezone  | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+                                    <td>{{ item.EndDateWithEventTimezone | timezone  | date:'yyyy-MM-dd HH:mm:ss' }}</td>-->
+                                        <td>
+                                            <span ng-if="(item.StartDateWithEventTimezone | timezone | date:'yyyy-MM-dd') == (item.EndDateWithEventTimezone | timezone  | date:'yyyy-MM-dd')">
+                                                {{item.StartDateWithEventTimezone | timezone  | date:'MMM dd, yyyy HH:mm'}} - {{item.EndDateWithEventTimezone | timezone  | date:'HH:mm'}} &nbsp; ({{item.EventTimeZoneShortName}})
+                                            </span>
+                                            <span ng-if="(item.StartDateWithEventTimezone | timezone | date:'yyyy-MM-dd') != (item.EndDateWithEventTimezone | timezone  | date:'yyyy-MM-dd')">
+                                                {{item.StartDateWithEventTimezone | timezone  | date:'MMM dd, yyyy HH:mm'}} - {{item.EndDateWithEventTimezone | timezone  | date:'MMM dd, yyyy HH:mm'}} &nbsp; ({{item.EventTimeZoneShortName}})
+                                            </span>
+                                        </td>
+                                        <td>{{item.Location}}</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; margin-top: 15px; color: #a2a2a2">
+                                            <span style="font-size:13px">Powered by Peak Performance Network. ( https://www.ppnsports.com )</span>
+                                        </td>
+
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+
+
+                    <div ng-show="isShowHide">
+                        <div class="my-team-select-wrapper">
+                            <span style="width: 80%; margin-bottom: 4px; display: inline-block; margin-top: 4px; ">Select a Team</span>
+                            <!--<span>
+                            <i class="fa fa-comments" title="Chat"
+                               ng-click="openChatSlider(_teamDetails.TeamDetails.SeasonTeamId, _teamDetails.TeamDetails.SeasonTeamName)"> Chat</i>
+                        </span>-->
+                            <select id="selectedTeam"
+                                    kendo-drop-down-list
+                                    ng-change="onSeasonTeamChange()"
+                                    ng-model="_selectedSeasonTeamId"
+                                    k-options="selectedTeam_kOptions"
+                                    style="width: 80%"></select>
+                        </div>
+
+                        <div class="profile-main-info profile-general-info mTeam-div-info">
+
+                            <a href="javascript:void(0);" ng-click="getGameInjuryReportSlider()" title="report" style="float:right;" class="clearfix"><i class="fa fa-file-text" aria-hidden="true"></i><span class="info fs-13 hover-link">Injury Report</span></a>
+
+                            <ul class="mTeam-accor-div" style="width:350px;">
+                                <li class="clearfix nTitle"><i class="fa fa-fw fa-university pull-left margin-left-0"></i><span class="pull-left"> {{_teamDetails.TeamDetails.OrganizationName}}</span></li>
+                                <li class="clearfix info"><i class="fa fa-fw fa-trophy pull-left margin-left-0"></i><span class="pull-left"> {{_teamDetails.TeamDetails.SeasonName}} ( {{_teamDetails.TeamDetails.SportsName}} )</span></li>
+                            </ul>
+
+                            <hr style="margin:5px 0;" />
+                            <ul class="mTeam-accor-div">
+                                <li class="clearfix"><label class="labelTagPC">Sport</label><span> {{_teamDetails.TeamDetails.SportsName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Playing Category</label><span>  {{_teamDetails.TeamDetails.PlayingCategoryName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">League</label><span> {{_teamDetails.TeamDetails.League}}</span></li>
+                                <li class="clearfix" style="border-bottom:none;"><label class="labelTagPC">Governing Body</label><span> {{_teamDetails.TeamDetails.GoverningOrganization}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Playing Level</label><span> </span></li>
+                                <li class="clearfix"><label class="labelTagPC">My Contract Status</label><span> {{_teamDetails.TeamDetails.ContractStatus}}</span></li>
+                            </ul>
+                        </div><br />
+
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-md-6  my-team-agenda-wrapper" ng-show="isShowHide">
+                    <div class="row">
+                        <div class="col-xs-12 my-agenda-wrapper">
+                            <div class="clearfix">
+                                <div class="col-xs-12">
+                                    <div class="clearfix">
+                                        <div class="row">
+                                            <div class="col-sm-3" style="margin-top:8px;">
+                                                <span class="nTitle row">Team Agenda</span>
+                                            </div>
+                                            <div class="col-sm-9">
+
+                                                <div class="hover-link exportBtn info pull-right" ng-click="exportExcelTeamAgendaTable();" style="margin-right:5px; color: #fff !important;">
+                                                    <i class="fa fa-fw fa-file-pdf-o"></i> <span>Export as Excel</span>
+                                                </div>
+                                                <div class="hover-link printBtn info pull-right" ng-click="printTeamAgendaTable()" style="background-color:#E6E7E8  !important; margin-right:5px;color:#101010 !important;">
+                                                    <i class="fa fa-print"></i><span> Print</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="row my-agenda">
+                                        <div kendo-scheduler="scheduler" k-options="schedulerOptions" id="scheduler">
+                                            <div k-event-template class='custom-event1' ng-click="schedulerOptions.editEvent($event, dataItem,$event.isRecurrenceHead())">
+                                                <span class="k-scheduler-mark" style="background-color:{{dataItem.color}}">&nbsp;&nbsp;</span>
+                                                <span> {{dataItem.eventStatusId == 3 ?'[Cancelled]':''}}{{dataItem.eventStatusId == 2 ?'[Completed]':''}}&emsp;{{dataItem.title}}</span>
+                                            </div>
+                                        </div>
+                                        <!--<script type="text/x-kendo-template" id="customEditorTemplate" class="editEventModal">
+                                        <ng-include src="'AngularApp/src/CommonUser/views/playerEventTemplate.html'"></ng-include>
+                                    </script>
+                                    <ng-include src="'AngularApp/src/CommonUser/views/playerReadOnlyTemplate.html'"></ng-include>-->
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+                <!-- eo list carousel -->
+                <div class="myteamStatus col-xs-12" ng-show="isShowHide">
+                    <hr />
+                    <div class="clearfix">
+                        <ul class="tabs nav nav-pills">
+                            <li><a href="" class="clickhereTabTeamPlayers current">Team Players</a></li>
+                            <li><a href="" class="clickhereTabTeamImformation" ng-click="getCoachList()">Coach</a></li>
+
+                        </ul>
+                        <div class="pro-info-field profile-general-info">
+                            <div class="thisTab clickhereTabTeamPlayersCont mteam-player-tab form-group clearfix flex-div">
+                                <div class="col-sm-6 col-md-4 form-group top15  " ng-repeat="item in _teamDetails.TeamPlayers track by $index">
+                                    <div class="my-team-player-box clearfix  {{item.AvailState| lowercase}} mteam-player-tab-hover">
+                                        <div class="mtplayer-img pull-left">
+                                            <div class="profileImage" ng-if="item.UserProfileImage=='' || item.UserProfileImage ==null">
+                                                <img src='Content/assets/images/ppn/user.jpg' />
+                                            </div>
+                                            <div class="profileImage" ng-if="item.UserProfileImage!='' &&  item.UserProfileImage!=null">
+                                                <img ng-src="{{item.UserProfileImage}}" />
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="mtplayer-jersyNumber hover-link  text-center" ng-click="changePlayerJerseyNunber(item.PlayerId,_selectedSeasonTeamId,item.JerseyNumber,item.PlayerName)"># {{item.JerseyNumber}}</div>
+                                        </div>
+                                        <div class="mtplayer-info pull-right">
+                                            <ul>
+                                                <li class="clearfix"><div><div><span class="hover-link mteam-player-name" ng-click="getPlayerPublicProfile(item.UserId)">{{item.PlayerName}} </span><span class="playerStatus"> [ {{item.AvailState}} ]</span></div><div class="my-team-player-position"><label>({{item.PlayerPositions}})</label></div></div></li>
+                                                <li class="clearfix mteam-li hidden-xs visible-sm hidden-md"><div class="pull-left"><label class="labelTagMT">Height:</label><span>{{item.Height}}</span></div><div><label class="labelTagMT">Weight:</label><span> {{item.Weight}}</span></div></li>
+                                                <li class="clearfix mteam-li visible-xs hidden-sm visible-md"><label class="labelTagMT">Height: </label><span>{{item.Height}}</span></li>
+                                                <li class="clearfix mteam-li visible-xs hidden-sm visible-md"><label class="labelTagMT">Weight: </label><span> {{item.Weight}}</span></li>
+                                                <li class="clearfix mteam-li"><label class="labelTagMT">Age:</label><span> {{item.Age}} <span ng-if="item.Age">years</span></span></li>
+                                                <li class="clearfix mteam-li hidden-xs visible-sm hidden-md mteam-li-fix"><span ng-repeat="d in item.SportsDominants track by $index" ng-class="$index % 2 == 0?'pull-left':'pull-right'"><label class="labelTagMT">{{d.Name}}:</label> {{d.Value}}</span></li>
+                                                <li class="clearfix mteam-li visible-xs hidden-sm visible-md" ng-repeat="d in item.SportsDominants track by $index"><label class="labelTagMT">{{d.Name}}:</label> <span>{{d.Value}}</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="thisTab clickhereTabTeamImformationCont mteam-player-tab form-group" style="display:none">
+                                <div class="col-xs-12 form-group top15">
+                                    <div class="row  flex-div">
+
+                                        <div class="col-sm-6 col-md-4 form-group top15 my-team-coach " ng-repeat="item in CoachList track by $index">
+                                            <div class="my-team-player-box clearfix  {{item.AvailState| lowercase}} mteam-player-tab-hover">
+                                                <div class="mtplayer-img pull-left">
+                                                    <div class="profileImage" ng-if="item.UserProfileImage=='' || item.UserProfileImage ==null">
+                                                        <img src='Content/assets/images/ppn/user.jpg' />
+                                                    </div>
+                                                    <div class="profileImage" ng-if="item.UserProfileImage!='' &&  item.UserProfileImage!=null">
+                                                        <img ng-src="{{item.UserProfileImage}}" />
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                    <!--<div class="mtplayer-jersyNumber hover-link  text-center" ng-click="changePlayerJerseyNunber(item.PlayerId,_selectedSeasonTeamId,item.JerseyNumber,item.PlayerName)"># {{item.JerseyNumber}}</div>-->
+                                                </div>
+                                                <div class="mtplayer-info pull-right">
+                                                    <ul>
+                                                        <li class="clearfix"><div class="hover-link mteam-player-name" ng-click="getCoachPublicProfile(item.UserId)">{{item.FullName}}</div><div class="my-team-player-position"><div><label>({{item.CoachTitleFull}})</label></div></div></li>
+                                                        <li class="clearfix mteam-li"><label class="labelTagMT emaillabel">Email: </label><span> {{item.UserEmail}}</span></li>
+                                                        <li class="clearfix mteam-li"><label class="labelTagMT">Phone no.: </label><span>{{item.PhoneNumber}}</span></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+
+                                <div class="clearfix"></div>
+                            </div>
+
+
+                        </div>
+                        <div ng-hide="isOrgValid" style="text-align:center">No Teams yet.</div>
+
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="clearfix"></div>
+
+        <!--Coach Public Profile Section-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+
+        <!-- player public profile section-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+
+
+
+        <!-- End Player public profile section-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/inviteesListForScheduler.html'></ng-include-partial>
+
+        <!--Location-->
+        <div class="col-xs-12">
+            <ng-include-partial src='AngularApp/src/CommonUser/views/saveLocationSlider.html'></ng-include-partial>
+        </div>
+        <!--end Location-->
+        <!--Survey report-->
+        <div class="col-xs-12">
+            <ng-include-partial src='AngularApp/src/CommonUser/views/SurveyReportSlider.html'></ng-include-partial>
+        </div>
+
+
+
+
+        <div id="SetJerseyNumber" class="popupSlide" style="display:none;margin-right:0px !important">
+            <div class="row">
+                <div class="col-xs-12 popUpTitleBar" id="SetJerseyNumberTitleBar">
+                    <div class="row">
+                        <div class="pull-left">Set Jersey Number</div>
+                        <div class="pull-right">
+                            <span class="save-edit" ng-click="_saveJerseyNumber()">
+                                <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                            </span>
+
+                            <span class="expandcompress" id="SetJerseyNumberCompExp" ng-click="SetJerseyNumberCompExp()">
+                                <i class="fa fa-expand"></i>
+                            </span>
+                            <span class="callSlide" id="SetJerseyNumberCloseBtn" ng-click="SetJerseyNumberCloseBtn()">
+                                <i class="fa fa-times"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+                <div id="SetJerseyNumberBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+                    <div>
+                        <div class="profile-main-info profile-general-info">
+                            <ul class="mTeam-accor-div">
+
+                                <li class="clearfix"><label class="labelTagPC">Team</label><span> {{TeamName}}</span></li>
+                                <li class="clearfix"><label class="labelTagPC">Player</label><span>{{PlayerName}}</span></li>
+                                <li class="clearfix">
+                                    <label class="labelTagPC">Jersey Number</label>
+                                    <span>
+                                        <!--<input kendo-numeric-text-box k-format="'#'" k-min="0" k-max="999" ng-model="coachJerseyNumber" />-->
+                                        <input class="form-control" maxlength="3" ng-model="coachJerseyNumber" />
+
+                                    </span>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-xs-12 addProgramFoot"></div>
+            </div>
+        </div>
+
+        <!--End profile section-->
+
+        <div class="clearfix"></div>
+        <script type="text/x-kendo-template" id="customEditorTemplate" class="editEventModal">
+            <ng-include-partial src='AngularApp/src/CommonUser/views/coachEventTemplate.html'></ng-include-partial>
+        </script>
+        <!--<ng-include-partial src='AngularApp/src/CommonUser/views/programExecute.html'></ng-include-partial>-->
+        <!--<ng-include-partial src='AngularApp/src/AdminCoach/views/Program/ProgramExecuteCoachSlider.html'></ng-include-partial>-->
+
+        <ng-include-partial src='AngularApp/src/CommonUser/views/coachReadOnlyTemplateSlider.html'></ng-include-partial>
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PBTemplateForScheduler.html'></ng-include-partial>
+
+        <!--scheduler slider hack-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/schedulerSliderPartial.html'></ng-include-partial>
+
+
+        <ng-include-partial src="AngularApp/src/AdminCoach/views/Discount/discountListSlider.html"></ng-include-partial>
+
+        <div class="col-xs-12" ng-controller="ProgramRegistrantCtrl">
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/registrantPageSlider.html'></ng-include-partial>
+        </div>
+
+        <div>
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/openAttendenceContractOfferSlider.html'></ng-include-partial>
+        </div>
+
+        <div class="col-xs-12" ng-controller="PlayerEvaluationCtrl">
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/TryoutAndEvaluation/evaluationPageSlider.html'></ng-include-partial>
+            <ng-include src="'AngularApp/src/CommonUser/views/activityDetailView_tpl.html'"></ng-include>
+        </div>
+
+        <div ng-if="_eventDetail.EventType=='Program'||_eventDetail.EventType=='program'">
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/Program/ProgramExecuteCoachSlider.html'></ng-include-partial>
+        </div>
+        <div class="col-xs-12" ng-if="_eventDetail.EventType=='HitterHandicap'||_eventDetail.EventType=='hitterhandicap'">
+            <ng-include-partial src='AngularApp/src/CommonUser/views/HitterHandicap/hitterHandicapEntry.html'></ng-include-partial>
+        </div>
+
+
+
+        <!--event image uploader-->
+        <div id="uploadEventImageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+            <div class="row">
+                <div class="col-xs-12 popUpTitleBar" id="uploadEventImageSliderTitleBar">
+                    <div class="row">
+                        <div class="pull-left">Upload Event Image</div>
+                        <div class="pull-right">
+                            <span class="save-edit" ng-click="uploadEventImage()">
+                                <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                            </span>
+                            <span class="expandcompress" id="uploadEventImageSliderCompExp" ng-click="uploadEventImageSliderCompExp()">
+                                <i class="fa fa-expand"></i>
+                            </span>
+                            <span class="callSlide" id="uploadEventImageSliderCloseBtn" ng-click="uploadEventImageSliderCloseBtn()">
+                                <i class="fa fa-times"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div id="uploadEventImageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                    <div class="clearfix">
+                        <div class='col-xs-12 upload-message'>
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                    <span class="btn btn-primary btn-file">
+                                        Choose File <input type="file" id="eventImageUploadField" class="profileFile" accept="image/x-png, image/jpeg">
+                                    </span>
+                                </span>
+                                <input type="text" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 margin-top-15">
+                            <div class="cropArea">
+                                <img-crop image="selectedEventImg" result-image="croppedEventImg.EventImg" result-image-size="{w:1170,h:400}" area-type="rectangle" style="width:100%;height:187px;"></img-crop>
+                            </div>
+                        </div>
+                        <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                        <div class="col-xs-12 margin-top-15 text-center">
+                            <div style="width: 100%; height: 210px; border: 2px dotted #ccc;">
+                                <img ng-src="{{croppedEventImg.EventImg}}" style="width:100%;" />
+                            </div>
+                            <span class="info"><label>Note :</label> An image of size, about 1600 X 553 px is better.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 addProgramFoot"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-xs-12">
+        <ng-include-partial src='AngularApp/src/AdminCoach/views/InjuryReportSlider.html'></ng-include-partial>
+    </div>
+
+    <ng-include-partial src='AngularApp/src/CommonUser/views/Chat/teamChatSlider.html'></ng-include-partial>
+
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        $("#user-info").html(localStorage._Username);
+    });
+
+    $(".clickhereTabTeamPlayers").click(function () {
+        //   alert('hi');
+        $(".myteamStatus .thisTab").hide();
+        $(".clickhereTabTeamPlayersCont").show();
+        $('.myteamStatus .current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabTeamImformation").click(function () {
+        $(".myteamStatus .thisTab").hide();
+        $(".clickhereTabTeamImformationCont").show();
+        $('.myteamStatus .current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    //$(".clickhereTabAgenda").click(function () {
+    //    $(".thisTab").hide();
+    //    $(".clickhereTabAgendaCont").show();
+    //    $('.myteamStatus .current').removeClass('current');
+    //    $(this).addClass('current');
+    //});
+
+    //function _saveMyTeamInfo() {
+    //    var scope = angular.element($("#teamRosterContent")).scope();
+    //}
+
+
+
+</script>

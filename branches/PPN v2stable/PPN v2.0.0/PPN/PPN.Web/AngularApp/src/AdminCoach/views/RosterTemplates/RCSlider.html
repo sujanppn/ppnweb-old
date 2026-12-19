@@ -1,0 +1,61 @@
+﻿
+<div id="RCModel" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="RCModelTitleBar">
+            <div class="row">
+                <div class="pull-left">Available Coaches</div>
+                <div class="pull-right">
+                    <!--<span class="save-edit" ng-click="_saveCoach(coach, 'HC');$event.stopPropagation();">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Assign</span>
+                    </span>-->
+
+                    <span class="expandcompress" id="RCModelCompExp" ng-click="RCModelCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="RCModelCloseBtn" ng-click="RCModelCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="RCModelBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="clearfix"></div>
+
+            <div class="clearfix">
+                <div class="">
+                    <input type="text" class="form-control form-group" ng-model="_search.RC" placeholder="Type to search coach.." />
+                    <ul class="display-list">
+                        <li ng-repeat="coach in _orgCoaches | filter:_search.RC  | orderBy: 'Name' track by $index">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="user-badge">
+                                        <div class="square">
+                                            <img ng-src="{{coach.UserProfileImage?coach.UserProfileImage:dummyUserPhoto}}" class="img-max">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <span class="title-label">{{coach.FullName}}</span>
+                                    <div class="clearfix"></div>
+                                    <span class="detail-label">{{coach.UserEmail}}</span>
+                                    <div class="clearfix"></div>
+                                    <span class="detail-label">{{coach.PhoneNumber}}</span>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-add" ng-click="_saveCoach(coach, 'RC');$event.stopPropagation();"><small>Assign</small></button>
+                                </div>
+                            </div>
+
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="col-xs-12 addProgramFoot"></div>
+</div>

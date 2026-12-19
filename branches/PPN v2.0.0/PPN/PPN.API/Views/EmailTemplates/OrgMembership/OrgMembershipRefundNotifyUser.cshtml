@@ -1,0 +1,33 @@
+﻿@using System.Web.Mvc.Html
+@using PPN.API.Helper
+@model PPN.Entities.StoredProcedures.Models.Org.OrgMembershipRefundNotificationModel
+
+
+<div style="font-family: 'Open Sans', sans-serif; max-width: 800px; margin: 0 auto; padding-top: 20px">
+    @{
+        Html.RenderPartial("~/Views/EmailTemplates/Common/DoNotReply.cshtml");
+    }
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="text-align: left; padding: 15px 6% 0">
+                <div style="color: #0b9dd9; margin-bottom: 20px; margin-top: 0; text-align: center; text-transform: uppercase;">@CommonHelper.GetUsdAmount(Model.RefundAmount) has been refunded</div>
+                <p style="font-size: 13px; margin-top: 0px;">
+                    <strong>Hello, @Model.RefundedToUsername</strong>
+                    <br /><br />
+                    <strong>@CommonHelper.GetUsdAmount(Model.RefundAmount)</strong> has been refunded from <strong>@Model.OrganizationName</strong> on <strong>@Model.RefundedDate.ToShortDateString()</strong> for <strong>Membership: @Model.FeeCategory</strong>
+                  
+                    @*andbilling for  <strong>@Model.BillFromDate.ToShortDateString() To @Model.BillToDate.ToShortDateString()</strong>.*@
+                    <br />
+                    <br />
+                    @*<strong>Refunded by: </strong> @Model.RefundedByUsername*@
+
+                </p>
+            </div>
+        </div>
+        @{
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+
+</div>
+

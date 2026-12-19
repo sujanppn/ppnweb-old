@@ -1,0 +1,46 @@
+﻿
+<div id="OrgAccessTokenSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="OrgAccessTokenSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Organization Access Token</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveOrgAccessToken()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="OrgAccessTokenSliderCompExp" ng-click="sliderMinMax('#OrgAccessTokenSlider', 'S')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="OrgAccessTokenSliderCloseBtn" ng-click="sliderClose('#OrgAccessTokenSlider', 'S')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="OrgAccessTokenSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+
+                <div class="modal-body pro-info-field">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label>Token<span style="color:red">*</span></label>
+                            <input type="text" class="form-control" ng-model="newToken.TokenGUID" placeholder="Token">
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>IP Address</label>
+                            <input type="text" class="form-control" ng-model="newToken.IpAddress" placeholder="eg. 201.245.5.102">
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Domain Name</label>
+                            <input type="text" class="form-control" ng-model="newToken.DomainName" placeholder="eg. http://example.com">
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Is Active</label><br />
+                            <input class="thisYesNo" type="checkbox" kendo-mobile-switch ng-model="newToken.IsActive" k-on-label="'YES'" k-off-label="'NO'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

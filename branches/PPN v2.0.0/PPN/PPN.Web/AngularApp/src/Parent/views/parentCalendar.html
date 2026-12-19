@@ -1,0 +1,65 @@
+﻿
+
+<div class="main-content">
+    <div class="container-fluid">
+        <h1> Parent Calendar Page</h1>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        $(".fancybox").fancybox({
+            showNavArrows: true,
+            helpers: {
+                title: {
+                    type: 'outside'
+                },
+                thumbs: {
+                    width: 50,
+                    height: 50
+                }
+            },
+            afterClose: function () {
+                $(".fancybox").show();
+            },
+
+            beforeShow: function () {
+                // initialize some variables
+                $(".fancybox-close").show();
+                var gallerySize = this.group.length,
+                    next, prev;
+                if (this.index == gallerySize - 1) {
+                    // this is the last element of the gallery so next is the first
+                    next = $(".fancybox").eq(0).attr("title"),
+                    prev = $(".fancybox").eq(this.index - 1).attr("title");
+                } else if (this.index == 0) {
+                    // this is the first image of the gallery so prev is the last
+                    next = $(".fancybox").eq(this.index + 1).attr("title"),
+                    prev = $(".fancybox").eq(gallerySize - 1).attr("title");
+                } else {
+                    // otherwise just add or substract to index
+                    next = $(".fancybox").eq(this.index + 1).attr("title"),
+                    prev = $(".fancybox").eq(this.index - 1).attr("title");
+                }
+                // set title attributes to fancybox next/prev selectors
+                //$(".fancybox-next").attr("title", next);
+                //$(".fancybox-prev").attr("title", prev);
+                //
+                // use extend to modify the template
+                $.extend(this, {
+                    tpl: {
+                        next: '<a title="' + next + '" class="fancybox-nav fancybox-next" href="javascript:;"><span></span></a>',
+                        prev: '<a title="' + prev + '" class="fancybox-nav fancybox-prev" href="javascript:;"><span></span></a>'
+                    }
+                }); // extend
+            }
+            //afterShow: function () {
+            //    setTimeout(function () {
+            //        $(".fancybox-close").fadeIn();
+            //    }, 1000); // show close button after 1 seconds
+            //}
+        });
+
+    });
+</script>

@@ -1,0 +1,89 @@
+﻿<style>
+    .popupSlide p {
+        margin: 0 0 5px;
+    }
+</style>
+<div class="main-content noPadding" ng-controller="OrgQueuedEmailCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Email Logs</h1>
+        </div>
+        <br />
+    </div>
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-sm-3 padding-right-0">
+                <label>Start Date <span style="color:red;">*</span></label>
+                <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filterModel.StartDate" style="width:100%;" class="" />
+            </div>
+            <div class="col-sm-3 padding-right-0">
+                <label>End Date <span style="color:red;">*</span></label>
+                <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filterModel.EndDate" style="width:100%;" class="" />
+            </div>
+            <div class="col-sm-3 padding-right-0">
+                <label> To Email</label>
+                <input type="text" class="form-control customfield" placeholder="To Email" ng-model="filterModel.ToEmail" />
+            </div>
+            <div class="col-sm-3">
+                <button class="btn btn-submit SearchBtn pull-left" type="button" ng-click="reloadQueuedEmailGrid()" style="margin-top: 25px;"><i class="fa fa-search"></i> Search</button>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix">
+        <div class="col-xs-12 queuedEmailListTable" style="padding-top:5px;">
+            <div class="gridTable">
+                <div class="maingrid"
+                     options="OrgQueuedEmailGridOptions"
+                     kendo-grid="OrgQueuedEmailGrid"
+                     k-ng-delay="OrgQueuedEmailGridOptions.dataSource"></div>
+            </div>
+            <script type="text/x-kendo-template" id="OrgQueuedEmailTemplate">
+                <tr>
+                    <td>
+                        {{dataItem.Subject}}
+                    </td>
+                    <td>
+                        {{dataItem.To}}
+                    </td>
+                    <td>
+                        {{dataItem.ToName}}
+                    </td>
+                    <td>
+                        {{dataItem.CC}}
+                    </td>
+                    <td>
+                        {{dataItem.CreatedOnUtc | date:'MM/dd/yyyy hh:mm a'}}
+                    </td>
+                    <td>
+                        {{dataItem.SentOnUtc | date:'MM/dd/yyyy hh:mm a'}}
+                    </td>
+                    <td>
+                        <a href="" ng-click="showView(dataItem.Body)">View</a>
+                    </td>
+                </tr>
+            </script>
+        </div>
+        <div id="OrgQueuedEmailSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+            <div class="row">
+                <div class="col-xs-12 popUpTitleBar" id="OrgQueuedEmailSliderTitleBar">
+                    <div class="row">
+                        <div class="pull-left">Details</div>
+                        <div class="pull-right">
+                            <span class="expandcompress" id="OrgQueuedEmailSliderCompExp" ng-click="OrgQueuedEmailSliderCompExp()">
+                                <i class="fa fa-expand"></i>
+                            </span>
+                            <span class="callSlide" id="OrgQueuedEmailSliderCloseBtn" ng-click="OrgQueuedEmailSliderCloseBtn()">
+                                <i class="fa fa-times"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div id="OrgQueuedEmailSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                    <div class="for-editor-padding form-group">
+                        <textarea kendo-editor="txtNarrative" name="txtNarrative" k-ng-model="bodyMessage" k-tools="[]"  id="txtNarrative" style="height: 600px; width:100%"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

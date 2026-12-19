@@ -1,0 +1,85 @@
+﻿
+<style media="print">
+    .attendees-print {
+        margin: 0 !important;
+    }
+</style>
+
+<div class="modal-body pro-info-field padding-0 attendees-print yesPrint" id="attendees-print" style="margin-top:100px;" ng-controller="EventAttendeesPrintCtrl">
+    <div>
+        <div class="clearfix">
+            <div class="pull-left nTitle margin-top-15 fs-14">
+                Attendees
+                <span>({{_noOfAttendingPlayer}} Players, {{_noOfAttendingCoach}} Coaches)</span>
+            </div>
+        </div>
+        <div class="table-responsive fs-11">
+            <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                <tr>
+                    <th>Profile Image</th>
+                    <th width="15%">Player/Coach Name </th>
+                    <th>Signup Date</th>
+                    <th>Team Name</th>
+                    <th>Paid Amount($)</th>
+                    <th>Payment Method</th>
+                    <th>Paid Date</th>
+                    <th width="12%">Date of birth</th>
+                </tr>
+                <tr ng-repeat="c in SignUpRequiredList.ATTENDEES">
+                    <td class="td-img">
+                        <img ng-if="c.UserProfileImage ==''" ng-src="{{defaultProfileImage}}" style="width:50px">
+                        <img ng-if="c.UserProfileImage!=''" ng-src="{{baseURL}}{{c.UserProfileImage}}" style="width:50px">
+                    </td>
+                    <td>{{c.Value}}</td>
+                    <td>{{c.SignupDate | date: 'MM/dd/yyyy': 'UTC'}}</td>
+                    <td>{{c.TeamName}}</td>
+                    <td> <span ng-if="c.PaidDate"> {{c.PaidAmount|currency}}</span></td>
+                    <td>{{c.PaymentMethodDisplayName}}</td>
+                    <td>{{c.PaidDate | date: 'MM/dd/yyyy': 'UTC'}}</td>
+                    <td>{{c.DateOfBirth}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div ng-show="(inviteeListByStatus | filter:{ 'AcceptType': 'I' }).length>0" ng-class="(inviteeListByStatus | filter:{ 'AcceptType': 'I' }).length>0?'yesPrint':'noPrint'" class="margin-top-15">
+        <div class="nTitle">Interested Players/Coaches</div>
+        <div class="table-responsive">
+            <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                <tr>
+                    <th width="110">Profile Image</th>
+                    <th>Player/Coach Name </th>
+                </tr>
+                <tr ng-repeat="c in inviteeListByStatus | filter:{ 'AcceptType': 'I' }">
+                    <td class="td-img">
+                        <img ng-src="{{c.UserProfileImage?c.UserProfileImage:defaultProfileImage}}" style="width:50px">
+                    </td>
+                    <td>{{c.FullName}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div ng-show="(inviteeListByStatus | filter:{ 'AcceptType': 'W' }).length>0" ng-class="(inviteeListByStatus | filter:{ 'AcceptType': 'W' }).length>0?'yesPrint':'noPrint'" class="margin-top-15">
+        <div class="nTitle">Waiting List</div>
+        <div class='table-responsive'>
+            <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                <tr>
+                    <th width="110">Profile Image</th>
+                    <th>Player/Coach Name </th>
+                </tr>
+                <tr ng-repeat="c in inviteeListByStatus | filter:{ 'AcceptType': 'W' }">
+                    <td class="td-img">
+                        <img ng-src="{{c.UserProfileImage?c.UserProfileImage:defaultProfileImage}}" style="width:50px">
+                    </td>
+                    <td>{{c.FullName}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        //$(".noPrint").hide();
+    });
+</script>

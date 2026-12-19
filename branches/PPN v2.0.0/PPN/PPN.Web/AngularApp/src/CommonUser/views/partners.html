@@ -1,0 +1,194 @@
+﻿<style>
+
+    .attachedFileList span {
+        background: #ececec;
+        padding: 3px 0 3px 8px;
+        font-size: 13px;
+        margin-right: 8px;
+        border-radius: 20px;
+    }
+
+    .attachedFileList span i {
+        font-size: 12px;
+    }
+
+    .attachedFileListItem {
+        float: left;
+        padding: 3px 10px;
+        background: #f3f3f3;
+        color: #333;
+        margin-right: 10px;
+        display: table;
+        /*height: 50px;*/
+        position: relative;
+        border: 2px dashed #f3f3f3;
+        transition: all 0.3s ease-in;
+        -webkit-transition: all 0.3s ease-in;
+        -moz-transition: all 0.3s ease-in;
+        -o-transition: all 0.3s ease-in;
+    }
+
+    .attachedFileListItem span a {
+        color: #9a9a9a !important;
+        font-weight: normal;
+        font-size: 12px;
+    }
+
+    .attachedFileListItem:hover {
+        border-color: #3E94C9;
+    }
+
+    .attachedFileListItem:hover span a {
+        text-decoration: none !important;
+        color: #3E94C9 !important;
+    }
+
+    .attachedFileListItem span.info {
+        display: table-cell;
+        vertical-align: middle;
+        /* color: #333; */
+    }
+
+    .maxInfo {
+        display: table-cell;
+        vertical-align: middle;
+        padding-left: 15px;
+        font-size: 12px;
+    }
+
+</style>
+
+<div class="main-content noPadding" ng-controller="PartnerCtrl">
+    <div class="container-fluid">
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <h1>
+                    PARTNERS
+                </h1>
+            </div>
+        </div>
+
+        <div class="clearfix">
+            <!--Partner Tab-->
+            <div class="clickherePartnersList thisTab boxWrapper" style="display:block;" ng-hide="_showDetailFlag">
+                <div class="col-xs-12 margin-bottom-10">
+                    <span style="background-color:#d9edf7; font-size:12px; padding:10px; border-radius:5px;"><b>Note: </b> Click on Partner's email to Compose Email</span>
+                </div>
+                <div class="col-xs-12">
+                    <div class="table-responsive">
+                        <div class="table-responsive">
+                            <div class="gridTable">
+                                <div class="maingrid"
+                                     options="partnersGridOptions"
+                                     kendo-grid="partnersGridOptionsGrid"
+                                     k-ng-delay="partnersGridOptions.dataSource"></div>
+                            </div>
+                        </div>
+
+                        <!--Row template for Partners-->
+                        <script type="text/x-kendo-template" id="partnerRowTemplate">
+                            <tr>
+                                <td>{{dataItem.PartnerName }}</td>
+
+                                <td>{{dataItem.Description}}</td>
+
+                                <td>{{dataItem.Phone}}</td>
+
+                                <td> <a ng-click='openComposeMsgTab(dataItem.Email, dataItem.PartnerId)' style="cursor:pointer;" >{{dataItem.Email}}</a></td>
+
+                                <td><a href="{{dataItem.URL}}" target="_blank">{{dataItem.URL}}</a></td>
+
+                            </tr>
+
+                        </script>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+           </div>
+
+            <!--Compose tab-->
+            <div class="clickhereComposeBox thistab boxWrapper padding-top-15" style="display:none;">
+                
+                <div class="clickhereComposeBox thisTab boxWrapper clearfix padding-top-15" style="display:none;">
+                    <div class="row margin-left-10 margin-bottom-10"><a ng-click='openPartnerTab()' style="cursor:pointer;">&laquo; Back To Partners</a></div>
+                    <div class="clearfix"></div>
+                    <div class="clearfix xs-margin-bottom-15">
+                        <div class="col-sm-1 top5">
+                            <label>To</label>
+                        </div>
+                        <div class="col-sm-9 form-group">
+                            <input type="text" class="form-control" ng-model="_newMsg.ToPartnerEmail" readonly />
+                        </div>
+                    </div>
+
+                    <div class="clearfix xs-margin-bottom-15">
+                        <div class="col-sm-1 form-group top5">
+                            <label>Subject</label>
+                        </div>
+                        <div class="col-sm-9 form-group">
+                            <input type="text" class="form-control" ng-model="_newMsg.Subject" />
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-sm-1 form-group top5" ng-if="showAttachFileOption">
+                            <label>Attach File</label>
+                        </div>
+                        <div class="col-sm-9 form-group" ng-if="showAttachFileOption">
+                            <div class="col-sm-5 form-group">
+                                <div class="input-group">
+                                    <span class="input-group-btn choose-btn">
+                                        <span class="btn btn-primary btn-file">
+                                            Choose File <input type="file" ng-file-select="onMsgFileSelect($files)" multiple="multiple">
+                                        </span>
+
+                                    </span>
+                                    <span class="maxInfo margin-right-10">(Maximum upload 5 files)</span>
+                                    <input type="text" ng-hide="msgFileName||!msgFileName" class="form-control" readonly id="msgFileName" style="height: 2.414em !important;">
+                                </div>
+                            </div>
+                            <div class="col-sm-12" ng-if="_msgDraftDetail.AttachedFile.length>0">
+                                <div class="attachedFileListSent inline-block">
+                                    <div class="attachedFileListItem" ng-if="_msgDraftDetail.AttachedFile" ng-repeat="file in _msgDraftDetail.AttachedFile">
+                                        <span class="info" ng-click="downloadPDF(file)"><b><a class="hover-link" href="javascript:void(0)" target="_blank"><i class="hoverDownloadICon fa fa-fw fa-download margin-left-0 fs-13" aria-hidden="true"></i>Download {{file.FileName}}</a></b> </span>
+                                        <i class="fa fa-times" ng-click="removeDraftMsgFile(file)"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-2 form-group">
+                        </div>
+
+                        <div class="clearfix"></div>
+                        <div class="col-sm-11 col-sm-offset-1 attachedFileList" ng-if="showAttachFileOption">
+
+                            <span class="margin-bottom-10 inline-block" ng-repeat="f in msgFiles">{{f.name}} <i class="fa fa-times" ng-click="removeMsgFile($index)"></i></span>
+                            {{f}}
+                        </div>
+
+
+                        <div class="clearfix"></div>
+                        <div class="col-sm-11 col-sm-offset-1 for-editor-padding form-group">
+                            <textarea kendo-editor k-ng-model="_newMsg.Text" style="height:300px;" k-tools="kendoEditorTools"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="clearfix xs-margin-bottom-15">
+                        <div class="col-sm-11 col-sm-offset-1 btns-groups">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-8 col-sm-push-4">
+                                    <div class="pull-right xs-pull-left">
+                                        <input type="button" value="Send Email" style="width: 197px; padding-left: 0; padding-right: 0;" class="btn btn-save" ng-click="_sendMessage('mail')" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Compose ends-->
+        </div>
+
+    </div>
+
+</div>

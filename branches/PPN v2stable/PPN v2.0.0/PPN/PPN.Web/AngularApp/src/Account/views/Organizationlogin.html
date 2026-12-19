@@ -1,0 +1,645 @@
+<link href="WebContent/assets/css/login.css" rel="stylesheet">
+<style>
+    /*for all input fields*/
+    input.form-control, select.form-control, textarea.form-control, .multiselct .multiSelect .button, .k-textbox > input, .k-autocomplete .k-input, .k-picker-wrap .k-input, .k-numeric-wrap .k-input, .k-dropdown-wrap .k-input, .k-selectbox .k-input, .k-picker-wrap.k-state-default > .k-select, .k-numerictextbox .k-select, .added-invities-wrapper, .addByEmails tags-input > div.host > .tags, tags-input .tags .input, .k-widget.k-multiselect.k-header, .k-multiselect-wrap {
+        background-color: #f2f3f3 !important;
+        border: 1px solid rgb(242, 243, 243) !important;
+        background-image: none !important;
+        border-radius: 0;
+    }
+
+    input.form-control:focus, select.form-control:focus, textarea.form-control:focus, input.form-control:hover, select.form-control:hover, textarea.form-control:hover {
+        box-shadow: none !important;
+        background-color: #eaeaea !important;
+    }
+
+    
+    /*input field end*/
+
+    .flex-container {
+        display: flex;
+        flex-flow: row wrap;
+    }
+
+    .pull-left.station-capsule__img {
+        width: 43px;
+        /*height: 40px;*/
+        margin-right: 5px;
+        line-height: 61px;
+        width: 17%;
+    }
+
+        .pull-left.station-capsule__img > img {
+            width: 100%;
+            /*height: 100%;*/
+            padding: 1px;
+            margin-bottom: 0;
+        }
+
+    .station-capsule__detail {
+        /*padding: 5px 0;*/
+        width: 80%
+    }
+
+        .station-capsule__detail > div.nTitle {
+            line-height: 15px;
+            max-height: 30px;
+            overflow: hidden;
+            margin-bottom: 3px;
+        }
+
+    .station-capsule {
+        box-shadow: 0px 0px 4px #d2d4d6;
+    }
+
+    .station-capsule__body {
+        width: 75%;
+        padding: 5px;
+    }
+
+    .station-capsule__price {
+        width: 25%;
+        line-height: 64px;
+        border-left: 1px solid #eeeeef;
+        text-align: center;
+        font-size: 12px;
+        background: rgb(14, 122, 199);
+        color: #fff;
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+    .station-capsule__detail-text--gray {
+        color: #908c8c;
+    }
+
+    .station-capsule__detail-text-ellipsis {
+        overflow: hidden;
+        margin-bottom: 0px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .station-capsule-wrapper {
+        /*float:left;
+        width:100%;
+        max-width:370px;*/
+        background: #f2f3f3;
+    }
+
+        .station-capsule-wrapper:hover {
+            background-color: transparent;
+            cursor: pointer;
+        }
+
+    .station-title-header {
+        margin-top: -15px;
+        margin-left: -15px;
+        margin-right: -15px;
+        padding: 15px;
+        background: #f5f5f5;
+        height: 66px;
+        line-height: 37px;
+        margin-bottom: 15px;
+    }
+
+    pre {
+        overflow: visible !important;
+    }
+
+    @media screen and (max-width:1190px) {
+        .manage-padding-top {
+            padding-top: 0px !important;
+        }
+    }
+    #org-banner img.org-logo {
+        border-radius: 100%;
+        /* margin: 10px; */
+    }
+
+    .org-banner-wrap {
+        position: relative;
+    }
+    /*.org-banner img {
+        width: 100%;
+    }
+    .org-banner img.org-logo {
+        width:100px;
+    }*/
+    .overlay {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        background: rgba(0,0,0,.62);
+        z-index: 1;
+    }
+
+    .org-banner-text {
+        position: absolute;
+        top: 3%;
+        max-width: 400px;
+        width: 100%;
+        left: 0px;
+        right: 0px;
+        margin: auto;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .org-banner-text h1 {
+        color: #fff;
+        font-size: 20px;
+        text-transform: uppercase;
+        /*letter-spacing: 3px;*/
+        margin-top: 30px;
+        margin-bottom: 10px;
+    }
+
+    .org-banner-text p {
+        color: #fff;
+        font-weight: 200;
+        font-size: 22px;
+    }
+    
+    .org-profile-main-content .container {
+        /*background: #fff;*/
+    }
+
+    section.org-profile-desc-wrap {
+        background: #fff;
+    }
+
+    .org-profile-desc {
+        padding: 50px 0;
+        background: #fff;
+    }
+
+    .facility-rental {
+        /*display: inline-block;
+        background: #444;
+        padding: 15px;
+        color: #fff;*/
+    }
+
+    .facility-rental .facility-rental-list {
+        height: 210px;
+        overflow-y: auto;
+    }
+
+    .publiStationList-wrap {
+        background: #fff;
+        padding: 30px 0;
+    }
+
+    .org-profile-desc pre {
+        /*font-size: 17px;*/
+        text-align: left;
+    }
+
+    .station-capsule-wrapper:hover {
+        /*background-color: transparent;*/
+    }
+
+    h3.nTitle {
+        margin: 10px 0 25px 0;
+        text-transform: uppercase;
+        /*color: #fff;*/
+    }
+
+    .station-capsule {
+        box-shadow: none;
+        border: 1px solid #eaeaea;
+    }
+
+    .station-capsule-wrapper:hover .station-capsule {
+        border-color: #eaeaea;
+    }
+
+    .events-div-wrapper {
+        padding-top: 30px;
+        /*border-top: 1px solid #d6d6d6;*/
+        background: #f5f5f5;
+    }
+
+    .organization-profile-filters {
+        background: #fff;
+        padding: 15px;
+        display: inline-block;
+    }
+
+    .station-capsule__price {
+        border-left: none;
+    }
+
+    .station-capsule__detail-text-ellipsis {
+        /*color: #fff;*/
+    }
+
+    .org-events-div {
+        background: #fff;
+        box-shadow: none;
+        height: 380px;
+        /*position:relative;*/
+    }
+
+    #org-banner{
+        /*background-image: url(http://localhost:82/Organization/2/1e949aed-7ca6-492f-bd14-5d1211695689.jpg);*/
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        /*height: 100vh;*/
+        min-height: 588px;
+        position: relative;
+    }
+    div#login-form {
+        background: rgba(255, 255, 255, 0.5);
+        padding: 35px;
+        border-radius: 10px;
+    }
+    #login-form .input-group-addon{
+        border: none;
+        border-right: 1px solid #ccc;
+    }
+    #btn-login{
+        font-size: 15px;
+    }
+    #login-form .input-group .form-control, #btn-login{
+        border-radius: 4px;
+    }
+    #login-form .input-group .form-control{
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    /*Login CHeckbox*/
+    #login-form-wrap .checkbox {
+        margin-bottom: 15px;
+        /*padding-left: 60px;*/
+        position: relative;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        -o-user-select: none;
+        user-select: none;
+        text-align:center;
+        margin-top:5px;
+    }
+    #login-form-wrap .checkbox.show:before {
+        content: '\e013';
+        color: #fff;
+        font-size: 10px;
+        margin: 3px 0 0 2px;
+        position: absolute;
+        pointer-events: none;
+        font-family: 'Glyphicons Halflings';
+    }
+    #login-form-wrap .checkbox .character-checkbox {
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+        border-radius: 3px;
+        vertical-align: middle;
+        display: inline-block;
+        background:#454545;
+    }
+    #login-form-wrap .checkbox .label {
+        color: #464646;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    
+    #login-form-wrap .forget {
+        font-size: 13px;
+        text-align: center;
+        display: block;
+        margin-top: 10px;
+        color: #fff;
+    }
+    #login-form-wrap .forget-password, #login-form-wrap .resend-verification{
+        color: #4fbfea;
+    }
+    #login-form-wrap .forget-password{
+        padding-right: 15px;
+        border-right: 2px solid #fff;
+    }
+    #login-form-wrap .resend-verification{
+        padding-left: 15px;
+    }
+    #login-form-wrap a.forget:hover{
+        color: #2a95be;
+        text-decoration: underline;
+    }
+    #login-form-wrap a.forget:focus{
+        outline: none;
+    }
+    .panel-footer.forget{
+        margin-top: 0 !important;
+        background-color: transparent;
+        border: none;
+    }
+    .best-browser{
+        margin-top: 40px;
+    }
+    .best-browser, .best-browser .info{
+        color: #fff;
+    }
+    .login-signUp{
+        color: #fff;
+        margin-left: 5px;
+        background: #1072a3;
+        border:1px solid #1072a3;
+        padding: 2px 10px;
+        border-radius: 15px;
+    }
+    .login-signUp:hover{
+        background:transparent;
+    }
+
+    /*Modal popup*/
+    .loginModal .modal-content{
+        background-color: transparent;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    .fade.in:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: rgba(0,0,0,.7);
+        z-index: -2;
+    }
+    .forgot-password-wrap{
+        background:rgba(255,255,255,1);
+    }
+    .error-msgLogin {
+        font-size: 14px;
+        border-radius: 10px;
+        background-color: rgba(255, 255, 255, 0.8);
+        color: #e00b07;
+        margin: 10px 0;
+        display: none;
+        font-weight: bold;
+    }
+    
+    /*.error-msgLogin li{
+        background: rgba(255, 255, 255, 0.8);
+        color: #ff0000;
+        font-weight: bold;
+        border-radius: 100px;
+    }*/
+    @media screen and (max-width: 1024px){
+        .best-browser {
+            margin-top: 30px;
+        }
+    }
+    @media screen and (max-width: 768px) {
+        .org-profile-desc {
+            padding: 30px 10px;
+        }
+    }
+
+    @media screen and (max-width:480px) {
+        .org-banner-text {
+            max-width: 300px;
+        }
+        .org-profile-logo h1 {
+            margin: 22px 0 0 10px;
+            font-size: 12px;
+        }
+
+        .org-profile-right-menu a.hvr-icon-wobble-horizontal {
+            font-size: 13px;
+        }
+    }
+
+    @media screen and (max-width:320px) {
+        .org-profile-header .org-profile-logo a img {
+            width: 44px;
+            margin-top: 4px;
+        }
+    }
+    /*@media screen and (min-width: 320px) and (max-width: 767px) and (orientation: landscape) {
+      html {
+        transform: rotate(-90deg);
+        transform-origin: left top;
+        height: 100vh;
+        overflow-x: hidden;
+        overflow-y: hidden;
+        position: absolute;
+        top: 100%;
+        left: 0;
+      }
+    }*/
+</style>
+
+<div class="org-login-wrap">
+    <section id="org-banner" class="org-banner-wrap">
+        <div class="overlay"></div>
+        <div class="org-banner-text">
+            <a href="" ng-click="goToWebSite()">
+                <img ng-src="{{_OrgLogo}}" class="org-logo" style="margin:auto;" />
+                <!--<img class="org-logo" src="http://localapi.ppnsports.com/Organization/10/profile.jpg" alt="OrganizationName" />-->
+            </a>
+            <h1>Login to your Account</h1>
+            
+            <div id="login-form-wrap">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="error-msgLogin">
+                            <ul>
+                                <li ng-repeat="err in modelErrors">{{err}}</li>
+                            </ul>
+                        </div>
+
+                        <div id="login-form">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon">
+                                        <i class="glyphicon glyphicon-user"></i>
+                                    </span>
+                                    <input type="text" id="username" ng-model="username" class="form-control" placeholder="Username/Email" tabindex="1">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon">
+                                        <i class="glyphicon glyphicon-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" placeholder="Password" id="accPwd" ng-model="password" tabindex="2" ng-enter="login()">
+                                </div>
+                            </div>
+
+                            <div class="checkbox pull-left">
+                                <span class="character-checkbox" ng-click="handleRememberMe()" onclick="onRememberPwdChange()" tabindex="3"></span>
+                                <!-- <input type="checkbox" name="" value="" style="margin-left: -15px;"> -->
+                                <span class="label padding-right-0">Remember me</span>
+                            </div>
+                            <input type="submit" id="btn-login" class="btn btn-primary btn-custom btn-lg btn-block" ng-click="login()" value="LOG IN" tabindex="4">
+
+                        </div>
+
+                        <div class="text-center">
+                            <a href='#' class="forget forget-password inline-block" tabindex="5" data-toggle="modal" data-target="#forgetPasswordModal">Forgot your password?</a>
+                            <a class='forget resend-verification inline-block' href='#' data-toggle="modal" data-target="#resendVerificationModal" tabindex="6">Resend Verification Link</a>
+                        </div>
+
+                        <!-- <div class="text-center">
+                            <a href="/web/home" class="forget inline-block" tabindex="5"><b>Cancel</b></a>
+                        </div> -->
+
+                        <div class="panel-footer forget">
+                            <div>Don't have an account! <a href='{{registerPageUrl}}' class="login-signUp" tabindex="7"> Sign Up Here</a></div> 
+                            <div class="clearfix"></div>
+                            <div class="best-browser">
+                                <span>Supported Browsers :</span>
+                                <span> <img src="WebContent/assets/images/chrome.png" alt="Google Chrome" title="Google Chrome"></span>
+                                <span> <img src="WebContent/assets/images/ie.png" alt="Internet Explorer" title="Internet Explorer"></span>
+                                <span class="info">* Other browsers may work but arent't officially supported.</span></div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forget Modal -->
+    <div class="modal fade loginModal" id="forgetPasswordModal" role="dialog">
+        <div class="modal-dialog">
+        
+          <!-- Modal content-->
+          <div class="modal-content">
+            <div class='forgot-password-box' ng-controller="ForgotPwdCtrl">
+                <div class='forgot-password-wrap'>
+                    <a align="center" style="text-align:center; display:block; padding-top:10px;" href="/" tabindex="-1" style="display:block;padding-top:10px;"><img src="/WebContent/assets/images/logo-sm.png" alt="logo" style="margin:auto;"></a>
+                    <h1 class='modal-title top10'>Forgot Password</h1>
+                    <hr />
+                    <div class="error-msgPwd">
+                        <ul>
+                            <li ng-repeat="err in modelErrors">{{err}}</li>
+                        </ul>
+                    </div>
+                    <div class='modal-body'>
+                        <form action='' role='form'>
+                            <div>
+                                <label class='control-label'>Email Address</label>
+                                <input class='form-control' placeholder='Email address' type='text' ng-model="_m.Email" tabindex="4" />
+                                <br />
+                                <!--<div class="g-recaptcha" data-sitekey="6Lczlv8SAAAAAMFSqs4Ezxh2mIBiol_Gcw9V1k5D"></div>-->
+                                <div id="captchaId"></div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class='modal-footer'>
+                        <button class='btn btn-primary btn-lg btn-block' type='button' ng-click="submitForm()" tabindex="5">Submit</button>
+
+                        <div class="text-center margin-top-15">   
+                            <a href="#" class="forget inline-block" data-dismiss="modal" tabindex="5"><b>Cancel</b></a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+          </div>
+          
+        </div>
+    </div>
+
+    <!-- Resend Verification Modal -->
+    <div class="modal fade loginModal" id="resendVerificationModal" role="dialog">
+        <div class="modal-dialog">
+        
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class='forgot-password-box' ng-controller="ResendVerificationLinkCtrl">
+                    <div class='forgot-password-wrap'>
+                        <a align="center" style="text-align:center; display:block; padding-top:10px;" href="/" tabindex="-1" style="display:block;padding-top:10px;"><img src="/WebContent/assets/images/logo-sm.png" alt="logo" style="margin:auto;"></a>
+                        <h1 class='modal-title top10'>Resend Verification Link</h1>
+                        <hr />
+                        <div class="error-msgPwd">
+                            <ul>
+                                <li ng-repeat="err in modelErrors">{{err}}</li>
+                            </ul>
+                        </div>
+                        <div class='modal-body'>
+                            <form action='' role='form'>
+                                <div>
+                                    <label class='control-label'>Email Address</label>
+                                    <input class='form-control' placeholder='Email address' type='text' ng-model="_m.Email" tabindex="4" />
+                                    <br />
+                                    <!--<div class="g-recaptcha" data-sitekey="6Lczlv8SAAAAAMFSqs4Ezxh2mIBiol_Gcw9V1k5D"></div>-->
+                                    <div id="captchaResendId"></div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class='modal-footer'>
+                            <button class='btn btn-primary btn-lg btn-block' type='button' ng-click="submitResendForm()" tabindex="5">Submit</button>
+
+                            <div class="text-center margin-top-15">   
+                                <a href="#" class="forget inline-block" data-dismiss="modal" tabindex="5"><b>Cancel</b></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <div class="container-fluid">
+        <div class="row">
+            <div class="clearfix"></div>
+
+            <ng-include-partial src="Views/Web/EventDetailPopUP.html"></ng-include-partial>
+
+        </div>
+    </div>
+
+   
+
+    <script>
+
+        function onRememberPwdChange() {
+            if (!$('#accPwd').prop('checked')) {
+                $('.checkbox').addClass('show');
+                $('#accPwd').prop('checked', true);
+            } else {
+                $('#accPwd').prop('checked', false);
+                $('.checkbox').removeClass('show');
+            }
+        }
+
+        setTimeout(function () {
+            $('#login-page').css({ 'visibility': 'visible' });
+        }, 1000);
+        
+
+        $(window).load(function () {
+            $('#login-page').css({ 'min-height': $(window).height() - 78 });
+
+        });
+        $(window).resize(function () {
+            $('#login-page').css({ 'min-height': $(window).height() - 78 });
+        });
+
+
+
+        $(window).load(function () {
+            $('#hideTillLoad').css({ 'display': 'block' });
+        });
+
+
+        $(document).ready(function () {
+            $(".textToLinkRpl").each(function () {
+                $(this).html($(this).html().replace(/((http|https|ftp):\/\/[\w?=&.\/-;#~%-]+(?![\w\s?&.\/;#~%"=-]*>))/g, '<a href="$1" target="_blank">$1</a> '));
+            });
+        });
+
+    </script>
+ 
+</div>

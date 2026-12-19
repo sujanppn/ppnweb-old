@@ -1,0 +1,39 @@
+﻿<div>
+    <div id="OrganizationChangeSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="OrganizationChangeSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left"><span ng-if="licenseAllViewObj.isSet">Set</span> <span ng-if="!licenseAllViewObj.isSet">Change</span> Organization</div>
+                    <div class="pull-right">
+                        <!--<span class="expandcompress" id="OrganizationChangeSliderCompExp" ng-click="OrganizationChangeSliderCompExp()">
+                            <i class="fa fa-compress"></i>
+                        </span>-->
+                        <span class="callSlide" id="OrganizationChangeSliderCloseBtn" ng-click="OrganizationChangeSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+            <div id="OrganizationChangeSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="text-center">
+                    <div class="clearfix inline-block">
+                        <div class="pull-left margin-right-20"><label style="margin-top:8px;">Organization</label></div>
+                        <div class="pull-left margin-right-20">
+                            <select class="form-control" ng-options="o.Id as o.Value for o in licenseAllViewObj.OrgList" ng-model="licenseAllViewObj.OrganizationId">
+                                <option value="">Select organization.</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="text-center margin-top-20">
+                        <button class="btn btn-primary liSlNxt" style="margin-left:52px" ng-click="saveChangedOrg()">
+                            <span ng-if="licenseAllViewObj.isSet">Set</span>
+                            <span ng-if="!licenseAllViewObj.isSet">Change</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 creditCardInfoSliderFoot"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,885 @@
+﻿<style>
+    .profile-general-info ul li .labelTagPC + div {
+        width: 58%;
+    }
+
+    .profile-general-info ul li .labelTagPC {
+        max-width: 170px;
+    }
+    .available-status {
+        cursor:initial !important;
+    }
+</style>
+<script src="Content/FileDownload/blob.js"></script>
+<script src="Content/FileDownload/FileSaver.js"></script>
+<div class="main-content player-pro noPadding" ng-cloak>
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Player Profile</h1>
+        </div>
+    </div>
+    <div class='p-profile p-e-segment lesspadding' ng-controller="PersonalInformationCtrl" id="personalInfoContent" style="margin: 0px !important;">
+        <!--Main Profile Section-->
+        <div class="row b-wrap">
+            <form name="personalinformation">
+                <div class="profile-user-box">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="profile-main-info edit-player-profile-info profile-general-info col-xs-12" style="border-radius:5px; background-image:url('../../../../WebContent/images/league-background.jpg');">
+                                        <div class="clearfix" style="border: none; background-image: url('WebContent/images/league-background.jpg'); padding: 10px;">
+                                            <div class="col-xs-12 col-sm-4 user-badge padding-fix pro-info-field">
+                                                <div>
+                                                    <ul class=" text-center">
+                                                        <li>
+                                                            <div class="">
+                                                                <div class='image-wrapper'>
+                                                                    <img class="img-responsive img-circle img-circle__shadow--white profile-pic-user" alt="Package 1" ng-src="{{UserProfileImage}}" id="ProfilePic" style="width:150px;" />
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <div class='checkbox-wrapper info' data-toggle="modal" id="statusswitch" style=" margin: 18px 0px 10px;">
+                                                                <div class='checkbox-wrapper info row' data-toggle="modal" id="statusswitch">
+
+                                                                    <div  class="available-status margin-top-10" style="cursor:initial">
+                                                                        <div class="text-center">
+                                                                            <div class="clearfix inline-block">
+                                                                                <div class="available-status__dot pull-left margin-right-5" ng-style="{'background-color': PerInfo.UserUnavailable.InjuredStatusColor};"></div>
+                                                                                <span class="available-status__text available-status__text--bold  available-status__text--underline text-right fs-12 pull-left  margin-right-5"><span style="color:white;"> {{mode}}</span></span>
+                                                                                <span class="text-left pull-left" ng-if="PerInfo.AvailableState !=''"><a href="#" data-title='{{PerInfo.UnAvailabilityNote}}' bs-tooltip="StateNotes" class="info fs-11 available-status__text available-status__text--bold available-status__text--blue">{{PerInfo.AvailableState}}</a></span>
+                                                                            </div>
+
+                                                                        </div>
+                                                                        <div ng-if="ReturnEndDate !=''" class="available-status__text available-status__text--bold fs-11 margin-top-5 info">{{ReturnEndDate}}</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </li>
+                                                        <li data-toggle="modal" ng-click="openPlayVideoSlider(videoListWithThumb[playIndex],playIndex)">
+                                                            <a class="btn btn-small btn-block btn-new">
+                                                                <i class="fa fa-film white"></i>
+                                                                <span class="bigger-110">Profile Video</span>
+                                                            </a>
+                                                        </li>
+                                                        <li data-toggle="modal" ng-click="OpenEditPersonalInformationSlider()">
+                                                            <a href="" class=" btn btn-small btn-block btn-edit" style="">
+                                                                <i class="fa fa-book white"></i>
+                                                                <span class="bigger-110">edit profile </span>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+
+                                                <div data-toggle="modal"  class="text-right">
+                                                    <a class="hover-link margin-left-0" ng-click="UploadProfileVideo()">
+                                                        <i class="fa fa-plus-circle white"></i>
+                                                        <span class="bigger-110">Add Video</span>
+                                                    </a>
+                                                  
+                                                </div>
+                                            </div>
+                                            <ul class="col-xs-12 col-sm-8 padding-right-0">
+                                                <li class="clearfix">
+                                                    <span style="font-size:2em; color:#77dcea;">
+                                                        <strong>
+                                                            {{PerInfo.FirstName}}
+                                                            {{PerInfo.LastName}}
+                                                        </strong>
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                            <ul class="col-xs-12 col-sm-6 col-md-4 padding-right-0">
+                                                <li class="clearfix"><span style="color:#fff;">{{PerInfo.City}} <span ng-if="PerInfo.StateName!=null && PerInfo.StateName!=''"> , </span> <span style="color:#fff;">{{PerInfo.StateName}}</span> </span></li>
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Date of Birth</strong></label><span style="color:#fff;"> {{PerInfo.DateOfBirth}}</span></li>
+                                                <li class="clearfix">
+                                                    <label class="labelTagPC"><strong>Height</strong></label>
+                                                    <div>
+                                                        <span style="color:#fff;" ng-show="PerInfo.HeightFeet && PerInfo.HeightFeet !='0'"> {{PerInfo.HeightFeet}}'</span>
+                                                        <span style="color:#fff;" ng-show="PerInfo.HeightInch && PerInfo.HeightInch !='0'"> {{PerInfo.HeightInch}}"</span>
+                                                    </div>
+                                                </li>
+                                                <li class="clearfix">
+                                                    <label class="labelTagPC"><strong>Weight</strong></label>
+                                                    <span style="color:#fff;" ng-show="PerInfo.Weight && PerInfo.Weight !='0'"> {{PerInfo.Weight}}<span>&nbsp;{{PerInfo.WeightUnitShortName}}</span></span>
+                                                </li>
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Gender</strong></label><span style="color:#fff;">  {{PerInfo.Gender}}</span></li>
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Ethnicity</strong></label><span style="color:#fff;"> {{PerInfo.EthnicityName}}</span></li>
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Daily Calorie Target [cal]</strong></label><span style="color:#fff;">{{PerInfo.DailyCalorieTarget}}</span></li>
+                                                <!--<li class="clearfix"><label class="labelTagPC"><strong>Sport</strong></label><span style="color:#fff;">{{PerInfo.SportsName}}</span></li>-->
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Sport</strong></label><span style="color:#fff;">{{_sportsName}}</span></li>
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Graduation Year</strong></label><span style="color:#fff;">{{PerInfo.HighSchoolGraduation}}</span></li>
+                                                <li class="clearfix"><label class="labelTagPC"><strong>NCAA Number</strong></label><span style="color:#fff;">{{PerInfo.NCAANumber}}</span></li>
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Lacrosse Number</strong></label><span style="color:#fff;">{{PerInfo.LacrosseNumber}}</span></li>
+
+                                            </ul>
+                                            <ul class="col-xs-12 col-sm-6 col-md-4 padding-right-0">
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Social Profile</strong></label>
+                                                    <div>
+                                                        <a style="text-decoration:none; color:#fff; padding-right:5px;" href="{{PerInfo.FacebookURL}}" target="_blank" ng-if="PerInfo.FacebookURL!=null"> Facebook</a>
+                                                        <a style="text-decoration:none; color:#fff; padding-right:5px;" href="{{PerInfo.InstagramURL}}" target="_blank" ng-if="PerInfo.InstagramURL!=null"> Instagram</a>
+                                                        <a style="text-decoration:none; color:#fff;" href="{{PerInfo.TwitterURL}}" target="_blank" ng-if="PerInfo.TwitterURL!=null"> Twitter</a>
+                                                    </div>
+                                                    
+
+                                                </li>
+                                                <li class="clearfix"><label class="labelTagPC"><strong>Phone Number</strong></label><span style="color:#fff;"> {{PerInfo.PhoneNumber | phoneNumber}}</span></li>
+
+                                                <li class="clearfix"><label class="labelTagPC label-email"><strong>Email</strong></label><span style="color:#fff;">{{PerInfo.Email}}</span></li>
+                                                <!--<li class="clearfix"><label class="labelTagPC label-email"><strong>Parent Email(1)</strong></label><span style="color:#fff;"> {{PerInfo.ParentEmail1}}</span></li>
+    <li class="clearfix"><label class="labelTagPC label-email"><strong>Parent Email(2)</strong></label><span style="color:#fff;">{{PerInfo.ParentEmail2}}</span></li>-->
+                                                <li class="clearfix" ng-repeat="item in ListOfGuardians track by $index">
+                                                    <label class="labelTagPC label-email">
+                                                        <strong>Parent Email({{$index+1}})</strong>
+                                                    </label><span style="color:#fff;"> {{item.GuardianEmail}}</span>
+                                                </li>
+                                                <li class="clearfix" ng-repeat="d in dominantSideList">
+                                                    <label class="labelTagPC"><strong>{{d.DominantPlaceName}}</strong></label>
+                                                    <span style="color:#fff;">{{d.DominantType}}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div id="uploadImageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+                <div class="row">
+                    <div class="col-xs-12 popUpTitleBar" id="setAviablitySliderTitleBar">
+                        <div class="row">
+                            <div class="pull-left">Upload Profile Image</div>
+                            <div class="pull-right">
+                                <span class="save-edit" ng-click="UploadImage()">
+                                    <i class="fa fa-floppy-o pull-left"></i><span>Ok</span>
+                                </span>
+                                <span class="expandcompress" id="uploadImageSliderCompExp" ng-click="uploadImageSliderCompExp()">
+                                    <i class="fa fa-expand"></i>
+                                </span>
+                                <span class="callSlide" id="uploadImageSliderCloseBtn" ng-click="uploadImageSliderCloseBtn()">
+                                    <i class="fa fa-times"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="uploadImageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                        <div class="clearfix"></div>
+                        <div class="clearfix">
+                            <div class='col-xs-12 upload-message'>
+                                <div class="input-group">
+                                    <span class="input-group-btn">
+                                        <span class="btn btn-primary btn-file">
+                                            Choose File <input type="file" id="fileInput" class="profileFile" accept="image/x-png, image/jpeg">
+                                        </span>
+                                    </span>
+                                    <input type="text" id="nameOfSelectedFile" class="form-control" readonly>
+                                </div>
+                            </div>
+                            <!--<div class="col-xs-12 margin-top-15">
+                                <img-crop image="myImage" result-image="myCroppedImage" style="margin-top:100px;"></img-crop>
+                            </div>
+                            <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                            <div class="col-xs-12 margin-top-15" style="width:150px; height:150px;">
+                                <img ng-src="{{myCroppedImage}}" style="width:150px; height:150px;" />
+                            </div>-->
+                            <div class="col-xs-12 margin-top-15">
+                                <div class="cropArea">
+                                    <img-crop image="myImage" result-image="myCroppedImage"></img-crop>
+                                </div>
+                            </div>
+                            <div class='col-xs-12 upload-message margin-top-15'>Cropped Image:</div>
+                            <div class="col-xs-12 margin-top-15 text-center">
+                                <img ng-src="{{myCroppedImage}}" style=" border: 1px solid #ccc; margin:0 auto">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 addProgramFoot"></div>
+                </div>
+            </div>
+          
+            <ng-include-partial src='AngularApp/src/Player/views/PlayerChangeAvailableStatusSlider.html'></ng-include-partial>
+            <ng-include-partial src='AngularApp/src/Player/views/MakeUserAvailableSlider.html'></ng-include-partial>
+
+            <div id="PersonalInformation" class="popupSlide" style="display:none;margin-right:0px !important">
+                <div class="row">
+                    <div class="col-xs-12 popUpTitleBar" id="PersonalInformationTitleBar">
+                        <div class="row">
+                            <div class="pull-left">Edit Profile</div>
+                            <div class="pull-right">
+                                <span class="save-edit" ng-click="SummitPerInfo()">
+                                    <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                                </span>
+                                <span class="expandcompress" id="PersonalInformationCompExp">
+                                    <i class="fa fa-expand"></i>
+                                </span>
+                                <span class="callSlide" id="PersonalInformationCloseBtn">
+                                    <i class="fa fa-times"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="PersonalInformationBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                        <div class="clearfix">
+                            <ng-include-partial src='AngularApp/src/Player/views/editPersonalInformation.html'></ng-include-partial>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 addProgramFoot"></div>
+                </div>
+            </div>
+        </div>
+        <!--Accordians-->
+        <div class="row">
+            <div class="panel-group lesspadding accor-table" id="accordion" role="tablist" aria-multiselectable="true">
+                <ul id="panelbar" class="panelbar">
+                    <!-- Address -->
+                    <li id="address">
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Address</span>
+                        <div ng-controller="PersonalAddressCtrl" id="PerAddress" class="wrap-accordian">
+                            <div class="panel-body">
+                                <button class="btn btn-add pull-right" ng-click="AddForm()"><i class="fa fa-plus"></i> Add New</button>
+                                <div class="clearfix"></div>
+                                <div class="events-div-wrapper clearfix">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4  col-lg-3 evt-repeat-div" style="height:270px;" ng-repeat="item in GetUserAddressList track by $index">
+                                                <div class="org-events-div">
+                                                    <div class="org-events-title nTitle text-center" title="{{item.AddressType}}">
+                                                        {{item.AddressType}}
+                                                    </div>
+                                                    <div class="org-events-body" style="height: 198px">
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Name</label><span class="pull-left">{{item.FirstName}} {{item.LastName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Email</label><span class="pull-left">{{item.Email}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Phone</label><span class="pull-left">{{item.PhoneNumber | phoneNumber}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Address</label><span class="pull-left">{{item.StreetAddress}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix" ng-if="item.StreetNumber">
+                                                            <label class="pull-left"></label><span class="pull-left">{{item.StreetNumber}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">City</label><span class="pull-left">{{item.City}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Country</label><span class="pull-left">{{item.CountryName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">State</label><span class="pull-left">{{item.StateName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Zip Code</label><span class="pull-left">{{item.ZipPostalCode}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-click="updateUserAddress(item)" title=" edit"> Edit</i>
+                                                    <i class="fa fa-trash" ng-click="deleteUserAddress(item.AddressId)" title="Delete"> Delete</i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-include src="'AngularApp/src/Player/views/addressSlider.html'"></ng-include>
+                        </div>
+                    </li>
+                    <!-- Credit Card -->
+                    <li>
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Credit Card Information</span>
+                        <div ng-controller="CreditCardCaptureCtrl" id="CreditCardCaptureCtrl" class="wrap-accordian">
+                            <div class="panel-body">
+                                <button class="btn btn-add pull-right" ng-if="_ccInfo==null" ng-click="_addNewCreditCard()"><i class="fa fa-plus"></i> Add New</button>
+                                <div class="clearfix"></div>
+                                <div class="events-div-wrapper clearfix">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4  col-lg-3 evt-repeat-div" style="height:270px" ng-if="_ccInfo!=null">
+                                                <div class="org-events-div">
+                                                    <div class="org-events-title nTitle text-center" title="{{_ccInfo.CardName}}">
+                                                        {{_ccInfo.CardName}}
+                                                    </div>
+                                                    <div class="org-events-body" style="height: 198px;">
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Card Holder Name</label><span class="pull-left">{{_ccInfo.CardName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Card Number</label><span class="pull-left">{{_ccInfo.MaskedCreditCardNumber}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Expires On</label><span class="pull-left">{{_ccInfo.CardExpirationMonthName}}/20{{_ccInfo.CardExpirationFullYear}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Name</label><span class="pull-left">{{_ccInfo.FirstName}} {{_ccInfo.LastName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Email</label><span class="pull-left">{{_ccInfo.Email}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">City</label><span class="pull-left">{{_ccInfo.City}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Country</label><span class="pull-left">{{_ccInfo.Country}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">State</label><span class="pull-left">{{_ccInfo.StateProvince}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Zip Code</label><span class="pull-left">{{_ccInfo.ZipPostalCode}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-click="_addNewCreditCard(_ccInfo.Id)" title="edit"> Edit</i>
+                                                    <i class="fa fa-trash" ng-click="_deleteCreditCardInfo()" title="Delete"> Delete</i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <ng-include src="'AngularApp/src/AdminCoach/views/CoachProfile/creditCard_addEditSlider.html'"></ng-include>
+                            </div>
+                        </div>
+                    </li>
+                    <!--Document-->
+                    <li class='profile-doc' id="documents">
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Documents</span>
+                        <div class="panel panel-default wrap-accordian" ng-controller="PersonalDocumentsCtrl" id="plaDoc">
+                            <div class="panel-body">
+                                <!--<div class="alert alert-warning fade in pull-left margin-top-0 margin-bottom-10" style="text-align: left; font-size: 13px;">
+                                    <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">×</a>
+                                    <p>Athlete must give "Permission" for Document to be viewed and downloaded. Please edit the ability for a coach, scout, trainer, doctor, ec. to be able to view and download your documents by using the check mark for the appropriate organizations. </p>
+                                </div>-->
+                                <button class="btn btn-add pull-right" ng-click="ImgUpload()"><i class="fa fa-plus"></i> Upload</button>
+                                <div class="clearfix"></div>
+                            
+                                <div class="events-div-wrapper clearfix">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4  col-lg-3 evt-repeat-div" ng-repeat="item in DocumentList" style="height:232px">
+                                                <div class="org-events-div p-doc-item" data-target="#upload-preview">
+                                                    <div class="org-events-title nTitle text-center" title="{{item.DocumentTypeName}}">
+                                                        {{item.DocumentTypeName}}
+                                                    </div>
+                                                    <div class="org-events-body">
+                                                        <div ng-if="item.ThumbImagePath!=null && item.ThumbImagePath!=''" class='doc-img-wrapper'>
+                                                            <img ng-src='{{item.ThumbImagePath}}' ng-click="ShowDocumentBeforeDownload(item)" class="img-max doc-img file-type-img doc-noimg">
+                                                        </div>
+                                                        <div class="text-center">
+                                                            <div style=" height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" ng-if="item.DocName!==''"><label title="{{item.DocName}}">{{item.DocName}}</label></div>
+                                                            <div style=" height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" ng-if="item.DocSharedOrgNames !== ''"><span class="info">shared with </span> : <span class="fs-12">{{item.DocSharedOrgNames}}</span></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-hide="item.IsSystemDoc" ng-click="EditDocument(item)" title=" edit"> Edit</i>
+                                                    <i class="fa fa-trash" ng-hide="item.IsSystemDoc" ng-click="deleteDoc(item.UserDocId)" title="Delete"> Delete</i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--upload preview-->
+                                <ng-include src="'AngularApp/src/Player/views/uploadPreviewSlider.html'"></ng-include>
+                                <!--Upload Document-->
+                                <ng-include src="'AngularApp/src/Player/views/documentUploadSlider.html'"></ng-include>
+                                <!--document edit-->
+                                <ng-include src="'AngularApp/src/Player/views/documentEditSlider.html'"></ng-include>
+                            </div>
+                        </div>
+                    </li>
+                    <!--Family Info-->
+                    <li ng-controller="FamilyInformationCtrl" id="familyinformation">
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Family Information</span>
+                        <div id="FamilyInfo" class="wrap-accordian">
+                            <div class="panel-body">
+                                <button class="btn btn-add pull-right" ng-click="AddForm()"><i class="fa fa-plus"></i> Add New</button>
+                                <div class="clearfix"></div>
+                              
+                                <div class="events-div-wrapper clearfix" ng-show="FamilyInfolist.length">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4  col-lg-3 evt-repeat-div" ng-repeat="item in FamilyInfolist track by $index" style="height: 270px; ">
+                                                <div class="org-events-div">
+                                                    <div class="org-events-title nTitle text-center" title="{{item.Relation}}">
+                                                        {{item.Relation}}<span class="text-capitalize" ng-if="item.IsEmergencyContact">( Emergency Contact )</span>
+                                                    </div>
+                                                    <div class="org-events-body" style="height:218px;">
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Name</label><span class="pull-left">{{item.FirstName}}  {{item.LastName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Address</label><span class="pull-left">{{item.Address1}}</span>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="org-event-info clearfix" ng-if="item.Address2!=null">
+                                                            <label class="pull-left"></label><span class="pull-left">{{item.Address2}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">City</label><span class="pull-left">{{item.City}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Country</label><span class="pull-left">{{item.CountryName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">State</label><span class="pull-left">{{item.StateName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Zip Code</label><span class="pull-left">{{item.ZipCode}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Email</label><span class="pull-left">{{item.Email}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Phone (H)</label><span class="pull-left">{{item.PhoneNumber}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Phone (M)</label><span class="pull-left">{{item.CellNumber | phoneNumber}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-click="updateFamilyInfo(item)" title="edit"> Edit</i>
+                                                    <i class="fa fa-trash" ng-click="deleteFamilyInfo(item)" title="Delete"> Delete</i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-include src="'AngularApp/src/Player/views/familyInformationSlider.html'"></ng-include>
+                        </div>
+                    </li>
+                    <!--Sport info-->
+                    <li ng-controller="SportInformationCtrl" id="sportsinformation">
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Sport Information</span>
+                        <div id="sportInfoId" class="wrap-accordian">
+                            <div class="panel-body">
+                                <div class="clearfix"></div>
+                                <div class="events-div-wrapper clearfix" ng-show="sportsInfoList.length">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 evt-repeat-div" ng-repeat="s in sportsInfoList track by $index" style="height:525px;">
+                                                <div class="org-events-div p-doc-item">
+                                                    <div class="org-events-title nTitle text-center">
+                                                        Biography <span ng-show="s.SportName">({{s.SportName}})</span>
+                                                    </div>
+                                                    <div class="org-events-body org-events-body2">
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Position</label>
+                                                            <span class="pull-left" ng-repeat="p in s.PlayerPositionNames track by $index"> {{$index>0?',':''}} {{p}}</span>
+                                                            <span class="pull-left" ng-repeat="psec in s.PlayerPositionNamesSecondary track by $index"> {{$index>0?',':''}} , {{psec}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix" ng-if="s.HitterTypeIds.length!=0">
+                                                            <label class="pull-left">Hitter Type</label><span class="pull-left" ng-show="HitterTypeNames.length!=0" ng-repeat="p in s.HitterTypeNames track by $index"> {{$index>0?',':''}} {{p}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Draft Team</label><span class="pull-left">{{s.DraftTeam}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Draft Year</label><span class="pull-left">{{s.DraftYear?s.DraftYear:''}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Draft League</label><span class="pull-left">{{s.DraftLeague}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Draft Position</label><span class="pull-left">{{s.DraftPositionName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix" ng-repeat="d in s.PlayerDominantSides">
+                                                            <label class="pull-left">{{d.DominantPlaceName}}</label><span class="pull-left">{{d.DominantType}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Preferred Jersey Number</label><span class="pull-left">{{s.PreferredJerseyNumber}}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div style="padding:15px;">
+                                                        <label>Biography</label>
+                                                        <span class="me-line"></span>
+                                                    </div>
+                                                    <div class="org-events-body" style=" height: 200px !important; overflow-y: scroll;">
+                                                        <pre> {{s.Biography}}</pre>
+                                                        <br />
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-click="_editSportsInfo(s)" title=" edit"> Edit</i>
+                                                    <!--<i class="fa fa-trash" ng-click="_deleteSportsInfo(item.UserDocId)" title="Delete"> Delete</i>-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-include src="'AngularApp/src/Player/views/sportInformationSlider.html'"></ng-include>
+                        </div>
+                    </li>
+                    <!-- Uniform -->
+                    <li>
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up" ng-click="CallUniformTab()"></i>Uniform Sizes</span>
+                        <div id="UniformId" class="wrap-accordian" ng-controller="UniformSettingCtrl">
+                            <div class="panel-body thisTab">
+                                <button class="btn btn-save pull-right" style="margin-bottom:10px;" ng-click="SaveUniform()">Save</button>
+                                <div class="clearfix"></div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="row-centered">
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="col-xs-2 form-group">
+                                                            <label>Jersey No:</label>
+                                                        </div>
+                                                        <div class="col-xs-4 col-sm-4 form-group">
+                                                            <input class="form-control" type="number" value="{{currentPlayerJerseyNum}}" ng-model="currentPlayerJerseyNum" maxlength="3" min="0" readonly/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-md-6" ng-repeat="item in UniformList track by $index">
+                                                    <div class="row">
+                                                        <div class="col-xs-2 form-group">
+                                                            <label>{{item.Name}}</label>
+                                                        </div>
+                                                        <div class="col-xs-10 col-sm-8 form-group">
+                                                            <div class="modifiedNB" ng-if="item.SizeType==='number'" style="width:135px;display:inline-block;text-align:right">
+                                                                <input kendo-numeric-text-box k-min="1" k-max="20" ng-model="item.SizeMeasurement" />
+                                                            </div>
+                                                            <select ng-if="item.SizeType==='size'" ng-model="item.SizeMeasurement" ng-options="item.Id as item.Value for item in sizeTypeList" class="form-control">
+                                                                <option value="">Select</option>
+                                                            </select>
+                                                        </div>
+                                                        <input type="hidden" ng-model="item.UserUniformId" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--PreviousTeam-->
+                    <li>
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Previous Teams</span>
+                        <div ng-controller="PreviousTeamInformationCtrl" id="PreTeamInfo" class="wrap-accordian">
+                            <div class="panel-body">
+                                <button class="btn btn-add pull-right" ng-click="AddPreviousTeam()"><i class="fa fa-plus"></i> Add New</button>
+                                <div class="clearfix"></div>
+                                <div class="events-div-wrapper clearfix">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4  col-lg-3 evt-repeat-div" ng-repeat="play in PreTeamList track by $index" style="height:245px">
+                                                <div class="org-events-div">
+                                                    <div class="org-events-title nTitle text-center" title="{{play.OrganizationName}}">
+                                                        {{play.OrganizationName}}
+                                                    </div>
+                                                    <div class="org-events-body" style="height:176px;">
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Sport</label><span class="pull-left">{{play.PrevSportsName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Team Name</label><span class="pull-left">{{play.PrevTeamName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Coach Name</label><span class="pull-left">{{play.PrevCoachName}}</span><span style="font-size:11px;" ng-if="play.CoachPhoneNumber != null"> ({{play.CoachPhoneNumber | phoneNumber}})</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Positions</label><span class="pull-left">{{play.PrevPositionName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Team Skill</label><span class="pull-left">{{play.TeamSkillLevelName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Age Level</label><span class="pull-left">{{play.AgeLevelName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Coach Ph.no.</label><span class="pull-left">{{play.CoachPhoneNumber | phoneNumber}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-click="updatePreTeamInfo(play)" title=" edit"> Edit</i>
+                                                    <i class="fa fa-trash" ng-click="deletePreviousTeam(play.PreviousTeamId)" title="Delete"> Delete</i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-include src="'AngularApp/src/Player/views/previousTeamSlider.html'"></ng-include>
+                        </div>
+                    </li>
+                    <!--AcademicInfo-->
+                    <li id="academicinfo">
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Academic Information</span>
+                        <div ng-controller="AcademicInformationCtrl" id="AcademicInfo" class="wrap-accordian">
+                            <div class="panel-body">
+                                <button class="btn btn-add pull-right" ng-click="AddAcademicInfo()"><i class="fa fa-plus"></i> Add New</button>
+                                <div class="clearfix"></div>
+                                <div class="events-div-wrapper clearfix academic-div" ng-show="AcademicInfoList.length">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4  col-lg-3 evt-repeat-div" ng-repeat="academic in AcademicInfoList track by $index" style="height: 435px; ">
+                                                <div class="org-events-div">
+                                                    <div class="org-events-title nTitle text-center" title="{{academic.InstitutionName}}">
+                                                        {{academic.InstitutionName}}
+                                                    </div>
+                                                    <div class="org-events-body" style="height:378px">
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Graduation Year</label><span class="pull-left">{{academic.CompletedYear}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Address</label><span class="pull-left">{{academic.Address1}}</span>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="org-event-info clearfix" ng-if="academic.Address2!=null">
+                                                            <label class="pull-left"></label><span class="pull-left">{{academic.Address2}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">City</label><span class="pull-left">{{academic.City}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Country</label><span class="pull-left">{{academic.CountryName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">State</label><span class="pull-left">{{academic.StateName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Zip Code</label><span class="pull-left">{{academic.ZipCode}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">School Type</label><span class="pull-left">{{academic.InstitutionType}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Counselor</label><span class="pull-left">{{academic.Counselor}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Counselor Ph. no.</label><span class="pull-left">{{academic.CounselorPhoneNumber}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Email</label><span class="pull-left">{{academic.CounselorEmail}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">GPA</label><span class="pull-left">{{academic.GPA}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">SAT Score</label><span class="pull-left">{{academic.SATScore}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">ACT Score</label><span class="pull-left">{{academic.ACTScore}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Achievement</label><span class="pull-left">{{academic.Acheivement}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Extra Activity</label><span class="pull-left">{{academic.ExtraActivity}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Volunteer</label><span class="pull-left">{{academic.Volunteer}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Visibility Mode</label><span class="pull-left">{{academic.VisibilityName}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-click="updateAcademicInfro(academic)" title=" edit"> Edit</i>
+                                                    <i class="fa fa-trash" ng-click="deleteAcademicInfo(academic.AcademicInfoId)" title="Delete"> Delete</i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ng-include src="'AngularApp/src/Player/views/academicInformationSlider.html'"></ng-include>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- TopTen College -->
+                    <!--<li>
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Top 10 Universities or Colleges</span>
+                        <div ng-controller="TopTenCollegeUniversityCtrl" id="TopTenCollege" class="wrap-accordian">
+                            <div class=" panel-body">
+                                <button class="btn btn-add pull-right" ng-click="AddTopTenCollege()"><i class="fa fa-plus"></i> Add New</button>
+                                <div class="clearfix"></div>
+                                <div class="events-div-wrapper clearfix" ng-show="GetCollegeList.length">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4  col-lg-3 evt-repeat-div" ng-repeat="toptenclg in GetCollegeList track by $index" style="height:170px">
+                                                <div class="org-events-div">
+                                                    <div class="org-events-title nTitle text-center" title="{{toptenclg.CollegeName}}">
+                                                        {{toptenclg.CollegeName}}
+                                                    </div>
+                                                    <div class="org-events-body">
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">College Priority</label><span class="pull-left">{{toptenclg.CollegePriority}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Financial Aid</label><span class="pull-left">{{toptenclg.FinancialAid}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Major Subject</label><span class="pull-left">{{toptenclg.MajorSubject}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">VisibilityMode</label><span class="pull-left">{{toptenclg.VisibilityName}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-click="updateTotenCollege(toptenclg)" title=" edit"> Edit</i>
+                                                    <i class="fa fa-trash" ng-click="deleteCollegeChoise(toptenclg.CollegeChoiceId)" title="Delete"> Delete</i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ng-include src="'AngularApp/src/Player/views/universityInformationSlider.html'"></ng-include>
+                            </div>
+                        </div>
+                    </li>-->
+                    <!-- Professional Contact -->
+                    <li>
+                        <span class="k-link"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>Professional Contact</span>
+                        <div ng-controller="ProfessionalInformationCtrl" id="ProfesionalInfo" class="wrap-accordian">
+                            <div class="panel-body">
+                                <button class="btn btn-add pull-right" ng-click="AddProfessionalInformation()"><i class="fa fa-plus"></i> Add New</button>
+                                <div class="clearfix"></div>
+                                <div class="events-div-wrapper clearfix" ng-show="GetProfessionInfo.length">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4  col-lg-3 evt-repeat-div" ng-repeat="agent in GetProfessionInfo track by $index" style="height:250px">
+                                                <div class="org-events-div">
+                                                    <div class="org-events-title nTitle text-center" title="{{agent.AgentFirstName}} {{agent.AgentLastName}}">
+                                                        {{agent.AgentFirstName}} {{agent.AgentLastName}}
+                                                    </div>
+                                                    <div class="org-events-body">
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Company</label><span class="pull-left">{{agent.AgentCompany}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Email</label><span class="pull-left">{{agent.Email}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Phone</label><span class="pull-left">{{agent.PhoneNumber | phoneNumber }}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Address</label><span class="pull-left">{{agent.Address1}}   {{agent.Address2}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">City</label><span class="pull-left">{{agent.City}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">State</label><span class="pull-left">{{agent.StateName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Country</label><span class="pull-left">{{agent.CountryName}}</span>
+                                                        </div>
+                                                        <div class="org-event-info clearfix">
+                                                            <label class="pull-left">Zip Code</label><span class="pull-left">{{agent.ZipCode}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <i class="fa fa-pencil" ng-click="updateProfessionalInfo(agent)" title=" edit"> Edit</i>
+                                                    <i class="fa fa-trash" ng-click="deletePersCont(agent.AgentId)" title="Delete"> Delete</i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ng-include src="'AngularApp/src/Player/views/personalContactSlider.html'"></ng-include>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+       
+
+        <ng-include-partial src='AngularApp/src/CommonUser/views/profileVideoPlaySlider.html'></ng-include-partial>
+
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerImageUploadSlider.html'></ng-include-partial>
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerProfileVideoUploadSlider.html'></ng-include-partial>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    })
+    $("input[type='image']").click(function () {
+        $("input[id='my_file']").click();
+    });
+    $(document).ready(function () {
+        $("#panelbar").kendoPanelBar({
+            expandMode: "multiple"
+        });
+    });
+   
+    $('.btn-toggle').click(function () {
+        if ($(this).find('.btn-primary').size() > 0) {
+            $(this).find('.btn').toggleClass('btn-primary');
+        }
+        $(this).find('.btn').toggleClass('btn-default');
+    });
+    $("#add-sport").on('hiden', function () {
+        var scope = angular.element($("#sportInfoId")).scope();
+        scope._newSports = {};
+        scope.$apply();
+    });
+</script>
+<script>
+    function readImageName() {
+        var imageName = '';
+        var files = document.getElementById("uploadFile").files;
+        for (var i = 0; i < files.length; i++)
+            imageName = (files[i].name);
+        $('#txtDocName').val(imageName)
+        var scope = angular.element($("#plaDoc")).scope();
+        scope.$apply(function () {
+            scope.PerDocument.DocName = imageName;
+        });
+    }
+    $(document).on('change', '.btn-file :file', function () {
+        var input = $(this),
+            numFiles = input.get(0).files ? input.get(0).files.length : 1,
+            label = input.val().replace(/\\/g, '/').replace(/.*\//, '');
+        input.trigger('fileselect', [numFiles, label]);
+    });
+    $(document).ready(function () {
+        $('.btn-file :file').on('fileselect', function (event, numFiles, label) {
+            var input = $(this).parents('.input-group').find(':text'),
+                log = numFiles > 1 ? numFiles + ' files selected' : label;
+            if (input.length) {
+                input.val(log);
+            } else {
+                if (log) alert(log);
+            }
+        });
+    });
+    $(window).load(function () {
+        //called when key is pressed in textbox
+        $(".intValidation").keypress(function (e) {
+            //if the letter is not digit then display error and don't type anything
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                //display error message
+                $("#errmsg").html("Digits Only").show().fadeOut("slow");
+                return false;
+            }
+        });
+
+        //$('.open-mld').on('click', function () {
+        //    $('.media-link-div').toggle();
+        //});
+
+
+    });
+</script>

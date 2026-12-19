@@ -1,0 +1,51 @@
+﻿<div id="UserDocumentInPlayerTracker" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="UserDocumentInPlayerTrackerTitleBar">
+            <div class="row">
+                <div class="pull-left">User Documents</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="UserDocumentInPlayerTrackerCompExp" ng-click="UserDocumentInPlayerTrackerCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="UserDocumentInPlayerTrackerCloseBtn" ng-click="UserDocumentInPlayerTrackerCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="UserDocumentInPlayerTrackerBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="modal-body">
+                    <ul class="display-list">
+                        <li ng-repeat="d in _userDocList track by $index">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="user-badge">
+                                        <div class="square" style="border:none">
+                                            <img ng-src="{{d.ThumbImagePath}}" class="img-max">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <span class="title-label">{{d.DocName}}</span>
+                                    <div class="clearfix"></div>
+                                    <span class="detail-label">{{d.DocumentTypeName}}</span>
+                                    <div class="clearfix"></div>
+                                    <span class="detail-label">
+                                        <a href="" ng-click="_previewImageDoc(d.DocumentPath)" ng-show="d.FileType.indexOf('image') != -1">Preview</a>
+                                    </span>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <a href="" ng-click="_downloadUserDoc(d.OrgPlayerDocId, d.PhysicalDocumentName)" class="bth btn-save pull-right text-center">Download</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li ng-show="_userDocList.length==0">No Documents Found</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

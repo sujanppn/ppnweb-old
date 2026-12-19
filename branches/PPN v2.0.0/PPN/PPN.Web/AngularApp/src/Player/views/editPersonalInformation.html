@@ -1,0 +1,341 @@
+﻿
+<div class="row b-wrap">
+
+    <form name="personalinformation">
+        <div class="profile-user-box row">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="col-xs-12 col-md-4  col-md-offset-1 user-badge  pro-info-field">
+                        <div class="clearfix">
+                            <div class="col-sm-6 col-md-12">
+                                <h4>Profile Image</h4>
+                                <div class="avatar-w">
+                                    <div class='image-wrapper' ng-click="openUploadImageSlider()">
+                                        <img class="img-responsive img-circle profile-pic-user" alt="Package 1" ng-src="{{UserProfileImage2}}" data-toggle="modal" id="ProfilePic" data-target="#myModal" />
+
+                                        <div class='hover-mask' data-toggle="modal" data-target="#myModal">
+                                            <div class="u-disp">
+                                                <img src="Content/assets/images/ppn/camera-icon.png">
+                                                <span class="upload-text">UPLOAD</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="sub-avatar-buttons">
+                                    <ul class="user-btns text-center">
+                                        <li ng-click="UploadProfileVideo()">
+                                            <button class="btn btn-small btn-block btn-new"><i class="fa fa-film"></i> Profile Video</button>
+                                        </li>
+                                    </ul>
+
+                                </div>
+
+
+                                <div class='checkbox-wrapper text-center' data-toggle="modal" id="statusswitchedit" style="margin-bottom:20px;">
+                                    <div class='checkbox-wrapper info row' data-toggle="modal" id="statusswitch">
+                                        <div ng-click="AvailableChange()" class="available-status margin-top-10">
+                                            <div class="text-center">
+                                                <div class="clearfix inline-block">
+                                                    <div class="available-status__dot pull-left margin-right-5" ng-style="{'background-color': PerInfo.UserUnavailable.InjuredStatusColor};"></div>
+                                                    <span class="available-status__text available-status__text--bold  available-status__text--underline text-right fs-12 pull-left  margin-right-5">{{mode}}</span>
+                                                    <span class="text-left pull-left" ng-if="PerInfo.AvailableState !=''"><a href="#" data-title='{{PerInfo.UnAvailabilityNote}}' bs-tooltip="StateNotes" class="info fs-11 available-status__text available-status__text--bold available-status__text--blue">{{PerInfo.AvailableState}}</a></span>
+                                                </div>
+
+                                            </div>
+                                            <div ng-if="ReturnEndDate !=''" class="available-status__text available-status__text--bold fs-11 margin-top-5 info">{{ReturnEndDate}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-12">
+                                <hr style="margin-bottom:10px;margin-top:0px;" />
+                            </div>
+                            <div class="col-sm-6 col-md-12">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <button class="btn btn-add pull-left" ng-click="addNewSportsInfo()"><i class="fa fa-plus"></i> Add New Sport</button>
+                                            </div>
+                                            <div class="form-group col-xxs-12 col-xs-6 col-md-12 ">
+                                                <div class="clearfix">
+                                                    <div class="text-left">
+                                                        <label for="fname">Sport</label>
+                                                        <select class="form-control dropdownPading" ng-model="PerInfo.SportsId" ng-options="spid.SportsId as spid.SportsName for spid in GetSportList"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-12">
+                                        <hr style="margin-bottom:10px;margin-top:0px;" />
+                                    </div>
+
+                                    <div class="col-xxs-12 col-xs-6 col-md-12 form-group">
+                                        <div class="clearfix">
+                                            <div class="text-left">
+                                                <label for="fname">Email</label>
+                                                <input type="text" class="form-control" placeholder="Email" value="{{PerInfo.Email}}" ng-model="PerInfo.Email" readonly="readonly">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxs-12 col-xs-6 col-md-12 form-group">
+                                        <div class="clearfix">
+                                            <div class="text-left">
+                                                <label for="fname">Graduation Year</label>
+                                                <input type="text" class="form-control" placeholder="High School Graduation" value="{{PerInfo.HighSchoolGraduation}}" ng-model="PerInfo.HighSchoolGraduation">
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <hr style="margin-bottom:10px;margin-top:0px;" />
+                                    </div>
+
+
+                                    <!--<div class="col-xs-6 col-md-12 form-group">
+                                        <div class="clearfix">
+                                            <div class="text-left">
+                                                <label for="fname">Parent Email(1)</label>
+
+                                                <div class="padding-left-15 input-like-div">{{PerInfo.ParentEmail1}}</div>
+                                             </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-12  form-group">
+                                        <div class="clearfix">
+                                            <div class="text-left">
+                                                <label for="fname">Parent Email(2)</label>
+                                                <div class="padding-left-15 input-like-div">{{PerInfo.ParentEmail2}}</div>
+                                            </div>
+                                        </div>
+                                    </div>-->
+
+
+                                    <div class="col-xxs-12 col-xs-6 col-md-12  form-group" ng-repeat="item in ListOfGuardians track by $index">
+                                        <div class="clearfix">
+                                            <div class="text-left">
+                                                <label for="fname">Parent Email({{$index+1}})</label>
+                                                <div class="padding-left-15 input-like-div">{{item.GuardianEmail}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-xxs-12 col-xs-6 col-md-12 form-group text-left">
+                                        <div class="clearfix  alert-info padding-15">
+                                            <label>Note :</label><div class="info">Parent Email (1) and (2) can be defined in Family Information section.</div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <script>
+                                        $('.av-readmore').click(function () {
+                                            var ht = $('#availability-note');
+
+                                            if (ht.css('height') == '100px') {
+                                                ht.css('height', 'auto');
+                                                $("#txtShowMore").text('Show less');
+                                            }
+                                            else {
+                                                ht.css('height', '100px');
+                                                $("#txtShowMore").text('Show more..');
+                                            }
+                                        });
+                                    </script>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 visible-xs visible-sm">
+                        <hr style="margin-bottom: 10px; margin-top: 0px;" />
+                    </div>
+                    <div class="col-xs-12 col-md-6">
+                        <div class="clearfix pro-info-field">
+                            <div class="col-xxs-12 col-xs-6 form-group">
+                                <label for="fname">First Name<span style="color:red" ng-show="personalinformation.firstname.$error.required">*</span></label>
+                                <input type="text" class="form-control" placeholder="First Name" ng-model="PerInfo.FirstName" required name="firstname">
+                            </div>
+
+                            <div class="col-xxs-12 col-xs-6 form-group">
+                                <label for="lname">Last Name<span style="color:red" ng-show="personalinformation.lastname.$error.required">*</span></label>
+                                <input type="text" class="form-control" placeholder="Last Name" ng-model="PerInfo.LastName" name="lastname" required>
+                            </div>
+
+                            <div class="col-xxs-12 col-xs-6 form-group">
+                                <label for="gender" style="display: inline-block;margin-right:42px; ">Gender</label><br />
+                                <div class="btn-group" ng-model="PerInfo.Gender" bs-radio-group style="border: 1px solid rgb(161, 199, 218);margin-left:20px;">
+                                    <label class="btn btn-default male"><input type="radio" class="btn btn-primary" value="M"> Male</label>
+                                    <label class="btn btn-default female"><input type="radio" class="btn btn-default" value="F"> Female</label>
+                                </div>
+                            </div>
+
+                            <div class="col-xxs-12 col-xs-6 form-group">
+                                <label for="ethnicity">Ethnicity</label>
+                                <select ng-model="PerInfo.Ethnicity" class="form-control dropdownPading" ng-options="e.Id as e.Value for e in EthnicityList">
+                                    <option value="">-- Select --</option>
+                                </select>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row pro-info-field">
+                                            <div class="col-xxs-12 col-xs-6 form-group" id="dob">
+                                                <label for="fname">Date of Birth (MM/DD/YYYY)<span style="color:red" ng-show="personalinformation.dateofbirth.$error.required">*</span></label>
+                                                <!--<input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="PerInfo.DateOfBirth" style="width:100%;" class="dateFormat" name="dateofbirth" />-->
+                                                <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="PerInfo.DateOfBirth" style="width:100%;" />
+                                            </div>
+                                            <div class="col-xxs-12 col-xs-6  form-group">
+                                                <label>Phone Number</label>
+                                                <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" placeholder="Phone Number" ng-model="PerInfo.PhoneNumber" />
+                                            </div>
+                                            <div class="clearfix"></div>
+
+                                            <div class="col-xxs-12 col-xs-6  form-group">
+                                                <label for="state">City<span style="color:red">*</span></label>
+                                                <input ng-model="PerInfo.City" class="form-control dropdownPading" />
+                                            </div>
+                                            <div class='col-xxs-12 col-xs-6 form-group'>
+                                                <label for="state">State<span style="color:red">*</span></label>
+                                                <select ng-model="PerInfo.StateId" class="form-control dropdownPading" ng-options="e.Id as e.Value for e in StateList">
+                                                    <option value="">-- Select --</option>
+                                                </select>
+                                            </div>
+                                            <div class="clearfix"></div>
+
+                                            <div class="col-xxs-12 col-xs-6 form-group">
+                                                <label for="NCAANumber">NCAA Number</label>
+                                                <input type="text" class="form-control" placeholder="NCAA Number" ng-model="PerInfo.NCAANumber">
+                                            </div>
+                                            <div class="col-xxs-12 col-xs-6 form-group">
+                                                <label for="LacrosseNumber">Lacrosse Number</label>
+                                                <input type="text" class="form-control" placeholder="Lacrosse Number" ng-model="PerInfo.LacrosseNumber">
+                                            </div>
+                                            <div class="clearfix"></div>
+
+                                            <div class="col-xxs-12 col-xs-6 form-group">
+                                                <label for="FacebookURL">Facebook URL</label>
+                                                <input type="text" class="form-control" placeholder="Facebook URL" ng-model="PerInfo.FacebookURL">
+                                            </div>
+                                            <div class="col-xxs-12 col-xs-6 form-group">
+                                                <label for="InstagramURL">Instagram URL</label>
+                                                <input type="text" class="form-control" placeholder="Instagram URL" ng-model="PerInfo.InstagramURL">
+                                            </div>
+                                            <div class="clearfix"></div>
+
+                                            <div class="col-xxs-12 col-xs-6 form-group">
+                                                <label for="TwitterURL">Twitter URL</label>
+                                                <input type="text" class="form-control" placeholder="Twitter URL" ng-model="PerInfo.TwitterURL">
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-xxs-12 col-xs-6  form-group">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <label>Height</label>
+                                                    </div>
+                                                    <div class="col-xs-12">
+                                                        <div class="clearfix">
+                                                            <div class="inline-block pull-left text-left" style=" margin-right: 3%;">
+                                                                <input kendo-numeric-text-box k-min="3" k-max="7" k-ng-model="value" ng-model="PerInfo.HeightFeet" k-format="'#'" ng-blur="calculateBmi()" style=" max-width: 77px;" />
+                                                                <label style="margin-bottom: 0; ">FT</label>
+                                                            </div>
+
+                                                            <div class="inline-block pull-left text-left">
+                                                                <input kendo-numeric-text-box k-min="0" k-max="11" ng-model="PerInfo.HeightInch" k-format="'#'" ng-blur="calculateBmi()" style=" max-width: 77px;" />
+                                                                <label style="margin-bottom: 0;">IN</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class='col-xxs-12 col-xs-6  form-group'>
+                                                <div class="row">
+                                                    <div class="col-xs-12">
+                                                        <label>Weight</label>
+                                                    </div>
+                                                    <div class="col-xs-12">
+                                                        <div class="clearfix">
+                                                            <div class="inline-block pull-left text-left" style=" margin-right: 3%;">
+                                                                <input kendo-numeric-text-box k-min="20" k-max="700" ng-model="PerInfo.Weight" k-format="'#'" ng-blur="calculateBmi()" style="max-width: 80px;" />
+                                                            </div>
+                                                            <div class="inline-block pull-left text-left kg-lg-wrapper customcss">
+                                                                <div class="clearfix">
+                                                                    <div class="btn-group pull-left" ng-model="PerInfo.WeightUnit" bs-radio-group style="border: 1px solid rgb(161, 199, 218); border-radius: 2px; ">
+                                                                        <label class="btn btn-default lb binfo active"><input type="radio" class="btn btn-primary" value="10" ng-click="calculateBmi1()"> lbs</label>
+                                                                        <!--<label class="btn btn-default kg binfo"><input type="radio" class="btn btn-default" value="7" ng-click="calculateBmi1()" disabled="disabled"> Kg</label>-->
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class='col-xxs-12 col-xs-12  form-group'>
+                                                <div class="row">
+                                                    <div class="col-xs-12">
+                                                        <label>Evaluation Visibility Control</label>
+                                                    </div>
+                                                    <div class="col-xs-12">
+                                                        <div class="clearfix" style="padding-left:15px;">
+                                                            <input id="showEvaluation" type="checkbox" class="form-control col-xs-1 padding-right-0 k-checkbox" ng-model="PerInfo.ShowEvaluation" style="margin-right:0" />
+                                                            <label for="showEvaluation" class="col-xs-10 k-checkbox-label padding-right-0" style="margin-right:0; font-weight:normal;">
+                                                                Make visible to all coaches of all sports 
+                                                            </label>
+                                                        </div>
+                                                        <div>
+                                                            <div class="clearfix  alert-info padding-15">
+                                                                <label>Note :&nbsp; </label>
+                                                                <div class="info">
+                                                                    By default your evaluation is visible to coaches of same sports only. If you are involved in multiple sports, you can enable this feature to make your evaluation visible to coaches of multiple sports.
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div>
+
+                                            <div class="col-xxs-12 col-xs-6  col-sm-8 form-group cal-slider">
+                                                <div class="clearfix">
+                                                    <label>Daily Calorie Target [cal]</label>
+                                                    <div class="clearfix"></div>
+                                                    <div class="cal-slider-pos-correction clearfix">
+                                                        <div style="margin-bottom: 20px; margin-right: 11px;" class="pull-left" kendo-slider k-min="800" k-max="5000" ng-model="PerInfo.DailyCalorieTarget" title="test test" id="calorie"></div>
+                                                        <div class="pull-left thisinput-wrapper" style="position:relative;top:-5px;">
+                                                            <input kendo-numeric-text-box k-min=" 800" k-max="5000" k-format="'#.'" ng-model="PerInfo.DailyCalorieTarget" class="thisinput" style="max-width: 90px;" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xxs-12 col-xs-6 col-sm-4">
+                                                <div class="row text-center">
+                                                    <div class="form-group profile-bmi">
+                                                        <div class="bmi-div">
+                                                            <span class="bmi-value">{{BMI |number:2}}</span>
+                                                            <span class="bmi-number">BMI</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</div>

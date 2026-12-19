@@ -1,0 +1,819 @@
+﻿
+<style>
+    .k-widget.k-dropdown:not([class *='k-recur-']) {
+        width: 100%;
+    }
+
+    .playerEvalPlayerDetail ul li:first-child, .playerEvalPlayerDetail ul li:nth-child(3) {
+        border-right: none;
+    }
+
+    .search-player {
+        position: relative;
+    }
+
+        .search-player > input {
+            width: 100% !important;
+            border-radius: 4px 4px 0px 0px !important;
+            padding-right: 40px !important;
+        }
+
+        .search-player i {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+        }
+
+    .checkboxalign > div:first-child {
+        background: #f3f3f3;
+    }
+
+    #listScroll .pl-list {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .activity-set-detail-wraper {
+        border: none;
+    }
+
+    .activity-gen-info .k-dropdown-wrap.k-state-default > span.k-input > div > span {
+        height: 19px !important;
+        line-height: 23px;
+    }
+
+    .prg-exe-activity-set {
+        position: relative;
+    }
+
+        .prg-exe-activity-set .act-rating-wrapper {
+            position: absolute;
+            right: 5px;
+            top: 0px;
+        }
+
+        .prg-exe-activity-set .act-rating > i {
+            font-size: 15px !important;
+        }
+
+    .fa-star.rated {
+        color: #FF8C21;
+    }
+
+    .agi-evl-control {
+        border: 1px solid #e6e7e8;
+    }
+
+    .activity-section__list-detail > div {
+        min-height: 60px !important;
+    }
+
+    @media screen and (max-width:991px) {
+        .prg-exe-activity-set {
+            padding-top: 40px;
+        }
+    }
+    /*.activity-gen-info + .activity-gen-info-detail {
+            display:none;
+        }
+        .activity-gen-info.active + .activity-gen-info-detail {
+            display: block;
+        }*/
+    .total-eval-wrapper {
+        padding-top: 0px !important;
+    }
+
+    .aawaj_section {
+        border-radius: 5px;
+        background: #f5f5f5;
+        padding: 20px;
+        margin-bottom: 5px;
+        margin-top: 10px;
+        display: inline-block;
+    }
+
+        .aawaj_section h4 {
+            text-transform: uppercase;
+            color: #777;
+            font-size: 15px;
+            margin-top: 0;
+        }
+
+        .aawaj_section textarea {
+            background: #fff !important;
+            min-height: 200px;
+            margin-bottom: 20px;
+            font-size: 13px !important;
+        }
+
+
+    .coach-only_notes textarea {
+        background: #e6e6e6 !important;
+        border: none !important;
+    }
+
+        .coach-only_notes textarea:hover, .coach-only_notes textarea:focus {
+            background: #ececec !important;
+        }
+    /*.summation_wrap label{
+        font-weight: normal;
+        font-size:12px;
+    }*/
+</style>
+
+<div>
+    <div id="EvaluationPageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="EvaluationPageSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{_tryoutDetail.EventTitle}} <span>(Tryout Players Evaluation)</span></div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="EvaluationPageSliderCompExp" ng-click="EvaluationPageSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="EvaluationPageSliderCloseBtn" ng-click="EvaluationPageSliderCloseBtn()" ng-if="isTryOutModule">
+                            <i class="fa fa-times"></i>
+                        </span>
+                        <span class="callSlide" id="EvaluationPageSliderCloseBtnFromOther" ng-click="EvaluationPageSliderCloseBtnFromOther()" ng-if="isOtherModule">
+                            <i class="fa fa-times"></i>
+                        </span>
+                        <!-- <a class="k-button k-scheduler-cancel margin-right-20" style="margin-top:3px;" ng-click="EvaluationPageSliderCloseBtnFromOther()" ng-if="isOtherModule">Close</a>-->
+
+                    </div>
+                </div>
+            </div>
+            <div id="EvaluationPageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px; overflow-x: hidden;">
+                <div class="row">
+                    <div ng-cloak id="eval_content" ng-if="tryoutPlayerList.length>0">
+
+                        <div class="col-xs-4 col-sm-3">
+                            <div class="clearfix">
+                                <div class="playerEvalPlayerDetail">
+                                    <div class="col-xs-12">
+                                        <div class="row search-wrap">
+                                            <div class="search-all input-group pro-info-field" style="width:100%">
+                                                <button class="btn btn-add margin-right-5" ng-click="_getPlayerListSlider()" ng-show="isAdminHideShow"><i class="fa fa-plus"></i> Add Player</button>
+                                            </div>
+                                        </div>
+
+                                        <div style="display:none;">
+                                            <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+                                                <li role="presentation" data-ng-repeat="opt in positionList" data-ng-click="AddSelect(opt)"><a role="menuitem" tabindex="-1" href="" ng-animate="">{{opt.Value}}</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <ul id="listScroll">
+                                                <li><a class="clearfix"><span>No.</span><span>Player Name</span></a></li>
+                                                <li class="clearfix padding-0"></li>
+                                                <li class="search-player">
+                                                    <input class="form-control" type="text" placeholder="Player Name / No." ng-model="searchPlayers" />
+                                                    <i class="fa fa-search"></i>
+                                                </li>
+                                                <li ng-repeat="p in tryoutPlayerList | filter:searchPlayers track by $index" ng-click="loadPlayerData(p.JerseyNumber,p.TryOutId, $event)" class="pl-list" id="try-{{p.TryOutId}}">
+                                                    <span class="clearfix">
+                                                        <span class="EvalPlayerId margin-right-5" ng-if="p.TryOutNumber">
+
+
+
+                                                            <span ng-if="currentProgramTypeCode=='TRYOUT'"><span ng-show="p.TryOutNumber"> #{{p.TryOutNumber}}</span></span>
+                                                            <span ng-if="currentProgramTypeCode!=='TRYOUT'">#{{p.JerseyNumber}} </span>
+
+
+                                                        </span>
+                                                        <span class="EvalPlayerName">{{p.FullName}}</span>
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-8 col-sm-9">
+                            <div class="row">
+
+                                <div class="checkboxalign">
+
+                                    <!--Tryout player details-->
+                                    <div class="row padding-top-10 padding-bottom-10">
+                                        <div class="col-xs-12 col-sm-9 col-md-10">
+                                            <div class="row">
+                                                <div class="col-xs-4 col-sm-3 col-md-2">
+                                                    <div class="row">
+                                                        <div class="tryout-avatar avatar-w text-center">
+                                                            <img ng-src="{{_tryoutDetail.UserProfileImage}}" alt="" class="img-max nav-user-photo" style="max-width:100px;margin-right:15px;">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8 col-sm-9 col-md-10">
+                                                    <div class="clearfix">
+                                                        <!--<div class="col-xs-12">
+                                                           <div class="row r-page-title-wraper rptw-evaluation">
+                                                                <div class="r-page-title-firstspan" style="margin-right:10px;"> {{_tryoutDetail.TryOutNumber}} {{_tryoutDetail.FullName}} <span class="address">{{_tryoutDetail.PositionName}}</span></div><br />
+                                                            </div>
+                                                        </div>-->
+                                                        <div class="profile-main-info profile-general-info row">
+                                                            <ul class="col-xs-12 col-md-6">
+                                                                <li class="padding-0">
+                                                                    <div class="r-page-title-wraper rptw-evaluation">
+                                                                        <div class="r-page-title-firstspan" style="margin-right:10px;">
+
+                                                                            <span ng-if="currentProgramTypeCode=='TRYOUT'"> <span ng-show="_tryoutDetail.TryOutNumber"> #{{_tryoutDetail.TryOutNumber}}</span> </span>
+                                                                            <span ng-if="currentProgramTypeCode!='TRYOUT'">#{{currentPlayerJerseryNumber}} </span>
+
+                                                                            {{_tryoutDetail.FullName}}
+                                                                            <span class="address">{{_tryoutDetail.PositionName}}</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                                <li class="clearfix"><label class="labelTagPE fs-12">Born</label><span class="info fs-12">{{_tryoutDetail.BirthDate | date: 'MM/dd/yyyy'}} (Age : {{_tryoutDetail.Age}})</span> </li>
+                                                                <li class="clearfix eval-li"><label class="labelTagPE  fs-12">Height / Weight </label> <span class="info fs-12 margin-left-0">{{_tryoutDetail.HeightString}} &nbsp;/&nbsp;  {{_tryoutDetail.Weight}}</span></li>
+                                                                <li class="clearfix"><label class="labelTagPE  fs-12">Evaluating Coach :</label><strong> {{_userFullName}}</strong></li>
+                                                            </ul>
+
+                                                            <ul class="col-xs-12 col-md-6">
+                                                                <li class="clearfix eval-li visible-xs visible-sm" ng-repeat="d in _tryoutDetail.SportsDominants track by $index"><label class="labelTagPE">{{d.Name}}</label> <span class="info fs-12">{{d.Value}}</span></li>
+                                                                <li class="clearfix"><label class="labelTagPE">Graduate</label><span class="info fs-12">{{_tryoutDetail.GraduationYear}}</span></li>
+                                                                <li class="clearfix"><label class="labelTagPE">Current Teams</label> <span class="info fs-12">{{_tryoutDetail.SeasonTeamName}}</span></li>
+                                                                <li class="clearfix"><label class="labelTagPE">Position </label><span class="info fs-12"> {{_tryoutDetail.OtherPositions==null?'N/A':_tryoutDetail.OtherPositions.toString()}}</span></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class='col-xs-12 col-sm-3 col-md-2 text-center eval-vis-section cstknb-wrapper'>
+                                            <div class="clearfix">
+                                                <div class="text-center knob-holder customKnob cstKnb-evaluation">
+
+                                                </div>
+                                                <!--<div class="clearfix"></div>-->
+                                                <!--<div class="text-center col-xs-12 evaltotallabel-wrapper"><label class="top5  evaltotallabel">Total</label></div>-->
+                                                <!--<div class="clearfix"></div>-->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="eval-btn-set clearfix">
+                                        <div class="pull-right margin-right-5">
+                                            <button type="button" class="btn btn-save btn-offer" ng-if="_evtData.ProgramTypeCode=='TRYOUT'" ng-click="setOffer()">Offer</button>
+
+                                            <button class="btn btn-save" ng-show="_tryoutDetail.IsEvaluationComplete" ng-click="_markAsComplete(false)">Undo Complete</button>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="clearfix">
+                                        <!--Activity Group tabs-->
+                                        <ul class="tabs nav nav-pills">
+                                            <li ng-repeat="t in _tryoutDetail.ActivityGroup track by $index">
+                                                <a ng-click="switchActivityGroupTab(t.Id)" actid="{{t.Id}}" actname="{{t.Value}}" class="mytab text-capitalize {{$first?'current':''}}">{{t.Value}}</a>
+                                            </li>
+                                        </ul>
+
+                                        <div class="thisTab boxWrapper" id="activitySection">
+                                            <div class="clearfix">
+                                                <div class="col-xs-12 col-md-12 margin-bottom-10">
+                                                    <button class="btn btn-add margin-right-5 pull-right" ng-show="!IsActivityGroupComplete" ng-click="_allActivityWiseComplete()">Set All As Complete</button>
+                                                    <button class="btn btn-add margin-right-5 pull-right" ng-show="IsActivityGroupComplete" ng-click="_allActivityWiseUndoComplete()">Undo All Complete</button>
+                                                </div>
+                                                <div class="col-xs-12 col-md-12 margin-bottom-10">
+                                                    <div class="total-eval-wrapper clearfix">
+                                                        <div class="pull-right" ng-if="_tryoutDetail.UseScore==true">
+                                                            <span class="fs-16">{{_activityDetail.ActivityGroupName}} : </span>
+                                                            <Strong>{{_activityDetail.GroupAverageScore}}</Strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div ng-if="_activityDetail.Activities.length == 0">
+                                                    No Activities.
+                                                </div>
+
+                                                <div class="col-xs-12">
+                                                    <div class="row">
+                                                        <!--Section loop-->
+                                                        <section class=" activity-section margin-bottom-20" ng-repeat="d in _activityDetail.EvaluationGroups track by $index">
+
+
+
+
+                                                            <div class="activity-section__header do-hover padding-15 margin-bottom-5 clearfix" data-toggle="collapse" data-target="#eval-list{{d.Id}}">
+                                                                <div class="pull-left nTitle fs-16">{{d.Value}}</div>
+                                                                <div class="pull-right">
+                                                                    <i class="fa fa-fw fa-angle-down fs-20" aria-hidden="true"></i>
+                                                                </div>
+                                                            </div>
+
+                                                            <!--Activity loop-->
+                                                            <div class="activity-section__panel clearfix collapse in" id="eval-list{{d.Id}}">
+
+                                                                <div class="activity-set-detail-wraper" ng-repeat="a in evalGroupActivities[$index] track by $index">
+
+                                                                    <div class="activity-gen-info clearfix">
+                                                                        <div class="col-xs-12 col-sm-6">
+                                                                            <div class="row">
+                                                                                <div class="col-xs-12">
+                                                                                    <span class="agi-title hover-link" ng-click="_previewActivity(a.ActivityId, a.ActivityMasterId)">{{a.ActivityName}}</span>
+                                                                                    <span ng-if="a.Tempo" class="info">({{a.Tempo}})</span>
+                                                                                </div>
+                                                                                <div class="col-xs-12 info"><span>({{a.SetCount}} Sets &nbsp;&nbsp; {{a.RepCount}} Reps)</span></div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-xs-12 col-sm-2">
+                                                                            <!--<span class="label label-success" ng-if="a.IsComplete">Completed</span>-->
+                                                                            <span class="label label-success" style="cursor:pointer" ng-if="a.IsComplete" ng-click="_activityWiseUndoComplete(a)">Undo Complete</span>
+                                                                            <span class="label label-success" style="cursor:pointer" ng-if="!a.IsComplete" ng-click="_activityWiseComplete(a)">Set As Complete</span>
+                                                                            <span class="label label-warning" ng-if="a.IsSkipped">Skipped</span>
+                                                                        </div>
+
+                                                                        <!--<div class="agi-width-control"><label>Accuracy</label></div>-->
+                                                                        <div class="col-xs-12 col-sm-4" ng-show="_tryoutDetail.UseScore==true">
+
+
+                                                                            <div ng-show="!_tryoutDetail.IsEvaluationComplete && !a.IsComplete && !a.IsSkipped">
+
+
+                                                                                <select kendo-drop-down-list
+                                                                                        ng-model="a.EvaluationPoint"
+                                                                                        k-options="measurementValueOptions" class="agi-evl-control"
+                                                                                        ng-change="saveEvaluationPoint(a.EvaluationPoint, a.ActivityId)"></select>
+                                                                            </div>
+
+
+
+                                                                            <div ng-show="(_tryoutDetail.IsEvaluationComplete || a.IsComplete || a.IsSkipped) && a.EvaluationPoint > -1">
+                                                                                <div class="prg-exe-user-info-sec-small__user-eval prg-exe-user-info-sec-small__user-eval--blue pull-right">
+                                                                                    <div class="inline-block">
+                                                                                        <b>{{a.EvaluationPoint}}</b>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="pull-right" style="line-height: 37px;">
+                                                                                    <div class="pull-left margin-right-15">Evaluation</div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!--measured value inputs-->
+                                                                    <div class="clearfix margin-top-10 activity-gen-info-detail">
+                                                                        <section class="activity-section margin-bottom-20">
+                                                                            <div class="activity-section__panel clearfix">
+                                                                                <div class="activity-section__list">
+                                                                                    <div class="activity-section__list-detail clearfix">
+                                                                                        <div class="padding-left-15 padding-right-15" style="padding-top:15px; padding-bottom:30px">
+                                                                                            <div class="prg-exe-activity-set">
+
+                                                                                                <div class="clearfix" ng-if="_tryoutDetail.IsEvaluationComplete == false">
+
+                                                                                                    <div class="pull-left padding-right-10 fs-12 padding-bottom-10" style="width:135px;min-height:1px;" ng-hide="a.IsComplete || a.IsSkipped">
+                                                                                                        <div ng-show="a.AllowMultiRepsMeasurement">
+                                                                                                            <ppn-counter value="a.Sets"
+                                                                                                                         min="1"
+                                                                                                                         max="99999"
+                                                                                                                         innerlabel="'SET '"></ppn-counter>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                    <div class="pull-left" ng-show="(a.MeasurementType || a.MeasurementType2 || a.MeasurementType3)">
+                                                                                                        <div class="prg-exe-activity-set__measurement pull-left  margin-bottom-5 margin-right-10" ng-show="a.UseSet==true && !a.IsComplete && !a.IsSkipped">
+                                                                                                            <div class="pull-left margin-bottom-5">
+                                                                                                                <label class="pull-left  top5 text-right" style="width:35px;">Reps</label>
+                                                                                                                <div class="prg-exe-activity-set__measurement-input-wrapper pull-right">
+                                                                                                                    <input type="number" class="form-control" min="0" ng-model="a.Reps">
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                            <!--<div class="pull-left show-on-small"></div>-->
+                                                                                                        </div>
+                                                                                                        <div class="pull-left">
+                                                                                                            <!--Measurements-->
+                                                                                                            <div class="pull-left" ng-hide="a.IsComplete || a.IsSkipped">
+                                                                                                                <div class="prg-exe-activity-set__measurement clearfix" ng-if="a.MeasurementType">
+                                                                                                                    <label class="pull-left  margin-right-15 top5 text-right">{{a.MeasurementType}}</label>
+                                                                                                                    <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+
+                                                                                                                        <!--<input type="number" class="form-control" min="0" ng-model="a.MeasuredValue" ng-if="a.MeasurementUnit!='Yes/No'">-->
+
+                                                                                                                        <input type="number" class="form-control" string-to-number ng-model="a.MeasuredValue" ng-if="a.MeasurementUnit!='Yes/No'" ng-keyup="getCurrentActivityOnKeyUp(a,'MeasuredValue',a.UnitDateType1);">
+
+                                                                                                                        <input type="checkbox" ng-model="a.MeasuredValue"
+                                                                                                                               kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'"
+                                                                                                                               ng-if="a.MeasurementUnit=='Yes/No'" />
+                                                                                                                    </div>
+                                                                                                                    <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13" ng-if="a.MeasurementUnit!='Yes/No'">
+                                                                                                                        {{a.MeasurementUnit}}
+                                                                                                                    </div>
+                                                                                                                </div>
+                                                                                                                <div class="prg-exe-activity-set__measurement clearfix top5" ng-if="a.MeasurementType2">
+                                                                                                                    <label class="pull-left  margin-right-15 top5 text-right">{{a.MeasurementType2}}</label>
+                                                                                                                    <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                                                                        <input type="number" class="form-control"  string-to-number ng-model="a.MeasuredValue2" ng-if="a.MeasurementUnit2!='Yes/No'" ng-keyup="getCurrentActivityOnKeyUp(a,'MeasuredValue2',a.UnitDateType2);">
+                                                                                                                        <input type="checkbox" ng-model="a.MeasuredValue2"
+                                                                                                                               kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'"
+                                                                                                                               ng-if="a.MeasurementUnit2=='Yes/No'" />
+                                                                                                                    </div>
+                                                                                                                    <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13" ng-if="a.MeasurementUnit2!='Yes/No'">
+                                                                                                                        {{a.MeasurementUnit2}}
+                                                                                                                    </div>
+                                                                                                                </div>
+                                                                                                                <div class="prg-exe-activity-set__measurement clearfix top5" ng-if="a.MeasurementType3">
+                                                                                                                    <label class="pull-left  margin-right-15 top5 text-right">{{a.MeasurementType3}}</label>
+                                                                                                                    <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                                                                        <input type="number" class="form-control" string-to-number ng-model="a.MeasuredValue3" ng-if="a.MeasurementUnit3!='Yes/No'" ng-keyup="getCurrentActivityOnKeyUp(a,'MeasuredValue3',a.UnitDateType3);">
+                                                                                                                        <input type="checkbox" ng-model="a.MeasuredValue3"
+                                                                                                                               kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'"
+                                                                                                                               ng-if="a.MeasurementUnit3=='Yes/No'" />
+                                                                                                                    </div>
+                                                                                                                    <div class="pull-right prg-exe-activity-set__measurement-unit margin-left-10 top5 fs-13" ng-if="a.MeasurementUnit3!='Yes/No'">
+                                                                                                                        {{a.MeasurementUnit3}}
+                                                                                                                    </div>
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                        <div class="clearfix"></div>
+                                                                                                        <div style="margin-top:40px;margin-bottom:40px;" ng-hide="a.IsComplete || a.IsSkipped">
+                                                                                                            <div class="prg-exe-activity-set__btn-group text-center">
+                                                                                                                <button class="btn btn-add margin-bottom-0" ng-click="logActivityData(a)" style="width: 335px; margin-left: -18px; ">
+                                                                                                                    <span ng-if="a.UseSet==true">SUBMIT LOG</span>
+                                                                                                                    <span ng-if="a.UseSet==false && !a.MeasuredValue && !a.MeasuredValue2 && !a.MeasuredValue3">SUBMIT LOG</span>
+                                                                                                                    <span ng-if="a.UseSet==false && (a.MeasuredValue || a.MeasuredValue2 || a.MeasuredValue3)">UPDATE</span>
+                                                                                                                </button>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                    <!--<div class="act-rating-wrapper">
+                                                                                                        <div class="act-rating margin-left-0">
+                                                                                                            <i class="fa fa-fw fa-star rated"></i>
+                                                                                                            <i class="fa fa-fw fa-star rated"></i>
+                                                                                                            <i class="fa fa-fw fa-star rated"></i>
+                                                                                                            <i class="fa fa-fw fa-star"></i>
+                                                                                                            <i class="fa fa-fw fa-star"></i>
+                                                                                                        </div>
+                                                                                                        <div><span class="info fs-11">Good but needs work.</span> </div>
+                                                                                                    </div>-->
+                                                                                                </div>
+
+                                                                                                <!--Activity Log List-->
+                                                                                                <div class="prg-exe-activity-set__measurement-list  clearfix" ng-if="a.UseSet==true">
+                                                                                                    <div class="ppn-panel" id="currentLog_{{a.ActivityId}}">
+                                                                                                        <div class="table-responsive table-scroll">
+                                                                                                            <table class="table table-striped">
+                                                                                                                <thead>
+                                                                                                                    <tr>
+                                                                                                                        <th>S.N.</th>
+                                                                                                                        <th ng-if="a.AllowMultiRepsMeasurement">Sets</th>
+                                                                                                                        <th><span>Reps</span></th>
+                                                                                                                        <th ng-if="a.MeasurementType"><span>{{a.MeasurementType}}</span></th>
+                                                                                                                        <th ng-if="a.MeasurementType2"><span>{{a.MeasurementType2}}</span></th>
+                                                                                                                        <th ng-if="a.MeasurementType3"><span>{{a.MeasurementType3}}</span></th>
+                                                                                                                        <th>Logged Date</th>
+                                                                                                                        <th></th>
+                                                                                                                    </tr>
+                                                                                                                </thead>
+                                                                                                                <tbody>
+                                                                                                                    <tr class="attendee-list-item" ng-repeat="item in a.ActivitySets track by $index">
+                                                                                                                        <td class="sn">{{$index + 1}}.</td>
+                                                                                                                        <td ng-if="a.AllowMultiRepsMeasurement">{{item.SetOrder}}</td>
+                                                                                                                        <td ng-if="a.UseSet==true">{{item.Reps}}</td>
+                                                                                                                        <td ng-if="a.MeasurementType"><span>{{item.MeasuredValue}}</span><span ng-show="a.MeasurementUnit!='Yes/No'"> {{a.MeasurementUnit}}</span></td>
+                                                                                                                        <td ng-if="a.MeasurementType2"><span>{{item.MeasuredValue2}}</span><span ng-show="a.MeasurementUnit2!='Yes/No'"> {{a.MeasurementUnit2}}</span></td>
+                                                                                                                        <td ng-if="a.MeasurementType3"><span>{{item.MeasuredValue3}}</span><span ng-show="a.MeasurementUnit3!='Yes/No'"> {{a.MeasurementUnit3}}</span></td>
+                                                                                                                        <td>{{a.EventStartDate}}</td>
+                                                                                                                        <td>
+                                                                                                                            <span ng-show="_tryoutDetail.IsEvaluationComplete == false"><i class="fa fa-fw fa-times-circle notThisClass fs-18 do-hover" ng-click="deleteActivityLog(item.ActivitySetId, a)"></i></span>
+                                                                                                                        </td>
+                                                                                                                    </tr>
+                                                                                                                </tbody>
+                                                                                                            </table>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+
+                                                                                                <div class="prg-exe-activity-set__measurement-list clearfix" ng-if="a.UseSet!=true && a.LoggedDate && (a.MeasuredValue || a.MeasuredValue2 || a.MeasuredValue3)">
+                                                                                                    <div class="ppn-panel" id="currentLog_{{a.ActivityId}}">
+                                                                                                        <!--<div class="clearfix padding-left-5 padding-right-5 padding-top-5 padding-bottom-5">
+                                                                                                            <div class="pull-left">
+                                                                                                                <span class="info"><i class="fa fa-calendar"></i> {{a.LoggedDate  | date: 'MM/dd/yyyy' : 'UTC'}}</span>
+                                                                                                            </div>
+                                                                                                        </div>-->
+                                                                                                        <div class="table-responsive table-scroll">
+                                                                                                            <table class="table table-striped">
+                                                                                                                <thead>
+                                                                                                                    <tr>
+                                                                                                                        <th>S.N.</th>
+                                                                                                                        <th ng-if="a.MeasurementType"><span>{{a.MeasurementType}}</span></th>
+                                                                                                                        <th ng-if="a.MeasurementType2"><span>{{a.MeasurementType2}}</span></th>
+                                                                                                                        <th ng-if="a.MeasurementType3"><span>{{a.MeasurementType3}}</span></th>
+                                                                                                                        <th>Logged Date</th>
+                                                                                                                    </tr>
+                                                                                                                </thead>
+                                                                                                                <tbody>
+                                                                                                                    <tr>
+                                                                                                                        <td class="sn">1.</td>
+                                                                                                                        <td ng-if="a.MeasurementType"><span>{{a.MeasuredValue}}</span><span ng-show="a.MeasurementUnit!='Yes/No'"> {{a.MeasurementUnit}}</span></td>
+                                                                                                                        <td ng-if="a.MeasurementType2"><span>{{a.MeasuredValue2}}</span><span ng-show="a.MeasurementUnit2!='Yes/No'"> {{a.MeasurementUnit2}}</span></td>
+                                                                                                                        <td ng-if="a.MeasurementType3"><span>{{a.MeasuredValue3}}</span><span ng-show="a.MeasurementUnit3!='Yes/No'"> {{a.MeasurementUnit3}}</span></td>
+                                                                                                                        <td>{{a.EventStartDate}}</td>
+                                                                                                                    </tr>
+                                                                                                                </tbody>
+                                                                                                            </table>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+
+                                                                                                <!--Activity Wise Set as complete,skip,-->
+                                                                                                <!--<div class="col-xs-12 margin-bottom-20 padding-10 margin-top-20 footer-btn-set">
+                                                                                                    <div class="row text-center">
+                                                                                                        <div class="inline-block">
+                                                                                                            <span class="btn btn-add margin-bottom-0" ng-if="a.IsSkipped" ng-click="_undoSkippedCurrentActivity()">Undo Skip</span>
+                                                                                                        </div>
+                                                                                                        <div ng-if="a.UseSet==true" class="inline-block">
+                                                                                                            <span class="btn btn-close margin-bottom-0" ng-if="!a.IsSkipped && (!a.ActivitySets || !a.ActivitySets.length) && !a.IsComplete"
+                                                                                                                    ng-click="_skipCurrentActivity()">Skip</span>
+                                                                                                            <span class="btn btn-add  margin-bottom-0" ng-if="!a.IsComplete && !a.IsSkipped"
+                                                                                                                    ng-click="_setAsCompleteCurrentActivity()">Set As Complete</span>
+                                                                                                        </div>
+                                                                                                        <div ng-if="a.UseSet!=true" class="inline-block">
+                                                                                                            <span class="btn btn-close  margin-bottom-0" ng-click="_skipCurrentActivity()" ng-if="!a.IsSkipped && !a.IsComplete">Skip</span>
+                                                                                                            <span class="btn btn-add margin-bottom-0" ng-click="_setAsCompleteCurrentActivity()" ng-if="!a.IsComplete && !a.IsSkipped">Set As Complete</span>
+                                                                                                        </div>
+                                                                                                        <div class="inline-block">
+                                                                                                            <span class="btn btn-add margin-bottom-0" ng-if="a.IsComplete" ng-click="_setAsIncompleteCurrentActivity()">Undo Complete</span>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="prg-exe-activity-set__detail-description margin-top-30" ng-show="activityDescription">
+                                                                                                    <div class="nTitle fs-15 text-uppercase margin-bottom-10">Description</div>
+                                                                                                    <pre style="color: #636262">{{activityDescription}}</pre>
+                                                                                                </div>-->
+
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </section>
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-xs-12" ng-if="_tryoutDetail.UseScore==true">
+                                                                    <div class="pull-right eval-total-wrapper">
+                                                                        <span>Sub total for <strong>{{d.Value}}</strong>  : </span>
+                                                                        <strong>{{calculateEvaluationPerGroup($index)}}</strong>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </section>
+                                                    </div>
+                                                </div>
+                                                <div class="aawaj_section">
+                                                    <div class="row">
+                                                        <div class="col-md-12 col-sm-12">
+                                                            <div class="coach-only_notes">
+                                                                <h4>Coaches Only Notes : </h4>
+                                                                <textarea class="form-control margin-top-10" ng-model="pbTemplateSummary.CoachNotes"></textarea>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-md-12 col-sm-12 summation_wrap margin-top-20">
+                                                            <h4>Player Feedback:</h4>
+                                                            <div class="row">
+                                                                <div class="col-xs-12">
+                                                                    <label>Strengths</label>
+                                                                    <textarea class="form-control" ng-model="pbTemplateSummary.Strength"></textarea>
+                                                                </div>
+
+                                                                <div class="col-xs-12">
+                                                                    <label>Weaknesses</label>
+                                                                    <textarea class="form-control" ng-model="pbTemplateSummary.Weakness"></textarea>
+                                                                </div>
+
+                                                                <div class="col-xs-12">
+                                                                    <label>Action Plan</label>
+                                                                    <textarea class="form-control" ng-model="pbTemplateSummary.ActionPlan"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-12 margin-top-10 margin-bottom-10 text-center">
+                                                            <button class="btn btn-save" ng-click="savePbTemplateCoachSummary()">Save Summary And Notes</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="clearfix"></div>
+
+                        <!--Accuracy Modal-->
+                        <div class="modal fade" id="accuracyModal" tabindex="-1" role="dialog" aria-labelledby="accuracyModalLabel">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                        <h4 class="modal-title" id="accuracyModalLabel">{{currentTab}} Accuracy ({{currentAccuracy.ActivityName}})</h4>
+                                    </div>
+                                    <div class="modal-body text-center">
+                                        <div class='eval-vis-section img-thumbnail thisTab'>
+                                            <div class="text-center knob-holder modifiedNB modifiedNB2">
+                                                <div class="row form-group">
+                                                    <div class="col-md-6 modifiednb" style="margin-top:5px;">
+                                                        <span style="width: 105px; display: inline-block; text-align: left;"> Strikes : </span>
+                                                        <input kendo-numeric-text-box k-min="0" k-max="10000" ng-model="currentAccuracy.Strikes" k-format="'#'" style="width:123px;" ng-change="onAccuracyChange()" />
+                                                    </div>
+                                                    <div class="col-md-6 modifiednb" style="margin-top:5px;">
+                                                        <span style="width: 105px; display: inline-block; text-align: left;"> Balls : </span>
+                                                        <input kendo-numeric-text-box k-min="0" k-max="10000" ng-model="currentAccuracy.Balls" k-format="'#'" style="width: 123px;" ng-change="onAccuracyChange()" />
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix top10"></div>
+                                                <input knob knob-data="currentAccuracy.Percentage" knob-options="knobOptions" class="dial">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                                        <button type="button" class="btn btn-save" ng-click="setAccuracy()">Ok</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script type="text/x-kendo-template" id="colorValueTemplate">
+                            <div style="height: 25px; width: 75px; overflow: hidden;">
+                                <span style="height: 25px; width: 50px; float: right;background-color:{{dataItem.EvaluationColor}};text-align:left;text-indent:-30px">{{dataItem.DisplayText}}</span>
+                            </div>
+                        </script>
+                        <script type="text/x-kendo-template" id="colorOptionTemplate">
+                            <div style="height:25px;width:75px; overflow: hidden;">
+                                <span style="height: 25px; width: 50px; float: right;background-color:{{dataItem.EvaluationColor}};text-align:left;text-indent:-26px">{{dataItem.DisplayText}}</span>
+                            </div>
+                        </script>
+
+                        <script type="text/x-kendo-template" id="colorValueTemplate2">
+                            <div style="height:25px;overflow:hidden;">
+                                <span>{{dataItem.DisplayText}}</span>
+                            </div>
+                        </script>
+                        <script type="text/x-kendo-template" id="colorOptionTemplate2">
+                            <div style="height: 25px; overflow: hidden;">
+                                <span class="k-state-default">{{dataItem.DisplayText}}</span>
+                            </div>
+                        </script>
+
+                        <!--Edit Registrar Modal-->
+                        <div class="modal fade" id="contractModal" tabindex="-1" role="dialog" aria-labelledby="contractModalLabel" aria-hidden="true" data-backdrop="static">
+                            <div class="modal-dialog" style="width:600px !important;">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                        <h4 class="modal-title" id="contractModalLabel">{{_registrantEditModel.FullName}}</h4>
+                                    </div>
+
+                                    <div class="modal-body pro-info-field clearfix">
+                                        <div class="col-xs-12">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-4 tryout-img-wrap">
+                                                    <img ng-src="{{userImg}}" class="img-thumbnail tryout-img" alt="" />
+                                                </div>
+                                                <div class="col-xs-12 col-sm-8">
+                                                    <div class="row">
+                                                        <div class="col-xs-4 form-group"><label>Phone Number</label></div>
+                                                        <div class="col-xs-8 form-group">
+                                                            <span>{{_registrantEditModel.PhoneNumber}}</span>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-xs-4 form-group">
+                                                            <label>Email</label>
+                                                        </div>
+                                                        <div class="col-xs-8 form-group">
+                                                            <span>{{_registrantEditModel.Email}}</span>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-xs-4 form-group">
+                                                            <label class="top5">Position</label>
+                                                        </div>
+                                                        <div class="col-xs-8 form-group registrantView">
+                                                            <select kendo-drop-down-list
+                                                                    k-data-text-field="'Value'"
+                                                                    k-data-value-field="'Id'"
+                                                                    k-data-source="positionDataSource"
+                                                                    ng-model="_registrantEditModel.OfferedPositionId"></select>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-xs-4 form-group">
+                                                            <label class="top5">Other Positions</label>
+                                                        </div>
+                                                        <div class="col-xs-8 form-group registrantView">
+                                                            <select kendo-multi-select
+                                                                    k-data-source="positionDataSource"
+                                                                    k-data-text-field="'Value'"
+                                                                    k-data-value-field="'Id'"
+                                                                    ng-model="_registrantEditModel.OtherPositionIds"></select>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="col-xs-12  col-sm-10 col-sm-offset-2">
+                                                    <div class="row">
+                                                        <div class="col-xs-4 form-group">
+                                                            <label class="top5">Attendance</label>
+                                                        </div>
+                                                        <div class="col-xs-8 form-group yesNoTab">
+                                                            <input type="checkbox" kendo-mobile-switch ng-model="_registrantEditModel.HasAttended"
+                                                                   k-on-label="'YES'" k-off-label="'NO'">
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-xs-4 form-group">
+                                                            <label class="top5">Tryout Number</label>
+                                                        </div>
+                                                        <div class="col-xs-8 form-group">
+                                                            <!--@*<input type="text" class="form-control" placeholder="Tryout Number" ng-model="_registrantEditModel.TryOutNumber">*@-->
+                                                            <input type="text" id="maxMemberAllowed" name="maxMemberAllowed" ng-model="_registrantEditModel.TryOutNumber" kendo-numeric-text-box k-format="'#'" k-min="1" k-max="999" />
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-xs-4 form-group">
+                                                            <label class="top5">Paid</label>
+                                                        </div>
+                                                        <div class="col-xs-8 form-group yesNoTab">
+                                                            <input type="checkbox" kendo-mobile-switch ng-model="_registrantEditModel.Paid" k-on-label="'YES'" k-off-label="'NO'">
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-xs-4 form-group">
+                                                            <label class="top5">Amount</label>
+                                                        </div>
+                                                        <div class="col-xs-8 form-group">
+                                                            <input kendo-numeric-text-box ng-model="_registrantEditModel.Amount" placeholder="Amount" k-format="'c'" />
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-xs-4 form-group">
+                                                            <label class="top5">Contract Status</label>
+                                                        </div>
+                                                        <div class="col-xs-8 form-group top5">
+                                                            {{_registrantEditModel.ContractStatusName}}
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-xs-4 form-group" ng-if="hasAttendedFlag">
+                                                            <label class="top5">Evaluation Result</label>
+                                                        </div>
+                                                        <div class="col-xs-5 form-group registrantView" ng-if="hasAttendedFlag">
+                                                            <select kendo-drop-down-list
+                                                                    k-data-text-field="'Value'"
+                                                                    k-data-value-field="'Id'"
+                                                                    k-data-source="contractStatusDataSource"
+                                                                    ng-model="_registrantEditModel.ContractStatusId"></select>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <!--@*<button type="button" class="btn btn-submit pull-left" data-dismiss="modal">Send Contract</button>*@-->
+                                        <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                                        <button type="button" class="btn btn-save" ng-click="SaveRegistrantData()">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div ng-if="tryoutPlayerList.length==0 || tryoutPlayerList==null">
+                        <button class="btn btn-add" ng-click="_getPlayerListSlider()" ng-show="isAdminHideShow"><i class="fa fa-plus"></i> Add Player</button>
+                        <div class="nTitle">No players</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $(document).bind('mousewheel DOMMouseScroll', function (e) {
+        $(document.body).find("[data-role=popup]")
+            .kendoPopup("close");
+    });
+      // $(document).ready(function () {
+        //$('.activity-gen-info').on('click', function () {
+        //    if ($(this).hasClass('active')) {
+        //        $(this).removeClass('active');
+        //    } else {
+        //        $(this).addClass('active');
+        //    }
+
+        //});
+   // });
+</script>

@@ -1,0 +1,42 @@
+﻿
+
+<div class="main-content noPadding">
+    <div class='r-below-header'>
+        <div class='col-xs-12 r-page-title margin-bottom-15'>
+            <h1>{{_viewModel.Title}}</h1>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-xs-12 margin-bottom-10" ng-click="addParent()">
+        <a class="btn btn-add pull-right margin-right-10" href="javascript:void(0);">Add Parent</a>
+    </div>
+    <div class="col-xs-12">
+        <div class="clearfix flex-container">
+
+            <div class="content-box" style="height:auto;">
+                <table class="table table-fixed">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <!--<th>Status</th>-->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in _viewModel.ListOfParents track by $index">
+                            <td>{{item.UserFullName}}</td>
+                            <td>{{item.UserName}}</td>
+                            <td>{{item.UserEmail}}</td>
+                            <!--<td>
+                                <input type="button" value="Cancel" class="btn cancel-off-png" ng-click="cancelChildByParent(item)" />
+                            </td>-->
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+        <ng-include-partial src="AngularApp/src/Player/views/AddParentSlider.html"></ng-include-partial>
+    </div>
+</div>

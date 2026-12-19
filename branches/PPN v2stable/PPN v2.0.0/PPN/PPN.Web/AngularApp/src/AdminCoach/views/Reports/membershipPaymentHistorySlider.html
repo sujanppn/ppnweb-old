@@ -1,0 +1,67 @@
+﻿<div id="MembershipPaymentHistoryAllSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">Payment History</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="MembershipPaymentHistoryAllSliderCompExp" ng-click="MembershipPaymentHistoryAllSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="MembershipPaymentHistoryAllSliderCloseBtn" ng-click="MembershipPaymentHistoryAllSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="MembershipPaymentHistorySliderBody" class="col-xs-12 popupSlideBody"  style="min-height:500px;padding-bottom:100px; height:566px;">
+         
+                <div class="row">
+                    <div class="col-xs-12">
+                        <table class="table table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th width="90px;">Invoice No.</th>
+                                    <th>Organization</th>
+                                    <th>Fee Category</th>
+                                    <th>Membership</th>
+                                    <th>Membership Fee</th>
+                                    <th>Paid Amount</th>
+                                    <th>Paid Date</th>
+                                    <th>Paid Method</th>
+                                    <th>Payment Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in _listOfPaymentHistory">
+                                    <td>{{item.OrgMembershipBillId}}</td>
+                                    <td>{{item.OrganizationName}}</td>
+                                    <td>{{item.MembershipFeeCategory}}</td>
+                                    <td>
+                                        {{item.BillFromDate | date:'MM/dd/yyyy':'UTC'}}-{{item.BillToDate| date:'MM/dd/yyyy':'UTC'}}
+                                        ({{item.MembershipTypeName}})
+                                    </td>
+                                    <td>{{item.MembershipFee | currency}}</td>
+                                    <td>{{item.PaidAmount | currency }}</td>
+                                    <td>
+                                        {{item.PaidDate |  date:'MM/dd/yyyy':'UTC'}}
+                                    </td>
+                                    <td>
+                                        <span ng-if="item.PaymentMethodSystemName=='CashCheck'">
+                                            <span>Cash Check</span>
+                                        </span>
+                                        <span ng-if="item.PaymentMethodSystemName=='CreditCard'">
+                                            <span>Credit Card</span>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {{item.PaymentStatusName}}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+</div>

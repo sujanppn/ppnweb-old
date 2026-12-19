@@ -1,0 +1,634 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_LayoutCoachSPA.cshtml";
+    bool useBundle = true;
+    try { useBundle = bool.Parse(System.Web.Configuration.WebConfigurationManager.AppSettings["UseBundle"]); }
+    catch (Exception) { }
+}
+
+<style media="print">
+    .k-pager-wrap, .noPrint {
+        display: none !important;
+    }
+
+    .yesPrint {
+        display: block;
+    }
+</style>
+
+
+@if (Request.Browser.IsMobileDevice || PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true))
+{
+    <style>
+        .k-scheduler-weekview .k-scheduler-header.k-state-default, .k-scheduler-agendaview .k-scheduler-header.k-state-default, .k-scheduler-dayview .k-scheduler-header.k-state-default, .k-scheduler-monthview .k-scheduler-header.k-state-default {
+            padding-right: 1px !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-widget {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            border-radius: 4px;
+        }
+
+        .repeatField .k-widget.k-dropdown {
+            width: 220px;
+        }
+
+        .k-widget.k-numerictextbox {
+            border: 1px solid #ccc !important;
+        }
+
+        /*.pro-info-field .k-numeric-wrap .k-select {
+                height: 2.214em !important;
+            }
+            .pro-info-field .k-picker-wrap .k-select {
+                height: 2.214em !important;
+            }*/
+        .km-pane-wrapper .k-mobile-list .k-widget {
+            float: none;
+        }
+
+        .for-special .k-widget.k-datepicker.k-header {
+            border: 1px solid #C1BDB8;
+            padding: 0px 12px !important;
+            width: 145px !important;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        .for-special .k-picker-wrap.k-state-default, .for-special .k-picker-wrap.k-state-default {
+            background-color: transparent !important;
+        }
+
+        .for-special .k-picker-wrap.k-state-default {
+            background-color: transparent !important;
+            margin: 0px !important;
+            height: 34px !important;
+            width: 83px !important;
+        }
+
+        .for-special .k-select {
+            line-height: 2.3em !important;
+        }
+
+        .TabEventInformation .k-datepicker, .TabEventInformation .k-timepicker {
+            border-bottom: 1px solid #ccc !important;
+        }
+
+        span.k-widget.k-timepicker.k-header, .k-widget.k-datepicker.k-header {
+            border: 1px solid #ccc;
+            padding: 0px 12px !important;
+        }
+
+        .pro-info-field .k-timepicker .k-input {
+            background-color: rgba(255, 255, 255, 0) !important;
+        }
+
+        .thisTab .k-picker-wrap.k-state-default > .k-select {
+            border-radius: 0px;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-widget, .km-pane-wrapper .k-edit-field > *:not([type="checkbox"]):not([type="radio"]):not(.k-button) {
+            /*min-width: 40%;*/
+            padding: 0px !important;
+            margin: 0;
+            border-radius: 4px;
+            border: 1px solid #f2f3f3;
+            background-color: #f2f3f3 !important;
+        }
+
+        .km-pane-wrapper .k-edit-field > *:not([type="checkbox"]):not([type="radio"]):not(.k-button) {
+            width: 100%;
+            padding: 0 2px !important;
+            margin: 0;
+        }
+
+        .k-mobile-list .k-edit-field [type=radio] {
+            border: 1px solid #ccc !important;
+            font-size: inherit;
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+
+        .k-picker-wrap.k-state-disabled, .k-numeric-wrap.k-state-disabled {
+            border: none !important;
+        }
+
+        .repeatField #recurrenceEditor .k-header {
+            width: 112px !important;
+            height: 34px;
+            padding-left: 5px !important;
+        }
+
+        .repeatField #recurrenceEditor .k-reset li:last-child .k-recur-month-radio, .repeatField .k-reset li:last-child label {
+            margin-right: 16px;
+        }
+
+        .reminder .tabpush {
+            margin: 4px 0 0 52px;
+        }
+
+        .km-pane-wrapper .km-pane .k-mobile-list input {
+            float: none !important;
+        }
+
+        .k-formatted-value.k-recur-count.k-input {
+            padding-left: 5px !important;
+        }
+
+        .k-recur-weekday-checkbox {
+            border: 1px solid #ccc !important;
+        }
+
+        #popwrap {
+            height: auto;
+            overflow-y: initial;
+        }
+
+        .k-window widgetEvent {
+            margin-top: 0px;
+        }
+
+        .k-widget.k-multiselect.k-header {
+            clear: both;
+            display: table;
+            content: "";
+            padding: 4px 0px 1px !important;
+        }
+
+        .forTablet .k-datepicker input, .forTablet .k-timepicker input {
+            margin: 0px;
+        }
+
+        /*.k-widget.k-datepicker.k-header {
+            border-bottom: 1px solid #ccc !important;
+        }*/
+
+        .k-input {
+            height: 32px !important;
+        }
+
+        .k-select {
+            line-height: 2.2em !important;
+        }
+
+        .forTablet .k-numerictextbox {
+            height: 34px !important;
+        }
+
+        .forTablet .k-datepicker input, .forTablet .k-timepicker input {
+            margin-top: 0px !important;
+            margin-right: 0px !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-datepicker .k-select, .km-pane-wrapper .k-mobile-list .k-datetimepicker .k-select, .km-pane-wrapper .k-mobile-list .k-numerictextbox .k-select, .forTablet .k-picker-wrap .k-select, .forTablet .k-numeric-wrap .k-select, .forTablet .k-dropdown-wrap .k-select {
+            line-height: 1.6em !important;
+        }
+
+        .forTablet .k-timepicker {
+            width: 80px !important;
+        }
+
+        .forTablet .k-numerictextbox {
+            padding-top: 0px !important;
+        }
+
+        .tryoutPopupWrap {
+            height: 100% !important;
+            /*padding-bottom: 100px !important;*/
+        }
+
+        .km-pane-wrapper .km-switch {
+            float: none !important;
+            position: relative !important;
+        }
+
+        .mobile-fixs {
+            width: 155px !important;
+        }
+
+        .end-wrapper {
+            padding-left: 5px !important;
+        }
+
+        .padding-left-5 {
+            padding-left: 5px !important;
+        }
+
+        .k-recur-view ul.k-reset {
+            border-color: transparent !important;
+        }
+
+        span.k-icon.k-i-close {
+            position: absolute !important;
+            right: -1px !important;
+            top: 2px !important;
+        }
+
+        .ul[role='listbox'] li.k-button.ng-scope {
+            background-color: #fff !important;
+            border-color: rgba(73, 68, 68, 0.31) !important;
+            color: #4a4a4a !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-state-disabled {
+            height: 30px;
+            background-color: transparent;
+            border: none;
+        }
+
+        .km-pane-wrapper *:not(.k-state-default):not(.k-pager-input) > input:not([type="checkbox"]):not([type="radio"]) {
+            margin: 0px !important;
+        }
+
+        .k-scheduler-edit-form .repeat-wrapper .k-edit-field {
+            width: 100% !important;
+        }
+
+        .repeatField ul.k-reset li {
+            display: block !important;
+        }
+
+        .k-recur-view .k-edit-field label.k-check {
+            border: none !important;
+            float: left;
+            width: 54px !important;
+        }
+
+        .km-pane-wrapper .k-mobile-list .k-recur-view > .k-edit-field .k-check:first-child {
+            margin-top: 0 !important;
+        }
+
+        span.k-widget.k-dropdown.k-header.k-recur-month {
+            float: none !important;
+        }
+
+        ul[role='listbox'].k-reset li.k-button {
+            background-color: #fff !important;
+            border-color: #ccc !important;
+        }
+
+
+        .km-header-custom > div a {
+            display: inline-block !important;
+            min-width: 50px !important;
+        }
+
+        #btnAttendinglist, .k-edit-buttons, .k-header.km-header:not(.km-header-custom) {
+            display: none;
+        }
+
+        .selected-filters {
+            padding: 0 !important;
+        }
+
+        a.k-scheduler-update {
+            padding: 10px !important;
+        }
+
+        ul.km-widget.km-actionsheet li a {
+            color: #4a4a4a !important;
+            word-spacing: 0em;
+        }
+
+        .repeatField div[kendo-recurrence-editor] .k-recur-view > div:first-child + div {
+            margin-top: 0 !important;
+        }
+
+        .playerDetails > li .lastPosition + .js-remove, .clickhereTabHittingLineupCont .jiu-wraper .js-remove {
+            display: inline-block;
+        }
+
+        .date-time-wrapper .k-widget.k-datetimepicker.k-header input.k-input, .date-time-wrapper .k-widget.k-datepicker.k-header input.k-input, .this.pro-info-field .k-numeric-wrap .k-input {
+            width: 100% !important;
+            padding: 0 12px !important;
+        }
+
+        .pro-info-field .k-picker-wrap.k-state-default {
+            height: 34px;
+        }
+
+        .date-time-wrapper .k-widget.k-datetimepicker.k-header, .date-time-wrapper .k-widget.k-datepicker.k-header {
+            padding: 0 !important;
+        }
+
+        textarea.k-textbox, .k-multiselect.k-header {
+            border: 1px solid #f2f3f3 !important;
+        }
+    </style>
+}
+
+@*<link rel='stylesheet' href='~/WebContent/assets/css/main.css'>*@
+<link rel="stylesheet" type="text/css" href="~/Content/assets/fancybox/jquery.fancybox.css" media="screen" />
+<link rel="stylesheet" type="text/css" href="~/Content/assets/fancybox/helpers/jquery.fancybox-thumbs.css" />
+
+<link href="~/Content/css/loading-bar.css" rel="stylesheet" />
+<script src="~/Content/loading-bar.js"></script>
+<script src="~/Scripts/angular-credit-cards.js"></script>
+<script src="~/Scripts/clipboard.min.js"></script>
+<script src="~/Components/Common/FileSaver.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="~/Content/fileupload/angular-file-upload.js"></script>
+@* Scripts/Css which are not compatible for bundling *@
+
+@if (useBundle)
+{
+    <script src="@Scripts.Url("~/bundles/adminCoachIndexJs")"></script>
+}
+else
+{
+    <script src="~/AngularApp/src/AdminCoach/app.js?v=1"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/config.route.js?v=1"></script>
+
+    <script type="text/javascript" src="~/Content/assets/fancybox/jquery.fancybox.js"></script>
+    <script type="text/javascript" src="~/Content/assets/fancybox/helpers/jquery.fancybox-thumbs.js"></script>
+    <script src="~/Content/jquery-imagemapster/jquery.imagemapster.min.js"></script>
+    @*<script src="~/AngularApp/src/Web/src/loading-bar.js"></script>*@
+
+    <script src="~/AngularApp/src/CommonUser/services/AuthServices.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/CoachLicenseManager.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/OrgBillingCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/OrgCurrentBillCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/OrgCreditCardCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/OrgActivePlayerListCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/EventPaymentPlayerCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/JoinEventDetailCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/service/OrgRoleService.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/service/orgLicenseServices.js"></script>
+
+    @* Performance Center Controllers*@
+    <script src="~/AngularApp/src/AdminCoach/controller/PerformanceCenter/PerformanceCenterCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/PerformanceCenter/TickerCtrl.js"></script>
+
+    @* Coach Profile Controllers*@
+
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachProfile/InformationProfileCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachProfile/AddressCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachProfile/DocumentsCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachProfile/FamilyInformationCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachProfile/SportInformationCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachProfile/PreTeamInfoCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachProfile/AcaDemicInformationCtrl.js"></script>
+
+    @* Coach Message Controllers files*@
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachMessage/MessageCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachMessage/MessageSliderForCoachCtrl.js"></script>
+
+    @* Coach Notification Controllers files*@
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachNotification/ShowAllNotificationCtrl.js"></script>
+
+    @* Coach Invitees Controllers files*@
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachInvite/InviteCtrl.js"></script>
+    @* Coach Unsubscribe Controllers files*@
+    <script src="~/AngularApp/src/AdminCoach/controller/CoachUnsubscribe/CoachUnsubscribeCtrl.js"></script>
+
+    @*Organization controller JS Files*@
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgInfoCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgContractTypeCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgMgmtCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgCoachInfoCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgSeasonCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgBankAccountCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrganizationCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgRosterAndGamesCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgPlayerEligibilityCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgKpmAndStatisticsCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgNotificationCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgTickerCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgSponsorCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/SetOrganizationSportsCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgPlayersCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgSeasonTeamCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/PlayerTrackerCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/BasicPrimitives.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgManagementPrintCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/RecruitingCoachCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrganizationSubOrgCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgSmtpMailCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/AddOrgPlayerFromAllPlayerCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrganizationAppCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/CoachMyAppCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgQueuedEmailCtrl.js"></script>
+
+    @*player monthly activity log controller*@
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/playerMonthlyActivityLogCtrl.js"></script>
+
+    @*Team Roster controllers*@
+    <script src="~/AngularApp/src/AdminCoach/controller/TeamRoster/TeamRosterApprovalCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/TeamRoster/TeamRosterBaseballCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/TeamRoster/TeamRosterSoccerCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/TeamRoster/TeamRosterSoftballCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/TeamRoster/TeamRosterHockeyCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/TeamRoster/TeamRosterGeneralCtrl.js"></script>
+
+    @*game management*@
+
+    <script src="~/AngularApp/src/AdminCoach/controller/GameSchedulesCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/GameRosterCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/GameRosterSoccerCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/GameRosterHockeyCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/GameRosterApprovalCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/GameRosterSoftballCtrl.js"></script>
+
+    @*Coach My Team controllers*@
+    <script src="~/AngularApp/src/AdminCoach/controller/MyTeamCtrl.js"></script>
+
+    @*Coach Calendar Controller*@
+    <script src="~/AngularApp/src/AdminCoach/controller/CalendarCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/EventUnSubscribe.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/ProgramBuilder/ProgramBuilderCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/ProgramBuilder/ActivityPreviewCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/ProgramBuilder/ProgramPreviewCtrl.js"></script>
+    @*<script src="~/AngularApp/src/CommonUser/controller/ProgramExecuteCtrl.js"></script>*@
+    <!--PE new-->
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Program/ProgramExecuteCoachCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Program/AddPlayerInProgramExecuteCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/ProgramEvaluationModule.js"></script>
+
+    @*Try out*@
+    <script src="~/AngularApp/src/AdminCoach/controller/TryoutAndEvaluation/TryoutCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/TryoutAndEvaluation/ProgramRegistrantCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/TryoutAndEvaluation/PlayerEvaluationCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/TryoutAndEvaluation/AttendanceContractOfferCtrl.js"></script>
+
+
+    @* End Try out*@
+
+    <script src="~/AngularApp/src/AdminCoach/filter/Range.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/CommonCoachScheduler.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/CommonMyAgenda.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/BaseBallGameStatsCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/GameStatsSoccerCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/CoachPublicProfileCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/ContractModule.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/RedirectPageCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/Survey/SurveyFormViewerCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/Survey/SurveyReportCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/Survey/SurveyReportSliderCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/Survey/SurveyReportSliderViewByParentCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/LocationEntryCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/LocationCtrl.js"></script>
+
+    @* Player Public Profile *@
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerPublicProfile/PlayerPublicProfileCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerPublicProfile/PPPAddressCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerPublicProfile/PPPFamilyInformationCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerPublicProfile/PPPAcademicInformationCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerPublicProfile/PPPSportInformationCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerPublicProfile/CoachChangePlayerAvailableStatusCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerPublicProfile/PlayerCreditCardCaptureByCoachCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/HitterHandicap/HitterHandicapCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/HitterHandicap/HHReportCtrl.js"></script>
+
+
+
+    @*reports js files *@
+    <script src="~/AngularApp/src/AdminCoach/controller/reports/ReportTryOutAdminCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/reports/ReportRankingHeightAndWeightCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/reports/ReportRankingBiometricCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/reports/ReportRankingActivityCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/reports/ReportSurveyCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/reports/ReportSurveyPrintCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/reports/ReportActivityHistoryCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/ReportProgressCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/TryOutDetailsReportPerPlayerCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/SearchModule.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/PaymentEventReportCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/PaymentAndBalanceCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/CoachOrgGroup/CoachOrgGroupsCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/GroupMemberListModel.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgPaymentSettingCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Library/LibraryCtrl.js"></script>
+    <script src="~/Content/jspdf/jspdf.min.js"></script>
+    <script src="~/Content/jspdf/jspdf.plugin.autotable.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/ngJsonExportExcel.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/EmailToRecruitingContactsCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Discount/DiscountCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Discount/AddEditDiscountCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Discount/DiscountSliderCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgMembershipFee/OrgMembershipFee.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgSetupWizardCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/OrganizationProfileSliderCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/angular-youtube-embed.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayYoutubeVideoModule.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/ProfileVideoPlayCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerImagePreviewCtrl.js"></script>
+
+
+    @*Station, Reservation*@
+    <script src="~/AngularApp/src/AdminCoach/controller/OrgStation/OrgStation.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/service/reservationService.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/OrgStation/ReservationCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/PerformanceCenter/CoachChangeAvailableStatusCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/ReportInjuryCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/ReservationReportCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/OrgStation/MyReservationCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/MemberShipPaymentReportCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/GenerateBill/GBPlayerListTemplateCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/OrgStation/ReservationApprovalCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/playerActivityLogPrintCtrl.js"></script>
+
+
+
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerImageUploadCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerDocumentUploadCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/PlayerProfileVideoUploadCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/LicenseWizardSetupCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/ngclipboard.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/LicenseDetailsCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/LicenseUpgradeDowngradeCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/EventReportByUserCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgShareDocument/OrgShareFilesCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/MessageForEnterpriseLicenseCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/OrgOccasion/OrgOccasionCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Reports/GameInjuryReport.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/License/LicenseAssignToPlayerCtrl.js"></script>
+
+    <script src="~/AngularApp/src/AdminCoach/controller/NotificationSetting/NotificationSettingCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/OrgPermission/OrgPermissionCtrl.js"></script>
+
+    <script src="~/AngularApp/src/CommonUser/controller/EventAttendeesPrint.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/Organization/OrgAccessTokenCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/OrgKpm/OrgKpmCtrl.js"></script>
+    <script src="~/AngularApp/src/AdminCoach/controller/SalesagentCommission/SalesAgentComissionCtrl.js"></script>
+    <script src="~/AngularApp/src/CommonUser/controller/Chat/ChatCtrl.js"></script>
+    //<script src="~/AngularApp/src/CommonUser/controller/PlayerActivityLog/ActivityLogEntryCtrl.js"></script>
+
+}
+
+
+<div ng-app="AdminCoachModuleSPA" block-ui="commonBlockUI">
+
+    <div ng-controller="DuePaymentNotificationCtrl" ng-cloak class="noPrint">
+        <div ng-if="_isAdminToShow">
+            <div class="ppn-float-notification-wrapper ppn-float-notification-duebill">
+                <div class="ppn-float-notification" ng-show="_totalPadingAmount>0">
+                    <div class="pfn__close-btn">
+                        <i class="fa fa-fw fa-close fs-20"></i>
+                    </div>
+                    <div class="text-left pfn__text pfn__text--border"><span class="info" style="color: #f7f7f7;"><i class="fa fa-exclamation-circle fs-13 margin-0 margin-right-5" aria-hidden="true"></i> You have pending bills</span></div>
+                    <div class="padding-top-5">
+                        <a class="clearfix text-left do-hover" style="padding-left:20px;display:block;color:#fff;text-decoration:underline;" ng-click="goToPlayerMembershipPayments(_totalPadingAmount);">
+                            Due Amount &nbsp; {{_totalPadingAmount|currency}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="ppn-float-notification-wrapper">
+            @*<div class="ppn-float-notification" coachlicensetrial style="display:none">*@
+            <div class="ppn-float-notification" style="display:none" id="trialNotificationArea">
+                <div class="pfn__close-btn">
+                    <i class="fa fa-fw fa-close fs-20"></i>
+                </div>
+                <div class="padding-top-5">
+                    <div>
+                        <a class="clearfix text-left do-hover" style="display:block;color:#fff;text-decoration:underline;" ng-href="/admin-c#/licenseDetail">
+                            <span class="fs-20 info" style="color:#fff;display:block;"><i class="fa fa-exclamation-triangle margin-right-15" style="color:yellow"></i><span class="trialDays"></span> days trial left</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div inform class="inform-fixed inform-animate inform-shadow"></div>
+
+    <div ng-view></div>
+
+</div>
+<script>
+    $(document).ready(function () {
+
+        $('.pfn__close-btn').on('click', function () {
+            $(this).parent('.ppn-float-notification').hide(300);
+        });
+    });
+</script>

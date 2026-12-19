@@ -1,0 +1,87 @@
+﻿
+<div id="RecruitingCoachCreateSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="RecruitingCoachCreateSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{Heading}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="SaveRrcruitingCoach()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="RecruitingCoachCreateSliderCompExp" ng-click="RecruitingCoachCreateSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="RecruitingCoachCreateSliderCloseBtn" ng-click="RecruitingCoachCreateSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="RecruitingCoachCreateSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix"> </div>
+
+            <div class="row">
+                <div class="col-md-6 add-new-items-hitter form-group">
+                    <label>Coach Name <span style="color:red;">*</span></label>
+                    <input type="text" class="form-control" ng-model="_recruitingCoach.CoachName" />
+                </div>
+
+                <div class="col-md-6 add-new-items-hitter form-group">
+                    <label>Title</label>
+                    <select class="form-control" ng-model="_recruitingCoach.DesignationId" ng-options="t.Id as t.Value for t in TitleList">
+                        <option value="">None..</option>
+                    </select>
+                </div>
+
+
+            </div>
+            <div class="row">
+
+                <div class="col-md-6 add-new-items-hitter form-group">
+                    <label>College/Institute</label>
+                    <input type="text" class="form-control" ng-model="_recruitingCoach.Institute" />
+                </div>
+
+                <div class="col-md-6 add-new-items-hitter form-group">
+                    <label>Address/States/City</label>
+                    <input type="text" class="form-control" ng-model="_recruitingCoach.Address" />
+                </div>
+
+
+            </div>
+            <div class="row">               
+
+                <div class="col-md-6 add-new-items-hitter form-group">
+                    <label>Sports</label>
+                    <select class="form-control" ng-model="_recruitingCoach.SportsId" ng-options="t.Id as t.Value for t in _SportsList">
+                        <option value="">None..</option>
+                    </select>
+                </div>
+
+
+                <div class="col-md-6 add-new-items-hitter form-group">
+                    <label>Email <span style="color:red;">*</span></label>
+                    <input type="text" class="form-control" ng-model="_recruitingCoach.Email" />
+                </div>
+
+               
+            </div>
+
+            <div class="row form-group">
+
+                <div class="col-md-6 add-new-items-hitter  form-group">
+                    <label>Phone</label> 
+                    <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" ng-model="_recruitingCoach.PhoneNo" placeholder="PhoneNumber" required>
+                </div>
+
+                <div class="col-md-6 add-new-items-hitter  form-group">
+                    <label>Note</label>
+                    <textarea rows="5" class="form-control" ng-model="_recruitingCoach.Notes"></textarea>
+                </div>
+            </div>
+
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,263 @@
+billToBePaid Id2021-01-23 6:30:00 AM
+billToBePaid Id2021-01-21 6:30:00 AM
+billToBePaid Id2021-01-12 6:30:00 AM
+billToBePaid Id2021-01-11 6:30:00 AM
+billToBePaid Id2021-01-04 6:30:00 AM
+billToBePaid Id2020-12-31 6:30:00 AM
+billToBePaid Id2020-11-24 6:30:00 AM
+billToBePaid Id2020-10-22 6:30:00 AM
+billToBePaid Id2020-09-01 6:30:00 AM
+billToBePaid Id2020-07-10 6:30:00 AM
+billToBePaid Id2020-06-15 6:30:00 AM
+billToBePaid Id2020-05-28 6:30:00 AM
+billToBePaid Id2020-05-13 6:30:00 AM
+billToBePaid Id2020-05-12 6:30:00 AM
+billToBePaid Id2020-05-11 6:30:00 AM
+billToBePaid Id2020-05-08 6:30:00 AM
+billToBePaid Id2020-05-05 6:30:00 AM
+billToBePaid Id2020-05-04 9:23:45 AM
+billToBePaid Id2020-03-26 6:30:00 AM
+billToBePaid Id2020-03-13 6:30:00 AM
+billToBePaid Id2020-03-12 6:30:00 AM
+billToBePaid Id2020-03-10 6:30:00 AM
+billToBePaid Id2020-02-20 6:30:00 AM
+billToBePaid Id2020-02-17 6:30:00 AM
+billToBePaid Id2020-02-13 6:30:00 AM
+billToBePaid Id2020-02-12 6:30:00 AM
+billToBePaid Id2020-02-10 6:30:00 AM
+billToBePaid Id2020-01-31 6:30:00 AM
+billToBePaid Id2020-01-28 6:30:00 AM
+billToBePaid Id2020-01-22 7:14:13 AM
+billToBePaid Id2020-01-17 6:30:00 AM
+billToBePaid Id2020-01-08 6:30:00 AM
+billToBePaid Id2019-12-13 6:30:00 AM
+billToBePaid Id2019-12-12 6:30:00 AM
+billToBePaid Id2019-12-11 6:30:00 AM
+billToBePaid Id2019-12-10 6:30:00 AM
+billToBePaid Id2019-12-06 6:30:00 AM
+billToBePaid Id2019-12-05 6:30:00 AM
+billToBePaid Id2019-11-19 6:30:00 AM
+billToBePaid Id2019-11-16 6:30:00 AM
+billToBePaid Id2019-11-13 6:30:00 AM
+billToBePaid Id2019-11-12 6:30:00 AM
+billToBePaid Id2019-10-27 10:47:32 AM
+billToBePaid Id2019-10-23 6:30:00 AM
+billToBePaid Id2019-10-22 6:30:00 AM
+billToBePaid Id2019-10-10 6:30:00 AM
+billToBePaid Id2019-10-04 6:30:00 AM
+billToBePaid Id2019-09-26 6:30:00 AM
+billToBePaid Id2019-09-25 6:30:00 AM
+billToBePaid Id2019-09-24 6:30:00 AM
+billToBePaid Id2019-09-23 6:30:00 AM
+billToBePaid Id2019-09-20 6:30:00 AM
+billToBePaid Id2019-09-18 6:30:00 AM
+billToBePaid Id2019-09-17 6:30:00 AM
+billToBePaid Id2019-09-16 6:30:00 AM
+billToBePaid Id2019-09-13 6:30:00 AM
+billToBePaid Id2019-09-12 6:32:36 AM
+billToBePaid Id2019-09-10 6:30:00 AM
+billToBePaid Id2019-09-09 6:30:00 AM
+billToBePaid Id2019-09-06 6:30:00 AM
+billToBePaid Id2019-08-28 6:39:15 AM
+billToBePaid Id2019-08-27 6:30:00 AM
+billToBePaid Id2019-08-26 6:30:00 AM
+billToBePaid Id2019-08-23 6:30:00 AM
+billToBePaid Id2019-08-22 6:30:00 AM
+billToBePaid Id2019-08-21 6:30:00 AM
+billToBePaid Id2019-08-19 6:30:00 AM
+billToBePaid Id2019-08-16 7:08:20 AM
+billToBePaid Id2019-08-15 6:30:00 AM
+billToBePaid Id2019-08-13 6:30:00 AM
+billToBePaid Id2019-08-08 6:30:00 AM
+billToBePaid Id2019-08-07 6:30:00 AM
+billToBePaid Id2019-08-06 6:30:00 AM
+billToBePaid Id2019-08-04 6:30:00 AM
+billToBePaid Id2019-08-02 6:30:00 AM
+billToBePaid Id2019-07-19 6:30:00 AM
+billToBePaid Id2019-07-16 8:03:48 AM
+billToBePaid Id2019-07-15 6:30:00 AM
+billToBePaid Id2019-07-12 6:30:00 AM
+billToBePaid Id2019-07-11 6:30:00 AM
+billToBePaid Id2019-07-10 7:19:41 AM
+billToBePaid Id2019-07-03 6:30:00 AM
+billToBePaid Id2019-06-25 6:30:00 AM
+billToBePaid Id2019-06-20 7:29:21 AM
+billToBePaid Id66For PurposeOrgLicenseAdvance --2019-06-10 5:06:54 AM
+billToBePaid Id2019-06-10 5:06:31 AM
+billToBePaid Id49For PurposeOrgLicenseAdvance --2019-06-06 11:43:24 AM
+billToBePaid Id2019-06-06 11:43:13 AM
+billToBePaid Id2019-06-06 11:22:00 AM
+billToBePaid Id48For PurposeOrgLicenseAdvance --2019-06-06 11:16:16 AM
+billToBePaid Id2019-06-06 11:16:02 AM
+billToBePaid Id2019-06-06 8:39:15 AM
+billToBePaid Id2019-06-06 8:37:26 AM
+billToBePaid Id30For PurposeOrgLicenseAdvance --2019-06-06 5:32:48 AM
+billToBePaid Id2019-06-06 5:32:27 AM
+billToBePaid Id29For PurposeOrgLicenseAdvance --2019-06-05 8:58:33 AM
+billToBePaid Id2019-06-05 8:58:23 AM
+billToBePaid Id2019-06-05 7:33:35 AM
+billToBePaid Id2019-06-05 7:20:53 AM
+billToBePaid Id2019-06-05 7:18:53 AM
+billToBePaid Id2019-06-05 7:18:17 AM
+billToBePaid Id2019-06-05 5:41:38 AM
+billToBePaid Id2019-06-05 5:28:01 AM
+billToBePaid Id2019-06-05 5:23:02 AM
+billToBePaid Id2019-06-05 5:20:27 AM
+billToBePaid Id2019-06-05 5:17:53 AM
+billToBePaid Id2019-06-05 5:15:22 AM
+billToBePaid Id2019-06-05 5:10:19 AM
+billToBePaid Id2019-06-05 4:56:33 AM
+billToBePaid Id2019-06-05 4:54:00 AM
+billToBePaid Id2019-06-05 4:50:27 AM
+billToBePaid Id2019-06-05 4:48:37 AM
+billToBePaid Id18For PurposeOrgLicenseAdvance --2019-06-05 4:40:51 AM
+billToBePaid Id2019-06-05 4:39:18 AM
+billToBePaid Id2019-06-05 4:34:25 AM
+billToBePaid Id2019-06-05 4:29:27 AM
+billToBePaid Id2019-06-05 4:27:50 AM
+billToBePaid Id2019-06-05 4:27:08 AM
+Error Id18 MsgText:Data not found to convert Advance to current license.
+billToBePaid Id18For PurposeOrgLicenseAdvance --2019-06-05 4:18:05 AM
+billToBePaid Id14For PurposeOrgLicenseAdvance --2019-06-05 4:17:41 AM
+billToBePaid Id2019-06-05 4:17:35 AM
+billToBePaid Id14For PurposeOrgLicenseAdvance --2019-06-05 4:15:20 AM
+billToBePaid Id2019-06-05 4:15:09 AM
+billToBePaid Id14For PurposeOrgLicenseAdvance --2019-06-05 4:14:12 AM
+billToBePaid Id2019-06-05 4:14:08 AM
+billToBePaid Id14For PurposeOrgLicenseAdvance --2019-06-05 4:13:27 AM
+billToBePaid Id2019-06-05 4:13:27 AM
+billToBePaid Id2019-06-05 3:58:39 AM
+billToBePaid Id2019-06-03 10:29:31 AM
+billToBePaid Id2019-06-03 10:29:16 AM
+billToBePaid Id2019-06-03 9:21:30 AM
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,75 @@
+﻿
+<style>
+    .alt-gray {
+        background-color: #e6e7e8;
+    }
+    .month-title {
+        background: #3e93c9;
+        color:white;
+    }
+    .org-event-info:last-child {
+        border-bottom: 1px solid #f8f8f8;
+    }
+    .y-scroll {
+        overflow-y: scroll;
+    }
+</style>
+
+<div class="main-content noPadding" id="OrgOccasionCtrl" ng-controller="OrgOccasionCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Holiday Calendar</h1>
+        </div>
+    </div>
+
+    <div class="panel-body wrap-accordian padding-top-0">
+        <div class="row lesspadding pro-info-field">
+            <div class="clearfix">
+                <div class="col-xs-12 col-sm-6">
+                    <div class="row">
+                        <div class="pull-left padding-15 margin-right-15" style="line-height:35px;">
+                            <label>Select year</label>
+                        </div>
+                        <div class="pull-left padding-15">
+                            <select class="form-control" ng-options="y.Id as y.Value for y in yearList" ng-model="_filter.Year" ng-change="refreshOrgCalendar()"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6">
+                    <div class="row">
+                        <div class="padding-15 clearfix">
+                            <div class="pull-right">
+                                <button class="btn btn-add" ng-click="_addEditOrgOccasion()"><i class="fa fa-plus"></i> Add A Holiday</button>
+                                <button class="btn btn-save" ng-click="_openCopyHolidaySlider()" style="margin-bottom:10px;margin-right:0;"><i class="fa fa-copy"></i> Copy Holiday Calendar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="events-div-wrapper clearfix">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xxs-12 col-xs-6 col-sm-4 col-lg-3 evt-repeat-div margin-bottom-0" ng-repeat="d in occasionMonthList track by $index" style="min-height:270px">
+                            <div class="org-events-div">
+                                <div class="org-events-title nTitle text-center month-title"><span class="margin-right-10">{{d.Name}}</span><span>{{_filter.Year}}</span></div>
+                                <div class="org-events-body padding-0 {{_orgOccasionListByMonth(d.Id).length  > 7 ? 'y-scroll' : ''}}" style="height: 198px;">
+                                    <div class="org-event-info padding-5 clearfix {{($index%2==1)?'alt-gray': ''}}" ng-repeat="o in _orgOccasionListByMonth(d.Id) track by $index">
+                                        <span class="pull-left margin-left-5">
+                                            <span>{{o.StartDate | date: 'dd': 'UTC'}}</span>
+                                            <span>{{o.StartDate | date: 'MMM': 'UTC'}}</span>
+                                        </span>
+                                        <span class="pull-left margin-left-15 hover-link" ng-click="_addEditOrgOccasion(o)"><strong>{{o.OccasionName}}</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/OrgOccasion/orgOccasion_AddEditSlider.html'></ng-include-partial>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/OrgOccasion/orgOccasion_CopySlider.html'></ng-include-partial>
+</div>

@@ -1,0 +1,454 @@
+﻿
+<style>
+    .top-margin37 {
+        margin-top: 37px;
+    }
+
+    .lineupRow {
+        min-height: 32px;
+        margin-left: 20px;
+    }
+
+    .minH64 {
+        min-height: 64px !important;
+    }
+
+    .logo-hover {
+        border: 5px solid RED;
+    }
+
+    .overlay-custom-wrap {
+        position: relative;
+    }
+
+    .overlay-custom {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 100%;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 9999;
+        color: white;
+        display: inline-block;
+    }
+
+    .h22 {
+        height: 22px;
+    }
+
+    .soccer-ground .playerDataHolder ul:nth-of-type(1) .h22:not(:last-child) {
+        border-bottom: 1px solid rgb(60, 67, 54);
+    }
+
+    .unavailable-player {
+        background-color: #DB4E44 !important;
+        border-bottom-style: solid;
+    }
+</style>
+
+
+<div class='r-below-header'>
+    <div class='col-md-12 r-page-title'>
+        <h1>Roster Builder [Team]<br /></h1>
+
+        <div class="GameType">
+            <div class="GameType-Name pull-left margin-top-10 margin-right-10">
+                <span>[HOCKEY]</span>
+            </div>
+            
+            <div class="GameType-Season pull-right" ng-controller="RosterReloadCtrl">
+                <select class="form-control" ng-model="_selectedSeasonTeamId" ng-options="s.SeasonTeamId as s.SeasonTeamName for s in _seasonTeamList" ng-change="getSelectedSeasonId(_selectedSeasonTeamId);"></select>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!--Season team details section-->
+<div class="col-xs-12 seasonTeamDetail-Section-Wrap">
+    <div class="row">
+        <div class="col-xs-12 col-sm-3 text-center profile-user-box-wrap">
+            <!-- <span>Team Picture</span> -->
+            <div class="clearfix  profile-user-box">
+                <div class="team-roster-team-pic" ng-style="{'background-color':_seasonTeam.TeamColor}">
+                    <div class="user-badge">
+                        <div>
+                            <img class="img-thumbnail" ng-src="{{teamLogo}}" id="teamLogo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="profile-main-info reshape-gen-info profile-general-info col-xs-12 col-sm-9">
+            <div class="clearfix">
+                <div class="col-xs-3 pull-right">
+                    <div class="edit row">
+                        <i class="fa fa-edit  pull-right" ng-click="toggleEditSeasonTeam()" id="teamRosterEditBtn" title="Edit"></i>
+                        <!--<span class="pull-right"><a href="javascript:void(0);" class="btn btn-save" ng-click="goToRegisterPage(_seasonTeam)"> View Team Url</a></span>-->
+                    </div>
+                </div>
+                <ul class="col-xs-9">
+                    <li class="clearfix"><label class="labelTagPC">Team Name</label><span class="capitalize cptl"> {{_seasonTeam.SeasonTeamName}}</span></li>
+                    <li class="clearfix"><label class="labelTagPC">Playing Category </label><span class="capitalize cptl"> {{_seasonTeam.PlayingCategoryName}}</span></li>
+                    <li class="clearfix"><label class="labelTagPC">Gender</label><span class="capitalize cptl">  {{_seasonTeam.Gender}}</span></li>
+                    <li class="clearfix"><label class="labelTagPC">Team Color</label><span class="capitalize cptl evaluation" ng-style="{'background': _seasonTeam.TeamColor}"></span></li>
+
+                    <li class="clearfix"><label class="labelTagPC">Sponsor</label><span class="capitalize cptl" ng-repeat="sponsor in _seasonTeam.SeasonSponsorJSON track by $index"> {{sponsor.Value}}{{$last ? '' : ', '}}</span></li>
+                    <li class="clearfix">
+                        <label class="labelTagPC">Roster Status</label>
+                        <!--<span ng-show="_seasonTeam.RosterStatus=='approved'|| _seasonTeam.RosterStatus=='rejected'" style="color:blue; cursor:pointer; text-decoration:underline;" ng-click="rosterStatusHistory()"> {{_seasonTeam.RosterStatus}}</span>
+                        <span ng-hide="_seasonTeam.RosterStatus=='approved'|| _seasonTeam.RosterStatus=='rejected'" ng-click="rosterStatusHistory()"> {{_seasonTeam.RosterStatus}}</span>-->
+                        <span ng-show="_seasonTeam.RosterStatus=='approved'|| _seasonTeam.RosterStatus=='rejected'" style="color:blue; cursor:pointer; text-decoration:underline;text-transform:uppercase;" ng-click="rosterStatusHistory()"> {{_seasonTeam.RosterStatus}}</span>
+                        <span ng-hide="_seasonTeam.RosterStatus=='approved'|| _seasonTeam.RosterStatus=='rejected'" ng-click="rosterStatusHistory()" style="text-transform: uppercase;"> {{_seasonTeam.RosterStatus}}</span>
+
+                    </li>
+
+                    <li class="clearfix"><label class="labelTagPC">League</label><span> {{_seasonTeam.League}}</span></li>
+                    <li class="clearfix"><label class="labelTagPC">Governing Organization</label><span> {{_seasonTeam.GoverningOrganization}}</span></li>
+
+                    <!--<li class="clearfix"><label class="labelTagPC">&nbsp;</label><span><a href="javascript:void(0);" class="btn btn-save" ng-click="goToRegisterPage(_seasonTeam)"> View Team Url</a></span></li>-->
+
+                </ul>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+<!--slider-->
+
+
+<div class="clearfix"></div>
+
+<!--Coaches & Management section-->
+<!--<div class="col-xs-12">
+    <div class="clearfix teamManagement">
+
+        <div class="col-gen-for-5-div">
+            <span>Head Coach </span>
+            <div class="managementBox memberIn profile-management-box yo" id="HC">
+                <div class="clearfix text-center" ng-click="_getCoachList('HC')">
+                    <div class="rost-img-wrapper">
+                        <img src="Content/assets/images/adduser.png">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-gen-for-5-div">
+            <span>Assistant Coach</span>
+            <div class="managementBox memberIn profile-management-box" id="AC0">
+                <div class="clearfix text-center" ng-click="_getCoachList('AC0')">
+                    <div class="rost-img-wrapper">
+                        <img src="Content/assets/images/adduser.png">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-gen-for-5-div">
+            <span>Assistant Coach</span>
+            <div class="managementBox memberIn profile-management-box" id="AC1">
+                <div class="clearfix text-center" ng-click="_getCoachList('AC1')">
+                    <div class="rost-img-wrapper">
+                        <img src="Content/assets/images/adduser.png">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-gen-for-5-div">
+            <span>Team Executive</span>
+            <div class="managementBox memberIn profile-management-box" id="RC">
+                <div class="clearfix text-center" ng-click="_getCoachList('RC')">
+                    <div class="rost-img-wrapper">
+                        <img src="Content/assets/images/adduser.png">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-gen-for-5-div">
+            <span>Team Manager</span>
+            <div class="managementBox memberIn profile-management-box" id="TM">
+                <div class="clearfix text-center" ng-click="_getCoachList('TM')">
+                    <div class="rost-img-wrapper">
+                        <img src="Content/assets/images/adduser.png">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>-->
+<ng-include-partial src='AngularApp/src/AdminCoach/views/RosterTemplates/tr_CoachSection.tpl.html'></ng-include-partial>
+  
+
+<div class="clearfix"></div>
+
+
+
+<!--Head Coach list Modal-->
+<!--<div class="modal fade view-list" id="HCModal" tabindex="-1" role="dialog" aria-labelledby="HCModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 600px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                Available Coaches
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="form-control form-group" ng-model="_search.HC" placeholder="Type to search coach.." />
+                <ul class="display-list avai-coach-scroll">
+                    <li ng-repeat="coach in _orgCoaches | filter:_search.HC | orderBy: 'Name' track by $index">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="user-badge">
+                                    <div class="square">
+                                        <img ng-src="{{coach.UserProfileImage==''?dummyUserPhoto:coach.UserProfileImage}}" class="img-max">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <span class="title-label">{{coach.FullName}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.UserEmail}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.PhoneNumber}}</span>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-add" ng-click="_saveCoach(coach, 'HC');$event.stopPropagation();"><small>Assign</small></button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>-->
+
+
+<!--<ng-include-partial src='AngularApp/src/AdminCoach/views/RosterTemplates/HCSlider.html'></ng-include-partial>-->
+
+<!--Assistant0 Coach list Modal-->
+<!--<div class="modal fade view-list" id="AC0Modal" tabindex="-1" role="dialog" aria-labelledby="AC0ModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 600px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                Available Coaches
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="form-control form-group" ng-model="_search.AC0" placeholder="Type to search coach.." />
+                <ul class="display-list avai-coach-scroll">
+                    <li ng-repeat="coach in _orgCoaches | filter:_search.AC0 | orderBy: 'Name' track by $index">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="user-badge">
+                                    <div class="square">
+                                        <img ng-src="{{coach.UserProfileImage==''?dummyUserPhoto:coach.UserProfileImage}}" class="img-max">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <span class="title-label">{{coach.FullName}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.UserEmail}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.PhoneNumber}}</span>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-add" ng-click="_saveCoach(coach, 'AC0');$event.stopPropagation();"><small>Assign</small></button>
+                            </div>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>-->
+<!--<ng-include-partial src='AngularApp/src/AdminCoach/views/RosterTemplates/AC0Slider.html'></ng-include-partial>-->
+
+<!--Assistant1 Coach list Modal-->
+<!--<div class="modal fade view-list" id="AC1Modal" tabindex="-1" role="dialog" aria-labelledby="AC1ModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 600px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                Available Coaches
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="form-control form-group" ng-model="_search.AC1" placeholder="Type to search coach.." />
+                <ul class="display-list avai-coach-scroll">
+                    <li ng-repeat="coach in _orgCoaches | filter:_search.AC1 | orderBy: 'Name' track by $index">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="user-badge">
+                                    <div class="square">
+                                        <img ng-src="{{coach.UserProfileImage==''?dummyUserPhoto:coach.UserProfileImage}}" class="img-max">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <span class="title-label">{{coach.FullName}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.UserEmail}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.PhoneNumber}}</span>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-add" ng-click="_saveCoach(coach, 'AC1');$event.stopPropagation();"><small>Assign</small></button>
+                            </div>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>-->
+
+<!--<ng-include-partial src='AngularApp/src/AdminCoach/views/RosterTemplates/AC1Slider.html'></ng-include-partial>-->
+
+<!--Regional Coach list Modal-->
+<!--<div class="modal fade view-list" id="RCModal" tabindex="-1" role="dialog" aria-labelledby="RCModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 600px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                Available Coaches
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="form-control form-group" ng-model="_search.RC" placeholder="Type to search coach.." />
+                <ul class="display-list avai-coach-scroll">
+                    <li ng-repeat="coach in _orgCoaches | filter:_search.RC | orderBy: 'Name' track by $index">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="user-badge">
+                                    <div class="square">
+                                        <img ng-src="{{coach.UserProfileImage==''?dummyUserPhoto:coach.UserProfileImage}}" class="img-max">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <span class="title-label">{{coach.FullName}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.UserEmail}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.PhoneNumber}}</span>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-add" ng-click="_saveCoach(coach, 'RC');$event.stopPropagation();"><small>Assign</small></button>
+                            </div>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>-->
+<!--<ng-include-partial src='AngularApp/src/AdminCoach/views/RosterTemplates/RCSlider.html'></ng-include-partial>-->
+
+<!--Team Manager list Modal-->
+<!--<div class="modal fade view-list" id="TMModal" tabindex="-1" role="dialog" aria-labelledby="TMModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 600px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                Available Coaches
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="form-control form-group" ng-model="_search.TM" placeholder="Type to search coach.." />
+                <ul class="display-list avai-coach-scroll">
+                    <li ng-repeat="coach in _orgCoaches | filter:_search.TM | orderBy: 'Name' track by $index">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="user-badge">
+                                    <div class="square">
+                                        <img ng-src="{{coach.UserProfileImage==''?dummyUserPhoto:coach.UserProfileImage}}" class="img-max">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <span class="title-label">{{coach.FullName}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.UserEmail}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">{{coach.PhoneNumber}}</span>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-add" ng-click="_saveCoach(coach, 'TM');$event.stopPropagation();"><small>Assign</small></button>
+                            </div>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>-->
+<!--<ng-include-partial src='AngularApp/src/AdminCoach/views/RosterTemplates/TMSlider.html'></ng-include-partial>-->
+
+<!--Roster status history list Modal-->
+<div class="modal fade view-list" id="RosterStatusHistoryModal" tabindex="-1" role="dialog" aria-labelledby="RosterStatusHistoryModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 600px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                Roster status history
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul class="display-list avai-coach-scroll">
+                    <li ng-repeat="s in _rosterStatusHistoryList track by $index">
+                        <div class="row">
+                            <div class="col-md-8" ng-bind-html="s.Notes">
+                            </div>
+                            <div class="col-md-4">
+                                <span class="title-label">{{s.RosterStatus=='A'?'Approved':'Rejected'}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">On : {{s.ActionDate | amDateFormat:'MM/DD/YYYY'}}</span>
+                                <div class="clearfix"></div>
+                                <span class="detail-label">By : {{s.ActionByName}}</span>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="clearfix"></div>
+<script>
+    $("#user-info").html(localStorage._Username);
+    $(".k-state-active").removeClass("k-state-active");
+    $("#linkteam").addClass("k-state-active");
+
+    $(".clickhereTabRoster").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabRosterCont").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabPlayer").click(function () {
+        $(".thisTab").hide();
+        $(".clickhereTabPlayerCont").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabHittingLineup").click(function () {
+        $(".thisTab").hide();
+        $(".clickhereTabHittingLineupCont").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+</script>

@@ -1,0 +1,1296 @@
+﻿
+<style>
+    /*Kendo Tooltip overwrite*/
+    .k-tooltip {
+        font-size: 11px;
+        text-align: left;
+        line-height: 15px;
+        background-color: #4A4A4A !important;
+        width: 200px;
+    }
+
+    .k-callout-n {
+        border-bottom-color: #4A4A4A !important;
+    }
+</style>
+
+<div class="main-content noPadding" ng-controller="GameRosterCtrl" id="teamRosterContent">
+
+    <!--Common sections for all the team roster pages-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/RosterTemplates/gr_CommonSection.tpl.html'"></ng-include>
+
+    <!--Game Roster-->
+    <div class="clearfix">
+
+        <!--Left side Lists-->
+        <div class="roster-tab pro-info-field">
+            <div class="clearfix tab-table">
+
+                <!--Left tabs-->
+                <div class="col-xs-12">
+                    <div class="row">
+                        <ul class="tabs nav nav-pills playerList rosterTab">
+                            <li class="col-xs-4"><a href="" class="clickhereTabRoster">Game<br /> Roster</a></li>
+                            <li class="col-xs-4"><a href="" class="clickhereTabPlayer current">Available<br /> Players</a></li>
+                            <li class="col-xs-4"><a href="" class="clickhereTabHittingLineup">Lineup<br /> card</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!--Left tab contents-->
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="panes">
+
+                            <!--Roster players-->
+                            <div class="thisTab thisTabRosterCont" style="display:none;">
+                                <div class="radio">
+                                    <label>Sort By &nbsp;</label>
+                                    <select ng-model="_orderBy.forRoster"
+                                            kendo-drop-down-list
+                                            k-data-text-field="'Label'"
+                                            k-data-value-field="'Value'"
+                                            k-data-source="orderByDataSourceForRoster"
+                                            style="width: 150px;height:27px;"></select>
+                                    <span class="me-line"></span>
+                                </div>
+
+                                <div style="min-width: 100% !important; height: 691px; display: block; overflow-y: scroll; padding-right: 15px;">
+                                    <ul class="playerDetails" ng-sortable="_rosterConfig">
+
+                                        <li class="clearfix me-li {{$index==0?'me-li-0':''}}" ng-repeat="p in _roster | orderBy : _orderBy.forRoster track by $index" playerid="{{p.PlayerId}}" bs-tooltip="_tooltipR(p)">
+                                            <div class="tauko-wraper">
+                                                <span style="float:left;margin-right:5px;width:35px; text-align: center;">
+                                                    <span>{{$index+1}}.</span></span>
+                                                <div class="teamImg">
+                                                    <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                </div>
+                                            </div>
+                                            <div class="jiu-wraper">
+                                                <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div>
+                                                <div class="clearfix"></div>
+                                                <div class="lastPosition">{{p.PlayerHitterType}}</div>
+                                                <i class="fa fa-times js-remove" title="Remove"></i>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                    <ul class="clearfix me-li" ng-show="_roster.length==0" style="border-bottom:none">
+                                        <li style="text-align:center;opacity:0.5;">No Player On Roster</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!--Available players-->
+                            <div class="thisTab clickhereTabPlayerCont">
+                                <div class="radio">
+                                    <label>Sort By &nbsp;</label>
+                                    <select ng-model="_orderBy.forAvailablePlayers"
+                                            kendo-drop-down-list
+                                            k-data-text-field="'Label'"
+                                            k-data-value-field="'Value'"
+                                            k-data-source="orderByDataSourceForAvailablePlayers"
+                                            style="width: 150px"></select>
+                                    <span class="me-line"></span>
+                                </div>
+                                <div class="radio">
+                                    <input type="text" class="form-control" ng-model="availableSearch" placeholder="Search players by name" />
+                                    <span class="me-line"></span>
+                                </div>
+                                <div style="min-width: 100% !important; height: 691px; display: block;overflow-y:scroll; padding-right: 15px;">
+                                    <ul class="playerDetails" ng-sortable="_availablePlayerConfig">
+                                        <li class="clearfix me-li {{$index==0?'me-li-0':''}} {{p.AvailableState!='Available'?'unavailable-player':''}}" 
+                                            ng-repeat="p in _availablePlayers | orderBy : _orderBy.forAvailablePlayers | filter: availableSearch track by $index" 
+                                            id="player-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContentA(p)" k-auto-hide="true">
+                                            <div class="tauko-wraper">
+                                                <span style="float: left; margin-right: 5px; width:35px; text-align: center;">
+                                                    <span>{{$index+1}}.</span></span>
+                                                <div class="teamImg">
+                                                    <!--<img class="img-max" ng-src="{{p.UserProfileImage!=''?p.UserProfileImage:dummyUserPhoto}}" />-->
+
+                                                    <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                </div>
+                                            </div>
+                                            <div class="jiu-wraper">
+                                                <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div>
+                                                <div class="clearfix"></div>
+                                                <div class="lastteamName">{{p.LastSeasonTeamName}} &nbsp;&nbsp; {{p.LastPosition}}</div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <!--Lineup cards-->
+                            <div class="thisTab clickhereTabHittingLineupCont" style="display:none;">
+                                <div class="lineup-title">
+                                    {{_gameEvent.SeasonTeamName}}
+                                    <i class="fa fa-print btn-media pull-right" ng-click="printOptions()" permission-check permission-name="GameRosterPrint"></i>
+                                    <div class="clearfix"></div>
+                                    <span class="me-line"></span>
+                                </div>
+
+                                <div class="clearfix"></div>
+                                <div class="roster-line-up-titles">
+                                    <span class="roster-no">No.</span>
+                                    <span class="roster-name">Name</span>
+                                    <span class="roster-position">Pos.</span>
+                                </div>
+                                <div style="min-width: 100% !important; max-height: 532px; min-height: 500px; display: block; overflow-y: scroll; padding-right: 15px;">
+                                    <ul class="playerDetails yesma-lines" style="min-height:500px">
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">1 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter1.length>0&&_lineupCard.hitter1[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(1)" position="1">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter1 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">2 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter2.length>0&&_lineupCard.hitter2[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(2)" position="2">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter2 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}} </div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">3 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter3.length>0&&_lineupCard.hitter3[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(3)" position="3">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter3 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">4 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter4.length>0&&_lineupCard.hitter4[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(4)" position="4">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter4 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">5 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter5.length>0&&_lineupCard.hitter5[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(5)" position="5">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter5 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">6 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter6.length>0&&_lineupCard.hitter6[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(6)" position="6">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter6 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">7 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter7.length>0&&_lineupCard.hitter7[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(7)" position="7">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter7 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">8 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter8.length>0&&_lineupCard.hitter8[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(8)" position="8">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter8 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">9 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter9.length>0&&_lineupCard.hitter9[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(9)" position="9">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter9 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">10 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter10.length>0&&_lineupCard.hitter10[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(10)" position="10">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter10 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">11 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter11.length>0&&_lineupCard.hitter11[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(11)" position="11">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter11 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">12 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter12.length>0&&_lineupCard.hitter12[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(12)" position="12">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter12 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="clearfix me-li">
+                                            <div class="pull-left">13 </div>
+                                            <ul class="playerDetails lineupRow {{_lineupCard.hitter13.length>0&&_lineupCard.hitter13[0]['IsDesignatedHitter']?'minH64':''}}" ng-sortable="_hitterConfig(13)" position="13">
+                                                <li class="clearfix {{p.IsDesignatedHitter?'designated':''}}{{p.DesignatedHitterId?'hasDesignated':''}}" ng-repeat="p in _lineupCard.hitter13 track by $index" playerid="{{p.PlayerId}}">
+                                                    <div class="tauko-wraper">
+                                                        <div class="teamImg">
+                                                            <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="jiu-wraper">
+                                                        <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                        <div class="clearfix"></div>
+                                                        <i class="fa fa-times js-remove" title="Remove"></i>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <hr />
+                                <div class="lineup-title" style="margin-left:-15px;margin-right:-15px">
+                                    Substitutes
+                                    <span class="me-line"></span>
+                                </div>
+
+                                <div style="min-width: 100% !important; height: 155px; display: block; overflow-y: scroll; padding-right: 15px;">
+                                    <ul class="playerDetails" ng-sortable="_substituteConfig" style="min-height: 150px;">
+                                        <li class="clearfix me-li" ng-repeat="p in _substituteCard track by $index" playerid="{{p.PlayerId}}">
+                                            <div class="tauko-wraper">
+                                                <span style="float: left; margin-right: 5px; width: 16px;"><span style="float:right">{{$index+1}}</span></span>
+                                                <div class="teamImg">
+                                                    <img class="img-max" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}" />
+                                                </div>
+                                            </div>
+                                            <div class="jiu-wraper">
+                                                <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.PositionNumber}}</span>
+                                                <div class="clearfix"></div>
+                                                <i class="fa fa-times js-remove" title="Remove"></i>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Roster positions-->
+        <div class="ground-wrap roster-ground">
+            <div class="clearfix">
+                <div class="col-xs-12 form-group alert my-alert">
+                    <p>
+                        Build roster by drag and drop players from the available player list into the positions below.
+                        <!--@*OR <button class="btn btn-close" style="margin-top:-3px;">Copy Roster</button> (from a current season team)*@-->
+                        <!--<button class="btn btn-save pull-right" ng-click="_saveRoster('SAVE')" style="margin-top:0px;" ng-show="_gameEvent.GameRosterStatus=='new' || _gameEvent.GameRosterStatus=='saved'">Save</button>-->
+                    </p>
+                    <div><button class="btn btn-save pull-right" ng-click="_saveRoster('SUBMIT')" style="margin-top:0px;">{{rosterSubmitButtonText}}</button></div>
+                    <p>
+                        <button class="btn btn-save pull-right" ng-click="_saveRoster('SAVE')" style="margin-top:0px;"
+                                ng-show="_gameEvent.GameRosterStatus=='new' || _gameEvent.GameRosterStatus=='saved' || _gameEvent.GameRosterStatus=='approved'">
+                            Save
+                        </button>
+                    </p>
+                </div>
+                <div class="ground baseball-ground col-xs-12 block__list">
+                    <div class="row">
+                        <div class="ground-in"></div>
+                        <div class="pinnBox leftFeild">
+                            <div class="playerDataHolder">
+                                <h5>L F</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('LF', '1')" position="LF" priority="1">
+                                            <li ng-repeat="p in _rp.LF.LF1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('LF', '2')" position="LF" priority="2">
+                                            <li ng-repeat="p in _rp.LF.LF2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('LF', '3')" position="LF" priority="3">
+                                            <li ng-repeat="p in _rp.LF.LF3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('LF', '4')" position="LF" priority="4">
+                                            <li ng-repeat="p in _rp.LF.LF4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="pinnBox centerFeild">
+                            <div class="playerDataHolder">
+                                <h5>C F</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('CF', '1')" position="CF" priority="1">
+                                            <li ng-repeat="p in _rp.CF.CF1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('CF', '2')" position="CF" priority="2">
+                                            <li ng-repeat="p in _rp.CF.CF2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('CF', '3')" position="CF" priority="3">
+                                            <li ng-repeat="p in _rp.CF.CF3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('CF', '4')" position="CF" priority="4">
+                                            <li ng-repeat="p in _rp.CF.CF4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="pinnBox rightFeild">
+                            <div class="playerDataHolder">
+                                <h5>R F</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('RF', '1')" position="RF" priority="1">
+                                            <li ng-repeat="p in _rp.RF.RF1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('RF', '2')" position="RF" priority="2">
+                                            <li ng-repeat="p in _rp.RF.RF2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('RF', '3')" position="RF" priority="3">
+                                            <li ng-repeat="p in _rp.RF.RF3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('RF', '4')" position="RF" priority="4">
+                                            <li ng-repeat="p in _rp.RF.RF4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="visible-sm clearfix"></div>
+                        <div class="pinnBox secondBase">
+                            <div class="playerDataHolder">
+                                <h5>2B</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B2', '1')" position="B2" priority="1">
+                                            <li ng-repeat="p in _rp.B2.B21 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B2', '2')" position="B2" priority="2">
+                                            <li ng-repeat="p in _rp.B2.B22 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B2', '3')" position="B2" priority="3">
+                                            <li ng-repeat="p in _rp.B2.B23 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B2', '4')" position="B2" priority="4">
+                                            <li ng-repeat="p in _rp.B2.B24 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="pinnBox shotStop">
+                            <div class="playerDataHolder">
+                                <h5>S S</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SS', '1')" position="SS" priority="1">
+                                            <li ng-repeat="p in _rp.SS.SS1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SS', '2')" position="SS" priority="2">
+                                            <li ng-repeat="p in _rp.SS.SS2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SS', '3')" position="SS" priority="3">
+                                            <li ng-repeat="p in _rp.SS.SS3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SS', '4')" position="SS" priority="4">
+                                            <li ng-repeat="p in _rp.SS.SS4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="pinnBox extraHitter">
+                            <div class="playerDataHolder">
+                                <h5>E H</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('EH', '1')" position="EH" priority="1">
+                                            <li ng-repeat="p in _rp.EH.EH1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('EH', '2')" position="EH" priority="2">
+                                            <li ng-repeat="p in _rp.EH.EH2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('EH', '3')" position="EH" priority="3">
+                                            <li ng-repeat="p in _rp.EH.EH3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('EH', '4')" position="EH" priority="4">
+                                            <li ng-repeat="p in _rp.EH.EH4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="visible-sm clearfix"></div>
+                        <div class="pinnBox thirdBase">
+                            <div class="playerDataHolder">
+                                <h5>3B</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B3', '1')" position="B3" priority="1">
+                                            <li ng-repeat="p in _rp.B3.B31 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B3', '2')" position="B3" priority="2">
+                                            <li ng-repeat="p in _rp.B3.B32 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B3', '3')" position="B3" priority="3">
+                                            <li ng-repeat="p in _rp.B3.B33 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B3', '4')" position="B3" priority="4">
+                                            <li ng-repeat="p in _rp.B3.B34 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="pinnBox firstdBase">
+                            <div class="playerDataHolder">
+                                <h5>1B</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B1', '1')" position="B1" priority="1">
+                                            <li ng-repeat="p in _rp.B1.B11 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B1', '2')" position="B1" priority="2">
+                                            <li ng-repeat="p in _rp.B1.B12 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B1', '3')" position="B1" priority="3">
+                                            <li ng-repeat="p in _rp.B1.B13 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('B1', '4')" position="B1" priority="4">
+                                            <li ng-repeat="p in _rp.B1.B14 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="pinnBox DesignatedHitter">
+                            <div class="playerDataHolder">
+                                <h5>D H</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('DH', '1')" position="DH" priority="1">
+                                            <li ng-repeat="p in _rp.DH.DH1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('DH', '2')" position="DH" priority="2">
+                                            <li ng-repeat="p in _rp.DH.DH2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('DH', '3')" position="DH" priority="3">
+                                            <li ng-repeat="p in _rp.DH.DH3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('DH', '4')" position="DH" priority="4">
+                                            <li ng-repeat="p in _rp.DH.DH4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="visible-sm clearfix"></div>
+                        <div class="pinnBox catcher">
+                            <div class="playerDataHolder">
+                                <h5>C</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('C', '1')" position="C" priority="1">
+                                            <li ng-repeat="p in _rp.C.C1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box importantPlayer clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('C', '2')" position="C" priority="2">
+                                            <li ng-repeat="p in _rp.C.C2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('C', '3')" position="C" priority="3">
+                                            <li ng-repeat="p in _rp.C.C3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('C', '4')" position="C" priority="4">
+                                            <li ng-repeat="p in _rp.C.C4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="pinnBox StartingPitcher">
+                            <div class="playerDataHolder">
+                                <h5>S P</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SP', '1')" position="SP" priority="1">
+                                            <li ng-repeat="p in _rp.SP.SP1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SP', '2')" position="SP" priority="2">
+                                            <li ng-repeat="p in _rp.SP.SP2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SP', '3')" position="SP" priority="3">
+                                            <li ng-repeat="p in _rp.SP.SP3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SP', '4')" position="SP" priority="4">
+                                            <li ng-repeat="p in _rp.SP.SP4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="pinnBox ReliefPitcher">
+                            <div class="playerDataHolder">
+                                <h5>R P</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('RP', '1')" position="RP" priority="1">
+                                            <li ng-repeat="p in _rp.RP.RP1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('RP', '2')" position="RP" priority="2">
+                                            <li ng-repeat="p in _rp.RP.RP2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('RP', '3')" position="RP" priority="3">
+                                            <li ng-repeat="p in _rp.RP.RP3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('RP', '4')" position="RP" priority="4">
+                                            <li ng-repeat="p in _rp.RP.RP4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="visible-sm clearfix"></div>
+                        <div class="pinnBox ShortReliefPitcher">
+                            <div class="playerDataHolder">
+                                <h5>S R P</h5>
+                                <ul>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SRP', '1')" position="SRP" priority="1">
+                                            <li ng-repeat="p in _rp.SRP.SRP1 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SRP', '2')" position="SRP" priority="2">
+                                            <li ng-repeat="p in _rp.SRP.SRP2 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SRP', '3')" position="SRP" priority="3">
+                                            <li ng-repeat="p in _rp.SRP.SRP3 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="h22">
+                                        <ul ng-sortable="_rosterPositionConfig('SRP', '4')" position="SRP" priority="4">
+                                            <li ng-repeat="p in _rp.SRP.SRP4 track by $index" id="rp-{{p.PositionNumber}}-{{p.PlayerId}}" playerid="{{p.PlayerId}}" kendo-tooltip k-content="tooltipContent(p)" k-auto-hide="true">
+                                                <div class="playerHolder profile-player-box clearfix">
+                                                    <div class="pull-left">
+                                                        #{{p.JerseyNumber}} {{p.DisplayName}}
+                                                    </div>
+                                                    <i class="fa fa-times js-remove"></i>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pinHolder"></div>
+                            <div class="pinTip"><i class="fa fa-caret-down"></i></div>
+                        </div>
+                        <div class="visible-sm clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="clearfix"></div>
+
+</div>
+<script>
+    
+    $(".k-state-active").removeClass("k-state-active");
+    $("#linkteam").addClass("k-state-active");
+
+    $(".clickhereTabRoster").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabRosterCont").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabPlayer").click(function () {
+        $(".thisTab").hide();
+        $(".clickhereTabPlayerCont").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabHittingLineup").click(function () {
+        $(".thisTab").hide();
+        $(".clickhereTabHittingLineupCont").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+</script>
+
+<!--quick fix for touch devices-->
+<!--@if (!Request.Browser.IsMobileDevice && !PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true))
+{
+<script>
+    $('.enscroll').enscroll({
+        showOnHover: true,
+        verticalTrackClass: 'track',
+        verticalHandleClass: 'handle'
+    });
+</script>
+
+}
+else
+{
+<style>
+    .enscroll {
+        overflow: scroll !important;
+    }
+</style>
+
+<script>
+    var step = 150;
+    var scrolling = false;
+
+
+    $("#up").on("click", function (event) {
+        event.preventDefault();
+
+        $(".enscroll").stop().animate({
+            scrollTop: "-=" + step + "px"
+        });
+    })
+
+    $("#down").on("click", function (event) {
+        event.preventDefault();
+
+        $(".enscroll").stop().animate({
+            scrollTop: "+=" + step + "px"
+        });
+    })
+</script>
+}-->

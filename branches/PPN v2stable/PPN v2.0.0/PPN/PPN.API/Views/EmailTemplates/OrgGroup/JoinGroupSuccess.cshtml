@@ -1,0 +1,25 @@
+﻿@model PPN.Entities.StoredProcedures.Models.Org.OrgGroupEmailNotif_GetModel
+
+<div style="font-family: 'Open Sans', sans-serif;max-width:800px;margin:0 auto;padding-top:20px">
+
+    <span style="font-size: 11px;float:right;margin-bottom:2px;">Do not reply to this message. Your message will not be received.</span>
+    <div style="clear:both"></div>
+    
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd; ">
+        <div style="text-align:center;margin-bottom:30px;">
+            <div style="text-align: left;padding:15px 6% 0">
+                <h2 style="color: #0b9dd9; margin-bottom:20px;margin-top:0;text-align:center">CONGRATULATION</h2>
+                <p style="font-size: 13px;margin-top:0px;">
+                    <b>Hi @Model.OrgGroupMemberList[0].FullName !</b>,
+                    <br /> You have been added to the group "@Model.OrgGroupDetail.GroupName" (@Model.OrgGroupDetail.OrganizationName).
+                </p>
+            </div>
+        </div>
+
+        @{
+            Html.RenderPartial("~/Views/EmailTemplates/Common/OrgAddressTemplate.cshtml", Model.OrgGroupDetail.OrganizationId);
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+    
+</div>

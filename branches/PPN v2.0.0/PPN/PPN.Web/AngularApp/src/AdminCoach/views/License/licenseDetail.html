@@ -1,0 +1,188 @@
+﻿<style>
+    .license-detail__product-taken-wrapper > label {
+        display: block;
+        font-size: 18px;
+        position: relative;
+        text-transform: capitalize;
+        font-weight: 300;
+        margin-bottom: 10px;
+    }
+
+    .license-detail__product-taken-wrapper {
+        border-top: 1px solid #e2e2e2;
+    }
+
+    .license-detail__date {
+    }
+
+    .license-detail__product-taken {
+        margin: 5px 0;
+        font-weight: 500;
+        position: relative;
+        padding-left: 20px;
+    }
+
+        .license-detail__product-taken:before {
+            content: "\f14a";
+            font-family: "FontAwesome";
+            position: absolute;
+            top: 2px;
+            left: 0px;
+            color: #4a4a4a;
+            font-size: 12px;
+        }
+
+    .license-detail__label {
+        width: 170px;
+        margin: 0px;
+    }
+
+    .license-detail__footer {
+        text-align: right;
+        background: #596273;
+    }
+
+    .underline {
+        text-decoration: underline;
+    }
+</style>
+<div class="main-content" ng-controller="LicenseDetailCtrl">
+    <div class="r-below-header">
+        <div class="col-md-12 r-page-title">
+            <h1>License</h1>
+        </div>
+    </div>
+    <div style="max-width:800px;margin:0 auto 50px">
+        <div class="highlight-div padding-bottom-0">
+            <div class="alert alert-info text-center margin-0 margin-bottom-10" ng-if="!_licenseData.IsTrial && _licenseData.LicenseFee>0">
+                <div class="inline-block clearfix">
+                    <span class="nTitle  fs-30  info pull-left margin-right-5">{{_licenseData.LicenseFee|currency}}</span>
+                    <span class="info pull-left fs-30" ng-if="_licenseData.PaymentFrequency"> / {{_licenseData.PaymentFrequency}} </span>
+
+                    <span class="info pull-left fs-30" ng-if="_licenseData.ChargePerPlayer"><span> &nbsp;&nbsp;</span>(Per Player)</span>
+                </div>
+            </div>
+
+            <div class="alert alert-info text-center margin-0 margin-bottom-10" ng-if="_licenseData.IsTrial">
+                <div class="inline-block clearfix">
+                    <span class="nTitle  fs-30  info pull-left margin-right-5"> Trial Version</span>
+                    <span class="nTitle  fs-30  info pull-left margin-right-5"> ($0.00)</span>
+                </div>
+            </div>
+
+            <div class="alert alert-info text-center margin-0 clearfix margin-bottom-10" ng-if="_licenseData.IsTrial" style="line-height:21px;">
+                <span class="info pull-left margin-right-5 margin-right-10">Trial will expire on :</span>
+                <span class="info pull-left fs-14 margin-right-10"><strong> {{_licenseData.TrialEndDate| date:'MM/dd/yyyy':'UTC'}}</strong></span>
+                <span class="info red-text pull-left fs-14">({{_licenseData.TrialRemainingDays}} days remaining)</span>
+                <div class="nTitle license-detail__license-type fs-20 info  clearfix pull-right">
+                    <div class="pull-left nTitle do-hover hover-link top5 margin-left-10 padding-0" ng-if="_licenseData.LicenseTypeLookUpName!='teamlicense'" style="text-decoration:underline" ng-click="goToLicenseSetup()">Upgrade to PROFESSIONAL</div>
+                </div>
+            </div>
+
+            <div class="alert alert-info text-center margin-0 clearfix margin-bottom-10" ng-if="!_licenseData.IsTrial && _licenseData.DueAmount > 0 && !_licenseData.IsCurrentBillPaid">
+                <div>
+                    <button class="pull-left btn btn-add " ng-click="goToLicensePaymentSlider()">Pay Now</button>
+                </div>
+            </div>
+
+            <div class="alert alert-info text-center margin-0 clearfix margin-bottom-10" ng-if="_licenseData.LicenseTypeLookUpName=='coachbasic'">
+                <div>
+                    <div class="pull-left nTitle do-hover hover-link top5 margin-left-10" ng-if="_licenseData.LicenseTypeLookUpName!='teamlicense'" style="text-decoration:underline" ng-click="goToLicenseSetup()">Upgrade to PROFESSIONAL</div>
+                </div>
+            </div>
+
+            <div class="license-detail padding-15">
+                <div class="clearfix">
+                    <div class="nTitle license-detail__license-type fs-20 info margin-bottom-10 pull-left">
+                        <span ng-if="_licenseData.IsTrial">Trial</span>
+                        <strong class="margin-right-10">{{_licenseData.LicenseTypeName}} <span ng-if="_licenseData.WithUnlimitedStorage">(Unlimited Storage)</span> <span ng-if="_licenseData.LicenseTypeLookUpName=='coachbasic'"> Free</span>   </strong>
+                        <span class="info fs-15" ng-if="_licenseData.LicenseDescription">({{_licenseData.LicenseDescription}})</span>
+                    </div>
+
+                    <div ng-if="!_licenseData.IsTrial" class="clearfix margin-top-5">
+                        <div class="nTitle license-detail__license-type fs-20 info  clearfix pull-right" ng-if="_licenseData.LicenseTypeLookUpName=='premium' && _licenseData.IsCurrentBillPaid">
+                            <a class="pull-left nTitle do-hover hover-link top5 margin-left-10 padding-0" style="text-decoration:underline" ng-href="/admin-c#/upgradedowngrade">UPGRADE</a>
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="_licenseData.LicenseTypeLookUpName!='coachbasic'">
+                    <div class="license-detail__date">
+                        <label class="license-detail__label">License date </label><span class="info fs-14">{{_licenseData.LicenseDate|date:'MM/dd/yyyy':'UTC'}}</span>
+                    </div>
+                    <div class="license-detail__no-player" ng-if="!_licenseData.ChargePerPlayer && _licenseData.LicenseTypeLookUpName!='teamlicense'">
+                        <label class="license-detail__label" ng-if="_licenseData.LicenseTypeLookUpName!='teamlicense'">Number of players </label><span class="fs-20 info"><strong>{{_licenseData.NumberOfPlayers}}</strong></span>
+
+                    </div>
+                    <div ng-if="_licenseData.LicenseTypeLookUpName=='teamlicense'" class="license-detail__no-player">
+                        <label class="license-detail__label" ng-if="_licenseData.LicenseTypeLookUpName=='teamlicense'">Team License (Total) </label><span class="fs-20 info"><strong>{{_licenseData.OrgTotalTeamLicenseNumber}}</strong></span>
+
+                    </div>
+                    <div ng-if="_licenseData.LicenseTypeLookUpName=='teamlicense'" class="license-detail__no-player">
+                        <label class="license-detail__label" ng-if="_licenseData.LicenseTypeLookUpName=='teamlicense'">Team License (Mine) </label><span class="fs-20 info"><strong>{{_licenseData.NumberOfTeamLicense}}</strong></span>
+
+                    </div>
+                </div>
+                <div class="license-detail__product-taken-wrapper margin-top-20 padding-top-15" ng-if="!_licenseData.IsTrial && _licenseData.LicensePackage.length>0">
+                    <label>PRODUCTS</label>
+                    <div>
+                        <div class="license-detail__product-taken" ng-repeat="item in _licenseData.LicensePackage">{{item.PackageName}} <span ng-show="item.PackagePrice>0">({{item.PackagePrice|currency}})</span></div>
+                    </div>
+                </div>
+
+                <div class="license-detail__product-taken-wrapper margin-top-20 padding-top-15" ng-if="_licenseData.IsTrial && _licenseData.LicensePackage.length>0">
+                    <label>Product taken</label>
+                    <div>
+                        <div class="license-detail__product-taken" ng-repeat="item in _licenseData.LicensePackage">{{item.PackageName}} <span ng-show="item.PackagePrice>0">({{item.PackagePrice|currency}})</span> </div>
+                    </div>
+                </div>
+
+                <div ng-if="_licenseData.LicenseTypeLookUpName=='teamlicense' && isOwnerToChangeOwnership" class="margin-top-10">
+                    <div class="license-detail__date">
+                        <label class="license-detail__label">Update Number of Teams </label>
+                    </div>
+
+                    <div class="pull-left margin-bottom-10">
+                        <input class="padding-top-5" id="generateBillToSelf" type="radio" ng-model="_generateBillTo" value="generateBillToSelf" ng-change="generateBillSwitch('self')">
+                        <span class="fs-12">Generate Bill on my Name</span>
+                        <input class="padding-top-5 margin-left-10" id="generateBillToOther" type="radio" ng-model="_generateBillTo" value="generateBillToOther" ng-change="generateBillSwitch('other')">
+                        <span class="fs-12">Generate Bill to other Coach</span>
+
+                    </div>
+
+                    <div class="row" ng-if="_generateBillTo == 'generateBillToOther'">
+                        <div class="search-all input-group pro-info-field" style="width:100%">
+                            <div>
+                                <button class="btn btn-add margin-left-15" ng-click="_getCoachListSlider()"><i class="fa fa-plus"></i> Select Coach</button>
+                                <span>{{selectedCoachNameTeamLicense}}</span>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row" ng-if="_generateBillTo == 'generateBillToSelf' || (_generateBillTo == 'generateBillToOther' && selectedCoachNameTeamLicense)">
+                        <div class="search-all input-group pro-info-field" style="width:100%">
+                            <div>
+                                <!--  <input type="number" min="{{_minTeamLicensePerCoach}}" class="form-control" max="100" placeholder="Number of teams to increase" ng-model="_numberOfTeamLicense" />-->
+                                <input type="number" min="{{_minTeamLicensePerCoach}}" class="form-control" max="100" placeholder="Updated number of teams" ng-model="_numberOfTeamLicense" ng-change="teamLicenseNumUpdate(_numberOfTeamLicense)" />
+                                <!--<input kendo-numeric-text-box k-min="{{_minTeamLicensePerCoach}}" k-max="100" ng-model="_numberOfTeamLicense" k-format="'0'" class="withCheckbox" ng-change="teamLicenseNumUpdate(_numberOfTeamLicense)">-->
+
+
+                                <button class="btn btn-add margin-left-15" ng-click="_updateTeamLicense()">Update</button>
+                                <br />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info text-center margin-0 clearfix margin-bottom-10" ng-if="_licenseData.LicenseTypeLookUpName=='premium' && !_licenseData.CancelledDate">
+                <div class="pull-right nTitle do-hover hover-link top5 margin-right-10 underline" ng-click="cancelOrgLicense(_licenseData.OrgLicenseId)">Cancel License</div>
+            </div>
+            <ng-include-partial src='AngularApp/src/AdminCoach/views/License/CoachesWithCCInfoSlider.html'></ng-include-partial>
+            <ng-include-partial src="AngularApp/src/AdminCoach/views/License/MessageForEnterpriseLicenseSlider.html"></ng-include-partial>
+
+        </div>
+    </div>
+</div>

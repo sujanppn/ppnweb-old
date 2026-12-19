@@ -1,0 +1,118 @@
+﻿
+<style>
+    th, td {
+        text-align: left;
+    }
+</style>
+
+<div id="revConfirmationSlider" class="popupSlide" style="display:none;margin-right:0px !important; min-height: 999px">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar noPrint" id="revConfirmationSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Review Your Reservation</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_continueAfterConfirmation()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Continue</span>
+                    </span>
+                    <span class="k-button k-scheduler-cancel" ng-click="closeSlider('revConfirmationSlider')">
+                        <span>Cancel</span>
+                    </span>
+                    <!--<span class="callSlide" id="revConfirmationSliderCloseBtn" ng-click="closeSlider('revConfirmationSlider')">
+                        <i class="fa fa-times"></i>
+                    </span>-->
+                </div>
+            </div>
+        </div>
+        <div id="revConfirmationSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-top:15px;">
+            <div class="clearfix">
+                <div>
+                    <h3 class="margin-top-0 margin-bottom-10">Reservation Summary</h3>
+                    <div class="padding-10 margin-bottom-10" style="background: rgb(249, 249, 249);">
+                        <div class="clearfix">
+                            <label class="pull-left margin-right-10">Title :</label>
+                            <span class="pull-left"> {{revObj.title}} </span>
+                        </div>
+                        <div class="clearfix">
+                            <label class="pull-left margin-right-10">Reservation Type :</label>
+                            <span class="pull-left fs-13"> {{revObj.reservationTypeId == 1 ? 'Ad-hoc': ''}}</span>
+                        </div>
+                        <div class="clearfix">
+                            <label class="pull-left margin-right-10">Timezone :</label>
+                            <span class="pull-left"> {{revObj.timezone}} </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr style="background-color: #edeef1;">
+                                <td width="20">S.N.</td>
+                                <td>Station Name</td>
+                                <td>Reservation Date</td>
+                                <td>Reservation Time</td>
+                                <td>Amount</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="st in _recurringDateList track by $index">
+                                <td style="padding-right:0px;"></td>
+                                <td> {{st.StationName}} </td>
+                                <td class="fs-13"> {{st.StartDate | date: 'EEE MMM dd, yyyy'}} </td>
+                                <td class="fs-13">
+                                    <span> {{st.StartDate | date: 'h:mm a'}} </span>
+                                    <span> - </span>
+                                    <span> {{st.EndDate | date: 'h:mm a'}} </span>
+                                </td>
+                                <td class="padding-left-15"> {{st.ReservationCharge | currency}} </td>
+                            </tr> 
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-responsive">
+                    <table class="sm-table pull-right">
+                        <tr id="txt-rev-coupon" ng-hide="!_isDiscountAllowed && _revFeeSummary.DiscountAmount > 0">
+                            <td>
+                                <div class="clearfix margin-bottom-15">
+                                    <span class="inline-block margin-right-5 pull-left" style="width:245px;">
+                                        <input class="form-control" ng-model="_couponCode" placeholder="Coupon Code" />
+                                    </span>
+                                    <button class="btn btn-primary pull-left" ng-click="_applyDiscountCoupon(revObj.groupFee)">Apply Coupon</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span style="width: 250px; border: 1px solid transparent; text-align:left;" class="info">Reservation Charge</span>
+                                <span class="info fs-14" style="border: 1px solid transparent;  min-width:120px;"> {{revObj.groupFee | currency}} </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span style="width: 250px; border: 1px solid transparent; text-align:left;" class="info">Credit card processing and handling fee</span>
+                                <span class="info fs-14" style="border: 1px solid transparent; min-width:120px;"> {{(_revFeeSummary.CreditCardFee + _revFeeSummary.TransactionFee) | currency}} </span>
+                            </td>
+                        </tr>
+                        <tr ng-show="_revFeeSummary.DiscountAmount > 0">
+                            <td>
+                                <span style="width: 250px; border: 1px solid transparent; text-align:left;" class="info">Discount Amount</span>
+                                <span class="info fs-14 padding-bottom-5" style="border: 1px solid transparent; min-width:120px;"> ({{_revFeeSummary.DiscountAmount | currency}}) </span>
+                                <i class="fa fa-trash" ng-click="_removeDiscountCoupon()"></i>
+                            </td>
+                        </tr>
+                        <tr style="border-top:1px solid #ccc">
+                            <td>
+                                <span style="width: 250px; margin-top: 5px; border: 1px solid transparent; text-align:left;" class="info fs-16"><label><b>Total Amount</b></label></span>
+                                <span style="margin-top: 5px; border: 1px solid transparent; min-width:120px;" class="info fs-16">
+                                    <b>
+                                        <span class="fs-20">$</span>
+                                        <span class="fs-18"> {{_revFeeSummary.TotalAmount | currency: ''}} </span>
+                                    </b>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

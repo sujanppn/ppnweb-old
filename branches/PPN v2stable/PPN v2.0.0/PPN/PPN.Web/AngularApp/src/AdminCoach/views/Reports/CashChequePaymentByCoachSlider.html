@@ -1,0 +1,67 @@
+﻿<style>
+    .pay_nowbutton {
+        position: relative;
+        background-color: rgb(0, 153, 0);
+        display: inline;
+        padding: .2em .6em .3em;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: .25em;
+        border: 2px solid rgba(0,153,0);
+    }
+    .pay_nowbutton:hover{
+        background-color: transparent;
+        color: rgba(0,153,0);
+        transition: all 0.3s;
+        -webkit-transition: all 0.3s;
+    }
+</style>
+
+<div id="CashChequePaymentByCoachSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">{{cashChequePaymentModel.PlayerName}}</div>
+                <div class="pull-right">
+                    <!--<span class="save-edit"></span>-->
+                    <span class="expandcompress" id="CashChequePaymentByCoachSliderCompExp" ng-click="CashChequePaymentByCoachSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="CashChequePaymentByCoachSliderCloseBtn" ng-click="CashChequePaymentByCoachSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="CashChequePaymentByCoachSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <center>
+                    <img class='img-thumbnail' ng-src='{{cashChequePaymentModel.ProfileImage || defaultUserImage}}' alt='' style="width:15%;" />
+                    <br /> <h4>{{cashChequePaymentModel.PlayerName}}</h4>
+                </center>
+
+                <br />
+
+                <div class="col-xs-12 col-md-4 col-md-offset-4 text-center">
+                    <label>Amount <span class="fs-16">($)</span></label>
+                    <input type="text" class="form-control text-center" ng-model="cashChequePaymentModel.PendingAmount" valid-number readonly />
+                </div>
+
+                <div class="col-xs-12 col-md-4 col-md-offset-4 text-center margin-top-15">
+                    <label>Check Number <span class="fs-16"></span></label>
+                    <input type="text" class="form-control text-center" ng-model="cashChequePaymentModel.ChequeNumber" />
+                </div>
+
+            </div>
+            <br />
+            <center>
+                <button class="btn btn-save" ng-click="saveCashChequePaymentByCoach()" style="float:none;">Save</button>
+            </center>
+        </div>
+    </div>
+</div>

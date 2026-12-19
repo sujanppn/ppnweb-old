@@ -1,0 +1,94 @@
+﻿
+
+
+<div class="main-content noPadding" ng-cloak ng-controller="SearchCommonCtrl">
+
+    <div class="container-fluid">
+        <div class='r-below-header clearfix'>
+            <div class='col-md-12 r-page-title'>
+                <h1>Search</h1>
+            </div>
+        </div>
+
+        <div class="row margin-bottom-15">
+            <center>
+                <div class="search-all input-group pro-info-field col-xs-12">
+                    <input class="form-control " type="text" ng-model="_search.Name" placeholder="Organization/Player/Coach" ng-enter="textSearch()" />
+                    <span class="input-group-btn">
+                        <button class="btn btn-submit mero-bttn" type="button" ng-click="textSearch()"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </center>
+        </div>
+
+        <div>
+            <div class="col-xs-12">
+                <div class="clearfix">
+                    <div class="table-responsive">
+                        <div class="gridTable noPrint">
+                            <div ng-show="isShowSearchGrid">
+                                <div class="bodyCont clearfix">
+                                    <div class="table-responsive">
+                                        <div class="gridTable">
+                                            <div class="maingrid"
+                                                 options="searchGridOptions"
+                                                 kendo-grid="searchGrid"
+                                                 k-ng-delay="searchGridOptions.dataSource"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Row template for org players-->
+                                <div>
+                                    <script type="text/x-kendo-template" id="searchGridRowTemplate">
+                                        <tr>
+                                            <td class='k-hierarchy-cell kendo-row-count text-center'>
+                                                <img ng-if="dataItem.Type=='PL' || dataItem.Type=='CO'" class='img-thumbnail' style="width:45px;height:45px;" ng-src='{{dataItem.Image?dataItem.Image:defaultUserImage}}' alt='' />
+                                                <img ng-if="dataItem.Type=='O'" class='img-thumbnail' style="width:45px;height:45px;" ng-src='{{dataItem.Image?dataItem.Image:defaulOrgImage}}' alt='' />
+                                            </td>
+
+                                            <td>
+                                                <a href="javascript:void(0);" ng-click="getPlayerPublicProfile(dataItem.Id)" ng-if="dataItem.Type=='PL'"><span>{{dataItem.Name}}</span></a>
+                                                <a href="javascript:void(0);" ng-click="getCoachPublicProfile(dataItem.Id)" ng-if="dataItem.Type=='CO'"><span>{{dataItem.Name}}</span></a>
+                                                <a href="javascript:void(0);" ng-click="getOrgPublicProfile(dataItem.Id)" ng-if="dataItem.Type=='O'"><span>{{dataItem.Name}}</span></a>
+                                                <br />
+                                                <span>
+                                                    <!--<span style="padding-left:80%;">-->
+                                                    <span ng-if="dataItem.Status=='INVITE'" style="text-align:center;cursor:pointer;" ng-click="saveInvite(dataItem)"><span class='label label-success'>Invite</span></span>
+                                                    <span ng-if="dataItem.Status=='JOINED'" class="info fs-11 ppn-blue-color"><b>({{dataItem.Status}})</b></span>
+                                                    <span ng-if="dataItem.Status=='PENDING'" class="info fs-11 ppn-orange-color"><b>({{dataItem.Status}})</b></span>
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <span ng-if="dataItem.Type=='PL'">Player</span>
+                                                <span ng-if="dataItem.Type=='CO'">Coach</span>
+                                                <span ng-if="dataItem.Type=='O'">Organization</span>
+
+                                            </td>
+                                            <!--<td>
+                                                <span ng-if="dataItem.Status=='INVITE'"><button class="btn btn-add" ng-click="saveInvite(dataItem)">Invite</button></span>
+                                                <span ng-if="dataItem.Status=='JOINED'"> {{dataItem.Status}}</span>
+                                                <span ng-if="dataItem.Status=='PENDING'"> {{dataItem.Status}}</span>
+                                            </td>-->
+                                        </tr>
+                                    </script>
+
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+        <!--Coach Public Profile Section-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>  
+        
+        <ng-include-partial src='AngularApp/src/CommonUser/views/organizationProfileSlider.html'></ng-include-partial>     
+      
+    </div>
+
+</div>

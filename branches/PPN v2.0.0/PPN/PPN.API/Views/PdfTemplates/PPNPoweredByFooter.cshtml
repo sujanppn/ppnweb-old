@@ -1,0 +1,30 @@
+﻿@using System.Web.Configuration
+
+@{
+    var weburl = WebConfigurationManager.AppSettings["WebURL"].ToString();
+}
+
+<style>
+    .poweredByFooter {
+        min-height: 10px;
+    }
+        .poweredByFooter img {
+            width: 35px;
+            vertical-align: middle;
+            opacity:0.5;
+            margin-top:-5px;
+        }
+   /*@@media print{
+        .poweredByFooter img {
+            width: 35px;
+            filter: grayscale(100%);
+            -webkit-filter: grayscale(100%);
+            -moz-filter: grayscale(100%);
+        }
+    }*/
+</style>
+<div class="poweredByFooter">
+   <br />
+    <p ><img src="@weburl/landing/img/gray-logo.png" /> <span style="font-size:12px; margin-top:5px; color:#d4d4d4;"> © 2018 Peak Performance Network</span></p>
+</div>
+

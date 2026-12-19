@@ -1,0 +1,141 @@
+﻿<style>
+    /*The container */
+    #chatGroupSliderBody .label {
+        /* display: block; 
+        position: relative;
+        padding-left: 35px;*/
+        text-align: left;
+        cursor: pointer;
+        font-size: 14px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        font-weight: 300;
+    }
+
+    /* Hide the browser's default checkbox */
+    #chatGroupSliderBody .label input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    /* Create a custom checkbox */
+    #chatGroupSliderBody .checkmark {
+        position: absolute;
+        top: 33%;
+        right: 10px;
+        height: 20px;
+        width: 20px;
+        background-color: #eee;
+    }
+
+    /* On mouse-over, add a grey background color */
+    #chatGroupSliderBody .label:hover input ~ .checkmark {
+        background-color: #ccc;
+    }
+
+    /* When the checkbox is checked, add a blue background */
+    #chatGroupSliderBody .label input:checked ~ .checkmark {
+        background-color: #2196F3;
+    }
+
+    /* Create the checkmark/indicator (hidden when not checked) */
+    .checkmark:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+
+    /* Show the checkmark when checked */
+    #chatGroupSliderBody .label input:checked ~ .checkmark:after {
+        display: block;
+    }
+
+    /* Style the checkmark/indicator */
+    #chatGroupSliderBody .label .checkmark:after {
+        left: 8px;
+        top: 2px;
+        width: 6px;
+        height: 12px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        -webkit-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+        transform: rotate(45deg);
+    }
+    #chatGroupSliderBody .list-group-item {
+        display: inline-block;
+        width: 100%;
+    }
+</style>
+<div id="chatGroupSlider" class="popupSlide" style="display: none; margin-right: 0px !important; z-index: 10010;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="chatGroupSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Chat Group</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveChatGroup()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="chatGroupSliderCompExp" ng-click="sliderMinMax('#chatGroupSlider', 'S')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="chatGroupSliderCloseBtn" ng-click="sliderClose('#chatGroupSlider', 'S')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        
+        
+        <div id="chatGroupSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="chatGroupSliderPopupTop">
+                <div class="row">
+                    <div class="col-md-6 col-sm-6 col-xs-12 chatGroupName">
+                        <label class="label">Create your own Group Name <span class="required" style="color:red;">*</span></label>
+                        <input ng-model="_newGroup.Name" class="form-control" placeholder="Group Name" />
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-8 PlayerNameSearch">
+                                <label class="label">Search</label>
+                                <input ng-model="filterGroup.Name" class="form-control" placeholder="Search by name" />
+                            </div>
+                            <div class="col-xs-4 chatGroupSelect">
+                                <label class="label">Type</label>
+                                <select class="form-control" ng-model="filterGroup.Type">
+                                    <option value="">All</option>
+                                    <option value="C">Coach</option>
+                                    <option value="P">Player</option>
+                                    <option value="T">Team</option>
+                                    <option value="G">Group</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="clearfix">
+                <ul class="list-group checked-list-box">
+                    <li class="list-group-item" ng-class="c.IsChecked?'listForGroupChat-checked':''"
+                        ng-repeat="c in orgPlayerList | filter: {'FullName': filterGroup.Name, 'UserType': filterGroup.Type } track by $index">
+                        <div class="msg-data-user-avatar pull-left margin-right-10">
+                            <img src="/Content/assets/images/avatar_small.png" alt="User" />
+                        </div>
+                        <label class="label">
+                            <div class="msg-data">
+                                <span class="msg-data-name" style="width: 100%; display: block; margin-bottom: 5px;">{{c.FullName}}</span>
+                                <small class="chatSmallMsge">{{c.UserType=='P'?'player': c.UserType=='C' ? 'coach' : c.UserType=='T'? 'team' : c.UserType=='G'? 'group' : ''}}</small>
+                            </div>
+                            <input type="checkbox" ng-model="c.IsChecked" ng-change="onSelectChatGroupMember(c)">
+                            <span class="checkmark"></span>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

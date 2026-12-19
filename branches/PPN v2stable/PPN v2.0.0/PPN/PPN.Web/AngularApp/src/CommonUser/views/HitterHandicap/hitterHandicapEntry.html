@@ -1,0 +1,286 @@
+﻿<!--Survey Report slider-->
+
+<div ng-controller="HitterHandicapCtrl">
+    <div id="hitterHandicapSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="hitterHandicapSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left"> {{_eventDtl.EventHHTitle}}</div>
+                    <div class="pull-right">
+
+                        <div class="hover-link printBtn info pull-left" ng-click="printDiv('table');" style="background-color:#E6E7E8  !important; margin-right:5px;color:#101010 !important;">
+                            <i class="fa fa-print"></i><span> Print</span>
+                        </div>
+                        <div class="hover-link exportBtn info pull-left" ng-click="excelReportDownload(_eventDtl.EventMetaId, PlayerInfoDetail.UserId , PlayerInfoDetail.PlayerName);" style="margin-right:5px; color: #fff !important;">
+                            <i class="fa fa-fw fa-file-pdf-o"></i> <span>Export as Excel</span>
+                        </div>
+                        <span class="expandcompress" id="hitterHandicapSliderCompExp" ng-click="hitterHandicapSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="hitterHandicapSliderCloseBtn" ng-click="hitterHandicapSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="hitterHandicapSliderBody" class="col-xs-12 popupSlideBody">
+                <div class="clearfix">
+                    <div class="pro-info-field clearfix" style="padding-top:0">
+
+                        <div class="row" ng-if="HitterHandicapPlayerList.length>0">
+                            <div class="col-sm-12 margin-bottom-10">
+                                <div class="ReTakeDateHHEnableBtnWrap" ng-if="HHRetakeEnable.LatestRetakeNo == 0">
+                                    <div class="pull-left margin-right-10">
+                                        <label class="top5 margin-top-5">Retake Enable</label>
+                                    </div>
+                                    <div class="pull-left">
+                                        <input class="thisYesNo" type="checkbox"  k-on-change="showDateInput(kendoEvent)" kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'" id="teamEventId" />
+                                    </div>
+                                </div>
+                                <div class="ReTakeDateHHEnableBtnWrap">
+                                    <div class="pull-left margin-right-10" ng-if="HHRetakeEnable.LatestRetakeNo > 0">
+                                        <span>Re-Take has been already enabled for this event.</span>
+                                        <label class="top5">Retake Date : {{HHRetakeEnable.LatestRetakeDate | date: 'MM/dd/yyyy'}} </label>
+                                    </div>
+                                    <div class="pull-left" ng-show="ShowDateInputFlag" style="margin-left: 25px;">
+                                        <div class="pull-left margin-right-10">
+                                            <div class="pull-left margin-right-10 margin-top-5">
+                                                <label class="top5">Retake Date</label>
+                                            </div>
+                                            <div class="pull-left date-time-wrapper margin-right-10">
+                                                <div class="clearfix">
+                                                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="HitterHandiCapModel.RetakeDate" style="width:100%;" class="" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="pull-left">
+                                            <button class="btn btn-submit pull-right" type="button" ng-click="SaveReTakeDate()" style="line-height: inherit; padding: 8px 15px;">Save RE-Take Date</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div ng-cloak id="eval_content" ng-if="HitterHandicapPlayerList.length>0">
+
+                                <div class="col-xs-4 col-sm-3">
+                                    <div class="clearfix">
+                                        <div class="playerEvalPlayerDetail">
+                                            <div class="col-xs-12">
+                                                <div class="row search-wrap">
+                                                    <div class="search-all input-group pro-info-field" style="width:100%">
+                                                        <button class="btn btn-add margin-right-5 margin-bottom-5" ng-click="_getPlayerHHListSlider()" style="width: 100%;"><i class="fa fa-plus"></i> Add Player</button>
+                                                    </div>
+                                                </div>
+                                                <div style="display:none;">
+                                                    <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+                                                        <li role="presentation" data-ng-repeat="opt in positionList" data-ng-click="AddSelect(opt)"><a role="menuitem" tabindex="-1" href="" ng-animate="">{{opt.Value}}</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <ul id="listScroll">
+                                                        <li><a class="clearfix"><span>No.</span><span>Player Name</span></a></li>
+                                                        <li class="clearfix padding-0"></li>
+                                                        <li class="search-player">
+                                                            <input class="form-control" type="text" placeholder="Player Name / No." ng-model="searchPlayers" />
+                                                            <i class="fa fa-search"></i>
+                                                        </li>
+                                                        <li ng-repeat="p in HitterHandicapPlayerList | filter:searchPlayers track by $index" ng-click="loadHitterHandicapPlayerData(p.UserId)" class="pl-list" id="try-{{p.UserId}}">
+                                                            <span class="clearfix">
+
+                                                                <span class="EvalPlayerName">{{p.PlayerName}}</span>
+                                                            </span>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-8 col-sm-9">
+                                    <div class="row">
+                                        <div class="clearfix">
+                                            <ng-include-partial src='AngularApp/src/CommonUser/views/HitterHandicap/HHPlayerProfile.html'></ng-include-partial>
+                                        </div>
+
+                                        <ul class="tabs nav nav-pills2">
+                                            <li>
+                                                <a href="javascript:void(0);" class="normalEntryTab current2 pppTab" trgpanel="normalEntry"> <span>Normal Entry</span></a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0);" class="bulkEntryTab  pppTab" trgpanel="bulkEntry"><span>Bulk Entry</span></a>
+                                            </li>
+                                        </ul>
+                                        <div class="form-group padding-top-15 ppn-tab-panel" style="min-height:150px;">
+
+                                            <div class="normalEntry pppPanel">
+                                                <div class="clearfix">
+
+                                                    <div class="inline-block margin-bottom-5" ng-if="ReTakeDateHHEnable.LatestRetakeDate">
+
+                                                        <label class="pull-left margin-right-10 top5">Retake No: </label>
+                                                        <select class="pull-left form-control" ng-model="HitterHandiCapModel.EditRetakeNo" ng-options="f.RetakeNo as f.value for f in RetakeNoList" ng-change="ReTakeNoChange(HitterHandiCapModel.EditRetakeNo)"></select>
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix">
+                                                    <div class="pull-left padding-right-10 padding-bottom-10" style="width:135px;min-height:1px;">
+                                                        <label class="pull-left top5 text-right" style="width:35px;">ROUND:</label>
+                                                        <div>
+                                                            <ppn-counter value="HitterHandiCapModel.HitterRound"
+                                                                         min="1"
+                                                                         max="3"
+                                                                         innerlabel="''"></ppn-counter>
+                                                        </div>
+                                                    </div>
+                                                    <div class="prg-exe-activity-set__measurement pull-left  margin-bottom-5 margin-right-10">
+                                                        <div class="pull-left margin-bottom-5">
+                                                            <label class="pull-left top5 text-right" style="width:35px;">TAKE:</label>
+                                                            <div>
+                                                                <ppn-counter value="HitterHandiCapModel.SerialNo"
+                                                                             min="1"
+                                                                             max="10"
+                                                                             innerlabel="''"></ppn-counter>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="pull-left">
+
+                                                        <div class="pull-left">
+                                                            <div class="prg-exe-activity-set__measurement clearfix">
+                                                                <label class="pull-left top5">SCORE:</label><br />
+                                                                <div class="prg-exe-activity-set__measurement-input-wrapper pull-left">
+                                                                    <input type="number" class="form-control" ng-model="HitterHandiCapModel.Score"  style="height: 34px !important;">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="pull-left" style="margin:20px 0;">
+                                                            <div class="prg-exe-activity-set__btn-group text-center">
+                                                                <button class="btn btn-add margin-bottom-0" ng-if="!HideSubmit" ng-click="logActivityData()">
+                                                                    <span>SUBMIT LOG</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <ng-include-partial src='AngularApp/src/CommonUser/views/HitterHandicap/HHperPlayerDetails.html'></ng-include-partial>
+                                                </div>
+                                            </div>
+                                            <div class="bulkEntry pppPanel" style="display:none;">
+
+                                                <div class="clearfix">
+                                                    <div class="inline-block margin-bottom-5" ng-if="ReTakeDateHHEnable.LatestRetakeDate">
+
+                                                        <label class="pull-left margin-right-10 top5">Retake No: </label>
+                                                        <select class="pull-left form-control" ng-model="HitterHandiCapModel.EditRetakeNo" ng-options="f.RetakeNo as f.value for f in RetakeNoList" ng-change="ReTakeNoChange(HitterHandiCapModel.EditRetakeNo)"></select>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <div class="clearfix">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-striped">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>Round</th>
+                                                                            <th>Score</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="attendee-list-item">
+                                                                            <td class="sn">1</td>
+                                                                            <td class="bulkEntryScore">
+                                                                                <span ng-repeat="p in bulkUpdateArray track by $index ">
+                                                                                    <span ng-show="p.HitterRound==1 && p.SerialNo<=10">
+                                                                                        <input type="number" class="form-control"  ng-model="p.Score" />
+                                                                                    </span>
+                                                                                </span>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                        <tr class="attendee-list-item">
+                                                                            <td class="sn">2</td>
+                                                                            <td class="bulkEntryScore">
+                                                                                <span ng-repeat="p in bulkUpdateArray track by $index">
+                                                                                    <span ng-show="p.HitterRound==2 && p.SerialNo<=10">
+                                                                                        <input type="number" class="form-control"  ng-model="p.Score" />
+                                                                                    </span>
+                                                                                </span>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="attendee-list-item">
+
+                                                                            <td class="sn">{{3}}</td>
+                                                                            <td class="bulkEntryScore">
+                                                                                <span ng-repeat="p in bulkUpdateArray track by $index">
+                                                                                    <span ng-show="p.HitterRound==3 && p.SerialNo<=10">
+                                                                                        <input type="number" class="form-control"  ng-model="p.Score" />
+                                                                                    </span>
+                                                                                </span>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    </tbody>
+
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                        <div class="clearfix">
+                                                            <button type="button" ng-click="SaveBulkData()" class="btn btn-save pull-right">Update Bulk Data</button>
+
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+
+
+                                <div class="clearfix">
+
+
+                                </div>
+
+                            </div>
+
+                            <div ng-if="HitterHandicapPlayerList.length==0 || HitterHandicapPlayerList==null">
+                                <div class="clearfix margin-left-15">
+                                    <button class="btn btn-add margin-right-5" ng-click="_getPlayerHHListSlider()"><i class="fa fa-plus"></i> Add Player</button>
+                                </div>
+                                <div class="nTitle">No players</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="col-xs-12 surveyReportSliderFoot"></div>
+        </div>
+    </div>
+    <ng-include-partial src='AngularApp/src/CommonUser/views/addPlayerInProgramExecuteSlider.html'></ng-include-partial>
+</div>
+
+<script type="text/javascript">
+    $(document).on("click", ".pppTab", function (e) {
+        $('.pppTab').removeClass('current2');
+        $(this).addClass('current2');
+        var targetPanel = '.' + $(this).attr('trgPanel');
+        $('.pppPanel').css({ 'display': 'none' });
+        $(targetPanel).css({ 'display': 'block' });
+    });
+</script>

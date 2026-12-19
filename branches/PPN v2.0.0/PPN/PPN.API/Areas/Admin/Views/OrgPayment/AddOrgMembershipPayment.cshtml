@@ -1,0 +1,439 @@
+﻿@using System.Web.Configuration
+@model PPN.API.Areas.Admin.Models.PPNtoOrgPaymentViewModel
+@{
+    ViewBag.Title = "Save Org Mamberhsop Payment";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var listItems = new List<SelectListItem>
+{
+new SelectListItem
+{
+Text = "Cheque",
+Value = "C"
+},
+new SelectListItem
+{
+Text = "Wire Transfer",
+Value = "W",
+Selected = true
+}
+};
+    var defaultGridPageSize = 100;
+    var gridPageSizes = "100,200,500,1000";
+
+    var weburl = WebConfigurationManager.AppSettings["WebURL"].ToString();
+
+}
+@Html.Partial("_PartialKendoUI")
+<h2>Save Org Membership Payment</h2>
+@using (Html.BeginForm("AddOrgMembershipPayment", "OrgPayment", FormMethod.Post, new { enctype = "multipart/form-data",id="form1" }))
+{
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.OrgMembershipPaymentIds)
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrganizationId, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownList("OrganizationId", String.Empty)
+                @Html.HiddenFor(model => model.OrganizationId)
+                @Html.ValidationMessageFor(model => model.OrganizationId)
+            </div>
+            <div class="col-md-4">
+                <span id="undo" class="k-button hide-on-narrow open-button" onclick="">Select Payments</span>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Amount, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Amount, new { @readonly = "True" })
+                @Html.ValidationMessageFor(model => model.Amount)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.File, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.File, new { type = "file" })
+                @Html.ValidationMessageFor(model => model.File)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentType, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.PaymentType, listItems, "-- Select Status --")
+                @Html.ValidationMessageFor(model => model.PaymentType)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TransactionNo, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.TransactionNo)
+                @Html.ValidationMessageFor(model => model.TransactionNo)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaidDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.PaidDate)
+                @Html.ValidationMessageFor(model => model.PaidDate)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.BankName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.BankName)
+                @Html.ValidationMessageFor(model => model.BankName)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.BankBranchAddress, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.BankBranchAddress)
+                @Html.ValidationMessageFor(model => model.BankBranchAddress)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.AccountName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.AccountName)
+                @Html.ValidationMessageFor(model => model.AccountName)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.AccountNumber, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.AccountNumber)
+                @Html.ValidationMessageFor(model => model.AccountNumber)
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="button" id="btnUpdate" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+<div>
+    @Html.ActionLink("Back to List", "List")
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#OrganizationId").change(function () {
+            val1 = $("#OrganizationId").val();
+           // $("#OrgId").val(val1);
+           // $('#queuedEmails-grid').data('kendoGrid').dataSource.read();
+
+            window.location = '@Url.Action("AddOrgMembershipPayment", "OrgPayment", new { id = "" })' + '?orgId=' + val1;
+        });
+        $("#PaidDate").kendoDatePicker();
+        $(".kn-datepicker").kendoDatePicker(); // use this class .kn-datepicker to put datepicker
+        $("#fromDateFilter").data("kendoDatePicker").value(moment().add(-1, 'years').format("MM/DD/YYYY"));
+        $("#toDateFilter").data("kendoDatePicker").value(moment().format("MM/DD/YYYY"));
+
+        //setTimeout(function () {
+        //    $('#OrganizationId').attr("disabled", true);
+        //}, 500);
+
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        var myWindow = $("#window"),
+            undo = $("#undo");
+
+        undo.click(function () {
+            myWindow.data("kendoWindow").open();
+            undo.fadeOut();
+        });
+        function onClose() {
+            $(".open-button").show();
+            undo.fadeIn();
+        }
+        if (!myWindow.data("kendoWindow")) {
+            myWindow.kendoWindow({
+                modal: true,
+                title: "Select Payments",
+                close: onClose,
+                visible: false
+            }).data("kendoWindow").maximize();
+        }
+
+        $(".close-button").click(function () {
+            myWindow.data("kendoWindow").close();
+        });
+
+
+    });
+</script>
+
+<script>
+    $(function () {
+        $("#btnUpdate").click(function () {
+            var getValue = $("#Amount").val();
+            if (getValue < 0) {
+                if (confirm("Amount is negative. Are you sure you want to settle negative amount ? ")) {
+                    $('#form1').submit();
+                }
+            } else {
+                $('#form1').submit();
+            }
+        });
+    });
+</script>
+
+<div id="window">
+    <div class="row">
+        <div class="col-xs-2"><label>From Date: </label><input class="kn-datepicker" id="fromDateFilter" /></div>
+        <div class="col-xs-2"><label>To Date: </label><input class="kn-datepicker" id="toDateFilter" /></div>
+        <div class="col-xs-2"><label>Event Title: </label><input class="form-control" id="evtTitleFilter" style="height:24px" /></div>
+        <div class="col-xs-2"><label>Name: </label><input class="form-control" id="nameFilter" style="height:24px" /></div>
+        <div class="col-xs-2"><label></label><br /><button class="btn btn-primary" onclick="reloadPaymentList()">Search</button></div>
+    </div>
+    <br />
+    <div>
+        <button class="k-button close-button" onclick="getTotalAmount()">OK</button>
+        <span>(Select required payment(s) and click OK to settle those payments.)</span>
+    </div>
+    <br />
+    <table class="adminContent">
+        <tr>
+            <td>
+                <div id="queuedEmails-grid"></div>
+
+                <script>
+                    function toDateDisplayFormat(value) {
+                        var dateRegExp = /^\/Date\((.*?)\)\/$/;
+                        var date = dateRegExp.exec(value);
+                        return new Date(parseInt(date[1]));
+                    }
+
+                    $(document).ready(function () {
+                        $("#queuedEmails-grid").kendoGrid({
+                            dataSource: {
+                                type: "json",
+                                transport: {
+                                    read: {
+                                        url: "@Html.Raw(Url.Action("MembershipPaymentList", "OrgPayment"))",
+                                        type: "POST",
+                                        dataType: "json",
+                                        data: additionalData
+                                    }
+                                },
+                                schema: {
+                                    data: "Data",
+                                    total: "Total",
+                                    errors: "Errors"
+                                },
+                                error: function (e) {
+                                   console.log(e);
+                                    this.cancelChanges();
+                                },
+                                pageSize: 100,
+                                serverPaging: true,
+                                serverFiltering: true,
+                                serverSorting: false
+                            },
+                            pageable: {
+                                refresh: true,
+                                pageSizes: [100, 200, 500]
+                            },
+                            sortable: true,
+                            scrollable: false,
+                            dataBound: onDataBound,
+                            columns: [
+                                {
+                                    field: "OrgMembershipPaymentId",
+                                    headerTemplate: "<input id='mastercheckbox' type='checkbox'/>",
+                                    headerAttributes: {
+                                        style: "text-align:center"
+                                    },
+                                    attributes: {
+                                        style: "text-align:center"
+                                    },
+                                    template: "<input type='checkbox' value='#=OrgMembershipPaymentId#' amt='#=TotalPaidAmt#' tr='#=TransactionFee#' cr='#=CreditCardFee#' cmsn='#=OrgCommission#' pm='#=PaymentMethodSystemName#' ps='#=PaymentStatus#' ba='#=BalanceAmt#' class='checkboxGroups'/>",
+                                    width: 50,
+                                    sortable: false
+                                }, {
+                                    field: "PlayerName",
+                                    title: "Name",
+                                    width: 300
+                                }, {
+                                    field: "FeeCategory",
+                                    title: "Fee Category",
+                                    width: 300
+                                }, {
+                                    field: "BillAmount",
+                                    title: "Bill Amount",
+                                    width: 80
+                                }, {
+                                    field: "DiscountAmount",
+                                    title: "Discount",
+                                    width: 30
+                                }, {
+                                    field: "PaymentMethodSystemName",
+                                    title: "Payment Method",
+                                    width: 50
+                                }, {
+                                    field: "PaymentStatus",
+                                    title: "Payment Status",
+                                    width: 40
+                                }, {
+                                    field: "TotalPaidAmt",
+                                    title: "Amt Collected",
+                                    width: 40
+                                },
+                                {
+                                    field: "TransactionFee",
+                                    title: "Tr Fee",
+                                    width: 30
+                                },
+                                {
+                                    field: "CreditCardFee",
+                                    title: "Cr Fee",
+                                    width: 30
+                                },
+                                {
+                                    field: "OrgCommission",
+                                    title: "Commission",
+                                    width: 30
+                                },
+                                {
+                                    field: "PaidDate",
+                                    title: "Payment Date",
+                                    width: 40,
+                                    template: '#= kendo.toString( toDateDisplayFormat(PaidDate), "MM/dd/yyyy hh:mm tt" ) #',
+                                }
+                            ]
+                        });
+                    });
+                </script>
+                <script type="text/javascript">
+                    var selectedIds = [];
+                    var selectedPaymentList = [];
+
+                    $(document).ready(function () {
+
+                        $('#mastercheckbox').click(function (e) {
+                            $('.checkboxGroups').prop('checked', $(this).is(':checked')).change();
+                        });
+
+                        //wire up checkboxes.
+                        $('#queuedEmails-grid').on('change', 'input[type=checkbox][id!=mastercheckbox]', function (e) {
+                            var $check = $(this);
+                            if ($check.is(":checked") == true) {
+                                var checked = jQuery.inArray($check.val(), selectedIds);
+                                if (checked == -1) {
+                                    //add id to selectedIds.
+                                    selectedIds.push($check.val());
+                                    selectedPaymentList.push({
+                                        Id: $check.val(),
+                                        Amount: $check.attr("amt"),
+                                        TrFee: $check.attr("tr"),
+                                        CrFee: $check.attr("cr"),
+                                        Cmsn: $check.attr("cmsn"),
+                                        PayMethod: $check.attr("pm"),
+                                        PaymentStatus: $check.attr("ps"),
+                                        BalanceAmt:$check.attr("ba")
+                                    });
+                                }
+                            }
+                            else {
+                                var checked = jQuery.inArray($check.val(), selectedIds);
+                                if (checked > -1) {
+                                    //remove id from selectedIds.
+                                    selectedIds = $.grep(selectedIds, function (item, index) {
+                                        return item != $check.val();
+                                    });
+
+                                    selectedPaymentList = $.grep(selectedPaymentList, function (item, index) {
+                                        return item.Id != $check.val();
+                                    });
+                                }
+                            }
+                            $('#OrgMembershipPaymentIds').val(selectedIds.toString());
+                            //updateMasterCheckbox();
+                        });
+                    });
+
+                    function additionalData() {
+                        return {
+                            OrganizationId: $('#@Html.FieldIdFor(model => model.OrganizationId)').val(),
+                            ShowAll: 0,
+                            StartDate: $("#fromDateFilter").val(),
+                            EndDate: $("#toDateFilter").val(),
+                            SearchText: $("#nameFilter").val(),
+                            SearchText2: $("#evtTitleFilter").val()
+                        };
+                    }
+
+                    function onDataBound(e) {
+
+                        $('#queuedEmails-grid input[type=checkbox][id!=mastercheckbox]').each(function () {
+                            var currentId = $(this).val();
+                            var checked = jQuery.inArray(currentId, selectedIds);
+                            //set checked based on if current checkbox's value is in selectedIds.
+                            $(this).attr('checked', checked > -1);
+                        });
+
+                        //updateMasterCheckbox();
+                    }
+
+                    function updateMasterCheckbox() {
+                        var numChkBoxes = $('#queuedEmails-grid input[type=checkbox][id!=mastercheckbox]').length;
+                        var numChkBoxesChecked = $('#queuedEmails-grid input[type=checkbox][checked][id!=mastercheckbox]').length;
+                        $('#mastercheckbox').prop('checked', numChkBoxes == numChkBoxesChecked && numChkBoxes > 0);
+                    }
+
+                    function getTotalAmount() {
+                        var netAmt = 0, amt = 0, tr = 0, cr = 0, cm = 0, pm = "";
+
+                        var _totalRefund = 0.00;
+                        //var _finalAmt = 0.00;
+                        var _totalPartialRefund = 0.00;
+
+                        for (var i = 0; i < selectedPaymentList.length; i++) {
+                            amt = selectedPaymentList[i].Amount ? parseFloat(selectedPaymentList[i].Amount) : 0;
+                            tr = selectedPaymentList[i].TrFee ? parseFloat(selectedPaymentList[i].TrFee) : 0;
+                            cr = selectedPaymentList[i].CrFee ? parseFloat(selectedPaymentList[i].CrFee) : 0;
+                            cm = selectedPaymentList[i].Cmsn ? parseFloat(selectedPaymentList[i].Cmsn) : 0;
+                            pm = selectedPaymentList[i].PayMethod;
+                            if (pm === "CreditCard") {
+
+                                if (selectedPaymentList[i].PaymentStatus == "Refunded") {
+                                    _totalRefund += Math.abs(parseFloat(selectedPaymentList[i].BalanceAmt));
+                                } else if (selectedPaymentList[i].PaymentStatus == "Partially Refunded") {
+                                    _totalPartialRefund += Math.abs(parseFloat(selectedPaymentList[i].BalanceAmt));
+                                }
+                                else {
+                                    netAmt += (amt + cm - tr - cr);
+                                }
+                            }
+                            else if (pm === "CashCheck") {
+                                netAmt += (cm - tr);
+                            }
+                        }
+                        netAmt = Math.round(netAmt * 100) / 100;
+
+                        if (_totalRefund > 0) {
+                            netAmt = netAmt - _totalRefund;
+                        }
+                        if (_totalPartialRefund > 0) {
+                            netAmt += _totalPartialRefund;
+                        }
+
+                        $("#Amount").val(netAmt.toFixed(2));
+
+                    }
+                    function reloadPaymentList() {
+                        $('#queuedEmails-grid').data('kendoGrid').dataSource.read();
+                    }
+                </script>
+            </td>
+        </tr>
+    </table>
+
+</div>

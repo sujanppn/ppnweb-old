@@ -1,0 +1,308 @@
+﻿<style>
+    body {
+        background: rgba(242, 243, 243, 0.22);
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    .ScrollStyle {
+        max-height: 150px;
+        overflow-y: scroll;
+    }
+
+
+    .activity-log-wrapper {
+        margin-bottom: 60px;
+    }
+
+    .activity-log-list {
+        padding: 15px 0;
+    }
+
+    .activity-log-list-header {
+        position: relative;
+        padding: 5px 15px;
+        width: 20%;
+        /*max-width: 75px;*/
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #25a0f9;
+        border-right: 1px solid #b1deff;
+    }
+
+        .activity-log-list-header > div {
+            position: absolute;
+            top: calc(50% - 28px);
+            left: calc(50% - 12px);
+        }
+
+    .activity-log-list-body {
+        padding: 5px 15px;
+        font-size: 14px;
+        width: 80%;
+    }
+
+    .activity-log-list-header__day {
+        font-size: 1.6em;
+    }
+
+    .activity-log-list-header__month {
+        font-size: 1.2em;
+        text-transform: uppercase;
+    }
+
+    .activity-log-list-header__year {
+        font-size: 1em;
+    }
+
+    .activity-log-list-body__measures {
+        font-weight: 600;
+    }
+
+    .activity-log-list-body__description {
+        color: rgb(140, 140, 140);
+    }
+
+    .datepicker-wrapper > div, .datepicker-wrapper > div > input {
+        height: 100%;
+    }
+
+    .datepicker-wrapper .input-group-addon {
+        border: none;
+    }
+
+    @media screen and (max-width: 450px ) {
+        .activity-log-list-header {
+            font-size: 10px !important;
+        }
+
+        .activity-log-list-body {
+            font-size: 12px !important;
+        }
+    }
+
+    @media screen and (min-width: 450px ) {
+        .activity-log-list-header {
+            width: 15%;
+        }
+
+        .activity-log-list-body {
+            width: 85%;
+        }
+
+        .activity-log-list-header > div {
+            position: absolute;
+            line-height: 25px;
+            top: calc(50% - 36px);
+            left: calc(50% - 17px);
+        }
+    }
+    /*@media screen and ()*/
+
+    .ScrollStyle {
+        height: 200px;
+        overflow: scroll;
+    }
+</style>
+
+<div class="container-fluid" id="MvActivityEntryCtrl" ng-controller="MvActivityEntryCtrl">
+
+    <!-- Modal -->
+    <ng-include-partial src="MobileViewAngularAppV2/src/MobileView/views/MvConfirmDialogPartial.html?v=1.1"></ng-include-partial>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="row">
+                <div class="col-xs-12 mv-web-top-nav">
+                    <div class="clearfix" ng-click="goToNetiveApp()">
+                        <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                        <div class="pull-left"><span class="fs-18"><b> {{_setHeaderProgramType}}</b></span></div>
+                    </div>
+                </div>
+                <div class="col-xs-12 padding-15" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="col-xs-12 margin-bottom-15 seperator-line">
+                            <div class="white-tile white-tile-head row">
+                                <div class="col-xs-12 col-sm-4 form-group">
+                                    <select ng-model='viewModel.SelectedOrgId' ng-options="item.OrganizationId as item.OrganizationName for item in viewListModel.OrganizationList" class="form-control" ng-change="_orgChange(item)"></select>
+                                </div>
+                                <div class="col-xs-8 col-sm-4 form-group">
+                                    <input type="text" class="form-control" placeholder="Activity Description" ng-model="viewModel.Description" />
+                                </div>
+                                <div class="col-xs-4 col-sm-4 activity-log-search-btn">
+                                    <div class="row">
+                                        <span class="svg-img svg-search-img margin-right-15 cursor-pointer" ng-click="reloadGridActivityEntries()"></span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!--<div class="clearfix"></div>-->
+                        <!--<div infinite-scroll='loadMore()'>
+                            <img class="tile" ng-repeat='n in numbers' ng-src='http://placehold.it/100x100&text={{n}}'>
+                        </div>-->
+                        <!--<div class="col-xs-12" style="overflow-x:auto;" >
+                            <br />
+                           <table style="width:100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Activity Description</th>
+                                        <th>Duration/Measurement/Repetition </th>
+                                        <th>Date</th>
+                                        <th> </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="item in viewListModel.ListOfActivityesLogs">
+                                        <td>{{item.Description}}</td>
+                                        <td>{{item.MeasurementRep}}</td>
+                                        <td>
+                                            {{item.Date |  date:'MM/dd/yyyy':'UTC'}}
+                                        </td>
+                                        <td>
+                                            <i class="fa fa-pencil ng-scope" ng-click="_updateActivityLogEntryes(item)"> Edit</i>
+                                            <i class="fa fa-trash ng-scope" ng-click="_deletActivityLogEntryes(item)"> Delete</i>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>-->
+
+                        <div class="activity-log-wrapper col-xs-12" style="overflow-y: scroll;overflow-x:visible; display: block; padding-bottom: 30px;" scrolly="showMore()">
+                            <div class="activity-log-list clearfix shadow-div flex-div margin-top-10" ng-repeat="item in viewListModel.ListOfActivityesLogs">
+                                <div class="activity-log-list-header pull-left">
+                                    <div>
+                                        <div class="activity-log-list-header__day"> {{item.Date |  date:'dd':'UTC'}}</div>
+                                        <div class="activity-log-list-header__month">{{item.Date |  date:'MMM':'UTC'}}</div>
+                                        <div class="activity-log-list-header__year"> {{item.Date |  date:'yyyy':'UTC'}} </div>
+                                    </div>
+                                </div>
+                                <div class="activity-log-list-body pull-left">
+                                    <div class="clearfix activity-log-list-body__measures margin-bottom-5">
+                                        <div class="pull-left">
+                                            <span class="svg-img svg-measure-img margin-right-5"></span>
+                                            <span class="measure-value">{{item.MeasurementRep}}</span>
+                                        </div>
+                                        <div class="pull-right">
+                                            <span class="svg-img svg-edit-img margin-right-15 cursor-pointer" ng-click="_updateActivityLogEntryes(item)"></span>
+                                            <span class="svg-img svg-delete-img activity-log-list-body__delete cursor-pointer" ng-click="_deletActivityLogEntryes(item)"></span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-log-list-body__description">
+                                        {{item.Description}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="ppnMbSlider" id="activityAddLog">
+                        <div class="clearfix">
+                            <div class="col-xs-12 mv-web-top-nav">
+                                <div class="clearfix">
+                                    <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                                    <div class="pull-left mv-web-top-nav-title"><span class="fs-18"><b>Activity Add/Update</b></span></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 activity-title" style="margin-top:50px;padding-left:30px;padding-right:30px;">
+                                <div class="row">
+                                    <div class="academic-popup-address">
+                                        <div class="row">
+                                            <div class="col-xs-12 form-group">
+                                                <label for="fname">Organization</label>
+                                                <select ng-model='viewAddUpdateModel.OrgId'
+                                                        ng-options="item.OrganizationId as item.OrganizationName for item in viewListModel.OrganizationList"
+                                                        class="form-control" ng-change="_orgChange(viewAddUpdateModel.OrgId)"></select>
+                                            </div>
+                                            <div class="col-xs-12 form-group">
+                                                <label for="fname">Activity Description<span style="color:red;">*</span> </label>
+                                                <div ng-if="!_showActivityDropdown">
+                                                    <input type="text" class="form-control" ng-model="viewAddUpdateModel.Description">
+                                                </div>
+
+                                                <div ng-if="_showActivityDropdown">
+                                                    <select name="select" ng-model="viewAddUpdateModel.Description" ng-options="v.Description as (v.Description) group by v.Group for v in activityDescriptionJson" ng-change="onOtherClick(viewAddUpdateModel.Description)" class="form-control">
+                                                        <option value="">Select..</option>
+                                                    </select>
+
+                                                    <input type="text" class="form-control" ng-model="_activityDescriptionText.Value"
+                                                           ng-show="showActivityDescriptionTextBox"
+                                                           placeholder="Enter text here..">
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 form-group">
+                                                <label for="fname">Duration/Measurement/Repetition</label>
+
+                                                <input type="text" class="form-control" ng-model="viewAddUpdateModel.MeasurementRep" ng-if="!_showActivityDropdown">
+
+                                                <select class="form-control" ng-model="viewAddUpdateModel.MeasurementRep" ng-if="_showActivityDropdown">
+                                                    <option value="">Select..</option>
+                                                    <option value="5 minutes">5 minutes</option>
+                                                    <option value="10 minutes">10 minutes</option>
+                                                    <option value="15 minutes">15 minutes</option>
+                                                    <option value="20 minutes">20 minutes</option>
+                                                    <option value="25 minutes">25 minutes</option>
+                                                    <option value="30 minutes">30 minutes</option>
+                                                    <option value="35 minutes">35 minutes</option>
+                                                    <option value="40 minutes">40 minutes</option>
+                                                    <option value="45 minutes">45 minutes</option>
+                                                    <option value="50 minutes">50 minutes</option>
+                                                    <option value="55 minutes">55 minutes</option>
+                                                    <option value="60 minutes">60 minutes</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-xs-12 form-group">
+                                                <label for="fname">Date</label>
+                                                <div class="datepicker-wrapper" datepicker value="viewAddUpdateModel.Date" style="padding-left:0px;height:34px;">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--<div class="pull-right clearfix" style="margin-right:20px;">
+                                            <button class="btn btn-add pull-right" ng-click="addUpdateActivityLogEntry()">Save</button>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+                        </div>
+                        <div class="col-xs-12 fixed-footer">
+                            <span class="text-center" ng-click="addUpdateActivityLogEntry()"><b>Save</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-add float-btn round-btn" ng-click="openAddSliderActivity()"><i class="fa fa-plus fs-20 margin-0"></i></button>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('.closeSlider').on('click', function () {
+            $(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+        });
+
+        setTimeout(function () {
+            $('.activity-log-wrapper').height($(window).height() - 100);
+        }, 500);
+
+    });
+</script>

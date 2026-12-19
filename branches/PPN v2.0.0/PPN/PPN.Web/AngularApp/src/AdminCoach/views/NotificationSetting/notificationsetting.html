@@ -1,0 +1,62 @@
+﻿
+
+<style>
+    tbody {
+        display: block;
+        height: 430px;
+        overflow: auto;
+    }
+
+        thead, tbody tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+    thead {
+        width: calc( 100% - 1em );
+    }
+
+</style>
+
+<div class="main-content" ng-controller="NotificationSettingCtrl" ng-cloak>
+
+    <div class="col-xs-12 unsubscribe" style="padding-top:10px;">
+        <div class="block-box" style="max-width:80%;">
+
+            <h3 style="text-align:left;">
+                <span style="padding-top:10px;">Notification Setting</span>
+                <button type="button" class="btn btn-save" ng-click="_saveNotificationSetting()" style="float:right;">Save</button>
+            </h3>
+
+            <div class="content-box" style="height:auto;">
+                <table class="table table-fixed">
+                    <thead>
+                        <tr>
+                            <th>Notification</th>
+                            <th>Block Push Notification</th>
+                            <th>Block Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in notificationSettingVm track by $index">
+                            <td>{{item.DisplayText || item.Title}}</td>
+                            <td>
+                                <span ng-show="item.UseForNotification">
+                                    <input type="checkbox" kendo-mobile-switch ng-model="item.BlockPushNotification"
+                                           k-on-label="'YES'" k-off-label="'NO'">
+                                </span>
+                            </td>
+                            <td>
+                                <span ng-show="item.UseForMessage">
+                                    <input type="checkbox" kendo-mobile-switch ng-model="item.BlockEmail"
+                                           k-on-label="'YES'" k-off-label="'NO'">
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

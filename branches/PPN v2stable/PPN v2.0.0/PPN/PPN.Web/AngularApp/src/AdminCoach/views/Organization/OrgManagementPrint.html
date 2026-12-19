@@ -1,0 +1,42 @@
+﻿
+<style>
+    .bp-title-frame {
+        background: #3e93c9 !important;
+    }
+    .bp-corner-all i.fa {
+        font-size: 9px !important;
+        margin: 0 2px 0 -1px !important;
+    }
+    .bp-item.info {
+        color: #4a4a4a !important;
+    }
+   #centerpanel {
+        overflow-x:scroll !important;
+    }
+</style>
+
+
+<script src="Content/assets/js/plugins/jquery-ui.min.js"></script>
+<link href="Content/css/primitives.latest.css" rel="stylesheet" />
+<script src="Content/js/primitives.min.js?a=12"></script>
+
+<div class="main-content" ng-controller="OrgManagementPrintCtrl">
+
+    <div class="clearfix yesPrint" style="margin-top:10px;">
+        <div class="noPrint col-xs-12">
+            <div class="clearfix text-center">
+                <div style="display:inline-block"><label class="pull-left top5">Select the child alignment style</label><div style="width:130px;float:left;margin-left:15px;"><select class="form-control" ng-model="printStyle" ng-change="setStyle(printStyle)" ng-options="item for item in styles"></select></div></div>
+                <i class="fa fa-print btn-media pull-right" style=" padding-top: 20px; position: absolute; top: -16px; right: 15px;" ng-click="orgManagementPrint()"></i>
+            </div>
+        </div>
+       <div class="col-xs-12"><hr/></div>
+        <div class="col-xs-12">
+            <div id="centerpanel" style="padding: 0px; margin: 0px; border: 0px;">
+                <div bp-org-diagram data-options="myOptions" data-on-highlight-changed="onMyHighlightChanged()" data-on-cursor-changed="onMyCursorChanged()" style="border-style: none; border-width: 0px; width: 1280px; height: 1024px;"></div>
+            </div>
+
+        </div>
+    </div>
+   
+
+</div>

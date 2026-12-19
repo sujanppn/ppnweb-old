@@ -1,0 +1,325 @@
+﻿
+<style>
+   .creditCardPendingPaymentBlock{
+        border: 1px solid #ccc;
+        display: inline-block;
+        padding-bottom: 15px;
+    }
+    @media (max-width:1080px) and (min-width:992px) {
+        .partialAmountInputField #errorMessage{
+            position: initial !important;
+        }
+    }
+</style>
+
+<div>
+    <div id="creditCardPendingPaymentSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="creditCardPendingPaymentSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Payment Information</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="creditCardPendingPaymentSliderCompExp" ng-click="creditCardPendingPaymentSliderCompExp()">
+                            <i class="fa fa-compress"></i>
+                        </span>
+                        <span class="callSlide" id="creditCardPendingPaymentSliderCloseBtn" ng-click="creditCardPendingPaymentSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="creditCardPendingPaymentSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="creditCardPendingPaymentBlock">
+
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="clearfix">
+                                <div class="fs-30 col-sm-12 due-amount-text text-right">
+                                    <span class="margin-right-15">Amount Due</span>
+
+                                    <div class="inline-block">
+                                        <div class="inline-block">
+                                            <span style="font-size:34px;"><b>$</b></span><span style="font-size:34px;"><b>{{_partialPaymentModel.BillDueAmount | currency: ''}}</b></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12">
+                                <div class="note-text text-left margin-top-15 margin-bottom-5">
+                                    <span class=""><em>Note:</em> Partial Payment can be done by both Cash/Check or Credit Card.</span>
+                                </div>
+                                <input type="checkbox" name="checkbox" id="checkbox_id" ng-model="_partialPaymentModel.IsEnablePartialPayment" ng-click="getIsEnablePartialPayment(_partialPaymentModel.IsEnablePartialPayment)">
+                                <label for="checkbox_id">Make Partial payment</label>
+
+                                <div class="" ng-show="_partialPaymentModel.IsEnablePartialPayment">
+                                    <label class="pull-left margin-top-10 margin-right-10" for="amount">Partial Amount($) <span style="color:red">*</span> <span class="margin-left-5">:</span></label>
+                                    <!--<input kendo-numeric-text-box k-min="0" ng-model="_partialPaymentModel.EnteredAmount" name="amount" ng-keyup="calculateMembershipFee(_partialPaymentModel.EnteredAmount);" /><br />-->
+                                    <!--<input kendo-numeric-text-box k-min="0" ng-model="_partialPaymentModel.EnteredAmount" name="amount" /> <br />-->
+                                    <div class="partialAmountInputField pull-left">
+                                        <input name="number" is-number ng-model="_partialPaymentModel.EnteredAmount" class="form-control" style="width: 80px !important;">
+
+                                        <span style="color:orangered;display:none; position: absolute; font-size: 13px" id="errorMessage">Entered amount cannot be greater than due amount.</span>
+                                    </div>
+                                    
+                                    <span class="fs-16 pull-right margin-top-5 margin-bottom-5">
+                                        >> Remaining Due Amount will be: {{_partialPaymentModel.RemainAmount|currency}}
+                                    </span>
+                                </div>
+                            </div>
+                            
+
+                            <div class="col-xs-12">
+
+                                <button class="btn btn-success pull-right margin-top-20 margin-bottom-15" ng-click="cashCheckPlayerMembershipPayment()">Will pay by check or cash</button>
+
+                                <!--<section class="col-xs-12 col-sm-12 credit-detail" style="margin: 0 auto;">
+                                    <div class="clearfix">
+                                        <header class="credit-detail-header clearfix" style="height:auto !important;">
+                                            <div class="col-xs-8">
+                                                <div class="row">
+                                                    <span><b>Will pay by check or cash</b></span><br />
+                                                </div>
+                                            </div>
+                                        </header>
+                                        <div class="col-xs-12">
+                                            <input type="checkbox" name="checkbox" id="checkboxCashCheck_id" ng-model="_partialPaymentModel.IsEnablePartialPaymentCashCheck" ng-click="getIsEnablePartialPaymentCashCheck(_partialPaymentModel.IsEnablePartialPaymentCashCheck)">
+                                            <label for="checkboxCashCheck_id">Will pay by check or cash partally {{_partialPaymentModel.BillDueAmountCashCheck}}</label>
+
+                                            <div class="col-xs-12" ng-show="_partialPaymentModel.IsEnablePartialPaymentCashCheck">
+                                                <label for="amountCashCheck">Partial Amount($) <span style="color:red">*</span></label><br />
+                                                <input kendo-numeric-text-box k-min="0"  ng-model="_partialPaymentModel.EnteredAmountForCashCheck" name="amountCashCheck" ng-keyup="checkCashCheckFee(_partialPaymentModel.EnteredAmountForCashCheck);" /><br />
+                                                <span>
+                                                    Due Amount: {{_partialPaymentModel.RemainAmount|currency}}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <button class="btn btn-success pull-right" ng-click="cashCheckPlayerMembershipPayment()">Will pay by check or cash</button>
+                                        </div>
+                                    </div>
+                                </section>-->
+
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <form name="ccForm">
+
+                        <section class="col-xs-12 col-sm-12 credit-detail" style="margin: 0 auto;">
+                            <div class="clearfix">
+                                <header class="credit-detail-header clearfix" style="height:auto !important;">
+                                    <div class="col-xs-8">
+                                        <div class="row">
+                                            <span><i class="fa fa-fw fa-lock margin-0"></i><b>Secure Online Payment</b></span><br />
+                                            <span class="info fs-11">Your data is protected with 256-bit SSL encryption.</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-4">
+                                        <div class="row">
+                                            <img class="img-responsive" src="/Content/assets/images/ppn/godady.png" alt="authorize.net" />
+                                        </div>
+                                    </div>
+                                </header>
+
+                                <!-- if credit card available-->
+                                <div class="credit-detail-body clearfix padding-bottom-0" ng-if="_showCreditCardInfo">
+                                    <div class="responsive-table padding-left-15 padding-right-15">
+                                        <table class="table table-bordered table-striped org-events-div">
+                                            <thead>
+                                                <tr>
+                                                    <th>Credit card</th>
+                                                    <th>Credit card holder</th>
+                                                    <th>Expires on</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <div class="clearfix fs-13" ng-show="_ccInfo.CardType=='Visa'">
+                                                            <img style="width:40px" class="margin-right-5" src="/Content/assets/images/ppn/visa.png" alt="Visa" />
+                                                            <span>Visa {{_ccInfo.MaskedCreditCardNumber}}</span>
+                                                        </div>
+                                                        <div class="clearfix fs-13" ng-show="_ccInfo.CardType=='MasterCard'">
+                                                            <img style="width:40px" class="margin-right-5" src="/Content/assets/images/ppn/masterCard.png" alt="MasterCard" />
+                                                            <span>Master {{_ccInfo.MaskedCreditCardNumber}}</span>
+                                                        </div>
+                                                        <div class="clearfix fs-13" ng-show="_ccInfo.CardType=='Discover'">
+                                                            <img style="width:40px" class="margin-right-5" src="/Content/assets/images/ppn/discoverNtw.png" alt="Discover" />
+                                                            <span>Discover {{_ccInfo.MaskedCreditCardNumber}}</span>
+                                                        </div>
+                                                        <div class="clearfix fs-13" ng-show="_ccInfo.CardType=='Amex'">
+                                                            <img style="width:40px" class="margin-right-5" src="/Content/assets/images/ppn/americanExp.png" alt="American Express" />
+                                                            <span>AmericanExpress {{_ccInfo.MaskedCreditCardNumber}}</span>
+                                                        </div>
+
+                                                    </td>
+                                                    <td class="fs-13">{{_ccInfo.CardName}}</td>
+                                                    <td class="fs-13">{{_ccInfo.CardExpirationMonthName}} / 20{{_ccInfo.CardExpirationFullYear}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+
+
+                                    </div>
+                                    <br />
+                                    <div class="padding-left-15 padding-right-15 clearfix padding-top-0">
+                                        <button class="btn btn-save pull-right" ng-if="_ccInfo!=null"
+                                                ng-click="showHideCreditCardBtn()" style="height:34px;width:217px">
+                                            <span>Use new credit card</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- new credit card form-->
+                                <div class="credit-detail-body clearfix padding-bottom-0" ng-if="!_showCreditCardInfo">
+                                    <div class="col-xs-12 form-group">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label for="ccNumber">Card Number <span style="color:red">*</span></label>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="clearfix">
+                                                    <input type="text" class="form-control" id="cardNumberPayment" cc-number cc-eager-type name="ccNumber" ng-model="cc.CreditCardNumber">
+                                                    <span style="display:none;">
+                                                        {{ isCreditCardNumberValid = ccForm.ccNumber.$valid }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 text-center">
+                                                <div class="clearfix text-center credit-card-type">
+                                                    <span ng-class="ccForm.ccNumber.$ccType=='Visa'?'card-show':''">
+                                                        <img src="/Content/assets/images/ppn/visa.png" alt="Visa" />
+                                                    </span>
+                                                    <span ng-class="ccForm.ccNumber.$ccType=='MasterCard'?'card-show':''">
+                                                        <img src="/Content/assets/images/ppn/masterCard.png" alt="MasterCard" />
+                                                    </span>
+                                                    <span ng-class="ccForm.ccNumber.$ccType=='Discover'?'card-show':''">
+                                                        <img src="/Content/assets/images/ppn/discoverNtw.png" alt="Discover" />
+                                                    </span>
+                                                    <span ng-class="ccForm.ccNumber.$ccType=='American Express'?'card-show':''">
+                                                        <img src="/Content/assets/images/ppn/americanExp.png" alt="American Express" />
+                                                    </span>
+                                                    <div class="credit-card-overlay"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-xs-12 col-sm-6 form-group">
+                                        <div class="clearfix">
+                                            <label for="ccExpMonth">Expiration <span style="color:red">*</span></label>
+                                            <div class="row" cc-exp>
+                                                <div class="col-xs-6  padding-right-0">
+                                                    <select class="form-control" ng-model="cc.CardExpirationMonth" name="ccExpMonth">
+                                                        <option value="">Select</option>
+                                                        <option value="1">January</option>
+                                                        <option value="2">February</option>
+                                                        <option value="3">March</option>
+                                                        <option value="4">April</option>
+                                                        <option value="5">May</option>
+                                                        <option value="6">June</option>
+                                                        <option value="7">July</option>
+                                                        <option value="8">August</option>
+                                                        <option value="9">September</option>
+                                                        <option value="10">October</option>
+                                                        <option value="11">November</option>
+                                                        <option value="12">December</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-xs-6">
+                                                    <select class="form-control" ng-model="cc.CardExpirationYear" name="ccExpYear" ng-options="c.Id as c.Value for c in validYearLookupForCC">
+                                                        <option value="">Select</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                        <div class="clearfix">
+                                            <label for="ccCvc">CVC <span style="color:red">*</span></label>
+                                            <input type="text"  class="form-control" id="cvc" name="ccCvc" ng-model="cc.CardCvv2">
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-xs-12 form-group">
+                                        <div class="clearfix">
+                                            <label for="cchn">Card Holder Name <span style="color:red">*</span></label>
+                                            <input type="text" class="form-control" name="cchn" placeholder="Care Holder Name" required aria-required="true" ng-model="cc.CardName">
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 form-group">
+                                        <div class="clearfix">
+                                            <label for="billingAddressId">Billing Address<span style="color:red">*</span></label>
+                                            <select class="form-control" ng-model="cc.BillingAddressId" name="billingAddressId" ng-options="b.Id as b.Value for b in addressList"
+                                                    ng-change="onSelectedAddressChange()">
+                                                <option value="">Select..</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 form-group" ng-hide="_partialPaymentModel.IsEnablePartialPayment">
+                                        <div class="clearfix">
+                                            <label for="amount">Amount($) <span style="color:red">*</span></label>
+                                            <input kendo-numeric-text-box k-min="0" k-ng-model="_feeWithCrTrAndTotalAmt" style="width: 100%;" name="amount" readonly />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-12">
+                                        <button class="btn btn-save pull-right" ng-if="_ccInfo!=null"
+                                                ng-click="showHideCreditCardBtn()" style="height:34px;">
+                                            <span>Use previous credit card</span>
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                                <div class="credit-detail-footer clearfix margin-top-15">
+                                    <div class="col-xs-12  form-group">
+                                        <input type="checkbox" class="k-checkbox" id="tikCCTermsAndPolicy" ng-model="policies.ChkTermsPolicies" />
+                                        <label class="k-checkbox-label" for="tikCCTermsAndPolicy">
+                                            Click here to accept the <a href="#termsNCond" class="hover-link moreLink" data-toggle="modal">terms & conditions</a>.
+                                        </label>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <hr />
+                                    </div>
+
+                                    <div class="col-xs-12">
+                                        <div class="clearfix text-center">
+                                            <a class="btn btn-primary liSlNxt pull-right" ng-click="creditCardPayment()">Pay Now</a>
+                                            <a class="btn  k-scheduler-cancel pull-right margin-right-15" ng-click="creditCardPaymentSliderCloseBtn()">Cancel</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-12 top5 pull-right text-right margin-top-15">
+                                        <div class="info" ng-show="_partialPaymentModel.IsEnablePartialPayment==false">Your card will be charged <b><span class="fs-14">{{_feeWithCrTrAndTotalAmt | currency}}</span></b></div>
+                                        <div class="info" ng-show="_partialPaymentModel.IsEnablePartialPayment==true">Your card will be charged <b><span class="fs-14">{{_partialPaymentModel.PayableAmountWithTrCr | currency}}</span></b></div>
+                                        <div class="info">(Including Transaction Fee &amp; Credit Card Fee)</div>
+                                    </div>
+                                    <div class="col-xs-12" style="display:none;">
+                                        <div class="clearfix">
+                                            <p class="payment-errors"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </form>
+                </div>
+
+            </div>
+            <div class="col-xs-12 creditCardPaymentSliderFoot"></div>
+        </div>
+    </div>
+
+
+    <!--Address slider-->
+    <ng-include-partial src="AngularApp/src/CommonUser/views/commonAddressSlider.html"></ng-include-partial>
+
+    <!--terms and conditions popup-->
+    <ng-include-partial src="AngularApp/src/CommonUser/views/termsAndConditions.html"></ng-include-partial>
+
+    <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/membershipPaymentSuccessSlider.html"></ng-include-partial>
+
+</div>

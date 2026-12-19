@@ -1,0 +1,224 @@
+﻿
+<div>
+    <div id="RegistrantPageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="RegistrantPageSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{tryoutTitle}} <span>(Tryout Players)</span></div>
+
+                    <div class="pull-right">
+                        <span class="expandcompress" id="RegistrantPageSliderCompExp" ng-click="RegistrantPageSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="RegistrantPageSliderCloseBtn" ng-click="RegistrantPageSliderCloseBtn()" ng-if="isTryOutModule">
+                            <i class="fa fa-times"></i>
+                        </span>
+                        <span class="callSlide" id="RegistrantPageSliderForOtherModuleCloseBtn" ng-click="RegistrantPageSliderForOtherModuleCloseBtn()" ng-if="isOtherModule">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+            <div id="RegistrantPageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="lesspadding">
+                    <div class="row">
+                        <div class="col-xs-12 for-filters">
+                            <div class="row first-row-wrap">
+                                <div class="col-xs-12 col-md-9 padding-left-0 padding-right-0">
+                                    <form class="form-inline">
+                                        <div class="form-group">
+                                            <label for="age">Age:</label>
+                                            <input type="text" placeholder="From" class="form-control" data-ng-model="search.PlayerAgeFrom">
+                                            <input type="text" placeholder="To" class="form-control" data-ng-model="search.PlayerAgeTo">
+                                        </div>
+                                        <div class="form-group margin-left-5">
+                                            <label for="GraduatedYear">Graduated Year:</label>
+                                            <input type="text" placeholder="From" class="form-control" data-ng-model="search.GraduationFrom">
+                                            <input type="text" placeholder="To" class="form-control" data-ng-model="search.GraduationTo">
+                                        </div>
+                                        <div class="form-group margin-left-5">
+                                            <input class="form-control" type="text" placeholder="Name or Tryout no." data-ng-model="search.SearchName" style="width:180px !important" />
+                                        </div>
+
+                                        <button class="btn btn-submit" type="button" ng-click="reloadPlayerGrid()"><i class="fa fa-search"></i>Search</button>
+
+                                        <!-- <div class="form-group margin-left-5">
+                                            <div class="filter-wrap">
+                                                <div class="dropdown pull-left">
+                                                    <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true">
+                                                        Filter By Position &nbsp;<span class="caret"></span>
+                                                    </button>
+                                                    <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+                                                        <li role="presentation" data-ng-repeat="opt in positionList" data-ng-click="AddSelect(opt)"><a role="menuitem" tabindex="-1" href="" ng-animate="">{{opt.Value}}</a></li>
+                                                    </ul>
+                                                </div>
+                                                <div class="selected-items-wrap pull-left margin-left-5">
+                                                    <span class="selected-items" data-ng-repeat="chk in selectedFilters">
+                                                        {{chk.Value}} <i class="fa fa-times" data-ng-click="AddSelect(chk)"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div> -->
+                                        <div class="clearfix"></div>
+                                        
+                                        <div class="filter-wrap margin-top-5">
+                                            <div class="dropdown pull-left">
+                                                <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true">
+                                                    Filter By Position &nbsp;<span class="caret"></span>
+                                                </button>
+                                                <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+                                                    <li role="presentation" data-ng-repeat="opt in positionList" data-ng-click="AddSelect(opt)"><a role="menuitem" tabindex="-1" href="" ng-animate="">{{opt.Value}}</a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="selected-items-wrap pull-left margin-left-5">
+                                                <span class="selected-items" data-ng-repeat="chk in selectedFilters">
+                                                    {{chk.Value}} <i class="fa fa-times" data-ng-click="AddSelect(chk)"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                       
+                                      </form>
+
+<!--                                     <div class="row">
+                                        <div class="col-xs-3 padding-0">
+                                            <div class="col-xs-2 padding-0">
+                                                <label style="padding:10px 0 0 0">Age</label>
+                                            </div>
+                                            <div class="col-xs-5">
+                                                <input type="text" placeholder="From" class="form-control" data-ng-model="search.PlayerAgeFrom">
+                                            </div>
+                                            <div class="col-xs-5">
+                                                <input type="text" placeholder="To" class="form-control" data-ng-model="search.PlayerAgeTo">
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-4 padding-0">
+                                            <div class="col-sm-3 padding-0">
+                                                <label style="padding:10px 0 0 0">Graduated</label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <input type="text" placeholder="From" class="form-control" data-ng-model="search.GraduationFrom">
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <input type="text" placeholder="To" class="form-control" data-ng-model="search.GraduationTo">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 padding-0">
+                                            <div class="search-wrap margin-right-15">
+                                                <div class="search-all input-group pro-info-field" style="width:270px !important">
+                                                    <input class="form-control" type="text" placeholder="First/Last Name or Tryout no." data-ng-model="search.SearchName" style="width:220px !important" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2 padding-0">
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-submit mero-bttn" type="button" ng-click="reloadPlayerGrid()"><i class="fa fa-search"></i>Search</button>
+                                            </span>
+                                        </div>
+                                    </div> -->
+                                    <!-- <div class="row">
+                                        <div class="col-xs-3 padding-0">
+                                            <div class="col-xs-2 padding-0">
+                                                <label style="padding:10px 0 0 0">Age</label>
+                                            </div>
+                                            <div class="col-xs-5">
+                                                <input type="text" placeholder="From" class="form-control" data-ng-model="search.PlayerAgeFrom">
+                                            </div>
+                                            <div class="col-xs-5">
+                                                <input type="text" placeholder="To" class="form-control" data-ng-model="search.PlayerAgeTo">
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-4 padding-0">
+                                            <div class="col-sm-3 padding-0">
+                                                <label style="padding:10px 0 0 0">Graduated</label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <input type="text" placeholder="From" class="form-control" data-ng-model="search.GraduationFrom">
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <input type="text" placeholder="To" class="form-control" data-ng-model="search.GraduationTo">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 padding-0">
+                                            <div class="search-wrap margin-right-15">
+                                                <div class="search-all input-group pro-info-field" style="width:270px !important">
+                                                    <input class="form-control" type="text" placeholder="First/Last Name or Tryout no." data-ng-model="search.SearchName" style="width:220px !important" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2 padding-0">
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-submit mero-bttn" type="button" ng-click="reloadPlayerGrid()"><i class="fa fa-search"></i>Search</button>
+                                            </span>
+                                        </div>
+                                    </div> -->
+                                   <!--  <div class="row margin-top-5">
+                                        <div class="col-sm-12">
+                                            
+                                        </div>
+                                        <div class="filter-wrap">
+                                            <div class="dropdown pull-left">
+                                                <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true">
+                                                    Filter By Position &nbsp;<span class="caret"></span>
+                                                </button>
+                                                <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+                                                    <li role="presentation" data-ng-repeat="opt in positionList" data-ng-click="AddSelect(opt)"><a role="menuitem" tabindex="-1" href="" ng-animate="">{{opt.Value}}</a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="selected-items-wrap pull-left">
+                                                <span class="selected-items" data-ng-repeat="chk in selectedFilters">
+                                                    {{chk.Value}} <i class="fa fa-times" data-ng-click="AddSelect(chk)"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                </div>
+
+                                <div class="col-xs-12 col-md-3 registrant-filter-group">
+                                    <div class="row">
+                                        <div class="clearfix executeEvaluationWrap" style="float:right;margin-left:5px;" ng-if="isTryOutModule">
+                                            <input type="button" class="btn btn-save margin-0" value="Execute evaluation" data-ng-click="executeEvaluation()" />
+                                        </div>
+                                        <div class="clearfix executeEvaluationWrap" style="float:right;margin-left:5px;" ng-if="isOtherModule">
+                                            <input type="button" class="btn btn-save margin-0" value="Execute evaluation" data-ng-click="executeEvaluationOther()" />
+                                        </div>
+
+
+                                        <div class="clearfix top5 showAllInviteesWrap" style="float: right; width: 135px; height: 44px;">
+                                            <input type="checkbox" class="k-checkbox" id="shwAllInv" ng-model="showAllInviteesTryout" ng-click="reloadPlayerGridOnClick(showAllInviteesTryout)" />
+                                            <label class="k-checkbox-label" for="shwAllInv">Show all invitees</label>
+                                        </div>
+
+                                        <div ng-click="exportToExcel()" class="hover-link info pull-right block exportToExcelBtn"><i class="fa fa-fw fa-file-excel-o"></i> <span>Export to excel</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 for-try-out-table">
+                            <div class="row">
+                                <div class="table-responsive">
+                                    <div class="gridTable">
+                                        <div class="maingrid"
+                                             id="registrantTemplateGrid"
+                                             k-options="registrantGridOptions"
+                                             kendo-grid="registrantGrid"
+                                             k-ng-delay="registrantGridOptions.dataSource"></div>
+                                    </div>
+
+                               
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+
+
+</div>
+
+
+</div>

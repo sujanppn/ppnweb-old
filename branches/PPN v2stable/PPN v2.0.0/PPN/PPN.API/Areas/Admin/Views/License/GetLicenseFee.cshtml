@@ -1,0 +1,44 @@
+﻿@using PPN.Entities.StoredProcedures.Models.License
+@model IEnumerable<LicenseFee>
+@{
+    ViewBag.Title = "License Fee";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+<style type="text/css">
+    .table-bordered > thead > tr > th, .table-bordered > thead > tr > td {
+        border-bottom-width: 2px;
+        vertical-align: middle;
+    }
+    .table-bordered > thead > tr > th {
+        background-color: #ececec;
+    }
+</style>
+
+<h4>@ViewBag.Title</h4>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.LicenseTypeName)</th>
+            <th>@Html.DisplayNameFor(model => model.LicenseDescription)</th>
+            <th>@Html.DisplayNameFor(model => model.IsFree)</th>
+            <th>@Html.DisplayNameFor(model => model.IsIntroductory)</th>
+            <th>@Html.DisplayNameFor(model => model.PlayerMonthlyFee)</th>
+            <th>@Html.DisplayNameFor(model => model.YearlyFeePerPlayer)</th>
+            <th>@Html.DisplayNameFor(model => model.IntroductoryMonthlyFee)</th>
+            <th>@Html.DisplayNameFor(model => model.IntroductoryYearlyFee)</th>
+            <th>@Html.DisplayNameFor(model => model.CutOffDays)</th>
+            <th>@Html.DisplayNameFor(model => model.EffectiveDate)</th>
+            <th>@Html.DisplayNameFor(model => model.PricePerAdditionPlayer)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            @Html.Partial("_LicenseFee", item)
+        }
+    </tbody>
+</table>

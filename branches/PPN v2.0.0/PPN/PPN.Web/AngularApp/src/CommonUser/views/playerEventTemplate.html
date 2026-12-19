@@ -1,0 +1,357 @@
+﻿<style>
+    .k-widget.k-window {
+        top: 50%;
+    }
+    .tryoutPopupWrap {
+        border: 1px solid rgb(230, 230, 230);
+        padding-bottom: 0 !important;
+    }
+    /*.k-overlay + div.k-widget.k-window {
+        top: 100px !important;
+    }*/
+    i.fa.fa-plus-circle {
+        color: #3ab54a;
+    }
+    #btnAttendinglist {
+        height: 0px;
+    }
+
+    i.fa.fa-plus-circle {
+        color: #3ab54a;
+    }
+
+    .repeatField.tryout .repeat-wrapper .k-recur-view {
+        left: -146px;
+    }
+
+    .create-event {
+        left: -144px;
+    }
+
+    .k-recur-year-radio {
+        margin-top: 11px;
+    }
+
+    .k-edit-field > ul.k-reset .k-datepicker {
+        margin-left: 22px !important;
+    }
+</style>
+<div ng-if="isTabNMob">
+    <div data-role="header" class="k-header km-header km-header-custom clearfix">
+        <div class="pull-left">
+            <!--<a class="k-button" ng-click="showWhoAreSigning()" ng-if="dataItem.eventMetaId > 0">SEE WHO IS ATTENDING</a>-->
+            <!--<a class="k-button" ng-click="showWhoAreAttending()" ng-if="_eventDetail.CheckAttendance == true">TAKE ATTENDNCE</a>-->
+        </div>
+        <div class="pull-right">
+            <a href="\#" class="k-scheduler-delete k-button" ng-hide="addNewEvent">Delete</a>
+            <a href="\#" class="k-button k-scheduler-cancel" style="float:none" ng-click="reverseClass()">Cancel</a>
+            <a href="\#" class="k-button k-scheduler-update">Save</a>
+        </div>
+    </div>
+</div>
+<div class="clearfix this pro-info-field">
+    <div class="clearfix scheduler-title-sec">
+        <span class="nTitle margin-bottom-0 pull-left margin-right-10">{{dataItem.title}}</span>
+    </div>
+    <div style="height: 100%" class="tryoutPopupWrap">
+        <div class="clearfix shcedulerHeaderNewOrient">
+            <div class="top-btn-set clearfix" style="min-height:300px;">
+                <div class="col-xs-12 tryoutHeaderWrapper">
+                    <div class="row">
+                        <div class="col-xs-12 tryoutHeader">
+                            <div id="radiocb" class="btn-group private-public-btn high-low-btn-set clearfix" ng-click="checkImportanceLevel($event)">
+                                <div>
+                                    <label style="font-size:12px"> Importance</label><br />
+                                    <label title="high importance" class="highImpportance pub-pri-btn"><input type="checkbox" id="highImpportance" value="H"><i class="fa fa-fw fa-exclamation"></i>High</label>
+                                    <label title="low importance" class="lowImpportance pub-pri-btn"><input type="checkbox" id="lowImportant" value="L"><i class="fa fa-fw fa-arrow-down"></i>Low</label>
+                                </div>
+                            </div>
+                            <div class="tab-space-adjust clearfix">
+                                <div>
+                                    <label style="width:70px;font-size:12px;">Reminder</label><br />
+                                    <select ng-model="dataItem.reminderTime"
+                                            kendo-drop-down-list
+                                            k-option-label="'Select...'"
+                                            k-data-text-field="'Value'"
+                                            k-data-value-field="'Id'"
+                                            k-data-source="[{Id: 10, Value: '10 minutes'}, {Id: 30, Value: '30 minutes'},{Id: 60, Value: '1 hour'}]" class="remainderSelect" id="reminderVal"></select>
+                                </div>
+                            </div>
+                            <input type="hidden" ng-model="dataItem.programTypeId">
+                            <div class="clearfix tab-space-adjust" style="padding-top:9px;">
+                                <label class="pub-pri-btn">
+                                    <input type="checkbox" ng-model="dataItem.isPrivate" ng-click="privateEvent(dataItem.isPrivate)" id="privateEvent" /><i class="fa fa-fw fa-lock"></i>Private
+                                </label>
+                            </div>
+                            <div class="clearfix" ng-click="addEventNotes(dataItem.eventMetaId)" style="padding: 9px;">
+                                <div>
+                                    <span><i class="fa fa-pencil-square-o"></i> <label>Note</label></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="myteamdate top5 schedulerBodyNewOrient" style="min-height:300px;">
+            <div class="clearfix">
+                <ul class="tabs nav nav-pills">
+                    <li><a href="javascript:void(0);" class="clickTabEventInformation currents" id="clickTabEventInformation">Event Information</a></li>
+                    <li><a href="javascript:void(0);" class="clickTabDescription" id="clickTabDescription">Description</a></li>
+                    <li class="pull-right">
+                        <div class="form-group" ng-if="isProgramExecuteEnabled">
+                            <button class="btn btn-save pull-right" style="width:100%" ng-click="executeProgram(dataItem.eventMetaId, dataItem.programTemplateId)">Execute program</button>
+                        </div>
+                    </li>
+                </ul>
+                <div class="thisTabs TabEventInformation top15 boxWrapper clearfix" style="display:block;padding-top:17px;">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 col-md-6 col-lg-5">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4 form-group">
+                                        <label class="top5">Event Title<span style="color:red">*</span></label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group">
+                                        <input type="text" class="form-control" placeholder="Event Title" ng-model="dataItem.title">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 col-lg-5 col-lg-offset-1">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4 form-group">
+                                                <label class="top5">Event Status</label>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8 form-group">
+                                                <select ng-model="dataItem.eventStatusId"
+                                                        id="EventTypeId"
+                                                        kendo-drop-down-list
+                                                        k-data-text-field="'EventStatusName'"
+                                                        k-data-value-field="'EventStatusId'"
+                                                        k-data-source="eventStatusDataSource" class="selectField"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 col-lg-5">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4  form-group">
+                                        <label class="top5">Event Type<span style="color:red">*</span></label>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 form-group">
+                                        <select k-ng-model="dataItem.eventTypeId"
+                                                kendo-drop-down-list
+                                                options="eventType_kOptions"
+                                                k-ng-delay="eventType_kOptions.dataSource"
+                                                k-on-change="addProgramTypeCode(dataItem.eventTypeId)"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 col-lg-5 col-lg-offset-1" ng-if="showHideProgramType">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4  form-group">
+                                                <label class="top5">Program Type</label>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8 form-group">
+                                                <select id="ProgramTypeId" class="selectField"
+                                                        k-ng-model="dataItem.programTypeCode"
+                                                        kendo-drop-down-list
+                                                        options="programType_kOptions"
+                                                        k-on-change="onProgramTypeChange(dataItem.programTypeCode)"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix" ng-if="showHideProgramType"></div>
+                            <div class="col-xs-12 col-md-6 col-lg-5" ng-if="showHideProgramType">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4 form-group">
+                                                <label>Program Template </label>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8 form-group">
+                                                {{programTemplateName}}
+                                                <a class="hover-link pull-right " ng-click="addTemplate()">Select<i class="fa fa-plus-circle fs-18"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 col-lg-5 col-lg-offset-1">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4 form-group">
+                                                <label class="top5">Location</label>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8 form-group">
+                                                <input type="text" class="form-control" placeholder="Location" ng-model="dataItem.location">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-xs-12 col-md-6 col-lg-5">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4 form-group">
+                                                <label class="top5">Time Zone</label>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8 form-group">
+                                                <select ng-model="dataItem.eventTimezone"
+                                                        kendo-drop-down-list
+                                                        k-data-text-field="'DisplayName'"
+                                                        k-data-value-field="'Identifier'"
+                                                        k-data-source="TimeZoneLookUpList"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 col-lg-5 col-lg-offset-1">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4  form-group"><label class="top5">All Day Event</label></div>
+                                            <div class="col-xs-12 col-sm-8 form-group yesNoTab" style="padding-left:16px !important"><input type="checkbox" kendo-mobile-switch ng-model="dataItem.isAllDay" k-on-label="'YES'" k-off-label="'NO'" /></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-xs-12 col-md-6 col-lg-5">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4 form-group">
+                                                <div class="clearfix">
+                                                    <label class="top5 ">Start</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8 form-group  date-time-wrapper ">
+                                                <div class="clearfix">
+                                                    <input kendo-date-time-picker ng-model="dataItem.startDate" ng-hide="dataItem.isAllDay" ng-change="_getStartDate(dataItem.startDate);" id="sdate" />
+                                                    <input kendo-date-picker ng-model="dataItem.startDate" ng-show="dataItem.isAllDay" ng-change="_getStartDate(dataItem.startDate);" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 col-lg-5 col-lg-offset-1">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4 form-group ">
+                                                <label class="top5">End</label>
+                                            </div>
+                                            <div>
+                                                <div class="col-xs-12 col-sm-8 form-group date-time-wrapper ">
+                                                    <input kendo-date-time-picker ng-model="dataItem.endDate" ng-hide="dataItem.isAllDay" id="enddate" ng-change="_getEndDate(dataItem.endDate);" />
+                                                    <input kendo-date-picker ng-model="dataItem.endDate" ng-show="dataItem.isAllDay" ng-change="_getEndDate(dataItem.endDate);" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 col-lg-5">
+                                <div class="row">
+                                    <div class="col-xs-12" ng-hide="isCurrentOccurrence">
+                                        <div class="row">
+                                            <div class="col-xs-12  col-sm-4 form-group">
+                                                <label for="recurrenceRule" class="top5">Repeat</label>
+                                            </div>
+                                            <div class="repeatField tryout col-xs-12 col-sm-8" data-container-for="recurrenceRule">
+                                                <div class="create-event" id="createIndicidualEventwrp" ng-show="showHideInvidualEventCheckBox">
+                                                    <div class="form-group inline-block">
+                                                        <label for="recurrenceRule" class="top5">Create Repeating Events</label>
+                                                    </div>
+                                                    <div class="repeatField tryout inline-block">
+                                                        <div class="repeat-wrapper">
+                                                            <input type="checkbox" kendo-mobile-switch ng-model="dataItem.isCopyEvent" k-on-label="'YES'" k-off-label="'NO'" ng-change="handleCreateIndividualCheckbox(dataItem.recurrenceRule)" id="createIndividualEvent" />
+                                                            <!--<input type="checkbox" ng-model="dataItem.isCopyEvent" id="createIndividualEvent" ng-click="handleCreateIndividualCheckbox(dataItem.recurrenceRule)" />-->
+                                                        </div>
+                                                    </div>
+                                                    <div class="inline-block" ng-show="dataItem.isCopyEvent==true && !dataItem.eventMetaId">
+                                                        <a href="javascript:void(0);" ng-click="viewEventRecurrenceDates(dataItem.startDate, dataItem.endDate, dataItem.recurrenceRule);" style="margin-left:10px;">View Recurrence Dates</a>
+                                                    </div>
+                                                </div>
+                                                <div kendo-recurrence-editor ng-model="dataItem.recurrenceRule" class="selectField repeat-wrapper" ng-change="onCreateIndividualEventChange(dataItem.recurrenceRule)">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 repeatWrapper top5">
+                        <div class="row">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="thisTabs TabDescription top15 boxWrapper clearfix" style="display: none; padding-top: 28px;">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <label class="top5">Event Description</label>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <textarea name="description" rows="10" class="k-textbox form-control" ng-model="dataItem.description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade second-popup-wrap sch-notes" id="eventNotes" tabindex="-1" role="dialog" aria-labelledby="uploadDoc" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content second-popup">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="close()">
+                    <span aria-hidden="true" ng-click="close()">×</span>
+                </button>
+                Event Notes
+            </div>
+            <div class="modal-body pro-info-field">
+                <div class="row form-group">
+                    <div class="col-xs-12">
+                        <textarea name="remarks" class="form-control" ng-model="dataItem.remarks" rows="6"></textarea>
+                        <div class="clearfix"></div>
+                        <table class="table responsive top-grid col-xs-12">
+                            <tr ng-repeat="eventNote in EventNoteLits.EventList">
+                                <td><span class="left">{{eventNote.EventNote}}</span> <span class="right">{{eventNote.CreatedDate | date:"MM/dd/yyyy": 'UTC'}}</span></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-save pull-right" ng-click="saveEventNote()">Add Note</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    setTimeout(function () {
+        var winHeight = $(window).height();
+        if (winHeight > $('.k-overlay + div.k-widget.k-window').height()) {
+            $('.k-overlay + div.k-widget.k-window').css({ 'top': (winHeight - $('.k-overlay + div.k-widget.k-window').height()) / 2 })
+        } else {
+            $('.k-overlay + div.k-widget.k-window').css({ 'top': '105px' })
+        }
+    }, 1000);
+</script>

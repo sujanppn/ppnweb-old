@@ -1,0 +1,281 @@
+﻿<style>
+    .list-view-wrapper {
+        /*max-width: 80.666667%;*/
+        max-width:800px;
+        margin: 0 auto;
+        padding-left: 3px;
+    }
+    .list-view {
+        background: #f2f6fa;
+    }
+    .list-view__image {
+        max-width: 51px;
+        max-height: 51px;
+    }
+    .list-view__image img {
+        width:51px;
+        height:51px;        
+    }
+    .list-view__body, .list-view__tail {
+        padding: 5px 13px;
+        line-height: 41px;
+    }
+    .list-view__body > div > div:first-child {
+        width: 230px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .list-view__body > div > div:last-child {
+        width: 215px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .list-view__body---condensed {
+        line-height:20px;
+    }
+    
+    @media screen and (min-width:1199px) {
+        .list-view-wrapper {
+            max-width: 900px;
+        }
+    }
+    @media screen and (max-width:768px) {
+        .list-view-wrapper {
+            max-width: 95%;
+        }
+        .list-view__body, .list-view__tail {
+            line-height: 20px;
+        }
+        .list-view__tail {
+            line-height: 40px;
+        }
+        .list-view__body > div > div:first-child {
+            font-size: 13px !important;
+        }
+        .list-view__body > div > div:last-child>span {
+            font-size: 12px !important;
+        }
+        .list-view__body > div >div {
+            float:none !important;
+            margin-right:0px;
+        }
+        .list-view__body, .list-view__tail {
+            padding: 5px 5px;
+        }
+    }
+    @media screen and (max-width:992px) {
+        .list-view-wrapper {
+            max-width: 85.666667%;
+        }
+    }
+    @media screen and (max-width:945px) {
+        .list-view__body, .list-view__tail {
+            line-height: 20px !important;
+        }
+        .list-view__body > div > div {
+            width:100% !important;
+        }
+        .list-view__body---condensed br {
+            display:none;
+        }
+    }
+</style>
+<div class="main-content player-pro" ng-controller="OrgMembershipForPlayerCtrl">
+    
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Memberships</h1>
+        </div>
+    </div>
+    <!--<div ng-if="_membershipList.length>0">
+        <div class="col-xs-12 col-sm-8 col-sm-offset-2 clearfix margin-bottom-10">
+            <div class="row">
+                <div class="pull-right">
+                    <select class="form-control" ng-model="_myMembership.OrganizationId" ng-options="m.OrganizationId as m.OrganizationName for m in _membershipList" ng-change="getMyMembershipPlan(_myMembership.OrganizationId)"></select>
+                </div>
+                <div class="pull-right" style="width:100px;">
+                    <label class="top5">Organization</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-8 col-sm-offset-2 mem-sub-form ng-hide margin-bottom-30" ng-show="_myMembership!=null">
+            <div class="mem-sub-avatar-wrapper notThisClass clearfix">
+                <span class="pull-left mem-sub-avatar margin-right-10" ng-if="_ProfileImage">
+                    <img ng-src="{{_ProfileImage ?_ProfileImage:'/Content/assets/images/avatar.png'}}" />
+                </span>
+                <span class="pull-left nTitle margin-top-15 fs-16">{{_userFullName}}</span>
+                <div class="pull-right" style="line-height: 50px;padding-right: 15px;">
+                    <div ng-if="pendingPaymetList.length==1">
+                        <span class="info margin-right-5 fs-14">( Due Amount : <b>{{TotalPadingAmount | currency}}</b> )</span>
+                        <span class="btn" ng-click="_openCreditCardSlider(pendingPaymetList[0])" style="background-color:green;color:white;" ng-if="TotalPadingAmount>0">Pay</span>
+                    </div>
+                    <div ng-if="pendingPaymetList.length>1">
+                        <span class="xs-controls"><i class="fa fa-fw fa-edit"></i></span>
+                        <span class="hover-link info" ng-click="_selectBillSlider()">Select Bills</span><br />
+                    </div>
+                    <div ng-if="pendingPaymetList.length==0">
+                        <span class="info">(No Due)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mem-sub-list-wrapper" ng-show="isMemberShipFound">
+                <div class="mem-sub-list clearfix">
+                    <div class="pull-left">
+                        <label>Membership Type</label>
+                    </div>
+                    <div class="pull-left">
+                        <span>{{_myMembership.MembershipTypeName}}</span>
+                    </div>
+                    <div class="pull-right">
+                        <span class="xs-controls"><i class="fa fa-fw fa-edit"></i></span>
+                    </div>
+                </div>
+                <div class="mem-sub-list clearfix">
+                    <div class="pull-left">
+                        <label>Membership Fee</label>
+                    </div>
+                    <div class="pull-left">
+                        <span class="margin-right-5 fs-15"><b>{{_myMembership.TotalAmt | currency}}</b></span>
+                        <span ng-if="_myMembership.OrgMembershipBillId && _myMembership.IsBillPaid==true" class="btn-capsule btn-capsule--success">Paid</span>
+                    </div>
+                </div>
+                <div class="mem-sub-list clearfix">
+                    <div class="pull-left">
+                        <label>Membership Begin Date</label>
+                    </div>
+                    <div class="pull-left">
+                        <span>{{_myMembership.EffectiveDate | date: 'MMM dd, yyyy'}}</span>
+                    </div>
+                </div>
+                <div class="mem-sub-list clearfix">
+                    <div class="pull-left">
+                        <label>Membership End Date</label>
+                    </div>
+                    <div class="pull-left">
+                        <span>{{_myMembership.EffectiveToDate | date: 'MMM dd, yyyy'}}</span>
+                    </div>
+                </div>
+                <div class="mem-sub-list clearfix">
+                    <div class="pull-left">
+                        <label>Automatic Payment</label>
+                    </div>
+                    <div class="pull-left">
+                        <span>Disabled</span>
+                    </div>
+                </div>
+                <div class="clearfix" ng-if="!_myMembership.CancelFrom">
+                    <div class="pull-right btn btn-danger" ng-click="cancleMembership(_myMembership)">
+                        <span>Cancel Membership</span>
+                    </div>
+                </div>
+            </div>
+            <div ng-show="isMemberShipFound==false">
+                <div class="text-center">
+                    <span class="nTitle padding-10">No Subscriptions</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-8 col-sm-offset-2 mem-sub-form ng-hide" ng-show="_myMembership==null">
+            <div class="mem-sub-avatar-wrapper mem-sub-list notThisClass clearfix text-center">
+                <span class="nTitle">No Subscriptions</span>
+            </div>
+        </div>
+        <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/selectBillAndPaySlider.html"></ng-include-partial>
+        <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/creditCardInfoForMembership.html"></ng-include-partial>
+        <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/PlayerCancelMembershipSlider.html"></ng-include-partial>
+    </div>-->
+    
+    <!--<div style="display:none;" id="NoactivememshipId" ng-if="!_membershipList.length">
+        <br /><br />
+        <h4 style="text-align:center;">No active membership.</h4>
+    </div>
+
+    <div class="clearfix"></div>-->
+
+    <!--Player Org Membership-->
+    <div class="list-view-wrapper margin-top-5 margin-bottom-5" 
+        style="background-color: {{m.OrgMembershipRegistrationId? '#3ab54a': '#d9534f'}};" 
+        ng-repeat="m in _playerMembershipList track by $index">
+
+        <div class="list-view clearfix">
+            <div class="list-view__image col-xs-1 hidden-xs">
+                <div class="row">
+                    <img ng-src="{{m.ProfilePhoto?m.ProfilePhoto: 'Content/images/dummy-org-img.jpg'}}" alt="" />
+                </div>
+            </div>
+            <div class="list-view__body col-xs-10 col-sm-7 col-md-8">
+                <div class="clearfix">
+                    <div class="pull-left nTitle fs-15 margin-right-35 hover-link" style="min-width: 150px;" ng-click="getOrgPublicProfile(m.OrganizationId)">{{m.OrganizationName}}</div>
+                    <!--<div class="pull-left margin-right-10" ng-if="m.OrgMembershipRegistrationId" ng-click="getMyMembershipPlan(m.OrganizationId);" style="cursor:pointer;"><span class="info blueText">{{m.FeeCategoryName}} ( {{m.MembershipFee | currency}} {{m.MembershipTypeName}} )</span></div>-->
+                    <div class="pull-left margin-right-10 list-view__body---condensed" ng-if="m.OrgMembershipRegistrationId" ng-click="getMyMembershipPlan(m.OrganizationId);" style="cursor:pointer;">
+                        <div class="info blueText"><strong>{{m.FeeCategoryName}}</strong></div><br/>
+                        <div class="info">( {{m.MembershipFee | currency}} &nbsp; / &nbsp; {{m.MembershipTypeName}} )</div>
+                    </div>
+                    <div class="pull-left margin-right-10" ng-if="!m.OrgMembershipRegistrationId"><span class="info fs-14"><strong>No active membership</strong></span></div>
+                </div>
+            </div>
+            <div class="list-view__tail col-xs-2 col-sm-4 col-md-3">
+                <div class="clearfix">
+                    <button class="btn btn-save hidden-xs pull-right margin-top-5" ng-click="getOrgPublicProfile(m.OrganizationId)">
+                        View detail
+                    </button>
+
+                    <span class="visible-xs pull-right blueText padding-top-10" ng-click="getOrgPublicProfile(m.OrganizationId)" style="line-height:28px;"> <i class="fa fa-chevron-circle-right  do-hover fs-18"></i></span>
+                </div>
+            </div>
+            <!--<div class="list-view__tail col-xs-2 col-sm-4 col-md-3" ng-if="m.OrgMembershipRegistrationId" >
+                <div class="clearfix" ng-if="!m.CancelFrom">
+                    <button class="btn btn-delete hidden-xs pull-right margin-top-5"
+                            ng-click="cancleOrgMembership(m.OrgMembershipRegistrationId)">
+                        Cancel membership
+                    </button>
+
+                    <span class="visible-xs pull-right"> <i class="fa fa-times-circle red-text do-hover fs-18"></i></span>
+                </div>
+                <div class="clearfix" ng-if="m.CancelFrom">
+                    <span class="info  red-text hidden-xs pull-right">Cancelled from &nbsp;{{m.CancelFrom | date: 'MMM d, yyyy' : 'UTC'}}</span>
+                </div>
+            </div>-->
+
+        </div>
+    </div>
+
+
+    <div class="list-view-wrapper margin-top-5 margin-bottom-5"
+         style="background-color: #d9534f">
+
+        <div class="list-view clearfix">
+            <div class="list-view__image col-xs-1 hidden-xs">
+                <div class="row">
+                    <img ng-src="Content/assets/images/ppn/logo-invert.png" alt="" />
+                </div>
+            </div>
+            <div class="list-view__body col-xs-10 col-sm-8">
+                <div class="clearfix">
+                    <div class="pull-left nTitle fs-15 margin-right-35 blueText" style="min-width: 150px;">PEAK PERFORMANCE NETWORK</div>
+                    <div class="pull-left margin-right-10"><span class="info fs-14"><strong>No active membership</strong></span></div>
+                </div>
+            </div>
+            <!--<div class="list-view__tail col-xs-2 col-sm-3">
+                <div class="clearfix">
+                    <button class="btn btn-delete hidden-xs pull-right margin-top-5">
+                        Cancel membership
+                    </button>
+                    <span class="visible-xs pull-right"> <i class="fa fa-times-circle red-text do-hover fs-18"></i></span>
+                </div>
+               
+            </div>-->
+
+        </div>
+    </div>
+
+    <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/creditCardInfoForMembership.html"></ng-include-partial>
+
+       
+    <!--org public profile-->
+    <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/orgPublicProfileSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/membershipDetailSlider.html"></ng-include-partial>
+</div>
+

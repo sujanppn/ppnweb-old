@@ -1,0 +1,144 @@
+﻿@using PPN.Entities.StoredProcedures.Models.License
+@model IEnumerable<OrgLicenseHistory>
+@{
+    ViewBag.Title = "License History";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var itemList = Model.ToList();
+}
+
+<div class="col-md-12" style="text-align:right;">
+    @Html.ActionLink("Change License", "ChangeLicenseType", new { orgId= itemList[0].OrganizationId }, new { @class="btn btn-primary"})
+</div>
+
+
+<ul class="nav nav-tabs">
+    <li class="active"><a data-toggle="tab" href="#home">License History</a></li>
+    <li><a data-toggle="tab" href="#menu1">Payment History</a></li>
+</ul>
+
+<div class="tab-content">
+    <div id="home" class="tab-pane fade in active">
+        <table class="table table-striped">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.OrganizationName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LicenseTypeName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PaymentFrequency)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.BillFromDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.BillToDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.BilledAmount)
+                </th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td>
+                    @*@Html.ActionLink(item.OrganizationName, "GetOrganizationBill", new { organizationid = item.OrganizationId })*@
+                    @Html.DisplayFor(modelItem => item.OrganizationName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LicenseTypeName)
+                </td>
+                <td>
+                    @item.PaymentFrequency
+                </td>
+                <td>
+                    @if (item.BillFromDate != null)
+                {
+                        <span>@item.BillFromDate.Value.ToShortDateString()</span>
+                        }
+                </td>
+                <td>
+                    @if (item.BillToDate != null)
+                {
+                        <span>@item.BillToDate.Value.ToShortDateString()</span>
+                        }
+                </td>
+                <td>
+                    @item.BilledAmount
+                </td>
+            </tr>
+            }
+
+        </table>
+    </div>
+    <div id="menu1" class="tab-pane fade">
+        <table class="table table-striped">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.OrganizationName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.BillFromDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.BillToDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TotalAmount)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PaymentStatus)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PaymentMethodSystemName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PaidDate)
+                </th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @*@Html.ActionLink(item.OrganizationName, "GetOrganizationBill", new { organizationid = item.OrganizationId })*@
+                        @Html.DisplayFor(modelItem => item.OrganizationName)
+                    </td>
+
+                    <td>
+                        @if (item.BillFromDate != null){
+                            <span>@item.BillFromDate.Value.ToShortDateString()</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.BillToDate != null){
+                            <span>@item.BillToDate.Value.ToShortDateString()</span>
+                        }
+                    </td>
+                    <td>
+                        @item.TotalAmount
+                    </td>
+                    <td>
+                        @item.PaymentStatus
+                    </td>
+                    <td>
+                        @item.PaymentMethodSystemName
+                    </td>
+                    <td>
+                        @if (item.PaidDate != null)
+                        {
+                            <span>@item.PaidDate.Value.ToShortDateString()</span>
+                        }
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+</div>
+<div class="row">
+    @Html.ActionLink("Back To List", "OrgLicenseList")
+</div>
+

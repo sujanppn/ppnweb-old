@@ -1,0 +1,124 @@
+﻿@model IEnumerable<PPN.Entities.Models.ProgramBuilder.PBActivityCategory>
+
+@{
+    ViewBag.Title = "ActivityCategoryList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Activity Category List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddActivityCategory")
+</p>
+<div class="row">
+    <div class="col-md-12">
+        <div class="col-md-4">
+            @Html.DropDownList("SportsId", "--sports filter--")
+        </div>
+        <div class="col-md-4">
+            @Html.DropDownList("PBActivityTypeId", "--ActivityType Filter--")
+        </div>
+        <div class="col-md-4">
+            @Html.TextBox("SearchText", String.Empty)
+        </div>
+    </div>
+</div>
+<br>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.ActivityCategoryName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.ActivityType.ActivityTypeName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SportsType.SportsName)
+        </th>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.LookupName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DisplayOrder)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+       
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.ActivityCategoryName)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.ActivityType.ActivityTypeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SportsType.SportsName)
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.LookupName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DisplayOrder)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+    
+        <td>
+            @Html.ActionLink("Edit", "EditActivityCategory", new { id = item.PBActivityCategoryId }) |
+            @Html.ActionLink("Delete", "DeleteActivityCategory", new { id = item.PBActivityCategoryId }, new { onclick = "return confirm('Are you sure you wish to delete?');" })
+        </td>
+    </tr>
+}
+
+</table>
+<script type="text/javascript">
+    $(function () {
+        var val1 = null, val2 = null, val3=null;
+        var subItems = "";
+
+        $("#PBActivityTypeId").change(function () {
+            val2 = $(this).val();
+            val1 = $("#SportsId").val()
+            val3 = $("#SearchText").val()
+            FilterList(val2, val1, val3);
+        });
+        $("#SportsId").change(function () {
+            val1 = $(this).val()
+            val2 = $("#PBActivityTypeId").val();
+            val3 = $("#SearchText").val()
+            FilterList(val2, val1, val3);
+
+        });
+        $("#SearchText").focusout(function () {
+            val3 = $(this).val()
+            val2 = $("#PBActivityTypeId").val();
+            val1 = $("#SportsId").val()
+            FilterList(val2, val1, val3);
+
+        });
+    });
+
+    function FilterList(val2, val1, val3) {
+
+        //var subItems = "";
+        window.location.href = '@Url.Action("ActivityCategoryList", "ProgramBuilder")?PBActivityTypeid=' + val2 + '&sportsId=' + val1
+                               + '&searchText=' + val3;//, { PBActivityTypeId: val2, SportId: val1 };
+
+        @*("@Url.Action("GetPBActivityCategory","ProgramBuilder")", { PBActivityTypeId: val2, SportId: val1 }, function (data) {*@
+
+            //alert(JSON.stringify(data));
+
+        //});
+    }
+</script>

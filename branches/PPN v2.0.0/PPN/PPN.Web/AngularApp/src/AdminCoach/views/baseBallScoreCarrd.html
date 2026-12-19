@@ -1,0 +1,161 @@
+﻿<style>
+    .gameScoreTabBody {
+        display: none;
+    }
+
+    .show-tab {
+        display: block;
+    }
+
+    .select-tab {
+        border-top: 1px solid #FFF;
+        color: #000;
+        border-bottom: 5px solid #FF8C21;
+        background: #E6E7E8;
+    }
+
+    table#sample {
+        background-color: #fff;
+        width: 74%;
+    }
+
+        table#sample thead {
+            border: 2px solid #ccc;
+            background: #f2f2f2;
+        }
+
+            table#sample thead th {
+                font-weight: 400;
+                font-size: 12px;
+                padding: 3px 5px;
+            }
+
+        table#sample tr.myrow {
+            border-left: 2px solid #ccc;
+            border-right: 2px solid #ccc;
+            border-bottom: 2px solid #ccc;
+            font-size: 12px;
+        }
+
+        table#sample tr td {
+            padding: 3px 5px;
+        }
+</style>
+
+<div class="main-content pro-info-field noPadding" ng-cloak id="game_content">
+
+    <div class="top-bar-game-stat" ng-init="">
+
+        <div class="col-md-3">
+            <!--{{GameStat.EventDate | date: 'MMMM d, y h:mm:ss a'}}-->
+            December 1, 2015 4:00:00 PM
+        </div>
+        <div class="col-md-3" style="text-align:center;">
+            <div ng-click="setTeamScoreOpenSlider()"><!--{{GameTitle}}--> Game aja ko test Event </div>
+        </div>
+
+        <div class="col-md-6">
+
+            <div style="text-align:center">
+                <!--{{GameStat.SeasonTeamName}} &nbsp;&nbsp;&nbsp; ({{GameStat.TeamScore}}-{{GameStat.OpponentScore}}) &nbsp;&nbsp;&nbsp; {{GameStat.OpponentTeamName}} <br />
+                <span style="font-size:12px; text-align:right;">({{GameStat.ShortNotes}})</span>-->
+                DD Test Team 1     (20-25)     test opponent today
+                (20-25 win)
+            </div>
+        </div>
+
+        <div class="clear"></div>
+        <div class="col-md-4">
+            <div class="user-badge clearfix">
+                <div class="logoname">
+                    <img class="img-thumbnail" ng-src="{{OrgSeasonTeam.RosterPhoto}}" id="teamLogo" />
+                </div>
+                <div>
+                    <!--{{GameStat.SeasonTeamName}}-->
+                    DD Test Team 1
+                </div>
+                <div class="linktext">
+                    <a href="" ng-click="#">Change LineUp</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-xs-12">
+
+        <center>Score Card</center>
+        <hr />
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="clearfix">
+                    <div class="checkboxalign">
+                        <div class="col-xs-12  pro-info-field">
+                            <div class="row">
+                                <ul class="tabs nav nav-pills">
+                                    <li><a href="" class="statsPitchingTab current">PITCHING</a></li>
+                                    <li><a href="" class="statsBattingTab">BATTING</a></li>
+                                    <li><a href="" class="statsFieldingTab">FIELDING</a></li>
+                                </ul>
+                                <div class="grayBg paddingAll form-group">
+                                    <div class="thisTab statsPitching" style="display:block;min-height:200px;">
+                                        <ng-include src="'AngularApp/src/AdminCoach/views/baseBallPitchingScore.html'"></ng-include>
+                                    </div>
+                                    <div class="thisTab statsBatting" style="display: none; min-height: 200px;">
+                                        <div class="col-xs-12">
+                                            <ng-include src="'AngularApp/src/AdminCoach/views/baseBallBattingScore.html'"></ng-include>
+                                        </div>
+                                    </div>
+                                    <div class="thisTab statsFielding" style="display: none; min-height: 200px;">
+                                        <div class="col-xs-12">
+                                            <ng-include src="'AngularApp/src/AdminCoach/views/baseBallFieldingScore.html'"></ng-include>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+    </div>
+
+</div>
+
+    <script>
+
+
+
+
+        $(document).on("click", ".statsPitchingTab", function (e) {
+
+            $(this).closest('div').find('.thisTab').hide();
+
+            //      $(".thisTab").hide();
+            $(".statsPitching").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+
+        $(document).on("click", ".statsBattingTab", function (e) {
+            // $(this).closest('.thisTab').hide();
+            $(this).closest('div').find('.thisTab').hide();
+            $(".statsBatting").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+        $(document).on("click", ".statsFieldingTab", function (e) {
+            // $(this).closest('.thisTab').hide();
+            $(this).closest('div').find('.thisTab').hide();
+            $(".statsFielding").show();
+            $('.current').removeClass('current');
+            $(this).addClass('current');
+        });
+
+
+    </script>

@@ -1,0 +1,106 @@
+﻿
+<style>
+    #nav {
+        display: none;
+    }
+
+    #nav.affix {
+        position: relative;
+    }
+
+    .joingGroupWrap {
+        /*min-height: 588px;
+        padding-top: 50px;
+        padding-bottom: 25px;*/
+        height: 88.3vh;
+        background-color: #3E3E3C;
+        background-image: url('../WebContent/assets/images/slider/loginbg.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        display:table;
+        width:100%;
+    }
+    .joingGroupWrap center{
+        display:table-cell;
+        vertical-align:middle;
+    }
+    .joingGroupReg {
+        padding-bottom: 40px;
+        padding-top: 40px;
+    }
+    .joingGroupReg p {
+        font-size: 15px;
+        font-weight: 300;
+        line-height: 25px;
+        margin-bottom: 20px;
+        color: #fff;
+        width: 520px;
+    }
+    .btn-set .joingGroupReg a.btn {
+        width: 140px;
+        margin: 0 10px;
+    }
+    @media (max-width:768px){
+        .joingGroupReg p {
+            width:auto;
+        }
+    @media (max-width:480px){
+        .btn-set .joingGroupReg a.btn {
+            margin: 10px 10px;
+            display: block;
+        }
+        .joingGroupReg p {
+            font-size: 12px;
+            line-height: 18px;
+        }
+    }
+</style>
+
+
+<div class='min-height-page joingGroupWrap'>
+    <center>
+        <div class="nTitle fs-25" style="color:white;margin-bottom:25px;">{{orgName}}</div>
+        <div class="org-profile-desc" style="margin-bottom:25px;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="btn-set clearfix">
+                            <div class="reg-wrapper joingGroupReg">
+                                <div ng-show="_isLogin">
+
+                                    <a class="btn btn-primary" style="background:#717171;" href="" ng-click="goToPerformanceCenter()" target="_blank">
+                                        <i class="fa fa-fw fa-sign-in"></i>&nbsp;Cancel
+                                    </a>
+                                    <a class="btn btn-primary" style="background: #3ab54a" ng-click="JoinGroup()">
+                                        <i class="fa fa-fw fa-pencil-square-o" aria-hidden="true" style="color:#fff;"></i>&nbsp;Join Group
+                                    </a>
+
+                                </div>
+
+                                <div ng-show="!_isLogin">
+
+                                    <!--<p>If you have already PPN account please click on the login button to join group <br /> otherwise click on sign up button to join the group.</p>-->
+
+                                    <p> If you already have PPN account please click on the Log In button otherwise click on Sign Up button to join the group.</p>
+
+                                    <a class="btn btn-primary" style="background: #2a71bf; color: #fff;" ng-click="_logInToJoinGroup()">
+                                        <i class="fa fa-fw fa-sign-in" aria-hidden="true" style="color:#fff;"></i>&nbsp;Log In
+                                    </a>
+
+                                    <a class="btn btn-primary" style="background: #3ab54a" ng-click="_signUpToJoinGroup()">
+                                        <i class="fa fa-fw fa-pencil-square-o" aria-hidden="true" style="color:#fff;"></i>&nbsp;Sign Up
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </center>
+</div>
+
+

@@ -1,0 +1,107 @@
+﻿@model PPN.Entities.Models.ProgramBuilder.PBActivityTypeCategory
+
+@{
+    ViewBag.Title = "EditActivityTypeCategory";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>EditActivityTypeCategory</h2>
+
+@{
+    var message = TempData["AlertMessage"] ?? string.Empty;
+}
+
+
+@using (Html.BeginForm())
+{
+    
+    <div class="form-horizontal">
+        <h4>PBActivityTypeCategory</h4>
+        <hr />
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.PBActivityTypeCategoryId)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PBTemplateCategoryId, "PBTemplateCategoryId", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("PBTemplateCategoryId", String.Empty)
+                @Html.ValidationMessageFor(model => model.PBTemplateCategoryId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PBActivityTypeId, "PBActivityTypeId", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("PBActivityTypeId", String.Empty)
+                @Html.ValidationMessageFor(model => model.PBActivityTypeId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SportsId, "SportsId", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("SportsId", String.Empty)
+                @Html.ValidationMessageFor(model => model.SportsId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PBActivityCategoryId, "PBActivityCategoryId", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("PBActivityCategoryId", String.Empty)
+                @Html.ValidationMessageFor(model => model.PBActivityCategoryId)
+            </div>
+        </div>
+
+        
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "ActivityTypeCategoryList")
+</div>
+
+
+<script type="text/javascript">
+    $(function () {
+        var val1=null, val2=null;
+        var subItems="";
+
+        $("#PBActivityTypeId").change(function () {
+            val2 = $(this).val();
+            LoadPBactivityCategoryDropDown(val2,val1);
+        });
+        $("#SportsId").change(function () {
+            val1 = $(this).val()
+            LoadPBactivityCategoryDropDown(val2, val1);
+
+        });
+
+    });
+
+   function LoadPBactivityCategoryDropDown(val2 , val1)
+    {
+       var subItems="";
+       $.getJSON("@Url.Action("GetPBActivityCategory","ProgramBuilder")", { PBActivityTypeId: val2, SportId: val1 }, function (data) {
+
+          
+            $.each(data, function (index, item) {
+                subItems += "<option value='" + item.PBActivityCategoryId + "'>" + item.ActivityCategoryName + "</option>"
+            });
+            $("#PBActivityCategoryId").html(subItems)
+        });
+    }
+
+    var message = '@message';
+        if (message)
+            alert(message);
+        @{TempData.Remove("AlertMessage");}
+
+</script>
+

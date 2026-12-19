@@ -1,0 +1,103 @@
+﻿@using System.Web.Configuration
+
+@{
+    var defaultGridPageSize = 10;
+    var gridPageSizes = "10,20,30,50,100,1000";
+
+    ViewBag.Title = "ActivityGroupListPaging";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    var weburl = WebConfigurationManager.AppSettings["WebURL"].ToString();
+
+}
+
+<script src='@(weburl)/Content/assets/kendo_new_new/kendo.all.min.js'></script>
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.dataviz.material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.dataviz.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.material.mobile.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.rtl.min.css" rel="stylesheet" />
+
+@Html.ActionLink("Create New", "PressReleaseEdit")
+
+<table class="adminContent">
+    <tr>
+        <td>
+            <div id="queuedEmails-grid"></div>
+
+            <script>
+                $(document).ready(function () {
+                    $("#queuedEmails-grid").kendoGrid({
+                        dataSource: {
+                            type: "json",
+                            transport: {
+                                read: {
+                                    url: "@Html.Raw(Url.Action("PressReleaseListPaging", "HelpManager"))",
+                                    type: "POST",
+                                    dataType: "json"
+                                    // data: additionalData
+                                }
+                            },
+                            schema: {
+                                data: "Data",
+                                total: "Total",
+                                errors: "Errors"
+                            },
+                            error: function(e) {
+                                display_kendoui_grid_error(e);
+                                // Cancel the changes
+                                this.cancelChanges();
+                            },
+                            pageSize: @(defaultGridPageSize),
+                            serverPaging: true,
+                            serverFiltering: true,
+                            serverSorting: true
+                        },
+                        pageable: {
+                            refresh: true,
+                            pageSizes: [@(gridPageSizes)]
+                        },
+                        scrollable: false,
+                        //dataBound: onDataBound,
+                        columns: [
+
+                            {
+                                field: "PressReleaseDate",
+                                title: "Date",
+                                template: "#= kendo.toString(kendo.parseDate(PressReleaseDate, 'yyyy-MM-dd'), 'MM/dd/yyyy') #"
+                            },
+                        {
+                            field: "PressReleaseTitle",
+                            title: "Title",
+
+                            }
+
+                            , {
+                            field: "PPNPressReleaseId",
+                            title: "Delete",
+                            width: 200,
+                            template: '<a href="PressReleaseEdit/#=PPNPressReleaseId#" class="btn btn-primary"  >Edit</a>    <a class="btn btn-danger" href="javascript:void(0);" onclick="DeleteConfrim(#=PPNPressReleaseId#)" >Delete</a>'
+                        }
+                         
+                        ]
+                    });
+                });
+            </script>
+
+        </td>
+    </tr>
+</table>
+
+<script>
+    function DeleteConfrim(val) {
+        var r = confirm("Are you sure you want to delete this ?");
+        if (r == true) {
+            window.location = "@Html.Raw(Url.Action("PressReleaseDelete", "HelpManager"))" + "/" + val;
+        }
+
+
+    }
+
+</script>

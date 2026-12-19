@@ -1,0 +1,265 @@
+﻿<style>
+    .table--light-border.table-bordered, .table--light-border.table-bordered > tbody > tr > td, .table--light-border.table-bordered > tbody > tr > th, .table--light-border.table-bordered > tfoot > tr > td, .table--light-border.table-bordered > tfoot > tr > th, .table--light-border.table-bordered > thead > tr > td, .table--light-border.table-bordered > thead > tr > th {
+        border: 1px solid #f2f3f3;
+    }
+
+    .setInvoiceDate {
+        background-color: #d9edf7;
+        font-size: 12px;
+        padding: 5px;
+        margin: 0px 10px 0px 10px;
+        border-radius: 5px;
+    }
+</style>
+<div ng-controller="OrgMembershipRegistrationCtrl">
+    <div id="orgMembershipRegisterSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="orgMembershipRegisterSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Organization Member Registration</div>
+                    <div class="pull-right">
+
+
+                        <span class="save-edit" ng-click="_registerMember()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+                        <span class="expandcompress" id="orgMembershipRegisterSliderCompExp" ng-click="orgMembershipRegisterSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="orgMembershipRegisterSliderCloseBtn" ng-click="orgMembershipRegisterSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="orgMembershipRegisterSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix"> </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-8 col-sm-offset-2">
+                        <div class="row">
+                            <div class="col-xs-12" ng-if="!_memReg.CancelBy">
+                                <a class="pull-left hover-link" style="padding-right: 10px;" href="javascript:void(0);" ng-click="updateNextInvoiceDate(_memReg);" ng-if="_memReg.OrgMembershipRegistrationId>0"><u>Update Invoice Date</u></a>
+                                <a class="pull-left hover-link" style="padding-right: 10px;" href="javascript:void(0);" ng-hide="true" ng-click="cancelMemberShip(_memReg);" ng-if="_memReg.OrgMembershipRegistrationId>0"><u>Cancel Membership</u></a>
+                            </div>
+
+                            <div class="col-xs-12" ng-if="_memReg.CancelBy">
+                                <a class="pull-right hover-link" href="javascript:void(0);" ng-click="resumeMemberShip(_memReg.OrgMembershipRegistrationId);" ng-if="_memReg.OrgMembershipRegistrationId>0"><u>Start Membership</u></a>
+                            </div>
+
+                            <div class="col-xs-12" ng-if="_formState=='edit' && membersListPush.length">
+                                <label style="font-size: 28px; font-weight: normal; margin-top: 0px; margin-bottom: 10px;">{{membersListPush[0].Name}}   </label>
+                            </div>
+                            <div style="float:right;"></div>
+                            <div class="col-xs-12 form-group">
+                                <label>Membership Category <span style="color:red;">*</span></label>
+                                <select ng-model="_memReg.OrgMemberShipFeeCategoryId" ng-disabled="_memReg.IsDisabledOrgMemberShipFeeCategoryDD" class="form-control" ng-change="onChangeFeeCategory()"
+                                        ng-options="d.OrgMemberShipFeeCategoryId as d.FeeCategory for d in _memFeeCategoryList">
+                                    <option value="">Select fee category..</option>
+                                </select>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <label>Membership Begin Date of Player</label>
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_memReg.EffectiveFromDate" style="width:100%; padding:5px;" ng-change="getDates(_memReg.EffectiveFromDate,_memReg.EffectiveToDate)">
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label>Membership End Date of Player</label>
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_memReg.EffectiveToDate" style="width:100%; padding:5px;" ng-change="getDates(_memReg.EffectiveFromDate,_memReg.EffectiveToDate)">
+                            </div>
+
+
+                            <div class="col-xs-12 form-group setInvoiceDate" ng-if="currentMemCategory.HasFixedBillingDay">
+                                <b>NOTE: </b> {{currentMemCategory.InfoMessage}}
+                            </div>
+
+                            <div class="col-xs-12 form-group" ng-if="currentMemCategory.HasFixedBillingDay">
+                                <div class="membershipBillingDaySwitch">
+                                    <label class="margin-right-15">Set Bill Start Date </label>
+                                    <input type="checkbox" kendo-mobile-switch ng-model="_memReg.SetNextInvoiceDate"
+                                           k-on-label="'YES'" k-off-label="'NO'">
+                                </div>
+                                <div class="inline-block membershipBillingDayInput" ng-show="_memReg.SetNextInvoiceDate">
+                                    <div class="pull-left" style="margin:10px 0px;">
+                                        <div class="col-xs-12">
+                                            <label class="margin-right-15">Start Bill From</label>
+                                            <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_memReg.GenerateNextBillOnSetByCoach" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<label>Membership End Date of Player</label>-->
+                                <!--<input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_memReg.EffectiveToDate" style="width:100%; padding:5px;" ng-change="getDates(_memReg.EffectiveFromDate,_memReg.EffectiveToDate)">-->
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label>Membership Type <span style="color:red;">*</span></label><br />
+                                <div class="btn-group ng-pristine ng-untouched ng-valid ng-scope" bs-radio-group data-toggle="buttons">
+                                    <label class="btn btn-default active notThisClass" style="width:105px">
+                                        <input type="radio" class="btn btn-default ng-pristine ng-untouched ng-valid" value="1" bs-radio ng-model="_memReg.MembershipTypeId" ng-click="onChangeFeeCategory()">Monthly
+                                    </label>
+                                    <label class="btn btn-default  notThisClass" style="width:105px">
+                                        <input type="radio" class="btn btn-default ng-pristine ng-untouched ng-valid" value="2" bs-radio ng-model="_memReg.MembershipTypeId" ng-click="onChangeFeeCategory()">Yearly
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label>Membership Fee ($)</label>
+                                <span class="form-control k-textbox">{{_memReg.MembershipFee | number:2}}</span>
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <label>Discount Amount ($)</label>
+                                <input type="number" class="form-control" ng-model="_memReg.DiscountAmt" ng-change="_calcTotalAmt()" />
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label>Total Amount ($)</label>
+                                <span class="form-control k-textbox">
+                                    {{_memReg.TotalAmt |number:2}}
+                                    <span style="float:right; padding-right:20%;">
+                                        <span ng-if="_memReg.MembershipTypeId==1"> (Monthly)</span>
+                                        <span ng-if="_memReg.MembershipTypeId==2"> (Yearly)</span>
+                                    </span>
+                                </span>
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label for="ccFeeFlag">Player Pays Transaction Fees?</label>
+                                <span data-container-for="ccFeeFlag">
+                                    <input type="checkbox" ng-model="_memFeeCategory.TCandCCPaidByPlayer" kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'"
+                                           ng-change="findOutTrCCFeeAmoutBasicOnSetting(_memFeeCategory.TCandCCPaidByPlayer)" />
+                                </span>
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label>Total amount with transaction fee and credit card fee</label>
+                                <span class="form-control k-textbox">
+                                    {{_memFeeCategory.FeeAmount |number:2}}
+                                </span>
+                                <div class="clearfix"><span class="info">(Membership fee and discount applies to selected player(s) only".)</span></div>
+                            </div>
+
+                            <div class="col-xs-12 form-group" ng-if="_memReg.MembershipTypeId==2">
+                                <label>Split Payment</label><br />
+                                <div class="btn-group ng-pristine ng-untouched ng-valid ng-scope" bs-radio-group data-toggle="buttons">
+                                    <label class="btn btn-default active notThisClass" style="width:105px">
+                                        <input type="radio" class="btn btn-default ng-pristine ng-untouched ng-valid" value="false" bs-radio ng-model="_memReg.IsSplitAmount" ng-click="resetPerInstallmentFee()">No
+                                    </label>
+                                    <label class="btn btn-default  notThisClass" style="width:105px">
+                                        <input type="radio" class="btn btn-default ng-pristine ng-untouched ng-valid" value="true" bs-radio ng-model="_memReg.IsSplitAmount" ng-click="getPerInstallmentFee()">Yes
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 form-group" ng-if="_memReg.IsSplitAmount && _memReg.MembershipTypeId==2">
+                                <label>Installment</label><br />
+                                <select ng-model="_memReg.NumberOfInstallment" class="form-control" ng-change="getTotalInstallment(_memReg.NumberOfInstallment)">
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </select>
+                            </div>
+
+                            <div class="col-xs-12 form-group" ng-if="_memReg.IsSplitAmount && _memReg.MembershipTypeId==2">
+                                <table class="table--light-border gridTableMimic table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style=" border-right-color: #dddddd;">Due Date</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="item in _listOfDueDateAndAmount">
+                                            <td>
+                                                <input type="text" kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%; padding:5px;" ng-model="item.BillDueDate" placeholder="Due Date" />
+                                            </td>
+                                            <td>
+                                                <input type="number" class="form-control" ng-model="item.InstallmentAmount" placeholder="Amount" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <input type="checkbox" class="k-checkbox" id="autoCancelMembership" ng-model="isAutoCancel" />
+                                <label class="k-checkbox-label pull-left" for="autoCancelMembership">Auto Cancel Membership</label>
+                                <div class="clearfix"><span class="info">(Membership will be cancelled on "Membership End Date".)</span></div>
+                            </div>
+
+                            <div class="col-xs-12" ng-if="_formState!='edit'">
+                                <div class="row">
+                                    <div class="clearfix"></div>
+                                    <div id="firstpopup">
+                                        <div class="col-xs-12">
+                                            <div class="form-group">
+                                                <a id="addinvitieslistiner" class=" btn btn-save " ng-click="_selectOrgMemberSlider()" style="margin-right:0px;">
+                                                    <i class="fa fa-plus"></i> Add Members
+                                                </a>
+                                                <span class="info margin-left-15"></span>
+                                            </div>
+                                            <div class="added-invities-wrapper">
+                                                <div class="added-invities-section">
+                                                    <div class="selected-items-wrap inline-block" ng-repeat="gmember in membersListPush">
+                                                        <span class="selected-items ng-binding ng-scope" ng-click="removeMembers(gmember)">
+                                                            {{gmember.Name}}<span class="k-scheduler-mark"></span>
+                                                            <i class="fa fa-times"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <span class="added-invities-section-toggle hover-link">view All <i class="fa fa-chevron-circle-down"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix padding-10"></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 text-center" ng-if="_memberBill.OrgMembershipBillId>0 && !_memberBill.IsBillPaid">
+                                <div class="inline-block">
+                                    <span class="nTitle pull-left margin-right-10">Total membership fee: {{_totalMonth}}</span>
+                                    <span class="pull-left fs-18">
+                                        {{_memberBill.BillAmount | currency}}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/organization/OrgMembershipFee/orgMemberSelectSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/organization/OrgMembershipFee/CancelMembershipSlider.html"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/organization/OrgMembershipFee/updateNextInvoiceDateSlider.html"></ng-include-partial>
+
+    <!--Row template for org players-->
+    <script type="text/x-kendo-template" id="om_orgPlayersRowTemplate">
+        <tr>
+            <td>
+                <input type='checkbox' class='k-checkbox' style="margin-left: 6px;" id="chk_om{{dataItem.UserId}}" ng-checked="{{dataItem.IsChecked}}"
+                       ng-click="checkboxChecked(dataItem,isTrue)" ng-model="isTrue" />
+                <label class="k-checkbox-label" for="chk_om{{dataItem.UserId}}"></label>
+            </td>
+            <td class='k-hierarchy-cell kendo-row-count text-center'><img class='img-thumbnail' width='100%' ng-src='{{dataItem.UserProfileImage?dataItem.UserProfileImage:defaultUserImage}}' alt='' /></td>
+            <td class="align-left"><span class="hover-link" ng-click="getPlayerPublicProfile(dataItem.UserId)">{{dataItem.PlayerName}}</span></td>
+            <td class="fs-12">{{dataItem.Gender}}</td>
+            <td class="fs-12">{{dataItem.BirthDate | date:'MM/dd/yyyy':'UTC' }} ({{dataItem.BirthDate | date:'MM/dd/yyyy':'UTC' | age }} yrs)</td>
+            <td class="fs-12">{{dataItem.GraduationYear}}</td>
+            <td class="fs-12">{{dataItem.Evaluation | number:2}}</td>
+            <td class="fs-12">{{dataItem.UserStatus}}</td>
+            <td class="fs-12">{{dataItem.ContractStatus?dataItem.ContractStatus:'None'}}</td>
+            <td class="fs-12">
+                <div ng-bind-html="splitStringToHtmlWithLineBreak(dataItem.AssociateSeasons)"></div>
+            </td>
+            <td class="fs-12">
+                <span ng-if="dataItem.OrgMembershipFeeCategoryId>0" class="">{{dataItem.MembershipFeeCategoryShortName}}</span>
+                <span ng-if="!dataItem.OrgMembershipFeeCategoryId">N/A</span>
+            </td>
+        </tr>
+    </script>
+
+    <ng-include-partial src="AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html"></ng-include-partial>
+
+</div>

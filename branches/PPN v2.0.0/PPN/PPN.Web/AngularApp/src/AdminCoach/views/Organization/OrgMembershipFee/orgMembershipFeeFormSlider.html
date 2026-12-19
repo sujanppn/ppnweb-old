@@ -1,0 +1,155 @@
+﻿<div id="orgMembershipFeeFormSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">Organization Membership Fee Category</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveMembershipFeeCategory()" data-toggle="modal" data-target="#confirm-delete">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="orgMembershipFeeFormSliderCompExp" ng-click="orgMembershipFeeFormSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="orgMembershipFeeFormSliderCloseBtn" ng-click="orgMembershipFeeFormSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="orgMembershipFeeFormSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="pro-info-field">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <label>Fee Category <span style="color:red;">*</span></label>
+                                <input type="text" class="form-control" placeholder="Category name" ng-model="_memFeeCategory.FeeCategory">
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <label>Short Name <span style="color:red;">*</span></label>
+                                <input type="text" class="form-control" placeholder="Short name" ng-model="_memFeeCategory.ShortName">
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <label>Active <span style="color:red;">*</span></label>
+                                <br />
+                                <div class="btn-group ng-pristine ng-untouched ng-valid ng-scope" bs-radio-group data-toggle="buttons">
+                                    <label class="btn btn-default active" style="width:105px">
+                                        <input type="radio" class="btn btn-default ng-pristine ng-untouched ng-valid" value="true" bs-radio ng-model="_memFeeCategory.IsActive">Yes
+                                    </label>
+                                    <label class="btn btn-default" style="width:105px">
+                                        <input type="radio" class="btn btn-default ng-pristine ng-untouched ng-valid" value="false" bs-radio ng-model="_memFeeCategory.IsActive">No
+                                    </label>
+
+                                    <div class="row" style="margin-left:30px;float:right">
+
+                                        <label for="ccFeeFlag">Player Pays Transaction Fees?</label>
+                                        <span data-container-for="ccFeeFlag">
+                                            <input type="checkbox" ng-model="_memFeeCategory.TCandCCPaidByPlayer" kendo-mobile-switch k-on-label="'YES'" k-off-label="'NO'"
+                                                   ng-change="calculateMembershipFee(_memFeeCategory.IsPayCCTrByPlayer)" />
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+
+                            </div>
+                            <hr />
+
+                            <div class="col-xs-12 form-group">
+
+                                <table class="table table-striped table-bordered report-footable-table">
+                                    <tr>
+                                        <th colspan="2"> Monthly</th>
+                                    </tr>
+                                    <tr>
+                                        <th rowspan="3">
+                                            <label>Fee($)<span style="color:red;">*</span></label>
+                                            <input type="number" class="form-control" placeholder="Monthly Fee" ng-model="_memFeeCategory.MonthlyBaseAmount" ng-blur="calculateMembershipFee()">
+                                        </th>
+
+                                        <th>
+                                            <label>Monthly Membership Fee</label>
+                                            <label style="float:right; margin-right:10px;">{{_memFeeCategory.MonthlyFeeAmount | currency}}</label>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label>*Transaction Fees </label>
+                                            <label style="float:right; margin-right:10px;"> {{(_membershipFeeSummary.MonthlyTrFee + _membershipFeeSummary.MonthlyCrFee) | currency}}</label>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label>Organization will receive </label>
+                                            <label style="float:right; margin-right:10px;"> {{_membershipFeeSummary.MonthlyOrgReceives | currency}}</label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+
+                            <div class="col-xs-12 form-group">
+                                <table class="table table-striped table-bordered report-footable-table">
+                                    <tr>
+                                        <th colspan="2"> Yearly</th>
+                                    </tr>
+                                    <tr>
+                                        <th rowspan="3">
+                                            <label>Fee($) <span style="color:red;">*</span></label>
+                                            <input type="number" class="form-control" placeholder="Annual Fee" ng-model="_memFeeCategory.YearlyBaseAmount" ng-blur="calculateMembershipFee()">
+                                        </th>
+                                        <th>
+                                            <label>Yearly Membership Fee</label>
+                                            <label style="float:right; margin-right:10px;">{{(_memFeeCategory.YearlyFeeAmount) | currency}}</label>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label>*Transaction Fees </label>
+                                            <label style="float:right; margin-right:10px;"> {{(_membershipFeeSummary.YearlyTrFee + _membershipFeeSummary.YearlyCrFee) | currency}}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label>Organization will receive </label>
+                                            <label style="float:right; margin-right:10px;">{{_membershipFeeSummary.YearlyOrgReceives | currency}}</label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <div class="membershipBillingDay padding-bottom-15" style="border-bottom: 1px solid #c7c7c7;">
+                                    <div class="membershipBillingDaySwitch">
+                                        <label class="margin-right-15">Set membership billing day for every month </label>
+                                        <input type="checkbox" kendo-mobile-switch ng-model="_memFeeCategory.HasFixedBillingDay"
+                                               k-on-label="'YES'" k-off-label="'NO'">
+                                    </div>
+                                    <div class="inline-block membershipBillingDayInput margin-top-15" ng-show="_memFeeCategory.HasFixedBillingDay">
+                                        <div class="pull-left" style="margin:10px 0px;">
+                                            <span class="pull-left">Membership bill will generate </span>
+                                            <div class="ors-check pull-left">
+                                                <input kendo-numeric-text-box k-min="1" k-max="31" ng-model="_memFeeCategory.MonthDayToBill" k-format="'0'" class="withCheckbox" id="bestScore">
+                                            </div>
+                                        </div>
+                                        <div class="pull-left" style="margin:10px 0px 10px 10px;">
+                                            <span class="pull-left">day in every month</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row margin-top-10">
+                                    <div class="col-xs-12 form-group">* Transaction Fees = Credit Card and Processing Fees</div>
+                                </div>
+                            </div>
+
+                        </div>
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

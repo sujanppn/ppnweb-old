@@ -1,0 +1,336 @@
+﻿<style>
+    .table > tbody > tr > td, .table > tbody > tr > th, .table > tfoot > tr > td, .table > tfoot > tr > th, .table > thead > tr > td, .table > thead > tr > th {
+        vertical-align: middle;
+    }
+
+    .btn-capsule--danger {
+        background: #db4e44 !important;
+        border: 2px solid #db4e44 !important;
+        box-shadow: none !important;
+        margin-top: 5px !important;
+        display: block !important;
+        float: none !important;
+        line-height: 0.9 !important;
+        border-radius: .25em !important;
+        text-transform: none;
+        font-weight: 700 !important;
+        font-size: 75% !important;
+        opacity: 1 !important;
+    }
+
+        .btn-capsule--danger:hover {
+            background: transparent !important;
+            color: #db4e44 !important;
+        }
+
+    .pay_nowbutton {
+        position: relative;
+        background-color: rgb(0, 153, 0);
+        display: block;
+        padding: 4px;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 0.9;
+        color: #fff;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: .25em;
+        border: 2px solid rgba(0,153,0);
+    }
+
+        .pay_nowbutton:hover {
+            background-color: transparent;
+            color: rgba(0,153,0);
+            transition: all 0.3s;
+            -webkit-transition: all 0.3s;
+        }
+
+    #partialPaymentErrorMessage {
+        margin-top: 0px;
+        padding-right: 45px;
+        width: 538px;
+        position: absolute;
+        right: 14px;
+        height: 43px;
+    }
+
+
+    /*Unverified Amount Detail Slider Body*/
+
+    #UnverifiedAmountDetailSliderBody .btn.btn-capsule.btn-capsule--danger {
+    }
+
+    /*Kendo Tooltip overwrite*/
+    .k-tooltip {
+        font-size: 11px;
+        text-align: left;
+        background-color: #4A4A4A !important;
+        width: 200px;
+    }
+
+    .k-callout-n {
+        border-bottom-color: #4A4A4A !important;
+    }
+
+    .k-tooltip .toltip-tauko {
+        width: 30%;
+    }
+
+    .k-tooltip .toltip-jiu {
+        width: 62%;
+        word-break: break-word;
+    }
+
+    .remrks {
+        color: #e8872d;
+    }
+
+    .GBPlayerListTemplateWrap #srchSectionId #srchtxbplnm {
+        width: 150px !important;
+    }
+
+    @media screen and (max-width: 768px) {
+        .MemberShipPaymentReportWrap #srchSectionId input#srchtxbplnm {
+            width: 90px !important;
+        }
+    }
+</style>
+
+<div class="main-content MemberShipPaymentReportWrap" ng-controller="MemberShipPaymentReportCtrl">
+    <div class='r-below-header'>
+        <div class='col-xs-12 r-page-title'>
+            <h1>Membership Payment Report</h1>
+        </div>
+
+        <!--<div class="alert alert-warning" role="alert" id="partialPaymentErrorMessage" style="display:none;">
+        </div>-->
+        <!--<div class="alert alert-warning alert-dismissible" style="display:none" id="partialPaymentErrorMessage">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close" style="padding-top:10px;">&times;</a>
+            <strong id="partialPaymentErrorAppendId"> </strong>
+        </div>-->
+
+
+    </div>
+
+
+    <div class="col-xs-12">
+        <br />
+        <div class="row">
+            <div class="visible-xs clearfix">&nbsp; </div>
+            <div class="col-xs-12 col-sm-6 col-sm-push-6 padding-top-15">
+                <div class="clearfix pull-right">
+                    <div class="clearfix" id="srchSectionId">
+
+
+                        <div class="pull-left margin-right-5 padding-top-10">
+                            <label>Select</label>
+                        </div>
+                        <div class="pull-left margin-right-5">
+                            <select ng-model='year' ng-options="item.Value as item.DisplayValue for item in listOfYear" class="form-control" ng-change="setStartDateAndEndDate()"></select>
+                        </div>
+                        <div class="pull-left margin-right-5">
+                            <select ng-model='month' month-options class="form-control" ng-change="setStartDateAndEndDate()"></select>
+                        </div>
+
+                        <div class="pull-left">
+
+                            <input class="form-control" id="srchtxbplnm" type="text" ng-model="_searchPlayerName" placeholder="Player name">
+                        </div>
+                        <!--<div class="pull-left margin-right-15 padding-top-10">
+                            <input type="checkbox" id="isPaid" class="k-checkbox" ng-model="isPaid" /> <label class="k-checkbox-label" for="isPaid">Paid </label>
+                        </div>
+                        <div class="pull-left margin-right-15 padding-top-10">
+                            <input type="checkbox" id="isPending" class="k-checkbox" ng-model="isPending" /> <label class="k-checkbox-label" for="isPending">Pending </label>
+                        </div>-->
+                        <div class="pull-left margin-left-5">
+                            <button class="btn btn-submit SearchBtn" type="button" ng-click="reloadMembershipPaymentGrid()"><i class="fa fa-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-sm-pull-6 margin-top-10">
+                <ul class="tabs nav nav-pills row">
+                    <li ng-click="_getPaidPaymentReport()"><a href="javascript:void(0);" class="clickhereTabPaid current">Paid</a></li>
+                    <li ng-click="_getPendingPaymentReport()"><a href="javascript:void(0);" class="clickhereTabPending">Due Payments</a></li>
+                    <li><a href="javascript:void(0);" class="clickhereTabGenerate">Generate Bill</a></li>
+                    <!--<li ng-if="_selectedPlayerOrgMembershipBillIdList.length>0" style="margin-top:6px;"> <button class="btn btn-add" ng-click="_processPendingMembershipPayment()">Process Payment</button></li>-->
+                </ul>
+
+            </div>
+        </div>
+        <div class="col-xs-12">
+            <div class="row">
+                <!--Paid Season tab-->
+                <div class="thisTab clickhereTabPaidCont top10" style="display:block;">
+
+                    <div class="table-responsive">
+                        <div class="gridTable">
+                            <div class="maingrid" id="rptMemberShipPaymentGrid"
+                                 options="rptMemberShipPaymentGridOptions"
+                                 kendo-grid="rptMemberShipPaymentGrid"
+                                 k-ng-delay="rptMemberShipPaymentGridOptions.dataSource"></div>
+                        </div>
+                    </div>
+                    <script type="text/x-kendo-template" id="rptIrptMemberShipPaymentTemplate">
+                        <tr>
+
+                            <td>{{dataItem.OrgMembershipBillId}}</td>
+                            <td class='k-hierarchy-cell kendo-row-count'> <span ng-click="getPlayerPublicProfile(dataItem.UserId)"> <a href="javascript:void(0);">{{dataItem.PlayerName}}</a></span></td>
+                            <td>{{dataItem.MembershipFeeCategory}}</td>
+                            <td>{{dataItem.MembershipTypeName}}</td>
+                            <td>{{dataItem.MembershipFee | currency}}</td>
+                            <td>{{dataItem.DiscountAmt|currency}}</td>
+                            <td>{{dataItem.PaidBillAmount|currency}}</td>
+                            <td>{{dataItem.BillDueAmount|currency}}</td>
+                            <td><a href="javascript:void(0);" ng-if="dataItem.UnverifiedAmount && dataItem.UnverifiedAmount>0" ng-click="unverifiedAmountDtl(dataItem,false);">{{dataItem.UnverifiedAmount|currency}}</a></td>
+                            <td>{{dataItem.BillFromDate| date:'MM/dd/yyyy':'UTC' }} <span>-</span> {{dataItem.BillToDate|date:'MM/dd/yyyy':'UTC'}}</td>
+                            <td>{{dataItem.LastPaidDate | date:'MM/dd/yyyy':'UTC'}}</td>
+                            <td>
+                                <span>
+                                    <a href="javascript:void(0);" ng-click="_allPaymentHistory(dataItem)">Payment History</a>
+                                </span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+                <!--Pending Payment Season tab-->
+
+                <div class="thisTab clickhereTabPendingCont top10" style="display:none;">
+
+                    <div class="pendingPayment-processPayment">
+                        <div class="inline-block alert alert-info margin-top-0 margin-bottom-10">
+                            <span>Pending bills are generated 5 days prior to the bill date and choose option is available only for players having credit card information</span><br />
+                        </div>
+                        <div>
+                            <form class="margin-bottom-10">
+
+                                <span class="margin-right-10">
+                                    <input id="processWithCreditCard" type="radio" ng-model="_processWith" value="CR" ng-change='processWithChange(_processWith)' style="cursor: pointer;">
+                                    <label for="processWithCreditCard" style="cursor: pointer;"> Process With Credit Card</label>
+                                </span>
+                                <span>
+                                    <input id="processWithCashCheck" type="radio" ng-model="_processWith" value="CC" ng-change='processWithChange(_processWith)' style="cursor: pointer;">
+                                    <label for="processWithCashCheck" style="cursor: pointer;"> Process With Cash Check</label>
+                                </span>
+                            </form>
+                        </div>
+                        <div class="processPendingMembershipPayment" ng-if="_selectedPlayerOrgMembershipBillIdList.length>0">
+                            <div>
+                                <button class="btn btn-add" ng-click="_processPendingMembershipPayment()">Process Payment</button><br />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <div class="gridTable">
+                            <div class="maingrid" id="rptMemberShipPendingPaymentGrid"
+                                 options="rptMemberShipPendingPaymentGridOptions"
+                                 kendo-grid="rptMemberShipPendingPaymentGrid"
+                                 k-ng-delay="rptMemberShipPendingPaymentGridOptions.dataSource"></div>
+                        </div>
+                    </div>
+                    <!--Row template for org players-->
+                    <script type="text/x-kendo-template" id="rptIrptMemberShipPendingPaymentTemplate">
+                        <tr>
+                            <td class="text-center">
+                                <span ng-if="dataItem.HasCreditCard && _processWith=='CR'">
+                                    <input type='checkbox' id="chk_player{{dataItem.OrgMembershipBillId}}" ng-click="getCurrentMembershipItem(dataItem)" />
+                                </span>
+                                <span ng-if="_processWith=='CC'">
+                                    <input type='checkbox' id="chk_player{{dataItem.OrgMembershipBillId}}" ng-click="getCurrentMembershipItem(dataItem)" />
+                                </span>
+                            </td>
+                            <td>
+                                {{dataItem.OrgMembershipBillId}}
+                            </td>
+                            <td class='k-hierarchy-cell kendo-row-count'>
+                                <span ng-click="getPlayerPublicProfile(dataItem.UserId)">
+                                    <a href="javascript:void(0);">{{dataItem.PlayerName}}</a>&nbsp;&nbsp;
+                                    <span ng-show="dataItem.PaymentTries>0" style="color:red; cursor:pointer;" kendo-tooltip k-content="tooltipContentA(dataItem)" k-auto-hide="true">*</span>
+                                </span>
+                            </td>
+                            <td>{{dataItem.MembershipFeeCategory}}</td>
+                            <td>{{dataItem.MembershipTypeName}}</td>
+                            <td>{{dataItem.MembershipFee|currency}}</td>
+                            <td>{{dataItem.DiscountAmt|currency}}</td>
+                            <td>{{dataItem.PaidBillAmount|currency}}</td>
+                            <td>
+                                <b>{{dataItem.BillDueAmount|currency}}</b>
+                                <a ng-click="viewRemarks(dataItem.Remarks)" style="float:right;" class="text-success"><span ng-if="dataItem.Remarks && dataItem.Remarks!==''" style="cursor:pointer;float:left;"> (Remarks)</span></a>
+                            </td>
+
+                            <td>{{dataItem.BillFromDate| date:'MM/dd/yyyy':'UTC' }} <span>-</span> {{dataItem.BillToDate |  date:'MM/dd/yyyy':'UTC'}}</td>
+                            <td>
+                                <span ng-if="dataItem.BillDueAmount" class="pay_nowbutton" ng-click="_payCashChequeByCoachToPlayer(dataItem)" style="cursor:pointer;">Cash Check Pay</span>
+                            </td>
+                            <td>
+                                <span>
+                                    <a href="javascript:void(0);" ng-click="_allPaymentHistory(dataItem)">Payment History</a>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="deletActivityLogEntryesBtn" style="padding:5px;">
+                                    <span ng-hide="dataItem.PaidBillAmount>0 || dataItem.UnverifiedAmount>0" class="pay_nowbutton" ng-click="updateBill(dataItem)" style="display:block;cursor:pointer;float:none; margin-bottom:5px;">Update Bill</span>
+                                    <i ng-hide="dataItem.PaidBillAmount>0 || dataItem.UnverifiedAmount>0" class="fa fa-trash btn btn-capsule btn-capsule--danger" ng-click="deleteMemberShipBills(dataItem.OrgMembershipBillId)" style="position:relative; display:block;margin:0; max-width:100%;"> Delete</i>
+                                </div>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+                <div class="thisTab clickhereTabGenerateCont top10" style="display:none;">
+                    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/GenerateBill/PlayerListTemplate.html'></ng-include-partial>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/PartialSuccessedErrorDisplaySlider.html'></ng-include-partial>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/MembershipPaymentHistorySlider.html'></ng-include-partial>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/ShowTotalBalanceDueSlider.html'></ng-include-partial>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/updateMemberShipBills.html'></ng-include-partial>
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/manualBillRemarksSlider.html'></ng-include-partial>
+
+    <!-- player public profile section-->
+
+    <ng-include-partial src='AngularApp/src/CommonUser/views/PlayerPublicProfile/playerPublicProfile.html'></ng-include-partial>
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/CashChequePaymentByCoachSlider.html'></ng-include-partial>
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/UnverifiedAmountDetailSlider.html'></ng-include-partial>
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/MembershipPaidDetailsByCoachSlider.html'></ng-include-partial>
+
+</div>
+
+<script type="text/javascript">
+
+    $(".clickhereTabPaid").click(function () {
+        $('#srchSectionId').show();
+        $(this).parents('.bodyCont').find(".thisTab").hide();
+        $(".clickhereTabPendingCont").hide();
+        $('.clickhereTabGenerateCont').hide();
+        $(".clickhereTabPaidCont").show();
+        $(this).parents('ul').find('li a').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabPending").click(function () {
+        $('#srchSectionId').show();
+        $(this).parents('.bodyCont').find(".thisTab").hide();
+        $(".clickhereTabPaidCont").hide();
+        $('.clickhereTabGenerateCont').hide();
+        $(".clickhereTabPendingCont").show();
+        $(this).parents('ul').find('li a').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabGenerate").click(function () {
+        $('#srchSectionId').hide();
+        $(this).parents('.bodyCont').find(".thisTab").hide();
+        $(".clickhereTabPaidCont").hide();
+        $(".clickhereTabPendingCont").hide();
+        $(".clickhereTabGenerateCont").show();
+        $(this).parents('ul').find('li a').removeClass('current');
+        $(this).addClass('current');
+    });
+</script>

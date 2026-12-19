@@ -1,0 +1,37 @@
+﻿.enscroll {
+    overflow: auto;
+    /*width: 250px;
+    height: 360px;*/
+    padding: 0 5px;
+    /*border: 1px solid #b7b7b7;*/
+}
+
+.track {
+    /*width: 7px;*/
+    background: rgba(0, 0, 0, 0);
+    margin-right: 2px;
+    border-radius: 10px;
+    -webkit-transition: background 1ms linear;
+    transition: background 1ms linear;
+}
+
+    .track:hover,
+    .track.dragging {
+        background: #d9d9d9; /* Browsers without rgba support */
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+.handle {
+    width: 3px;
+    right: 0;
+    background: #999;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 7px;
+    -webkit-transition: width 0ms;
+    transition: width 0ms;
+}
+
+.track:hover .handle,
+.track.dragging .handle {
+    width: 7px;
+}

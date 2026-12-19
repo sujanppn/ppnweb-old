@@ -1,0 +1,81 @@
+﻿@model IEnumerable<PPN.Entities.Models.User.Uniforms>
+
+@{
+    ViewBag.Title = "UniformsList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Uniforms List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddUniforms")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.SportsType.SportsName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UniformName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UniformDesc)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SizeType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LookupName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeletedDate)
+        </th>*@
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.SportsType.SportsName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UniformName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UniformDesc)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SizeType)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LookupName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.CreatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UpdatedDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DeletedDate)
+        </td>*@
+        <td>
+            @Html.ActionLink("Edit", "EditUniforms", new { id = item.UniformId }) |
+            @Html.ActionLink("Delete", "DeleteUniforms", new { id = item.UniformId }, new { onclick = "return confirm('Are you sure you wish to delete?');" })
+        </td>
+    </tr>
+}
+
+</table>

@@ -1,0 +1,380 @@
+﻿@model PPN.Web.Models.EventWithOrganizationInfoModel
+
+<style>
+    #nav {
+        display: none;
+    }
+
+        #nav.affix {
+            position: relative;
+        }
+
+    ul {
+        list-style: none;
+    }
+
+    header {
+        padding: 10px 0;
+        line-height: 85px;
+        height: 107px;
+    }
+
+    .org-profile-right-menu li {
+        padding: 0 15px;
+        text-align: center;
+    }
+
+        .org-profile-right-menu li a i {
+            margin: 0;
+            color: #868383;
+        }
+
+        .org-profile-right-menu li a {
+            text-transform: uppercase;
+            color: #868383;
+        }
+
+            .org-profile-right-menu li a:hover,
+            .org-profile-right-menu li a:hover > i {
+                color: #000;
+            }
+
+    .org-profile-brandImg img {
+        max-height: 250px;
+        width: 100%;
+    }
+
+    .org-profile-brandImg {
+        position: relative;
+    }
+
+    .org-profile-desc a:hover {
+        /*background: #000;*/
+        text-decoration: underline;
+    }
+
+    img.org-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .btn-set {
+        position: relative;
+        bottom: 0;
+        right: 0;
+        padding: 5px;
+        text-align: center;
+    }
+
+    .org-profile-desc a {
+        font-size: 15px;
+        font-weight: 100;
+        /*color: #fff;*/
+        margin-bottom: 5px;
+    }
+
+    /*Join Event New Design Style CSS*/
+    .org-profile-header {
+        background: none;
+        padding-top: 10px;
+        height: 80px;
+        line-height: 20px !important;
+        border-top: none;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 16;
+    }
+
+    header.header-fixed-top {
+        background: #fff;
+        height: 70px;
+        border-bottom: 1px solid #eee;
+        transition: .6s all;
+        -webkit-transition: .6s all;
+        -moz-transition: .6s all;
+    }
+
+    .org-profile-header .org-profile-logo a img {
+        float: left;
+        width: 50px;
+    }
+
+    .header-fixed-top img.org-logo {
+        border-radius: 0;
+    }
+
+    .org-profile-wrap {
+        background: #eee;
+    }
+
+    .org-profile-header .org-profile-logo a {
+        display: none;
+    }
+
+        .org-profile-header .org-profile-logo a img {
+            float: left;
+            width: 50px;
+        }
+
+    .header-fixed-top img.org-logo {
+        border-radius: 0;
+    }
+
+    .header-fixed-top .org-profile-logo a {
+        display: inline-block;
+        width: 100%;
+        border-radius: 0;
+        transition: .6s all;
+        -webkit-transition: .6s all;
+        -moz-transition: .6s all;
+    }
+
+    .org-profile-logo h1 {
+        float: left;
+        margin: 15px 0 0 10px;
+        font-size: 20px;
+        text-transform: uppercase;
+        color: #333;
+    }
+
+    .org-profile-brandImg:before {
+        content: "";
+        position: absolute;
+        background: rgba(0,0,0,.62);
+        height: 100%;
+        width: 100%;
+        left: 0;
+    }
+
+    .org-banner-text {
+        position: absolute;
+        top: 18%;
+        max-width: 800px;
+        width: 100%;
+        left: 0px;
+        right: 0px;
+        margin: auto;
+        text-align: center;
+        z-index: 2;
+    }
+
+    img.org-logo {
+        border-radius: 60px;
+        background: #fff;
+        height: auto;
+        border: 3px solid #fff;
+    }
+
+    .org-banner-text h1 {
+        color: #fff;
+        font-size: 40px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+    }
+
+    .org-profile-desc {
+        padding: 20px 0;
+    }
+
+    .EventDetailsInfo {
+        line-height: 22px;
+        background: #f7f7f7;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+        .EventDetailsInfo .org-event-date {
+            font-size: 14px !important;
+        }
+
+    .org-profile-desc pre {
+        float: left;
+        width: 100%;
+        background: #f7f7f7;
+        padding: 15px;
+        border-radius: 10px;
+    }
+    /*Media Query*/
+    @@media screen and (max-width: 768px) {
+        .org-profile-desc {
+            padding: 30px 10px;
+        }
+    }
+
+    @@media screen and (max-width:480px) {
+        .org-banner-text h1 {
+            font-size: 30px;
+        }
+
+        .org-profile-logo h1 {
+            margin: 22px 0 0 10px;
+            font-size: 12px;
+        }
+
+        .org-profile-right-menu a.hvr-icon-wobble-horizontal {
+            font-size: 13px;
+        }
+    }
+
+    @@Media screen and (max-width:320px) {
+        .org-profile-header .org-profile-logo a img {
+            width: 44px;
+            margin-top: 4px;
+        }
+    }
+</style>
+@{
+    ViewBag.Title = Model.EventTitle + " :: " + Model.OrganizationName;
+    ViewBag.metaDescription = Model.EventDescription;
+    ViewBag.metaKeywords = Model.EventDescription;
+    Layout = "~/Views/Shared/_LayoutAccountSPA.cshtml";
+    var rootUrl = Url.Content("~/");
+
+    //Organization Banner Image Style
+    var eventBannerStyle = "";
+
+    if (!string.IsNullOrEmpty(Model.EventImage))
+    {
+        eventBannerStyle = "background-image: url(" + Model.EventImage + "); background-position: center; background-repeat: no-repeat; background-size: cover; height: 250px; position:relative;";
+    }
+    else if (!string.IsNullOrEmpty(Model.BrandImage))
+    {
+        eventBannerStyle = "background-image: url(" + Model.BrandImage + "); background-position: center; background-repeat: no-repeat; background-size: cover; height: 250px; position:relative;";
+    }
+    else
+    {
+        eventBannerStyle = "width: 100%; height: 250px; background-color:" + Model.PrimaryColor + ";";
+    }
+}
+<div class="joinEvent-Wrap" ng-app="JoinEventApp" ng-controller="JoinEventCtrl" id="feature" ng-cloak>
+
+    <div inform class="inform-fixed inform-animate inform-shadow"></div>
+    <div class="clearfix"></div>
+    <header class="org-profile-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xs-8 col-sm-6 org-profile-logo">
+                    <a href="javascript:;">
+                        <img class="org-logo" ng-src="{{orgLogoImg}}" alt="@Model.OrganizationName" />
+                        <h1>@Model.OrganizationName</h1>
+                    </a>
+                </div>
+                <div class="col-xs-4 col-sm-6 org-profile-right-menu">
+                    <ul class="pull-right clearfix">
+                        @*<li class="pull-left">
+                                <a href=""><i class="fa fa-fw fa-home"></i> <span>@Model.OrganizationName</span></a>
+                            </li>
+                            <li class="pull-left">
+                                <a href=""  ng-click="JoinInOrganization()"><i class="fa fa-fw fa-pencil-square-o" aria-hidden="true"></i> <span>Join Now</span></a>
+                            </li>*@
+                        @*<li class="pull-left">
+                                <a href="" ng-click="goToLoginPage()" target="_blank"><i class="fa fa-fw fa-sign-in" aria-hidden="true"></i> <span>Login</span></a>
+                            </li>*@
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="container-fluid org-profile-brandImg" style="@eventBannerStyle">
+        <div class="org-banner-text">
+            <a href="" ng-click="goToWebSite()">
+                <img class="org-logo" ng-src="{{orgLogoImg}}" alt="@Model.OrganizationName" />
+            </a>
+            <h1>@Model.OrganizationName</h1>
+        </div>
+    </div>
+    <div class="org-profile-desc" style="margin-bottom:25px;">
+        <div class="container">
+            <div class="nTitle margin-bottom-15">@Model.EventTitle</div>
+            <div class="EventDetailsInfo margin-bottom-15">
+                <div class="EventSeason">
+                    <i class="fa fa-fw fa-trophy  margin-left-0" aria-hidden="true"></i> <strong>Season:</strong> @Model.SeasonName
+                </div>
+
+                <div class="org-event-date">
+                    <!-- for single day event -->
+                    @if (Model.StartDateWithTimeZone.ToShortDateString() == Model.EndDateWithTimeZone.ToShortDateString())
+                    {
+                        <span><i class="fa fa-fw fa-clock-o margin-left-0" aria-hidden="true"></i> @Model.StartDateWithTimeZone.ToString("MMMM d, yyyy")</span>
+                        if (!Model.AllDayFlag==true)
+                        {
+                            <span> @Model.StartDateWithTimeZone.ToString("h:mm tt")  - @Model.EndDateWithTimeZone.ToString("h:mm tt")</span>
+                        }
+                    }
+                    else
+                    {
+                         <!-- for multi day event -->
+                        if (Model.AllDayFlag==true)
+                        {
+                            <div><div><i class="fa fa-fw fa-clock-o margin-left-0" aria-hidden="true"></i> @Model.StartDateWithTimeZone.ToString("MMMM d, yyyy")</div> <div>to</div> <div> @Model.EndDateWithTimeZone.ToString("MMMM d, yyyy")</div></div>
+                        }
+                        else
+                        {
+                            <div><div><i class="fa fa-fw fa-clock-o margin-left-0" aria-hidden="true"></i> @Model.StartDateWithTimeZone.ToString("MMMM d, yyyy h:mm tt") </div> <div> to </div> <div>@Model.EndDateWithTimeZone.ToString("MMMM d, yyyy h:mm tt")</div></div>
+                        }
+
+                    }
+
+                    <span class="CentralTime" title="@Model.TimeZoneDisplayName">(@Model.TimeZoneShortName)</span>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Location))
+                {
+                    <span class="addressinfo">
+                        <a class="hover-link" ng-href="http://maps.google.com/maps/?q=@Model.LocationForMap" target="_blank">
+                            <i class="fa fa-fw fa-map-marker margin-left-0" aria-hidden="true"></i>@Model.Location
+                        </a>
+                    </span>
+                }
+
+            </div>
+            @if(!string.IsNullOrEmpty(Model.EventDescription))
+            {
+            <pre class="margin-bottom-15 textToLinkRpl"> @Model.EventDescription</pre>
+            }
+
+
+
+
+            <div class="clearfix"></div>
+            <div class="btn-set clearfix margin-top-15" ng-if="_isLoggedIn!=true">
+                <a class="btn btn-primary" href="" ng-click="goToLoginPage()" target="_blank">
+                    <i class="fa fa-fw fa-sign-in"></i>&nbsp;Login to Sign Up for Event
+                </a>
+                <a class="btn btn-primary" style="background: #3ab54a" ng-click="JoinInOrganization()">
+                    <i class="fa fa-fw fa-pencil-square-o" aria-hidden="true" style="color:#fff;"></i>&nbsp;Create New Account
+                </a>
+            </div>
+            <div class="btn-set clearfix margin-top-15" ng-if="_isLoggedIn==true">
+                <span class="btn btn-primary" ng-click="goToEventInfoPage()">
+                    <i class="fa fa-fw fa-sign-in"></i>&nbsp;Go To Event Page to Sign Up
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script src="~/AngularApp/src/Web/JoinEvent/JoinEventCtrl.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".textToLinkRpl").each(function () {
+                $(this).html($(this).html().replace(/((http|https|ftp):\/\/[\w?=&.\/-;#~%-]+(?![\w\s?&.\/;#~%"=-]*>))/g, '<a href="$1" target="_blank">$1</a> '));
+            });
+        });
+
+        //Header Small on scroll
+
+        $(function () {
+            $(window).scroll(function () {
+                var scroll = $(window).scrollTop();
+                if (scroll >= 10) {
+                    $("header").addClass('header-fixed-top');
+                } else {
+                    $("header").removeClass("header-fixed-top");
+                }
+            });
+        });
+
+    </script>
+}

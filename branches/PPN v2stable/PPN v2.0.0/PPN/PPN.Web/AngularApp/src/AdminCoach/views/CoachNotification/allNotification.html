@@ -1,0 +1,68 @@
+﻿<style>
+    .cleckAllTop .fa {
+        min-width: 90px !important;
+    }
+</style>
+<div class="main-content checkboxalign noPadding">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Notifications</h1><br/><br/>
+        </div>
+    </div>
+    <center>
+        <div class="alert alert-warning fade in" style="width:90%;" ng-if="msgHideShow">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">&times;</a>
+            <strong>{{DeleteMsg}}</strong>
+        </div>
+    </center>
+    <div class="notificationwrapBox">
+        <div class=" col-md-12 form-group cleckAllTop">
+            <input type="checkbox" id="selectAll" class="k-checkbox" ng-model="allCheckBox" ng-click="checkCounter('selectAll')">
+            <label class=" k-checkbox-label" for="selectAll" ng-click="selectAllChecked()">All </label>
+            <i class="fa fa-trash pull-right" ng-show="checkSelectCounter.length == 0" ng-click="deleteAllNotification()" style="width:90%;"> Delete All</i>
+            <i class="fa fa-trash pull-right" ng-show="checkSelectCounter.length > 0" ng-click="deleteSelectedNotification()"> Delete </i>
+            <i class="fa fa-eye pull-right" title="Load more" ng-click="loadMoreNotifications()" ng-show="paging.LoadMoreEnabled"> Load more</i>
+        </div>
+        <div ng-repeat="item in NotificationList track by $index" class="notificationLabel col-md-12">
+            <input type="checkbox" id="notification{{$index+1}}" class="k-checkbox" ng-checked="allChecked" ng-model="item.check" ng-click="checkCounter(item.NotificationId,$index+1)">
+            <label class="k-checkbox-label" for="notification{{$index+1}}"></label>
+            <div class="col-md-12" ng-if="item.Seen ===true" id="notification{{$index+1}}">
+                <div class="notificationBox">
+                    <div class="notificationBoximg img-thumbnail">
+                        <div class="inner-cirle">
+                            <i class="fa fa-fw fa-bell-o"></i>
+                        </div>
+                    </div>
+                    <div class="notificationcont">
+                        <span class="notificationTit" />
+                        <!--<span class="tit">{{item.SenderName}}</span>-->
+                        <span class="time">{{item.CreatedDate | date:"MM/dd/yyyy 'at' h:mma"}}</span>
+                        <div data-ng-bind-html="item.MessageDetail" class="yes-teacher-student"></div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+            <div class="col-md-12" ng-if="item.Seen ===false" id="notification{{$index+1}}">
+                <div class="notificationBox unread" ng-click="ReadDetailsNotification(item.NotificationId)">
+                    <div class="notificationBoximg img-thumbnail">
+                        <div class="inner-cirle">
+                            <i class="fa fa-fw fa-bell-o"></i>
+                        </div>
+                    </div>
+                    <div class="notificationcont">
+                        <span class="notificationTit" />
+                        <!--<span class="tit">{{item.SenderName}}</span>-->
+                        <span class="time">{{item.CreatedDate | date:"MM/dd/yyyy 'at' h:mma"}}</span>
+                        <div data-ng-bind-html="item.MessageDetail" class="yes-teacher-student"></div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+        <div class="col-xs-12 margin-top-15 text-right cleckAllTop" style="border-bottom:0px;">
+            <i class="fa fa-eye margin-right-15" title="Load more" ng-click="loadMoreNotifications()" ng-show="paging.LoadMoreEnabled"> Load more</i>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+</div>

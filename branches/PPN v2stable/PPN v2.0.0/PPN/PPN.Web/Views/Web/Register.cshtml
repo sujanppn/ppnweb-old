@@ -1,0 +1,1110 @@
+﻿@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_LayoutWebSPA.cshtml";
+    var rootUrl = Url.Content("~/");
+}
+
+<link href="~/WebContent/assets/css/login.css" rel="stylesheet">
+
+<style>
+    html, body, #login-page {
+        height: 100%;
+    }
+
+    body {
+        padding-top: 0px !important;
+    }
+
+    .reg-date-wrapper input {
+        border: none;
+        width: 100%;
+    }
+
+
+    .errorMsg {
+        display: block;
+        padding: 20px;
+        background: rgb(249, 27, 27);
+        color: #FFF !important;
+        border-radius: 7px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        width: 96%;
+    }
+
+    .no-padding {
+        padding: 0;
+    }
+</style>
+
+<div>
+
+    <section class="front-register">
+        <div class="container">
+            <div class="row">
+                <div>
+                    <div>
+                        <div id="register2" class="reg-section-wrapper" ng-app="WebHomeApp">
+                            <div class="container-wrapper">
+                                <div class="container">
+                                    <div class="row" ng-controller="RegisterFormWizard">
+                                        <div class="">
+                                            <h3 class="section-title text-center wow fadeInDown" style="color:white;">NEW MEMBER SIGN UP</h3>
+                                        </div>
+
+                                        <div class="col-xs-12">
+                                            <div class="row">
+                                                <div class="reg-nav clearfix">
+                                                    <span class="reg-nav-step1"></span>
+                                                    <span class="reg-nav-step-seperator rnss1"></span>
+                                                    <span class="reg-nav-step2"></span>
+                                                    <span class="reg-nav-step-seperator rnss2"></span>
+                                                    <span class="reg-nav-step3"></span>
+                                                </div>
+
+                                                <div class="reg-wrapper">
+
+                                                    <div class="reg-widget clearfix">
+                                                        <div class="pull-left reg-div reg-div1 text-center">
+
+                                                            <div class="col-xs-12" id="Information">
+
+                                                                <div class="row">
+                                                                    <div class="col-xs-12" id="errorMsg" style="display:none;">
+                                                                        <div class="alert alert-danger fade in" ng-if="isError">
+                                                                            <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">&times;</a>
+                                                                            <strong><span ng-bind-html="errorHtml"></span></strong>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-xs-12">
+                                                                        <h5 ng-if="isShowWaitMsg">{{waitMsg}}</h5>
+                                                                    </div>
+                                                                    <div id="DisableDiv">
+                                                                        <form id="main-register-form" method="post" ng-submit="submitForm(main-register-form.$valid)">
+
+                                                                            <div class="col-xs-12 col-sm-8 col-sm-offset-2  form-horizontal registerpage">
+                                                                                <div class="row">
+                                                                                    <!-- Register As A -->
+                                                                                    <div class="col-xs-12">
+                                                                                        @*<div class="clearfix" ng-if='isInvite'>
+                                                                                               <label class="control-label" style="float:left;margin-right:15px;">Register as a <span style="padding-left:3px; color:white;">{{}}</span></label>
+
+                                                                                            </div>*@
+
+                                                                                        <div class="clearfix">
+                                                                                            <label class="control-label" style="float:left;margin-right:15px;">Register as a <span>*</span></label>
+
+                                                                                            <div class="text-left" style="float:left;">
+
+                                                                                                <div class="btn-group" style="padding-top:5px;">
+                                                                                                    <span>
+                                                                                                        <input id="pl" style="margin-right:5px;" ng-model="_f.MemberType" value="1" type="radio" ng-required="!_f.MemberType" name="MemberType">
+                                                                                                        <label for="pl" class="control-label inline-block">Player</label>
+                                                                                                    </span>
+                                                                                                    <span style="margin-left: 20px;">
+                                                                                                        <input id="ch" style="margin-right: 5px;" ng-model="_f.MemberType" value="2" type="radio" ng-required="!_f.MemberType" name="MemberType">
+                                                                                                        <label for="ch" class="control-label inline-block">Coach</label>
+                                                                                                    </span>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+
+                                                                                    <div class="col-xs-12 col-sm-6">
+                                                                                        <label class="control-label">User Name <span>*</span></label>
+                                                                                        <div class="top5"><input type="text" class="form-control" placeholder="User Name" required ng-model="_f.UserName"></div>
+                                                                                    </div>
+                                                                                    <div class="col-xs-12 col-sm-6">
+                                                                                        <label class="control-label">Email <span>*</span></label>
+                                                                                        <div class="top5"><input type="email" class="form-control" placeholder="andrew@creative-tim.com" required ng-model="_f.Email"></div>
+                                                                                    </div>
+                                                                                    <div class="col-xs-12 col-sm-6">
+                                                                                        <label class="control-label">Your Password <span>*</span></label>
+                                                                                        <div class="top5"><input type="password" class="form-control" placeholder="eg. xlkaf7&" required id="password" ng-model="_f.Password"></div>
+                                                                                    </div>
+                                                                                    <div class="col-xs-12 col-sm-6">
+                                                                                        <label class="control-label">Confirm Password <span>*</span></label>
+                                                                                        <div class="top5"><input type="password" class="form-control" placeholder="eg. xlkaf7&" required id="confirm_password" ng-model="_f.ConfirmPassword"></div>
+                                                                                    </div>
+                                                                                    <div class="clearfix"></div>
+                                                                                    <center style="margin-top:10px;">
+                                                                                        <div class="control-label" style="display:inline-block;">
+                                                                                            @*<div class="g-recaptcha" data-sitekey="6Lczlv8SAAAAAMFSqs4Ezxh2mIBiol_Gcw9V1k5D"></div>*@
+                                                                                            <button class="btn btn-save" style="margin-top:5px;margin-left:5px;">Submit</button>
+                                                                                            <a href="#" class="btn btn-save" style="color: black; margin-top: 5px;">Cancel</a>
+                                                                                        </div>
+                                                                                    </center>
+
+                                                                                </div>
+
+                                                                            </div>
+
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="pull-left reg-div reg-div2 text-left">
+
+                                                            <div id="DisableDivTwo">
+
+                                                                <div class="col-xs-12 col-sm-8 col-sm-offset-2  pro-info-field">
+                                                                    <div class="row">
+
+                                                                        <center>
+                                                                            <div class="alert alert-danger fade in" style="width:96%;" ng-if="isError">
+                                                                                <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">&times;</a>
+                                                                                <strong><span ng-bind-html="errorHtml"></span></strong>
+                                                                            </div>
+                                                                        </center>
+
+                                                                        <div class="col-xs-12">
+                                                                            <center> <h5 ng-if="isShowWaitMsg">{{waitMsg}}</h5> </center>
+                                                                        </div>
+
+                                                                        <div class="col-xs-12">
+                                                                            <label class="control-label">Register as a <span>{{userType}}</span></label>
+                                                                        </div>
+
+                                                                        <div class="col-md-6 form-group">
+                                                                            <label for="fname">First Name <span style="color:red">*</span></label>
+                                                                            <input type="text" class="form-control" placeholder="First Name" ng-model="_m.FirstName" id="FirstName">
+                                                                        </div>
+
+                                                                        <div class="col-md-6 form-group">
+                                                                            <label for="lname">Last Name <span style="color:red">*</span></label>
+                                                                            <input type="text" class="form-control" placeholder="Last Name" ng-model="_m.LastName" id="LastName">
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6 form-group" id="dob">
+                                                                            <label>Date of Birth (MM/DD/YYYY)<span style="color:red">*</span></label>
+                                                                            @*<input id="datepicker" type="text" data-ng-datepicker data-ng-options="datepickerOptions" data-ng-model="_m.DateOfBirth" class="form-control reg-date-wrapper">*@
+
+                                                                            <div class="controls">
+                                                                                <input name="dob" type="hidden" ng-model="dob.collection" ng-pattern="pattern.date" required>
+                                                                                <div class="col-xs-4 padding-left-0">
+                                                                                    <select ng-model="dob.dayDefault" ng-options="d as d.name for d in calcDays track by d.value" class="form-control"></select>
+                                                                                </div>
+                                                                                <div class="col-xs-4 padding-left-0 padding-right-0">
+                                                                                    <select ng-model="dob.monthDefault" ng-options="m as m.name for m in calcMonths track by m.value" class="form-control"></select>
+                                                                                </div>
+                                                                                <div class="col-xs-4 padding-right-0">
+                                                                                    <select ng-model="dob.yearDefault" ng-options="y as y.name for y in calcYears track by y.value" class="form-control"></select>
+                                                                                </div>
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                        <div class="col-md-6 form-group">
+                                                                            <div class="row">
+                                                                                <div class="col-xs-4 col-md-3"><label>Gender</label></div>
+                                                                                <div class="col-xs-12">
+                                                                                    <input id="ml" type="radio" ng-model="_m.Gender" value="M" name="gender" /> <label for="ml" style="margin-right:15px;">Male</label>
+                                                                                    <input id="fml" type="radio" ng-model="_m.Gender" value="F" name="gender" /> <label for="fml">Female</label>
+                                                                                </div>
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6 form-group">
+                                                                            <label>Sport</label>
+                                                                            <select ng-model="_m.SportsId" class="form-control" ng-options="d.Id as d.Value for d in _d.SportsList" id="SportsId"></select>
+
+                                                                        </div>
+                                                                        <div class="col-md-6 form-group">
+                                                                            <label>Email</label>
+                                                                            <input type="text" class="form-control" placeholder="Email" ng-model="_m.Email" ng-disabled="true" id="Email">
+
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6 form-group">
+                                                                            <label>Ethnicity</label>
+                                                                            <select ng-model="_m.Ethnicity" class="form-control" ng-options="d.Id as d.Value for d in _d.Ethnicities" id="Ethnicity"></select>
+                                                                        </div>
+
+                                                                        <div class="col-xs-12 col-md-6">
+                                                                            <div class="row">
+                                                                                <div class="col-xs-12">
+                                                                                    <div class="row">
+                                                                                        <div class="col-xs-12 col-md-6">
+                                                                                            <div class="row">
+                                                                                                <div class="col-sm-12">
+                                                                                                    <label>Height</label>
+                                                                                                </div>
+                                                                                                <div class="col-sm-6 form-group padding-right-0 text-center">
+                                                                                                    <input class="form-control" kendo-numeric-text-box k-min="3" k-max="7" ng-model="_m.HeightFeet" k-format="'#.'" style="width: 100%;" ng-blur="calculateBmi()">
+                                                                                                    <label>FT</label>
+                                                                                                </div>
+
+                                                                                                <div class="col-sm-6 form-group padding-right-0 text-center">
+                                                                                                    <input class="form-control" kendo-numeric-text-box k-max="11" ng-model="_m.HeightInch" k-format="'#.'" ng-blur="calculateBmi()" style="width:100%; " />
+                                                                                                    <label>IN</label>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+
+                                                                                        <div class="col-xs-12 col-md-3 col-md-offset-1 padding-right-0">
+                                                                                            <div class="row">
+                                                                                                <div class="col-xs-12">
+                                                                                                    <label>Weight</label>
+                                                                                                </div>
+                                                                                                <div class="col-xs-12 form-group text-center">
+                                                                                                    <input class="form-control" ng-model="_m.Weight" />
+                                                                                                    <label>lbs</label>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row" id="HighSchoolGraduationId">
+                                                                        <div class="col-md-6 form-group">
+                                                                            <label>Graduation Year</label>
+                                                                            <input class="form-control" ng-model="_m.HighSchoolGraduation" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="">
+
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-12 form-group">
+
+                                                                            <div class="row">
+                                                                                <input type="checkbox" ng-model="_m.Stayinformed"> <span style="color: rgba(255, 255, 255, 0.74);">Stay informed about PPN products and fitness trends.</span><a href="" style="color: rgb(54, 177, 236); text-decoration: none; font-weight: 500;">Learn more.</a>
+                                                                            </div>
+
+                                                                            <div class="row margin-top-15">
+                                                                                <div class="g-recaptcha" data-sitekey="6Lczlv8SAAAAAMFSqs4Ezxh2mIBiol_Gcw9V1k5D"></div>
+                                                                            </div>
+
+                                                                        </div>
+
+
+                                                                        <div>
+                                                                            <button class="btn btn-save" ng-click="registerSave()">Save</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="pull-left reg-div reg-div3">
+                                                            <div class="col-xs-12">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 col-sm-8 col-sm-offset-2">
+                                                                        <div class="center wow fadeInDown">
+                                                                            <div class=" center login-header">
+                                                                                <h2>Peak Performance Network &trade;  (PPN)</h2>
+                                                                            </div>
+                                                                            <!--<p class="lead">New Member Sign Up</p>-->
+
+                                                                            <div class=" signup">
+                                                                                <div class=" center login-header">
+                                                                                    <div class=" center login-header">
+                                                                                        <div class="alert alert-info">
+                                                                                            <center>
+
+                                                                                                Thank you <span id="username"><span>(</span>{{TempUserName}}<span>)</span></span> for signing up with Peak Performance Network. Check your email <span id="userEmail"><span>(</span>{{TempEmail}}<span>)</span></span> for further instructions to complete your PPN membership.<br />
+                                                                                                If you do not receive a verification email, please check your spam folder and change your settings to allow emails from ppnsports.com (no-reply@ppnsports.com).
+                                                                                                <br />
+
+                                                                                                <a href="#" class="btn btn-save" style="color:black;">HOME</a>
+
+                                                                                            </center>
+                                                                                        </div>
+                                                                                    </div><!--/.row-->
+                                                                                </div><!--/.row-->
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="reg-control clearfix">
+                                                        <div class="reg-prev" style="display:none;" id="backBtn"><i class="fa fa-step-backward"></i></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <!--duplicateUser Modal-->
+                                        <div class="modal fade" id="duplicateUserModal" role="dialog" aria-labelledby="duplicateUserModalLabel" aria-hidden="true" data-backdrop="static">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <button type="button" class="close" aria-label="Close" ng-click="closeDuplicateUserModal()"><span aria-hidden="true">&times;</span></button>
+                                                        <h4 class="modal-title" id="duplicateUserModalLabel">Duplicate Account Confirmation</h4>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <div class="alert alert-warning fade in" style="width: 100%; text-align: left; margin-top: 10px;">
+                                                            <label class="fs-13">Oops ! we may have you in the system already !!. Please see below.</label>
+                                                            <p class="fs-12">If this is your account you don't need to create another one. You can use  one account to connect with multiple teams and organizations. If you don't remember your password you can reset password by clicking on "Forgot your password" link in the login page.</p>
+                                                            <label class="fs-13">If your account is not listed below, please contact your coach or PPN.</label>
+                                                        </div>
+                                                        <div class="table-responsive">
+                                                            <table cellpadding="0" cellspacing="0" width="100%" class="duplicate-acc-table table">
+                                                                <tbody>
+                                                                    <tr ng-repeat="u in _duplicateUserList track by $index">
+                                                                        <td width="90" height="90"><img ng-src="{{u.ProfileImage?u.ProfileImage:dummyImage}}" width="80" /></td>
+                                                                        <td>
+                                                                            <div class="fs-13">{{u.FirstName}} {{u.LastName}}</div>
+                                                                            <div class="fs-13">{{u.Email}}</div>
+                                                                            <div><button type="button" class="btn btn-save" ng-click="gotoLogin()">Yes this is my account, take me to the login page.</button></div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <div class="alert alert-warning fade in" style="width: 100%; text-align: left;">
+                                                            <label class="fs-15">*If your account is not listed above, please contact your coach or PPN.</label>
+                                                        </div>
+                                                    </div>
+                                                    @*<div class="form-group text-center">
+                                                        <button type="button" class="btn btn-save" ng-click="registerSave(true)">No thanks! Register new account.</button>
+                                                    </div>*@
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div> <!-- /.col-xs-12 -->
+
+            </div> <!-- /.row -->
+        </div> <!-- /.container -->
+    </section>
+
+</div>
+
+
+<script>
+  
+    
+    (function () {
+        location.assign(baseURL + '/account/#/register');
+
+       // var dependencies =
+       //[
+       //'ngRoute',
+       //'blockUI',
+       //'CommonModule',
+       //'ngSanitize',
+       //'inform',
+       //'showdown',
+       //'ngAnimate',
+       ////'ng-bootstrap-datepicker',
+       //];
+
+       // var webHomeApp = angular.module('WebHomeApp', dependencies);
+
+       // webHomeApp.controller("RegisterFormWizard", ['$scope', '$http', '$timeout', 'API', 'DOBService', function ($scope, $http, $timeout, API, DOBService) {
+
+       //     //DOB start
+       //     $scope.calcDays = DOBService.getDays();
+       //     $scope.calcMonths = DOBService.getMonths();
+       //     $scope.calcYears = DOBService.getYears();
+       //     $scope.selectedDay = 0; $scope.selectedMonth = 0;
+
+       //     /*Hack to remove default '?' in select dropdowns*/
+       //     $scope.dob = {
+       //         dayDefault: { name: "Day", value: "0" },
+       //         monthDefault: { name: "Month", value: "0" },
+       //         yearDefault: { name: "Year", value: "0" },
+       //         collection: {},
+       //     };
+
+       //     $scope.$watch('dob.dayDefault', function (obj) {
+       //         if (obj) {
+       //             $scope.selectedDay = obj.name;
+       //             $scope.dob.monthDefault = { name: "Month", value: "0" };
+       //             $scope.dob.yearDefault = { name: "Year", value: "0" };
+       //             DOBService.changeDay(obj.name, function (err, result) {
+       //                 $scope.calcMonths = DOBService.getMonths(result);
+       //             });
+       //         }
+       //     });
+       //     $scope.$watch('dob.monthDefault', function (obj) {
+       //         if (obj) {
+       //             $scope.dob.yearDefault = { name: "Year", value: "0" };
+       //             $scope.selectedMonth = obj.name;
+       //             DOBService.changeMonth({ "day": $scope.selectedDay, "month": obj.value }, function (err, result) {
+       //                 $scope.calcYears = DOBService.getYears(result);
+       //             });
+       //         }
+       //     });
+       //     $scope.$watchCollection('[dob.dayDefault, dob.monthDefault, dob.yearDefault]', function (newValues, oldValues) {
+       //         $scope.dob.collection = newValues[0].value + '/' + newValues[1].value + "/" + newValues[2].value;
+       //     });
+
+       //     // DOB end
+
+       //     var nowDate = new Date();
+       //     //nowDate = new Date("01/01/" + nowDate.getFullYear());
+       //     var tenYearBack = '01/02/' + (parseInt(nowDate.getUTCFullYear()) - 10);  //new Date(nowDate.setYear(nowDate.getFullYear() - 10)); // // MM/dd/yyyy
+
+       //     $scope._f = {
+       //         UserName: '',
+       //         Email: '',
+       //         Password: '',
+       //         ConfirmPassword: '',
+       //         MemberType: global.convertToInt(localStorage._InviteEditionCategoryId),
+       //         RecaptchaResponse: ''
+       //     };
+
+       //     $scope._d = {};
+       //     //$scope.dob = null;//tenYearback;
+
+       //     $scope._m = {
+       //         UserName: '',
+       //         LastName: '',
+       //         Email: '',
+       //         Password: '',
+       //         ConfirmPassword: '',
+       //         MemberType: global.convertToInt(localStorage._InviteEditionCategoryId),
+       //         FirstName: '',
+       //         LastName: '',
+       //         Gender: 'M',
+       //         Ethnicity: 1,
+       //         DateOfBirth: "",//tenYearBack,
+       //         SportsId: 1,
+       //         HeightFeet: 0,
+       //         HeightInch: 0,
+       //         Weight: 0,
+       //         Stayinformed: false,
+       //         HighSchoolGraduation: '',
+       //         WeightUnit: '10',
+       //         EditionId: '',
+       //         RecaptchaResponse: ''
+       //     };
+
+       //     $scope.isNotInvite = false;
+       //     $scope.isInvite = false;
+
+       //     if ($scope._f.MemberType && $scope._f.MemberType != 'undefined' && $scope._f.MemberType != 0 && $scope._f.MemberType != '0' && $scope._f.MemberType != null) {
+       //         $scope.isInvite = true;
+       //         $scope.isNotInvite = false;
+       //         $scope._f.MemberType = global.convertToInt(localStorage._InviteEditionCategoryId);
+
+       //         var registerAs = '';
+       //         if ($scope._f.MemberType == 1) {
+       //             registerAs = 'Player';
+       //         } else {
+       //             registerAs = 'Coach';
+       //         }
+       //         $scope.UserType = registerAs;
+
+       //         if (localStorage._EventGuid && localStorage._EventGuid != 'undefined' && localStorage._EventGuid != undefined && localStorage._EventGuid != '' && localStorage._EventGuid != null) {
+
+       //             if (typeof localStorage._InviteEditionCategoryId == 'undefined' || localStorage._InviteEditionCategoryId == '' || localStorage._InviteEditionCategoryId == null) {
+       //                 $scope._f.MemberType = 1;
+       //             }
+       //         }
+
+       //     } else {
+       //         $scope.isNotInvite = true;
+       //         $scope.isInvite = false;
+       //         $scope._f.MemberType = 1;
+       //     }
+
+       //     function _clnInviteRecords() {
+       //         try {
+       //             localStorage.removeItem('_InviteEmail');
+       //             localStorage.removeItem('_InviteMemberTypeId');
+       //             localStorage.removeItem('_InviteEditionCategoryId');
+       //             localStorage.removeItem('JoinType');
+       //             localStorage.removeItem('_usertype');
+       //         } catch (e) {
+       //             console.log(e);
+       //         }
+
+       //     };
+
+       //     var reset_mModel = function () {
+       //         $scope._m = {
+       //             UserName: '',
+       //             LastName: '',
+       //             Email: '',
+       //             Password: '',
+       //             ConfirmPassword: '',
+       //             MemberType: global.convertToInt(localStorage._InviteEditionCategoryId),
+       //             FirstName: '',
+       //             LastName: '',
+       //             Gender: 'M',
+       //             Ethnicity: 1,
+       //             DateOfBirth: tenYearBack,
+       //             SportsId: 1,
+       //             HeightFeet: 0,
+       //             HeightInch: 0,
+       //             Weight: 0,
+       //             Stayinformed: false,
+       //             HighSchoolGraduation: '',
+       //             WeightUnit: '10',
+       //             EditionId: '',
+       //             RecaptchaResponse: '',
+       //             JoinEventGuid: localStorage._EventGuid,
+       //             ForceRegister: false
+       //         };
+       //     };
+
+       //     $scope.isError = false;
+       //     $scope.isShowWaitMsg = false;
+
+       //     if (localStorage._InviteMemberTypeId && localStorage._InviteMemberTypeId !== '0') {
+       //         $scope.showMemberTypeDropdown = false;
+       //         $scope.trueFalse = true;
+       //         $scope._f.Email = localStorage._InviteEmail;
+       //         _clnInviteRecords();
+       //     };
+
+       //     $('#errorMsg').attr("style", "");
+
+       //     var password = document.getElementById("password"),
+       //         confirm_password = document.getElementById("confirm_password");
+
+       //     var testForCaptcha = document.getElementById("testCap");
+
+       //     function validatePassword() {
+
+       //         if (password.value != confirm_password.value) {
+       //             confirm_password.setCustomValidity("Passwords Don't Match");
+       //         } else {
+       //             confirm_password.setCustomValidity('');
+       //         }
+       //     }
+
+       //     password.onchange = validatePassword;
+       //     confirm_password.onkeyup = validatePassword;
+
+       //     var nextindex = 0;
+
+       //     var nextFun = function () {
+
+       //         var reqWidth = $('.reg-wrapper').width();
+
+       //         if (nextindex == 0) {
+       //             $(".reg-widget").animate({ left: -(reqWidth + 40) });
+       //             $(".reg-nav-step2").css({ 'background-color': '#30B3F4' });
+       //             $(".rnss1").css({ 'background-color': '#30B3F4' });
+       //             setTimeout(function () {
+       //                 $('.reg-wrapper').css({ 'height': $('.reg-div2').height() + 40 });
+       //             }, 100);
+       //             //regindex = false;
+       //             nextindex = 1;
+       //             $(".reg-prev").css({ 'display': 'inline-block' });
+
+       //         } else if (nextindex == 1) {
+       //             $(".reg-widget").animate({ left: -2 * (reqWidth + 40) });
+       //             $(".reg-nav-step3").css({ 'background-color': '#30B3F4' });
+       //             $(".rnss2").css({ 'background-color': '#30B3F4' });
+       //             setTimeout(function () {
+       //                 $('.reg-wrapper').css({ 'height': $('.reg-div3').height() + 40 });
+       //             }, 100);
+       //             //regindex = false;
+       //             nextindex = 2;
+       //             $(".reg-prev").css({ 'display': 'none' });
+
+       //         } else {
+       //             $(".reg-prev").css({ 'display': 'none' });
+       //         }
+
+       //         //regindex = false;
+       //         $scope.isShowWaitMsg = false;
+       //         $scope.waitMsg = '';
+       //         //nextindex = nextindex + 1;
+       //     };
+
+       //     var getSportsType = function (isInit) {
+       //         API.get("/SportsType").then(function (data) {
+       //             $scope._d.SportsList = data;
+       //             if (isInit) {
+       //                 $scope._m.SportsId = $scope._d.SportsList[0].Id;
+       //             }
+       //         });
+       //     };
+
+       //     var getEthnicities = function (isInit) {
+       //         API.get("/Values/GetEthnicity").then(function (data) {
+       //             $scope._d.Ethnicities = data;
+       //             if (isInit) {
+       //                 $scope._m.Ethnicity = ($scope._d.Ethnicities.length > 0) ? $scope._d.Ethnicities[0].Id : '';
+       //             }
+       //         });
+       //     };
+
+       //     $scope.submitForm = function (isValid) {
+
+       //         var getFData = function () {
+
+       //             $('#DisableDiv').fadeTo('slow', .6);
+       //             $('#DisableDiv').append('<div style="background-color:#E6E6E6;position: absolute;top:0;left:0;width: 100%;height:300%;z-index:1001;-moz-opacity: 0.8;opacity:.80;filter: alpha(opacity=80);" id="removeDiv"><img src="WebContent/images/loading.gif" style="background-color:transparent;position:fixed; top:40%; left:46%;" /></div>');
+       //             setTimeout(function () {
+       //                 GetData()
+       //             }, 600)
+
+       //         }; getFData();
+
+       //         function GetData() {
+
+       //             $scope.isShowWaitMsg = true;
+       //             $scope.waitMsg = "Please Wait......";
+       //             $scope.isError = false;
+
+       //             $scope._m.UserName = $scope._f.UserName;
+       //             $scope._m.Email = $scope._f.Email;
+       //             $scope._m.Password = $scope._f.Password;
+       //             $scope._m.ConfirmPassword = $scope._f.ConfirmPassword;
+       //             $scope._m.MemberType = $scope._f.MemberType;
+
+       //             if (localStorage._EventGuid && localStorage._EventGuid != 'undefined' && localStorage._EventGuid != null) {
+       //                 $scope._m.JoinEventGuid = localStorage._EventGuid;
+       //             } else {
+       //                 $scope._m.JoinEventGuid = '';
+       //             }
+
+       //             if ($scope._m.MemberType === 1) {
+       //                 $scope._m.EditionId = 1;
+       //             } else {
+       //                 $scope._m.EditionId = 3;
+       //             }
+
+       //             $http.post(apiURL + '/Register/IsUserAvailable', JSON.stringify($scope._m)).success(function (data, s) {
+
+       //                 $('#DisableDiv').attr("style", "");
+       //                 $("#removeDiv").attr("style", "");
+       //                 $("#removeDiv").remove();
+
+       //                 if ($scope._m.MemberType == 1) {
+       //                     $scope.userType = "Player";
+       //                     $('#HighSchoolGraduationId').css({ 'display': 'block' });
+
+       //                 } else {
+
+       //                     $('#HighSchoolGraduationId').css({ 'display': 'none' });
+       //                     $scope.userType = "Coach";
+       //                 }
+
+       //                 if (data && data.IsError === false) {
+       //                     $scope.isError = false;
+       //                     nextFun();
+       //                     getSportsType(true);
+       //                     getEthnicities(true);
+       //                     $scope.errorHtml = '';
+       //                 }
+       //                 else {
+       //                     $scope.isShowWaitMsg = false;
+       //                     $scope.isError = true;
+       //                     if (data.IsError === true) {
+       //                         var html = '';
+       //                         for (var i = 0; i < data['Message'].length; i++) {
+       //                             html += data['Message'][i].Value + '<br/>';
+       //                         }
+       //                         $scope.errorHtml = html;
+       //                         $scope.waitMsg = "";
+       //                     }
+       //                     $scope._f.UserName = $scope._m.UserName;
+       //                     $scope._f.Email = $scope._m.Email;
+       //                     $scope._f.Password = $scope._m.Password;
+       //                     $scope._f.ConfirmPassword = $scope._m.ConfirmPassword;
+       //                     $scope._f.MemberType = $scope._m.MemberType;
+       //                     refreshWidget();
+       //                 }
+
+       //             }).error(function (data, s) {
+
+       //                 $('#DisableDiv').attr("style", "");
+       //                 $("#removeDiv").attr("style", "");
+       //                 $("#removeDiv").remove();
+
+       //                 $scope.isError = true;
+       //                 $scope.isShowWaitMsg = false;
+       //                 if (data && typeof data === 'object' && data['IsError'] === true) {
+       //                     var html = '';
+       //                     for (var i = 0; i < data['Message'].length; i++) {
+       //                         html += data['Message'][i].Value + '<br/>';
+       //                     }
+       //                     $scope.errorHtml = html;
+       //                 }
+       //                 else {
+       //                     $scope.errorHtml = "Service cannot be reached.";
+       //                 }
+       //                 $scope.waitMsg = "";
+       //                 $scope._f.UserName = $scope._m.UserName;
+       //                 $scope._f.Email = $scope._m.Email;
+       //                 $scope._f.Password = $scope._m.Password;
+       //                 $scope._f.ConfirmPassword = $scope._m.ConfirmPassword;
+       //                 $scope._f.MemberType = $scope._m.MemberType;
+       //                 refreshWidget();
+
+
+
+
+       //             });
+       //         }
+
+       //     };
+
+       //     function handleDuplicateUserCase(data) {
+       //         $scope._duplicateUserList = data.Data;
+       //         $("#duplicateUserModal").modal("show");
+       //     }
+
+       //     $scope.closeDuplicateUserModal = function () {
+       //         $("#removeDivTwo").remove();
+       //         $("#DisableDivTwo").css("opacity", "1");
+       //         $scope._duplicateUserList = [];
+       //         $("#duplicateUserModal").modal("hide");
+       //     }
+
+       //     $scope.dummyImage = baseURL + "/Content/assets/images/ppn/user.jpg";
+       //     var tempForce = false;
+
+       //     $scope.gotoLogin = function () {
+       //         location.assign(baseURL + "/account/#/login");
+       //     }
+
+       //     $scope.registerSave = function (force) {
+
+       //         $("#removeDivTwo").remove();
+       //         $('#DisableDivTwo').fadeTo('slow', .6);
+       //         $('#DisableDivTwo').append('<div style="background-color:#E6E6E6;position: absolute;top:0;left:0;width: 100%;height:300%;z-index:1001;-moz-opacity: 0.8;opacity:.80;filter: alpha(opacity=80);" id="removeDivTwo"><img src="WebContent/images/loading.gif" style="background-color:Aqua;position:fixed; top:40%; left:46%;" /></div>');
+       //         setTimeout(function () { save() }, 700);
+
+       //         function save() {
+
+       //             $scope.isError = false;
+       //             $scope.isShowWaitMsg = true;
+       //             $scope.waitMsg = "Please Wait......";
+       //             $scope._m.RecaptchaResponse = ($("#g-recaptcha-response") != undefined) ? $("#g-recaptcha-response").val() : '';
+       //             if ($scope._m.MemberType === 1) {
+       //                 $scope._m.EditionId = 1;
+       //             } else {
+       //                 $scope._m.EditionId = 3;
+       //             }
+
+       //             $scope._m.DateOfBirth = $scope.dob.monthDefault.value + "/" + $scope.dob.dayDefault.value + "/" + $scope.dob.yearDefault.value;
+
+       //             if ($scope.dob.monthDefault.value == '0' || $scope.dob.dayDefault.value == '0' || $scope.dob.yearDefault.value == '0') {
+       //                 $scope._m.DateOfBirth = null;
+       //             }
+
+       //             //if (force === true) {
+       //             //    tempForce = true;
+       //             //    $scope._m.ForceRegister = true;
+       //             //}
+       //             //else if (tempForce === true) {
+       //             //    $scope._m.ForceRegister = true;
+       //             //} else {
+       //             //    tempForce = false;
+       //             //    $scope._m.ForceRegister = false;
+       //             //}
+
+       //             $http.post(apiURL + '/Register/RegisterV2', JSON.stringify($scope._m)).success(function (data, s) {
+
+       //                 var reqWidth = $('.reg-wrapper').width();
+       //                 $('#DisableDivTwo').attr("style", "");
+       //                 $("#removeDivTwo").attr("style", "");
+       //                 $("#removeDivTwo").remove();
+       //                 //  console.log(data);
+
+       //                 if (data && data.IsError === false) {
+       //                     $scope.isError = false;
+       //                     $scope.TempUserName = $scope._m.FirstName + ' ' + $scope._m.LastName;
+       //                     $scope.TempEmail = $scope._m.Email;
+       //                     nextFun();
+       //                     reset_mModel();
+       //                     $scope.isShowWaitMsg = false;
+       //                     $scope.waitMsg = "";
+       //                     $scope._f.MemberType = 1;
+
+       //                 } else {
+       //                     $scope.isError = true;
+       //                     if (typeof data === 'object' && data['IsError'] === true) {
+       //                         var html = '';
+       //                         for (var i = 0; i < data['Message'].length; i++) {
+       //                             html += data['Message'][i].Value + '<br/>';
+       //                         }
+       //                         $scope.errorHtml = html;
+       //                     }
+       //                     $scope.isShowWaitMsg = false;
+       //                     $scope.waitMsg = "";
+       //                 }
+
+       //                 if (force) {
+       //                     $("#duplicateUserModal").modal("hide");
+       //                     $scope._duplicateUserList = [];
+       //                 }
+
+       //             }).error(function (data, statusCode) {
+
+       //                 if (statusCode === 409) {
+       //                     handleDuplicateUserCase(data);
+       //                 }
+       //                 else {
+       //                     $("#duplicateUserModal").modal("hide");
+       //                     grecaptcha.reset();
+       //                     $('#DisableDivTwo').attr("style", "");
+       //                     $("#removeDivTwo").attr("style", "");
+       //                     $("#removeDivTwo").remove();
+
+       //                     var isUserNameErr = false;
+       //                     $scope.errorHtml = "";
+       //                     $scope.isError = true;
+       //                     if (typeof data === 'object' && data['IsError'] === true) {
+
+       //                         var html = '';
+       //                         for (var i = 0; i < data['Message'].length; i++) {
+       //                             html += data['Message'][i].Value + '<br/>';
+       //                             if (data['Message'][i].Key.indexOf('UserName') > -1) {
+       //                                 isUserNameErr = true;
+       //                             }
+       //                         }
+       //                         $scope.errorHtml = html;
+       //                         refreshWidget();
+       //                     }
+       //                     $scope.isShowWaitMsg = false;
+       //                     $scope.waitMsg = "";
+
+       //                     if (isUserNameErr) {
+       //                         $(".reg-widget").animate({ left: '0px' });
+       //                         $(".reg-nav-step2").css({ 'background-color': '#ccc' });
+       //                         $(".rnss1").css({ 'background-color': '#ccc' });
+       //                         setTimeout(function () {
+       //                             $('.reg-wrapper').css({ 'height': $('.reg-div1').height() + 40 });
+       //                         }, 100);
+       //                         nextindex = 0;
+       //                     }
+
+
+       //                 }
+
+       //             });
+
+       //         };
+
+       //     };
+
+       //     //for register section
+
+       //     $(document).ready(function () {
+       //         var reqWidth = $('.reg-wrapper').width();
+       //         setTimeout(function () {
+       //             $('.reg-div').css({ 'width': reqWidth + 40 });
+       //             $('.reg-widget').css({ 'width': 3 * (reqWidth + 40) });
+       //             $('.reg-wrapper').css({ 'height': $('.reg-div1').height() + 40 });
+       //         }, 1000);
+
+       //         $(".reg-next").click(function () {
+       //             var reqWidth = $('.reg-wrapper').width();
+
+
+       //             if (nextindex == 0) {
+       //                 $(".reg-widget").animate({ left: -(reqWidth + 40) });
+       //                 $(".reg-nav-step2").css({ 'background-color': '#30B3F4' });
+       //                 $(".rnss1").css({ 'background-color': '#30B3F4' });
+       //                 setTimeout(function () {
+       //                     $('.reg-wrapper').css({ 'height': $('.reg-div2').height() + 40 });
+       //                 }, 100);
+       //                 nextindex = 1;
+
+       //             } else if (nextindex == 1) {
+       //                 $(".reg-widget").animate({ left: -2 * (reqWidth + 40) });
+       //                 $(".reg-nav-step3").css({ 'background-color': '#30B3F4' });
+       //                 $(".rnss2").css({ 'background-color': '#30B3F4' });
+       //                 setTimeout(function () {
+       //                     $('.reg-wrapper').css({ 'height': $('.reg-div3').height() + 40 });
+       //                 }, 100);
+       //                 nextindex = 2;
+
+       //             } else { }
+
+
+       //         });
+       //         $(".reg-prev").click(function () {
+       //             var reqWidth = $('.reg-wrapper').width();
+
+       //             if (nextindex == 2) {
+       //                 $(".reg-widget").animate({ left: -(reqWidth + 40) });
+
+       //                 $(".reg-nav-step3").css({ 'background-color': '#ccc' });
+       //                 $(".rnss2").css({ 'background-color': '#ccc' });
+       //                 setTimeout(function () {
+       //                     $('.reg-wrapper').css({ 'height': $('.reg-div2').height() + 40 });
+       //                 }, 100);
+       //                 nextindex = 1;
+       //                 $(".reg-prev").css({ 'display': 'none' });
+
+       //             } else if (nextindex == 1) {
+       //                 $(".reg-widget").animate({ left: '0px' });
+
+       //                 $(".reg-nav-step2").css({ 'background-color': '#ccc' });
+       //                 $(".rnss1").css({ 'background-color': '#ccc' });
+       //                 setTimeout(function () {
+       //                     $('.reg-wrapper').css({ 'height': $('.reg-div1').height() + 40 });
+       //                 }, 100);
+       //                 nextindex = 0;
+       //                 $(".reg-prev").css({ 'display': 'none' });
+
+
+       //             } else {
+       //                 $(".reg-prev").css({ 'display': 'none' });
+       //             }
+
+       //         });
+       //         $(".reg-div").click(function () {
+       //             $(".reg-nav-step1").css({ 'background-color': '#30B3F4' });
+       //         });
+
+       //         $('#duplicateUserModal').on('hiden.bs.modal', function () {
+       //             $("#removeDivTwo").remove();
+       //         });
+       //     });
+
+       //     $(window).resize(function () {
+       //         refreshWidget();
+       //     });
+
+       //     $(window).load(function () {
+       //         refreshWidget();
+       //     });
+
+       //     function refreshWidget() {
+
+       //         var reqWidth = $('.reg-wrapper').width();
+       //         setTimeout(function () {
+       //             $('.reg-div').css({ 'width': reqWidth + 40 });
+       //             $('.reg-widget').css({ 'width': 3 * (reqWidth + 40) });
+       //             if (nextindex == 0) {
+       //                 $('.reg-widget').css({ 'left': 0 });
+       //                 $('.reg-wrapper').css({ 'height': $('.reg-div1').height() + 40 });
+
+       //             } else if (nextindex == 1) {
+       //                 $('.reg-widget').css({ 'left': -(reqWidth + 40) });
+       //                 $('.reg-wrapper').css({ 'height': $('.reg-div2').height() + 40 });
+       //             } else {
+       //                 $('.reg-widget').css({ 'left': -2 * (reqWidth + 40) });
+       //                 $('.reg-wrapper').css({ 'height': $('.reg-div3').height() + 40 });
+       //             }
+
+       //         }, 1000);
+
+       //         if (nextindex == 1) {
+       //             $(".reg-prev").css({ 'display': 'inline-block' });
+       //         } else {
+       //             $(".reg-prev").css({ 'display': 'none' });
+       //         }
+       //     };
+
+       // }]);
+
+
+       // webHomeApp.factory('DOBService', function () {
+       //     var minimumAge = 4; var maximumAge = 70;
+       //     var dob = {
+       //         dayDefault: { name: "Day", value: "0" },
+       //         monthDefault: { name: "Month", value: "0" },
+       //         yearDefault: { name: "Year", value: "0" }
+       //     };
+       //     var factory = {
+       //         getDays: function () {
+       //             days = [{ name: "Day", value: "0" }];
+       //             for (i = 1; i <= 31; i++) {
+       //                 if (i <= 9) {
+       //                     var val = '0' + i;
+       //                 } else {
+       //                     var val = i;
+       //                 }
+       //                 days.push({ name: i, value: i });
+       //             }
+       //             return days;
+       //         },
+       //         getMonths: function (data) {
+       //             var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+       //             months = [{ name: "Month", value: "0" }];
+       //             for (i = 1; i <= 12; i++) {
+       //                 if (i <= 9) {
+       //                     var val = '0' + i;
+       //                 } else {
+       //                     var val = i;
+       //                 }
+       //                 months.push({ name: monthNames[i - 1], value: val });
+       //             }
+       //             if (data) {
+       //                 var n = data.length;
+       //                 for (j = n - 1; j >= 0; j--) {
+       //                     months.splice(parseInt(data[j]), 1);
+       //                 }
+       //             }
+       //             return months;
+       //         },
+       //         getYears: function (data) {
+       //             years = [{ name: "Year", value: "0" }];
+       //             var date = new Date();
+       //             var year = date.getFullYear();
+       //             var start = year - minimumAge;
+       //             var count = start - maximumAge;
+       //             for (i = start; i >= count; i--) {
+       //                 years.push({ name: i, value: i });
+       //             }
+       //             if (data) {
+       //                 var n = data.length;
+       //                 for (j = n - 1; j >= 0; j--) {
+       //                     years.splice(parseInt(data[j]), 1);
+       //                 }
+       //             }
+       //             return years;
+       //         },
+       //         changeDay: function (value, done) {
+       //             data = [];
+       //             if (value >= 1 && value <= 29) {
+       //                 data = [];
+       //             } else if (value == 30) {
+       //                 data = ['02'];
+       //             } else if (value == 31) {
+       //                 data = ['02', '04', '06', '09', '11'];
+       //             }
+       //             done(null, data);
+       //         },
+       //         changeMonth: function (obj, done) {
+       //             data = [];
+       //             if (obj.day == 29 && obj.month == '02') {
+       //                 var years = factory.getYears();
+       //                 var index = 0;
+       //                 for (var item in years) {
+       //                     var leap = !((years[item].value % 4) || (!(years[item].value % 100) && (years[item].value % 400)));
+       //                     if (leap === false) {
+       //                         data.push(index);
+       //                     }
+       //                     index++;
+       //                 }
+       //             }
+       //             done(null, data);
+       //         }
+       //     }
+       //     return factory;
+       // });
+
+    })();
+
+
+    
+
+</script>

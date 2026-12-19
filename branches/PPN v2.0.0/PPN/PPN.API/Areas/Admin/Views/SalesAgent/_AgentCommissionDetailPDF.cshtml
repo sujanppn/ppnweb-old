@@ -1,0 +1,133 @@
+﻿@using PPN.API.Helper
+@using PPN.Entities.StoredProcedures.Models.SalesAgent
+@model AgentCommissionTransactionSummaryWithListModel
+@{
+    var sum = Model.AgentCommissionTransactionSummaryModelList.Sum(x => x.Commission);
+
+    var fromDateString = "";
+    if (Model.StartDate.HasValue)
+    {
+        fromDateString = Convert.ToDateTime(Model.StartDate.ToString()).ToShortDateString();
+    }
+    var toDateString = "";
+    if (Model.EndDate.HasValue)
+    {
+        toDateString = Convert.ToDateTime(Model.EndDate.ToString()).ToShortDateString();
+    }
+}
+
+<style>
+    /*table, td, th {
+        border: 1px solid black;
+    }*/
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+    th {
+        text-align: left;
+    }
+    thead {
+        display: table-header-group
+    }
+    tfoot {
+        display: table-row-group
+    }
+    tr {
+        page-break-inside: avoid
+    }
+    .table thead > tr > th, .table tbody > tr > th, .table tfoot > tr > th, .table thead > tr > td, .table tbody > tr > td, .table tfoot > tr > td {
+        padding: 5px;
+        line-height: 1.428571429;
+        vertical-align: middle;
+        text-align: center;
+        border: 1px solid #949494;
+        font-size: 14px;
+    }
+    .table thead > tr > th{
+        letter-spacing:normal;
+    }
+    .table tbody > tr > td {
+        color: #333;
+    }
+</style>
+<div class="col-md-6">
+    @if (Model.AgentName != "" && Model.AgentName != null)
+    {
+        <span><strong>Commission Detail:@Model.AgentName</strong></span>
+    }
+
+    @if (Model.StartDate != null && Model.EndDate != null)
+    {
+        <span style="float:right;"><strong>Date:@Convert.ToDateTime(Model.StartDate.ToString()).ToShortDateString() <span>-</span>  @Convert.ToDateTime(Model.EndDate.ToString()).ToShortDateString()  </strong></span>
+    }
+</div>
+<br />
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>Organization</th>
+            <th>License Revenue</th>
+            <th>Event Fee Revenue</th>
+            <th>Discount Applied</th>
+            <th>Transaction Fee Revenue</th>
+            <th>Cr Card Fee Paid</th>
+            <th>License Commission(%)</th>
+            <th>Txn Commission(%)</th>
+            <th>Commission Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        @*<tr>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>Organization</th>
+            <th>License Revenue</th>
+            <th>Event Fee Revenue</th>
+            <th>Discount Applied</th>
+            <th>Transaction Fee Revenue</th>
+            <th>Cr Card Fee Paid</th>
+            <th>License Commission(%)</th>
+            <th>Txn Commission(%)</th>
+            <th>Commission Amount</th>
+        </tr>*@
+        @if (Model.AgentCommissionTransactionSummaryModelList != null && Model.AgentCommissionTransactionSummaryModelList.Count() > 0)
+    {
+        foreach (var item in Model.AgentCommissionTransactionSummaryModelList)
+        {
+            <tr>
+                @*<td>@Convert.ToDateTime(item.EffectiveDate.ToString()).ToShortDateString() </td>
+                <td>@Convert.ToDateTime(item.EffectiveToDate.ToString()).ToShortDateString()</td>*@
+                <td>@fromDateString</td>
+                <td>@toDateString</td>
+                <td>@item.OrganizationName</td>
+                <td>@CommonHelper.GetUsdAmount(item.PPNLicense)</td>
+                <td>@CommonHelper.GetUsdAmount(item.EventFee)</td>
+                <td>@CommonHelper.GetUsdAmount(item.DiscountAmount)</td>
+                <td>@CommonHelper.GetUsdAmount(item.TransactionFee)</td>
+                <td>@CommonHelper.GetUsdAmount(item.CreditCardFee)</td>
+                <td>@item.LicenseCommissionPercent</td>
+                <td>@item.TxnCommissionPercent</td>
+                <td>@CommonHelper.GetUsdAmount(item.Commission)</td>
+            </tr>
+    }
+   
+    <tr>
+        <td colspan="11">
+            <strong style="float:right;margin-right:1%;"> Total Commission: @CommonHelper.GetUsdAmount(sum)</strong>
+        </td>
+    </tr>
+}
+else
+{
+    <tr>
+        <td colspan="10">No records found.</td>
+    </tr>
+}
+    </tbody>
+</table>
+
+
+

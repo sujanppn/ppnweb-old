@@ -1,0 +1,77 @@
+﻿
+
+<div id="AddEditCoachOrgGroupsSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="AddEditCoachOrgGroupsSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{Heading}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveGroupMembers()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="AddEditCoachOrgGroupsSliderCompExp" ng-click="AddEditCoachOrgGroupsSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="AddEditCoachOrgGroupsSliderCloseBtn" ng-click="AddEditCoachOrgGroupsSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="AddEditCoachOrgGroupsSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix"> </div>
+
+            <div class="row">
+                <div class="col-md-12 add-new-items-hitter form-group">
+                    <label>Name <span style="color:red;">*</span></label>
+                    <input type="text" class="form-control" ng-model="_group.GroupName" placeholder="Group Name" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 add-new-items-hitter form-group">
+                    <label>Short Name</label>
+                    <input type="text" class="form-control" ng-model="_group.GroupSortName" placeholder="Short Name" />
+                </div>
+            </div>
+
+            <div class="row">
+                <!--<label>From</label>
+                <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_group.ValidUpTo" style="width:100%;" placeholder="From" />-->
+
+                <div class="col-md-12 add-new-items-hitter form-group">
+                    <label>Expire Date</label>
+                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_group.URLActiveTo" style="width:100%; color:red"  />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="clearfix"></div>
+                        <div id="firstpopup">
+                            <div class="col-xs-12">
+                                <div class="form-group"><a id="addinvitieslistiner" class=" btn btn-save " ng-click="_memberSelectSlider()" style="margin-right:0px;"><i class="fa fa-plus"></i> Add Members</a><span class="info margin-left-15"></span></div>
+                                <div class="added-invities-wrapper">
+                                    <div class="added-invities-section">
+                                        <div class="selected-items-wrap inline-block" ng-repeat="gmember in membersListPush">
+                                            <span class="selected-items ng-binding ng-scope" ng-click="removeMembers(gmember)">
+                                                {{gmember.Name}}<span class="k-scheduler-mark"></span>
+                                                <i class="fa fa-times"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12">
+                                <span class="added-invities-section-toggle hover-link">view All <i class="fa fa-chevron-circle-down"></i></span>
+                            </div>
+                        </div>
+                        <div class="clearfix padding-10"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

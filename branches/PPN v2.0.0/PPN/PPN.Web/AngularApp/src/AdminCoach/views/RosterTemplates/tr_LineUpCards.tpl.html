@@ -1,0 +1,207 @@
+﻿
+<!--Lineup cards-->
+<div class="thisTab clickhereTabHittingLineupCont" style="display:none;">
+    <div class="lineup-title">
+        <strong>{{_seasonTeam.SeasonTeamName}}</strong>
+        <div class="clearfix"></div>
+        <span class="me-line"></span>
+    </div>
+
+    <div class="clearfix"></div>
+    <div class="roster-line-up-titles">
+        <span class="roster-no">No.</span>
+        <span class="roster-name">Name</span>
+        <span class="roster-position">Pos.</span>
+    </div>
+    <div style="min-width: 100% !important; max-height: 532px; min-height: 500px; display: block; overflow-y: scroll; padding-right: 15px;">
+        <ul class="playerDetails yesma-lines" style="min-height:500px">
+            <li class="clearfix me-li">
+                <div class="pull-left">1 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(1)" position="1">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL1 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">2 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(2)" position="2">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL2 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}} </div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">3 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(3)" position="3">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL3 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">4 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(4)" position="4">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL4 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">5 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(5)" position="5">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL5 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">6 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(6)" position="6">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL6 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">7 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(7)" position="7">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL7 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">8 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(8)" position="8">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL8 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">9 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(9)" position="9">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL9 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">10 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(10)" position="10">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL10 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="clearfix me-li">
+                <div class="pull-left">11 </div>
+                <ul class="playerDetails lineupRow" ng-sortable="_lineupConfig(11)" position="11">
+                    <li class="clearfix" ng-repeat="p in _lineupCard.SL11 track by $index" playerid="{{p.PlayerId}}">
+                        <div class="tauko-wraper">
+                            <div class="teamImg">
+                                <img class="img-max" ng-src="{{(p.UserProfileImage === '' || p.UserProfileImage === null)?dummyUserPhoto:p.UserProfileImage}}" />
+                            </div>
+                        </div>
+                        <div class="jiu-wraper">
+                            <div class="jersy-no">#{{p.JerseyNumber}} {{p.UserFullName}}</div><span>{{p.ShortName}}</span>
+                            <div class="clearfix"></div>
+                            <i class="fa fa-times js-remove" title="Remove"></i>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>

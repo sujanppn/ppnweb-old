@@ -1,0 +1,170 @@
+﻿<style>
+    .k-window.k-widget {
+        z-index: 10052;
+    }
+</style>
+
+<div class="player-pro noPadding" ng-controller="MessageSliderForCoachCtrl">
+
+    <div id="msgCoachSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="msgCoachSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Compose A Message</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="msgCoachSliderCompExp" ng-click="msgCoachSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="msgCoachSliderCloseBtn" ng-click="msgCoachSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+            <div id="msgCoachSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="row">
+                    <!--<div class="col-xs-12" style="z-index:999;">
+                        <button class="btn btn-add pull-right" ng-click="OpenAddRecipientSlider()" style="margin-bottom:0px;"><i class="fa fa-plus"></i> Add Recipient</button>
+                    </div>-->
+                    <div class="clearfix"></div>
+                    <div class="col-sm-1 form-group top20">
+                        <label>To</label>
+                    </div>
+                    <div class="col-sm-11 form-group top15 clearfix">
+                        <!--<div style="display:none;">
+                            <select kendo-multi-select="recipientsMultiselect"
+                                    k-options="recipients_kOptions"
+                                    k-ng-model="_newMsg.Recipients"></select>
+                        </div>-->
+
+                        <div class="clearfix"></div>
+
+                        <div id="firstpopup">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="added-invities-wrapper" style=" min-height: 34px; height: auto; margin-bottom: 0px;">
+                                        <div class="added-invities-section">
+                                            <div class="selected-items-wrap inline-block" ng-repeat="item in recipientListPush" ng-click="removeRecipient(item);$event.stopPropagation()">
+                                                <span class=" selected-items ng-binding ng-scope">
+                                                    {{item.Value}}<span class="k-scheduler-mark"></span>
+                                                    <i class="fa fa-times"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12">
+                                <span class="added-invities-section-toggle hover-link">view All <i class="fa fa-chevron-circle-down"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+                    <div class="col-sm-1 form-group top5">
+                        <label>Subject</label>
+                    </div>
+                    <div class="col-sm-11 form-group">
+                        <input type="text" class="form-control" ng-model="_newMsg.Subject" />
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-sm-11 col-sm-offset-1 for-editor-padding">
+                        <textarea kendo-editor k-tools="['formatting','bold','italic','underline','justifyleft', 'justifyCenter' ,'justifyRight' ,'justifyFull','insertUnorderedList','insertOrderedList','indent','outdent']" k-ng-model="_newMsg.Text"></textarea>
+                    </div>
+                    <div class="clearfix"></div>
+
+                    <br />
+
+                    <div class="col-sm-11 col-sm-offset-1 btns-groups">
+                        <div class="pull-right">
+                            <input type="button" value="Send Message" class="btn btn-save" ng-click="_sendMessage('compose')" />
+                            <input type="button" value="Send Message And Email" class="btn btn-save" ng-click="_sendMessage('mail')" />
+                        </div>
+                        <div class="pull-left">
+                            <input type="button" value="Save As Draft" class="btn btn-close" ng-click="_sendMessage('draft')" /><br/>
+                            <p class="info">(Note: Drafts will be saved under Messages)</p>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Adhoc modal-->
+    <div class="modal fade" id="adHocModal" tabindex="-1" role="dialog" aria-labelledby="adHocModalLabel" ng-if="adhocVisible">
+        <div class="modal-dialog" role="document" style="width:90%;">
+            <div class="modal-content for-k-checkbox-label">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="adHocModalLabel">Ad-hoc</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+
+                        <div class="col-xs-12">
+                            <hr />
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="table-responsive">
+                                <div class="gridTable">
+                                    <div class="k-grid-header-wrap table-responsive" style=" min-height: 154px; overflow: auto; max-height: 250px;">
+                                        <table class="listofPlayer table" cellpadding="0" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr>
+                                                    <th style="padding-left: 6px !important;"><input type="checkbox" id="chkContractStatusAll" ng-click="_handleContractStatusCheck('all', -1)" />&nbsp;Select All</th>
+                                                    <th>Name</th>
+                                                    <th>Gender</th>
+                                                    <th>DOB</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="p in adhocPlayerList track by $index">
+                                                    <td><input type="checkbox" id="chkAdhocPlayer_{{$index}}" ng-click="_handleContractStatusCheck(p.UserId, $index)" /></td>
+                                                    <td>{{p.FullName}}</td>
+                                                    <td>{{p.Gender}}</td>
+                                                    <td>{{p.BirthDate}}</td>
+                                                    <td>{{p.StatusName}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" ng-if="filterByContractStatus">
+                    <div class="pull-left">({{adhocPlayerList!==null?adhocPlayerList.length:0}} Players)</div>
+                    <button type="button" class="btn btn-close" ng-click="excludeAdhocPlayers()">Cancel</button>
+                    <button type="button" class="btn btn-save" ng-click="includeAdhocPlayers()">Ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Recipient Slider-->
+    <div class="col-xs-12">
+        <ng-include src="'AngularApp/src/AdminCoach/views/CoachMessage/recipientInMessageSlider.html'"></ng-include>
+
+        <script type="text/x-kendo-template" id="recipientListTemplate">
+            <tr>
+                <td>
+                    <input type="checkbox" class="k-checkbox" id="recipient{{dataItem.Id | replacecolon}}"
+                           ng-checked="{{dataItem.IsChecked}}" ng-click="checkboxChecked(dataItem,isTrue)" ng-model="isTrue" /><label class="k-checkbox-label" for="recipient{{dataItem.Id | replacecolon}}"></label>
+                </td>
+                <td>{{dataItem.FullName}}</td>
+                <td>{{dataItem.BirthDate}}</td>
+                <td>{{dataItem.StatusName}}</td>
+                <td>{{dataItem.GraduationYear}}</td>
+
+            </tr>
+        </script>
+    </div>
+
+</div>
+

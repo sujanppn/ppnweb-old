@@ -1,0 +1,144 @@
+﻿
+<div id="AddChildByParentSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="AddChildByParentSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Add Child</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_saveChildByParend()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+
+                    <span class="expandcompress" id="AddChildByParentSliderCompExp " ng-click="AddChildByParentSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="AddChildByParentSliderCloseBtn" ng-click="AddChildByParentSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="AddChildByParentSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+
+                <div>
+                    <div>
+                        <div class="pro-info-field">
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="fname">First Name<span style="color:red;">*</span> </label>
+                                    <input type="text" class="form-control" placeholder="First Name" ng-model="_saveChildViewModel.FirstName" id="FirstName">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="lname">Last Name <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Last Name" ng-model="_saveChildViewModel.LastName" id="LastName">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group" id="dob">
+                                    <label>Date of Birth (MM/DD/YYYY)<span style="color:red;">*</span> </label>
+                                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_saveChildViewModel.DateOfBirth" style="width:100%; padding:5px;" id="DateOfBirth">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <div class="clearfix">
+                                        <label>Gender</label>
+                                        <div class="padding-left-15">
+                                            <div class="btn-group" ng-model="_saveChildViewModel.Gender" bs-radio-group style="border: 1px solid rgb(161, 199, 218);">
+                                                <label class="btn btn-default male" id="genderMale"><input type="radio" class="btn btn-primary" value="M">Male</label>
+                                                <label class="btn btn-default female" id="genderFemale"><input type="radio" class="btn btn-default" value="F" ng-click="">Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>Email <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Email" ng-model="_saveChildViewModel.UserEmail" id="Email">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <div class="clearfix">
+                                        <div class="text-left">
+                                            <label for="fname">Sport </label>
+                                            <select class="form-control dropdownPading" ng-model="_saveChildViewModel.SportsId" ng-options="spid.Id as spid.Value for spid in _viewModel.SportTypes"></select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <label for="fname">Relationship <span style="color:red" ng-show="familyForm.zip.$error.required">*</span></label>
+                                    <select class="form-control" ng-model="_saveChildViewModel.RelationId" ng-options="relation.Id as relation.Value for relation in GetRelationList" required ng-change="changeOnRelation(FamilyInfo.RelationId)"></select>
+                                </div>
+
+                            </div>
+                            <div class="">
+                                <!--<div class="row">
+                                    <div class="col-xs-12 col-lg-6 col-lg-pull-6">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-12 col-md-6">
+                                                        <div class="row">
+                                                            <div class="col-sm-12">
+                                                                <label>Height</label>
+                                                            </div>
+                                                            <div class="col-sm-6 form-group padding-right-0 text-center">
+                                                                <input kendo-numeric-text-box k-min="4" k-max="7" ng-model="_info.HeightFeet" k-format="'#.'" style="width: 100%;">
+                                                                <label>FT</label>
+                                                            </div>
+                                                            <div class="col-sm-6 form-group padding-right-0 text-center">
+                                                                <input kendo-numeric-text-box k-max="11" ng-model="_info.HeightInch" k-format="'#.'" style="width:100%;" />
+                                                                <label>IN</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-12 col-md-6">
+                                                        <div class="row">
+                                                            <div class="col-xs-12">
+                                                                <label>Weight</label>
+                                                            </div>
+                                                            <div class="col-xs-7 form-group padding-right-0">
+                                                                <input kendo-numeric-text-box k-min="20" k-max="700" ng-model="_info.Weight" k-format="'#'" style="width:100%;" />
+                                                            </div>
+                                                            <div class="col-xs-5 form-group padding-left-right-0 padding-left-5">
+                                                                <div class="btn-group pull-left" ng-model="_info.WeightUnitId" bs-radio-group style=" border: 1px solid rgb(161, 199, 218); border-radius: 5px;">
+                                                                    <label class="btn btn-default binfo lb"><input type="radio" class="btn btn-primary" value="{{_info.WeightUnitId}}" ng-click="calculateBmi1()"> lbs</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>-->
+                            </div>
+                            <div class="clearfix">
+                                <hr />
+                            </div>
+                            <!--<div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>User Status</label>
+                                    <select class="form-control" ng-options="s.Id as s.Value for s in userStatusLookup" ng-model="_info.UserStatusId" ng-change="getStaust(_info.UserStatusId)">
+                                        <option value="">Select user status..</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label>Season</label>
+                                    <select class="form-control" ng-options="s.SeasonId as s.SeasonName for s in seasonList" ng-model="_info.SeasonId"></select>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="alert alert-warning fade in" style="width: 100%; text-align: left; margin-top: 10px; font-size: 12px;" ng-show="IsShowAlert">
+                                <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">&times;</a>
+                                <p>This will add fee into your monthly invoice.</p>
+                            </div>-->
+                        </div>
+                        <!-- eo row -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

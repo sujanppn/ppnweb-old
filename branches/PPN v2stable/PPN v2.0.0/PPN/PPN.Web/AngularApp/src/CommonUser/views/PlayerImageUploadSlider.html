@@ -1,0 +1,162 @@
+﻿
+<style>
+    div.containerImg {
+        padding: 10px 20px;
+    }
+
+    .nTitleUImg {
+        font-size: 18px;
+        position: relative;
+        text-transform: capitalize;
+        font-weight: 500;
+    }
+
+    .active-list {
+        background-color: #ebf1f5 !important;
+    }
+</style>
+
+<div ng-controller="PlayerImageUploadCtrl">
+
+    <div id="PlayerImageUploadSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="PlayerImageUploadSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Image</div>
+                    <div class="pull-right">
+
+                        <span class="expandcompress" id="PlayerImageUploadSliderCompExp" ng-click="PlayerImageUploadSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="UploadProfileVideoCloseBtn" ng-click="PlayerImageUploadSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="PlayerImageUploadSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-4 col-sm-push-8 xs-margin-top-15">
+                        <div class="clearfix">
+                            <div><span class="nTitleUImg"> {{currentImageTitle}} </span></div>
+                            <div ng-if="imgPath">
+                                <img class="thumbnail" ng-src="{{imgPath}}" style="max-width:100%">
+                                <!--<img resize-srcbase resizewidth="300" resizeheight="200" srcimage="{{imgPath}}" class="thumbnail" style="max-width:100%" />-->
+                                <div class="containerImg">
+                                    <p>{{currentImageDescription}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 visible-xs">
+                        <hr class="margin-top-8 margin-bottom-10" />
+                    </div>
+
+                    <div class="col-xs-12 col-sm-8 col-sm-pull-4">
+                        <div class="row" style="background-color: white;" id="myModalLabel">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="nTitle pull-left">Upload Image</div>
+                                    </div>
+                                    <div class="col-xs-12 form-group media-section">
+                                        <input class="form-control margin-bottom-5 ppn-require" type="text" data-ng-model="imageTitle" placeholder="* Title" />
+                                        <textarea class="form-control margin-bottom-5 notThisClass" rows="2" type="text" data-ng-model="imageDescription" placeholder="Description"></textarea>
+                                        <input name="images"
+                                               type="file"
+                                               kendo-upload="images"
+                                               k-options="_imagesConfig"
+                                               accept="image/jpeg,image/png" />
+                                        <span style="color:red;">* Image upload size limit is 5MB.</span>
+                                        <!--<br /><span>*Maximum 10 images can be uploaded.</span>-->
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12">
+                                <div class="clearfix new-playlist" ng-repeat="item in listOfImages track by $index" ng-class="$index == 0?'active-list':''">
+                                    <div class="pull-left new-playlist-sn text-right" style="width:23px;">{{$index+1}}. </div>
+                                    <div class="pull-left new-playlist-input row padding-left-6" style="width:91%" ng-click="imagePreview(item,$event)">
+                                        <div class="col-xxs-12 col-xs-7">
+                                            <span class="text-capitalize"> {{item.FileTitle}}</span>
+                                        </div>
+                                        <div class="col-xxs-12 col-xs-5 text-left  make-default padding-left-0 xxs-margin-left-15" ng-class="item.IsPrimary == true?'default-video':''" ng-click="makePrimaryImage(item)"><span class="label label-success cursorPointer"><span ng-show="!item.IsPrimary">Make</span>  Default</span><span><i class="fa fa-fw fa-check" aria-hidden="true"></i></span></div>
+                                        <span class="video-delete-sec cursorPointer" ng-click="deleteImage(item)"><i class="fa fa-fw fa-trash fs-14 margin-0 notThisClass"></i></span>
+                                        <!--<span ng-click="makeDefault(item)"><button type="button" class="btn btn-primary btn-xs">Make Default</button></span>-->
+                                        <span class="video-play-sec"><a href="javaScript:void(0);" ng-click="imagePreview(item,$event)">Preview</a> </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <div id="imagePreviewEdit" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="imagePreviewEditTitleBar">
+                <div class="row">
+
+                    <div class="pull-left">Image</div>
+                    <div class="pull-right">
+                        <span class="expandcompress" id="imagePreviewEditCompExp" ng-click="imagePreviewEditCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="imagePreviewEditCloseBtn" ng-click="imagePreviewEditCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                    <div class="pull-right">
+                        <button type="button" class="btn btn-save margin-top-5" ng-click="saveEditedImage()">Save</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="imagePreviewEditBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-4 col-sm-push-8 xs-margin-top-15">
+                        <div class="clearfix">
+                            <div ng-if="imgEditPath">
+                                <img class="thumbnail" ng-src="{{imgEditPath}}" style="max-width:100%">
+                                <div class="containerImg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 visible-xs">
+                        <hr class="margin-top-8 margin-bottom-10" />
+                    </div>
+
+                    <div class="col-xs-12 col-sm-8 col-sm-pull-4">
+                        <div class="clearfix">
+                            <div class="col-sm-3">
+                                <label>Title</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input class="form-control margin-bottom-5 ppn-require" type="text" data-ng-model="imageEditTitle" placeholder="* Title" />
+                            </div>
+                        </div>
+                        <div class="clearfix">
+                            <div class="col-sm-3">
+                                <label>Description</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <textarea class="form-control margin-bottom-5 notThisClass" rows="2" type="text" data-ng-model="imageEditDescription" placeholder="Description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>

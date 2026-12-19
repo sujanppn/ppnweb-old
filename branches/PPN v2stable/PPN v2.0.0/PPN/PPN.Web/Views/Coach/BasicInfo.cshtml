@@ -1,0 +1,767 @@
+﻿@{
+    Layout = null;
+    var rootUrl = Url.Content("~/");
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <base href="@rootUrl" />
+    <meta name="description" content="overview &amp; stats" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+
+    @*<link rel='stylesheet' href='~/Content/assets/css/plugins/jscrollpane.css'>
+        <link rel='stylesheet' href='~/Content/assets/css/plugins/jquery.pnotify.default.css'>
+        <link rel='stylesheet' href='~/Content/assets/css/plugins/jquery.pnotify.default.icons.css'>*@
+    <link rel='stylesheet' href='~/Content/assets/css/bootstrap.min.css'>
+    <link rel='stylesheet' href='~/Content/assets/css/app.css'>
+    <link rel='stylesheet' href='~/Content/assets/css/r-dash.css'>
+
+    @*Added for Calendar*@
+
+    <link href="/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet">
+    <link href="/Content/assets/kendo_new_new/kendo.material.min.css" rel="stylesheet">
+    <link href="/Content/assets/kendo_new_new/kendo.material.mobile.min.css" rel="stylesheet">
+    <link href="/Content/assets/kendo_new_new/kendo.dataviz.min.css" rel="stylesheet">
+    <link href="/Content/assets/kendo_new_new/kendo.dataviz.material.min.css" rel="stylesheet">
+
+
+    <link href="~/Content/assets/kendo_new_new/kendo.common.min.css" rel="stylesheet">
+    <link href="~/Content/assets/kendo_new_new/kendo.default.min.css" rel="stylesheet">
+    <link href="~/Content/angular-inform/angular-inform.min.css" rel="stylesheet" />
+
+    <link href="~/Content/block-ui/Content/angular-block-ui.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/style.css" rel="stylesheet" />
+
+    <link href="~/Content/quick-fixes.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+    <link href='http://fonts.googleapis.com/css?family=Roboto:100,300,400,700|Roboto+Condensed:300,400,700' rel='stylesheet' type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+    <link href="assets/favicon.ico" rel="shortcut icon">
+    <link href="assets/apple-touch-icon.png" rel="apple-touch-icon">
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries --
+    >  <!--[if lt IE 9]>
+        <script src="@Url.Content("~/Content/assets/js/plugins/html5shiv.js")"></script>
+        <script src="@Url.Content("~/Scripts/respond.min.js")" type="text/javascript"></script>
+      <![endif]-->
+</head>
+
+<body class="glossed page-basicInfo" data-ng-app="CoachBasicApp">
+
+    @Html.Partial("_AppArea")
+    <script src="@Url.Content("~/Content/assets/kendo_new_new/jquery-1.9.1.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/angular.min.js")"></script>
+    <script src="@Url.Content("~/Content/assets/kendo_new_new/kendo.all.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/angular-block-ui.js")"></script>
+    <script src="@Url.Content("~/Components/Common/GlobalFunctions.js")"></script>
+    
+    <script>
+        // Check login
+        if (localStorage._Token == undefined || localStorage._Token == null) {
+            location.assign(baseURL + '/Web/Home');
+        }
+    </script>
+
+    <div inform class="inform-fixed inform-animate inform-shadow" style="top: 60px;"></div>
+
+    <div class="all-wrapper fixed-header hide-side-menu basicinfo">
+
+        <!--Header bar fixed-->
+        <div class="page-header">
+
+            <a class="current logo" href="@(rootUrl+"admin-c#/home")"><img class='dash-logo' src='~/Content/assets/images/ppn/logo-invert.png'></a>
+            <div class="hidden-sm hidden-xs top-trial-noti"><span><i class="fa fa-exclamation-triangle"></i><span id="trialDays"></span> days trial left</span></div>
+
+            <div class="header-links">
+                <ul class="nav ace-nav">
+                    @*<li class="dropdown-fired org-bar-ctrl">
+
+
+                            <div>
+                                <a data-toggle="dropdown" href="#" class="dropdown-toggle">
+                                    <span class="user-info">
+                                        Oranization Name
+                                    </span>
+                                    <i class="ace-icon fa fa-caret-down"></i>
+                                </a>
+                                <ul class="user-menu dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close some-custom-hai">
+                                    <li>
+                                        <a href="#">
+                                            asd
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </li>*@
+
+
+                    <!-- #section:basics/navbar.user_menu -->
+                    <li>
+                        <a data-toggle="dropdown" href="#" class="dropdown-toggle">
+                            <div class="hidden-sm hidden-xs">
+                                <img class="nav-user-photo" src="" alt="" id="navUserPhoto" />
+                                <span class="user-info" id="user-info"></span>
+                                <i class="ace-icon fa fa-caret-down"></i>
+                            </div>
+                            <div class="visible-xs visible-sm">
+                                <i class=" fa fa-info-circle"></i>
+                                <i class="ace-icon fa fa-caret-down"></i>
+                            </div>
+                        </a>
+                        <ul class="user-menu dropdown-menu-right dropdown-menu dropdown-yellow dropdown-caret dropdown-close">
+
+                            @*<li data-toggle="modal" data-target="#change-password">
+                                    <a href="#">
+                                        <i class="ace-icon fa fa-exchange"></i>Change Password
+                                    </a>
+                                </li>*@
+                            @*<li>
+                                    <a href="@Url.Action("CoachProfile", "CoachProfile")">
+                                        <i class="ace-icon fa fa-user"></i>
+                                        Profile
+                                    </a>
+                                </li>*@
+
+
+                            <li class="divider"></li>
+                            @*<li ng-controller="LogoutCtrl" ng-click="logout()" id="logout">*@
+                            <li ng-controller="LogoutCtrl" ng-click="logout()" id="logout">
+                                <a href="">
+                                    <i class="ace-icon fa fa-power-off"></i>Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <!-- /section:basics/navbar.user_menu -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-content" ng-controller="CoachBasicInfoCtrl">
+            <!-- eo r-below-header -->
+            <div class='p-profile p-e-segment'>
+
+                <div class='title-btns-bar'>
+                    <h1>Just a moment away from your PPN Profile</h1>
+                    <h3>
+                        Please fill the following informations to proceed further.
+                    </h3>
+                </div>
+
+                <div class="form-group error-msg" id="infoError" style="margin:0; padding:10px;margin-bottom:10px;">
+                    <ul>
+                        <li ng-repeat="err in modelErrors">{{err}}</li>
+                    </ul>
+                </div>
+                <div class="container">
+                    <form name="personalinformation">
+
+                        <div class="user-badge" style="text-align:center;">
+                            <div class="avatar-w" style="display:inline-block;">
+                                <div class='image-wrapper'>
+                                    <img class="img-responsive img-circle profile-pic-user" alt="photo" ng-src="{{UserProfileImage}}" data-toggle="modal" id="ProfilePic" data-target="#profilePicModal" />
+
+                                    <div class='hover-mask' data-toggle="modal" data-target="#profilePicModal">
+                                        <div class="u-disp">
+                                            <img src="~/Content/assets/images/ppn/camera-icon.png"> <span class="upload-text">UPLOAD</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-8 col-sm-offset-2 border-div pro-info-field">
+                            <div class="row">
+
+                                <div class="col-md-6 form-group">
+                                    <label for="fname">First Name <span style="color:red">*</span></label>
+                                    <input type="text" class="form-control" placeholder="First Name" ng-model="_info.FirstName" id="FirstName">
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <label for="lname">Last Name <span style="color:red">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Last Name" ng-model="_info.LastName" id="LastName">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group" id="dob">
+                                    <label>Date of Birth (MM/DD/YYYY) <span style="color:red">*</span></label>
+                                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_info.DateOfBirth" style="width:100%; padding:5px;" id="DateOfBirth">
+                                </div>
+                                <div class="col-md-6 form-group male-female-wrapper">
+                                    <div class="row">
+                                        <div class="col-xs-4 col-md-3"><label>Gender <span style="color:red">*</span></label></div>
+                                        <div class="col-xs-8 col-md-9">
+                                            <div class="btn-group" ng-model="_info.Gender" bs-radio-group style="border: 1px solid rgb(161, 199, 218);">
+                                                <label class="btn btn-default male" id="genderMale"><input type="radio" class="btn btn-primary" value="M"> Male</label>
+                                                <label class="btn btn-default female" id="genderFemale"><input type="radio" class="btn btn-default" value="F" ng-click=""> Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>Sport <span style="color:red">*</span></label>
+                                    <select ng-model="_info.SportsId" class="form-control" ng-options="d.Id as d.Value for d in _d.SportsList" id="SportsId"></select>
+
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label>Email</label>
+                                    <input type="text" class="form-control" placeholder="Email" ng-model="_info.Email" ng-disabled="true" id="Email">
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>Ethnicity <span style="color:red">*</span></label>
+                                    <select ng-model="_info.Ethnicity" class="form-control" ng-options="d.Id as d.Value for d in _d.Ethnicities" id="Ethnicity"></select>
+                                </div>
+
+                            </div>
+
+                            <div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-lg-6 col-lg-push-6">
+                                        <div class="row">
+                                            <div class="col-xs-12  bmi-pos-correction">
+                                                <div class="row text-center">
+                                                    <div class="form-group profile-bmi">
+                                                        <div class="bmi-div">
+                                                            <span class="bmi-value">{{BMI |number:2}}</span>
+                                                            <span class="bmi-number">BMI</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-lg-6 col-lg-pull-6">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-12 col-md-6">
+                                                        <div class="row">
+                                                            <div class="col-sm-12">
+                                                                <label>Height</label>
+                                                            </div>
+                                                            <div class="col-sm-6 form-group padding-right-0 text-center">
+                                                                <input kendo-numeric-text-box k-min="3" k-max="7" ng-model="_info.HeightFeet" k-format="'#.'" style="width: 100%;" ng-blur="calculateBmi()">
+                                                                <label>FT</label>
+                                                            </div>
+
+                                                            <div class="col-sm-6 form-group padding-left-0 text-center">
+                                                                <input kendo-numeric-text-box k-max="11" ng-model="_info.HeightInch" k-format="'#.'" ng-blur="calculateBmi()" style="width:100%; " />
+                                                                <label>IN</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-12 col-md-6">
+                                                        <div class="row">
+                                                            <div class="col-xs-12">
+                                                                <label>Weight</label>
+                                                            </div>
+                                                            <div class="col-xs-7 form-group">
+                                                                <input kendo-numeric-text-box k-min="20" k-max="700" ng-model="_info.Weight" k-format="'#'" style="width:88%;" ng-blur="calculateBmi()" />
+                                                            </div>
+
+                                                            <div class="col-xs-5 form-group padding-left-right-0">
+
+
+                                                                <div class="btn-group pull-left" ng-model="_info.WeightUnit" bs-radio-group style=" border: 1px solid rgb(161, 199, 218); border-radius: 5px; ">
+                                                                    <label class="btn btn-default binfo lb"><input type="radio" class="btn btn-primary" value="{{_info.WeightUnit}}" ng-click="calculateBmi1()"> lbs</label>
+                                                                    @*<label class="btn btn-default binfo kg"><input type="radio" class="btn btn-default" value="7" ng-click="calculateBmi1()" disabled="disabled"> Kg</label>*@
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-12 form-group cal-slider cal-slider-pos-correction">
+                                                <div class="clearfix">
+                                                    <label style="margin-bottom:20px;">Daily Calorie Target [cal]</label>
+                                                    <div class="clearfix"></div>
+
+                                                    <div class="pull-left" kendo-slider k-min="800" k-max="5000" ng-model="_info.DailyCalorieTarget" k-ng-model="calValue" title="test test" id="calorie"></div>
+                                                    <div class="pull-left thisinput-wrapper ">
+                                                        <input kendo-numeric-text-box k-min="800" k-max="5000" k-format="'#.'" ng-model="_info.DailyCalorieTarget" k-ng-model="calValue" class="thisinput" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="">
+                                <div class="col-sm-6 form-group">
+                                    <div class="row">
+                                        <label>How did you hear about us?</label>
+                                        <select ng-model="_info.howyouhear" class="form-control">
+                                            <option value="Internet">Internet</option>
+                                            <option value="Organization">Organization</option>
+                                            <option value="Word-of-mouth">Word-of-mouth</option>
+                                            <option value="Newspaper">Newspaper</option>
+                                            <option value="Television">Television</option>
+                                            <option value="Magazine">Magazine</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="col-md-12 form-group">
+                                    <div class="row">
+                                        <input type="checkbox" ng-model="_info.Stayinformed"> Stay informed about PPN products and fitness trends. <a href="" style="color: rgb(54, 177, 236); text-decoration: none; font-weight: 500;">Learn more.</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-8 col-sm-offset-2 basicinfo-btn-grp">
+                            <div class="row">
+                                <div class="form-group db-btn text-center">
+                                    <a href="@Url.Action("","Web")" class="btn btn-close" value="Cancle">Cancel</a>
+                                    <input type="button" name="save" class="btn btn-save" value="SAVE" ng-click="_saveCoachInfo()" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- eo row -->
+                    </form>
+
+                    <!--Profile pic modal-->
+                    <div class="modal fade upload-image-selector" id="profilePicModal" tabindex="-1" role="dialog" aria-labelledby="profilePicModalLabel" aria-hidden="true" data-backdrop="static">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    Profile pic
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                </div>
+
+                                <div class="modal-title" style="background-color: white;" id="profilePicModalLabel">
+                                    <div class='upload-message'>
+                                        @*<input type="file" id="fileInput" />*@
+
+                                        <div class="input-group">
+                                            <span class="input-group-btn">
+                                                <span class="btn btn-primary btn-file">
+                                                    Choose File @*<input type="file" id="fileInput" class="profileFile" accept="image/x-png, image/jpeg" onchange="readImageName()">*@
+
+                                                    <input type="file" id="fileInput" class="profileFile" accept="image/x-png, image/jpeg">
+                                                </span>
+                                            </span>
+                                            <input type="text" class="form-control" readonly />
+                                        </div>
+
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <img-crop image="myImage" result-image="myCroppedImage" style="margin-top:100px;"></img-crop>
+                                    </div>
+
+                                    <div class='upload-message'>Cropped Image:</div>
+                                    <div class="col-sm-12" style="width:150px; height:150px;">
+                                        <img ng-src="{{myCroppedImage}}" style="width:150px; height:150px;" />
+                                    </div>
+
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-save smbutton" data-dismiss="modal" ng-click="UploadImage()">Ok</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- eo profile-user-box -->
+                </div>
+                <!-- eo row1 -->
+            </div>
+        </div>
+
+    </div>
+
+    <div class="trial-noti visible-sm visible-xs"><span><i class="fa fa-exclamation-triangle"></i><span id="trialDays"></span> days trial left</span></div>
+
+    <script src="@Url.Content("~/Content/assets/js/bootstrap/dropdown.js")"></script>
+    <script src="@Url.Content("~/Content/assets/js/bootstrap/modal.js")"></script>
+    <script src="@Url.Content("~/Content/assets/js/r-js.js")"></script>
+    <script src="@Url.Content("~/Content/assets/js/bootstrap/alert.js")"></script>
+    <script src="@Url.Content("~/Content/js/moment.min.js")"></script>
+
+    <!--AngularJS dependencies-->
+    <script src="@Url.Content("~/Content/angular-inform/angular-animate.min.js")"></script>
+    <script src="@Url.Content("~/Content/angular-inform/angular-inform.js")"></script>
+    <script src="@Url.Content("~/Content/angular-inform/angular-showdown.js")"></script>
+    <script src="@Url.Content("~/Components/Common/angular-common.js")"></script>
+    <script src="@Url.Content("~/Scripts/angular-sanitize.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/ng-image-Crop.js")"></script>
+    <script src="@Url.Content("~/Content/fileupload/angular-file-upload.js")"></script>
+    <script src="@Url.Content("~/Content/angular-strap/modules/button.min.js")"></script>
+
+    <!--AngularJS Modules-->
+    @*<script src="@Url.Content("~/Components/Config/CoachBasicAppConfig.js")"></script>
+        <script src="@Url.Content("~/Components/Login/LoginModule.js")"></script>
+        <script src="@Url.Content("~/Components/CoachProfile/CoachProfileModule.js")"></script>*@
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //  $('.modal').appendTo("body");
+            $("#verticalMenu").kendoMenu({ orientation: "vertical" });
+            $("#user-info").html(localStorage._Username);
+            //$('.ppn-menu-toggler').click(toggleMenu);
+            $('#trialDays').html(localStorage._DaysLeft);
+            $(".nav-user-photo").attr("src", localStorage._ProfileImage);
+        });
+
+        function toggleMenu() {
+            if ($('.sidebar-wrapper').is(":visible")) {
+                $(".sidebar-wrapper").stop(true, true).animate({ "left": "-100px" }, 300);
+                $(".sidebar-wrapper").hide(400);
+                $('.main-content').animate({ 'padding-left': "0px" }, 300);
+            } else {
+                $(".sidebar-wrapper").show();
+                $(".sidebar-wrapper").stop(true, true).animate({ "left": "0px" }, 300);
+                $('.main-content').animate({ 'padding-left': "90px" }, 300);
+            }
+        }
+    </script>
+</body>
+</html>
+
+<script>
+    $(function () {
+        var dateFormat = $(".dateFormat");
+        dateFormat.kendoMaskedTextBox({
+            mask: "00/00/0000"
+        });
+        dateFormat.kendoDatePicker();
+        dateFormat.closest(".k-datepicker").add(dateFormat).removeClass("k-textbox");
+    });
+
+
+    function readImageName() {
+        var imageName = '';
+        var files = document.getElementById("uploadFile").files;
+        for (var i = 0; i < files.length; i++)
+            imageName = (files[i].name);
+        $('#txtDocName').val(imageName)
+        var scope = angular.element($("#plaDoc")).scope();
+        scope.$apply(function () {
+            scope.PerDocument.DocName = imageName;
+        });
+    }
+
+    $(document).on('change', '.btn-file :file', function () {
+        var input = $(this),
+            numFiles = input.get(0).files ? input.get(0).files.length : 1,
+            label = input.val().replace(/\\/g, '/').replace(/.*\//, '');
+        input.trigger('fileselect', [numFiles, label]);
+    });
+
+    $(document).ready(function () {
+        $('.btn-file :file').on('fileselect', function (event, numFiles, label) {
+
+            var input = $(this).parents('.input-group').find(':text'),
+                log = numFiles > 1 ? numFiles + ' files selected' : label;
+
+            if (input.length) {
+                input.val(log);
+            } else {
+                if (log) alert(log);
+            }
+
+        });
+    });
+
+</script>
+
+<script>
+
+
+
+   
+    if (localStorage._UserType == 'Player') {
+
+        location.assign(baseURL + '/Player/BasicInfo');
+    }
+    
+    var app = angular.module('CoachBasicApp', [
+        'blockUI',
+        'ngSanitize',
+        'CommonModule',
+        'kendo.directives',
+        'inform',
+        'showdown',
+        'ngAnimate',
+        'ngImgCrop',
+        'angularFileUpload',
+        'mgcrea.ngStrap.button'
+    ]);
+
+
+    app.run(['$http', function ($http) {
+
+        $http.defaults.headers.common.Authorization = 'Bearer ' + localStorage._Token;
+
+    }]);
+
+
+    var baseUrl = $("base").first().attr("href");
+    app.constant('baseUrl', baseUrl);
+
+
+
+    app.controller('LogoutCtrl', ['$scope', '$http', function ($scope, $http) {
+
+        function logOut() {
+
+            global.clearLocalStorage();
+
+            if (location.pathname == 'Web/Home') {
+                location.reload();
+            }
+            else {
+                location.assign(baseURL + '/Web/Home');
+            }
+        }
+
+        $scope.logout = function () {
+            logOut();
+        }
+
+    }]);
+
+
+    app.controller('CoachBasicInfoCtrl', ['$scope', 'API', '$upload', 'FileReaderJS', function ($scope, API, $upload, FileReaderJS) {
+
+        $scope.modelErrors = [];
+        $scope._d = {};
+        $scope._info = {
+            FirstName: '',
+            LastName: '',
+            Email: '',
+            UserProfileImage: '',
+            Gender: 'M',
+            Ethnicity: '1',
+            DateOfBirth: '',
+            SportsId: '1',
+            AvailableId: '',
+            Availability: '',
+            UnAvailabilityNote: '',
+            AvailableState: '',
+            DailyCalorieTarget: '',
+            HeightFeet: 0,
+            HeightInch: 0,
+            Weight: 0,
+            WeightUnit: '10',
+            howyouhear: 'Internet',
+            Stayinformed: false,
+        };
+
+        // Coach Profile Image upload
+        $scope.UserProfileImage = baseURL + '/Content/images/dummy-profile-img.png';
+        $scope.myCroppedImage = '';
+        $scope.UploadImage = function () {
+            if ($scope.myCroppedImage.length > 500) {
+                $scope.UserProfileImage = $scope.myCroppedImage;
+            }
+        }
+
+        var handleFileSelect = function (evt) {
+            var file = evt.currentTarget.files[0];
+            if (window.FileReader) {
+                var reader = new FileReader();
+                reader.onload = function (evt) {
+                    $scope.$apply(function ($scope) {
+                        $scope.myImage = evt.target.result;
+                    });
+                };
+
+                reader.readAsDataURL(file);
+            }
+            else {
+                //For safari and lower browsers
+                FileReaderJS.convertToBase64String($upload, file, $scope, 'myImage');
+            }
+
+
+        };
+
+        $('#myModal').on('show.bs.modal', function () {
+            $scope.myImage = '';
+            $scope.myCroppedImage = '';
+            $scope.$apply();
+        });
+
+        angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
+
+
+        API.get("/Measurement/GetUnitsByType/Weight").then(function (data) {
+            $scope.GetMeasurementList = data;
+            $scope._info.WeightUnit = ($scope.GetMeasurementList.length > 0) ? $scope.GetMeasurementList[0].Id : '';
+        });
+
+        $scope.BMI = '0.0';
+        var caclBMI = function () {
+
+            //http://www.calcbmi.com/
+            if ($scope._info.HeightFeet != 0 && $scope._info.Weight != 0) {
+
+                $scope.feetToInch = $scope._info.HeightFeet * 12;
+                $scope.totalInch = parseInt($scope.feetToInch, 10) + parseInt($scope._info.HeightInch, 10);
+                $scope.squreInch = parseInt($scope.totalInch) * parseInt($scope.totalInch);
+
+
+                if ($scope._info.WeightUnit == 7) {
+                    $scope.BMI = ((parseFloat(($scope._info.Weight) * 2.20462) * 703) / parseInt($scope.squreInch));
+
+                }
+
+                else if ($scope._info.WeightUnit == 10) {
+
+                    $scope.BMI = ((parseFloat($scope._info.Weight) * 703) / parseInt($scope.squreInch));
+                }
+
+            }
+
+
+
+        };
+
+        $scope.calculateBmi = function () {
+            caclBMI();
+
+        };
+
+        var LastUnit;
+        $scope.calculateBmi1111 = function () {
+            if ($scope._info.WeightUnit == 7 && LastUnit != 7) {
+                $scope._info.Weight = $scope._info.Weight / 2.20462;
+                LastUnit = 7;
+            }
+            //Lbs
+            if ($scope._info.WeightUnit == 10 && LastUnit != 10) {
+                $scope._info.Weight = $scope._info.Weight * 2.20462;
+                LastUnit = 10;
+            };
+            caclBMI();
+        };
+
+        var getCoachInfo = function () {
+            API.get("/CoachProfile/GetBasicInitialInfo").then(function (data) {
+
+                if (data != null && data != undefined && data != '') {
+
+                    if (data.FirstName == "" && data.LastName == "" && data.Gender == null) {
+                        $scope._info = $scope._info;
+                        $scope._info.Email = data.Email;
+                    }
+                    else {
+                        $scope._info = data;
+
+                    }
+                    if (data.WeightUnit == null) {
+                        $scope._info.WeightUnit = 10;
+                    }
+                    var tempDOB = $scope._info.DateOfBirth;
+                    $scope._info.DateOfBirth = moment.utc(tempDOB).format('MM/DD/YYYY');//moment(tempDOB).format('MM/DD/YYYY');
+
+                    if ($scope._info.UserProfileImage != null && $scope._info.UserProfileImage != '') {
+                        $scope.UserProfileImage = $scope._info.UserProfileImage;
+                    }
+                    else {
+                        $scope._info.UserProfileImage = baseURL + '/Content/images/dummy-profile-img.png';
+                    }
+                }
+
+            });
+        };
+
+        var getEthnicities = function (isInit) {
+            API.get("/Values/GetEthnicity").then(function (data) {
+                $scope._d.Ethnicities = data;
+                if (isInit) {
+                    $scope._info.Ethnicity = ($scope._d.Ethnicities.length > 0) ? $scope._d.Ethnicities[0].Id : '';
+                }
+            });
+        };
+
+        var getSportsType = function (isInit) {
+            API.get("/SportsType").then(function (data) {
+                $scope._d.SportsList = data;
+                if (isInit) {
+                    $scope._info.SportsId = $scope._d.SportsList[0].Id;
+                }
+            });
+        };
+
+        var getAvailableStates = function (isInit) {
+            API.get("/AvailableState").then(function (data) {
+                $scope._d.AvailableStates = data;
+                if (isInit) {
+                    $scope._info.Availability = $scope._d.AvailableStates[0].Id;
+                }
+            });
+        };
+
+        $scope._saveCoachInfo = function () {
+            $scope.modelErrors = [];
+
+            //$scope._info.HeightFeet = 6;
+            //$scope._info.HeightInch = 2;
+
+            if ($scope.myCroppedImage.length > 500) {
+                $scope._info.UserProfileImage = $scope.myCroppedImage.substring($scope.myCroppedImage.indexOf('base64') + 7);
+            }
+            else {
+                $scope._info.UserProfileImage = '';
+            }
+
+            var isModelValid = true;
+
+            if (isModelValid) {
+
+                if ($scope._info.DateOfBirth === 'Invalid date') {
+                    $scope._info.DateOfBirth = null;
+                }
+
+                API.post("/CoachProfile/SaveInitialProfile", JSON.stringify($scope._info)).then(function (data) {
+                    localStorage._IsProfileFilled = "true";
+
+                    window.location = baseUrl + "admin-c#/home";
+
+                });
+
+            }
+        };
+
+        //angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
+
+        getEthnicities(true);
+        getSportsType(true);
+        getAvailableStates(true);
+        getCoachInfo();
+
+        $scope.$watch('_info.Gender', function (newVal, oldVal) {
+            if (newVal === 'M') {
+                $('.female').removeClass('female1');
+
+                $('.male').addClass('male1');
+            }
+            else {
+                $('.male').removeClass('male1');
+                $('.female').addClass('female1');
+            }
+        });
+
+    }]);
+
+
+</script>

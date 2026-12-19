@@ -1,0 +1,95 @@
+﻿<style>
+    table {
+        border-collapse: collapse;
+        border-spacing: 0;
+        width: 100%;
+        border: 1px solid #ddd;
+    }
+
+    th, td {
+        border: none;
+        text-align: left;
+        padding: 8px;
+    }
+
+    /*tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }*/
+</style>
+
+
+
+<div class="main-content" ng-controller="LocationCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Event Locations</h1>
+        </div>
+    </div>
+
+    <div class="clearfix">
+        <div class="col-xs-12">
+
+            <div class="row">
+                <div class="col-xs-8 col-xxs-12">
+                    <div class="search-all input-group pro-info-field pull-left" style="width:380px">
+                        <input class="form-control" ng-model="_searchLocation" placeholder="Location Name" ng-enter="getListOfLocation()" style="width:100% !important;">
+                        <span class="input-group-btn">
+                            <button class="btn btn-submit mero-bttn" type="button" ng-click="getListOfLocation()"><i class="fa fa-search"></i></button>
+                        </span>
+                    </div>
+                    <div style="width:250px;margin-left: 40px;min-height:34px; line-height:2;" class="pull-left">
+                        <input type="checkbox" class="k-checkbox" ng-model="_showAllLocation" id="_showAllLocation" ng-change="getListOfLocation()" />
+                        <label class="k-checkbox-label" for="_showAllLocation">Show All Locations</label>
+                    </div>
+                </div>
+                <div class="col-xs-4 col-xxs-12">
+                    <button class="btn btn-add pull-right" ng-click="addNewLocation()"><i class="fa fa-plus"></i> Add Location</button>
+                </div>                
+            </div>
+            <div class="clearfix"></div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered gridTableMimic">
+                    <thead>
+                        <tr style="border-bottom:2px solid gray;">
+                            <th>Location Name</th>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>Address</th>
+                            <th permission-check permission-name="rentalreservation">Activity Areas</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="L in LocationList track by $index">
+                            <td width="300">{{L.LocationName}}</td>
+                            <td width="220">{{L.City}}</td>
+                            <td width="220">{{L.StateName}}</td>
+                            <td width="220">{{L.Street1}}</td>
+                            <td width="200" permission-check permission-name="rentalreservation">
+                                <span class="hover-link" ng-show="L.AllowStation" ng-click="_viewStationsByLocation(L.LocationId)">
+                                    <span>Manage Activity Areas</span>
+                                    <span>({{L.StationCount}})</span>
+                                </span>
+                            </td>
+                            <td width="200">
+                                <i class="fa fa-pencil" ng-click="editLocation(L.LocationId)"> Edit </i>
+                                <i class="fa fa-trash" ng-click="deleteLocation(L.LocationId)"> Delete</i>
+                            </td>
+                        </tr>
+                        <tr ng-show="LocationList.length==0">
+                            <td colspan="10">Location not found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- add/edit location slider -->
+    <!--<ng-include-partial src='AngularApp/src/CommonUser/views/saveLocationSlider.html'></ng-include-partial>-->
+
+    <!-- station slider -->
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/OrgStation/orgStationListSlider.html'></ng-include-partial>
+
+</div>

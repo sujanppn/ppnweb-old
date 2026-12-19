@@ -1,0 +1,39 @@
+﻿
+<div id="ReservationPaymentRefundSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">{{rs_refund.ReservationTitle}}</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="ReservationPaymentRefundSliderCompExp" ng-click="ReservationPaymentRefundSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="ReservationPaymentRefundSliderCloseBtn" ng-click="ReservationPaymentRefundSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="ReservationPaymentRefundSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <center>
+                    <br /> <h4>{{rs_refund.UserFullName}}</h4>
+                </center>
+                <br />
+                <center>
+                    <div class="col-md-4"></div>
+                    <div class="col-md-4">
+                        <label>Refund Amount <span class="fs-16">($)</span></label>
+                        <input type="text" class="form-control text-center" ng-model="rs_refund.Amount" readonly />
+                    </div>
+                    <div class="col-md-4"></div>
+                    <div class="clearfix"></div>
+                </center>
+            </div>
+            <br />
+            <center>
+                <button class="btn btn-save" ng-click="refundReservationPayment()" style="float:none;">Submit</button>
+            </center>
+        </div>
+    </div>
+</div>

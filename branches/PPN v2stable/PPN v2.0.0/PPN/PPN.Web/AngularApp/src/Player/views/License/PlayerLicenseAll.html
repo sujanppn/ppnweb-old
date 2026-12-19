@@ -1,0 +1,106 @@
+﻿<style>
+    .license-purchase__type-date {
+        line-height: 21px;
+        color: #989898;
+    }
+
+    .license-purchase__amount-basis {
+        line-height: 30px;
+    }
+
+    .license-purchase {
+        background: #fafafa;
+        margin-left: 3px;
+        padding: 15px;
+        border-radius: 4px;
+        border: 1px solid #c3ccd2;
+        border-left: none;
+        margin-bottom: 17px;
+        position: relative;
+    }
+
+    .license-purchase-wrapper {
+        /*background: #3e93c9;*/
+        background: #ff8c21;
+        border-radius: 4px;
+        padding: 0px;
+    }
+
+    .license-purchase__cancel {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+    }
+
+    .license-purchase__date {
+        color: #ef2a1c;
+    }
+
+    .license-purchase__change {
+        font-size: 11px;
+        padding: 5px;
+        border: 1px solid #3e93c9;
+        color: #3e93c9;
+        border-radius: 4px;
+        line-height: 11px;
+    }
+</style>
+
+<div ng-controller="PlayerLicenseAllCtrl">
+
+    <div class="main-content" ng-cloak>
+        <div class="container-fluid">
+            <div class='r-below-header clearfix'>
+                <div class='col-xs-12 r-page-title'>
+                    <h1>Player License</h1>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="clearfix">
+                        <div class="col-xs-12">
+                            <div class="row">
+                                <div class="col-xs-12 text-right">
+                                    <a class="btn btn-add pull-left" href="javascript:void(0);" ng-click="openLicenseAddSlider();">ADD License</a>
+                                </div>
+                                <br /><br />
+                            </div>
+                            <ng-include-partial src="AngularApp/src/Player/views/License/PlayerLicenseAddSlider.html"></ng-include-partial>
+                            <ng-include-partial src="AngularApp/src/Player/views/License/organizationChangeSlider.html"></ng-include-partial>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="license-purchase-wrapper" ng-repeat="item in licenseAllViewObj.ListLicense track by $index">
+                        <div class="license-purchase highlight-div">
+                            <div class="license-purchase__org clearfix margin-bottom-5">
+                                <span class="pull-left nTitle margin-right-10" ng-if="item.OrganizationName">{{item.OrganizationName}}</span>
+                                <span class="pull-left hover-link nTitle fs-16" ng-if="!item.OrganizationName" ng-click="changeOrganization(item,'set')">Set Organization</span>
+                                <span class="pull-left license-purchase__change do-hover" ng-if="item.OrganizationName && item.IsCancelled!=1" ng-click="changeOrganization(item)">Change</span>
+                            </div>
+                            <div class="clearfix license-purchase__type-date">
+                                <div class="license-purchase__type pull-left margin-right-20">{{item.LicenseTypeName}}</div>
+                                <div class="license-purchase__date pull-left"><span class="pull-left fs-13">{{item.IssueDate|date:'MM/dd/yyyy':'UTC'}}</span><span class="margin-left-5 margin-right-5 pull-left"> - </span><span class="pull-left fs-13">{{item.ExpiryDate|date:'MM/dd/yyyy':'UTC'}}</span></div>
+                            </div>
+                            <div class="clearfix license-purchase__amount-basis">
+                                <div class="license-purchase__amount pull-left fs-20 margin-right-5"><strong>{{item.LicenseFee|currency}}</strong> </div>
+                                <div class="license-purchase__basis pull-left fs-18" style="margin-top:2px;">/ {{item.PaymentFrequency}} </div>
+                            </div>
+                            <div class="license-purchase__cancel" ng-if="item.IsCancelled!=1 && item.OrganizationName">
+                                <i class="fa fa-times fs-20 do-hover" ng-click="cancelLicense(item.LicenseId)"></i>
+                            </div>
+                            <div class="license-purchase__cancel" ng-if="item.IsCancelled==1">
+                                <span style="color:red;">Cancelled</span>
+                            </div>
+                            <div class="nTitle" ng-if="!licenseAllViewObj.ListLicense.length">License not found.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

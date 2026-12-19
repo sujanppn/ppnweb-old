@@ -1,0 +1,542 @@
+﻿
+<style>
+    .btn {
+        width: 100% !important;
+        min-height: 34px;
+        margin-bottom: 15px;
+        /*background: #ff8c21 !important;
+        color: #fff;*/
+        text-transform: capitalize;
+        border: none !important;
+        display: table-cell;
+        vertical-align: middle;
+        white-space: normal;
+        line-height: 13px;
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    .linked-event-detail > .linked-event {
+        border-bottom: 1px solid #e7e7e7;
+        padding-bottom: 5px;
+        padding-top: 5px;
+        border-top: 2px solid #fff;
+    }
+
+        .linked-event-detail > .linked-event:last-child {
+            border-bottom: none !important;
+        }
+
+    .select-all-linked-event {
+        width: 100%;
+        padding-left: 0;
+    }
+
+    /*New Style CSS*/
+
+    label{
+        font-weight:700;
+    }
+    .event-status{
+        background:none;
+    }
+    .event-status > div > span {
+        color: #3ab54a;
+    }
+    /*.btn-cancel {
+        background-color: #f0ad4e;
+        border-color: #f0ad4e;
+    }
+    .btn-cancel:hover {
+        background-color: #d58512;
+        border-color: #985f0d;
+    }*/
+	
+	.description-wrapper pre {
+       word-wrap: break-word;
+	   word-break: break-word;
+   }
+</style>
+
+<div ng-controller="MvEventDetailCtrl" class="web-view" ng-cloak>
+    <div class="col-xs-12 mv-web-top-nav">
+        <div class="clearfix" ng-click="goToNetiveApp()">
+            <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+            <div class="pull-left"><span class="fs-18"><b>Event Detail</b></span></div>
+        </div>
+    </div>
+    <!--<div ng-if="isEventDetails">-->
+    <div ng-if="isEventDetails" style="padding-top: 55px;">
+        <div style="background: #F8F9F9; box-shadow: 0px 2px 5px #ccc; ">
+            <div class="form-group">
+                <div class="scheduler-event-info clearfix">
+                    <div class="schEvtInfo-header">
+                        <div class="schEvtInfo-header-wrapper">
+                            <div ng-if="_eventDetail.EventImage !='' && _eventDetail.EventImage!=null">
+                                <img resize-srccrop resizewidth="400" resizeheight="140" srcimage="{{_eventDetail.EventImage}}" />
+                            </div>
+                            <div class="event-status">
+                                <div>Status</div>
+                                <span><i class="fa fa-fw  fa-info-circle margin-left-0 margin-right-0" aria-hidden="true"></i></span>
+                                <div class="info" ng-if="_eventDetail.FeeAmount>0">
+                                    <span ng-if="_eventDetail.PaidForEvent==true">
+                                        {{(_eventDetail.AcceptType=='A' || _eventDetail.AcceptType=='S')?'Signup & Paid': _eventDetail.AcceptType=='W' ? 'In waiting list': _eventDetail.AcceptType=='I'?'Need more info': ''}}
+                                    </span>
+                                    <span ng-if="_eventDetail.PaidForEvent!=true">
+                                        {{(_eventDetail.AcceptType=='A' || _eventDetail.AcceptType=='S')?'Signed up but not paid': _eventDetail.AcceptType=='W' ? 'In waiting list': _eventDetail.AcceptType=='I'?'Need more info': ''}}
+                                    </span>
+                                    <span ng-if="_eventDetail.EventAcceptedFlag!=true && _eventDetail.PaidForEvent==true">Paid</span>
+                                </div>
+                                <div ng-if="_eventDetail.FeeAmount<=0">
+                                    <span class="info">
+                                        {{(_eventDetail.AcceptType=='A' || _eventDetail.AcceptType=='S')?'Signed up': _eventDetail.AcceptType=='W' ? 'In waiting list': _eventDetail.AcceptType=='I'?'Need more info': ''}}
+                                    </span>
+                                </div>
+                                <div ng-if="_eventDetail.AcceptType==''">
+                                    <span ng-if="_eventDetail.EventAcceptedFlag!=true && _eventDetail.PaidForEvent!=true">
+                                        New
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix">
+                            <div class="inline-block sltw-orglogo">
+                                <img ng-src="{{ _eventDetail.OrganizationLogo ? _eventDetail.OrganizationLogo : dummyOrgLogoURLForReadOnly }}" alt="org logo" />
+                            </div>
+                            <div class="inline-block sltw-title margin-left-10">
+                                <h3 class=" margin-top-5 margin-bottom-0">
+                                    <span class="inline-block text-capitalize"> {{_eventDetail.EventTitle}} </span>
+                                    <span class="form-group margin-bottom-0 inline-block" attri='high' ng-if="_eventDetail.ImportanceLevel =='H'" style="margin-left:5px;font-size:12px;">
+                                        (<i class="fa fa-fw fa-exclamation" style="color: #FF5F00; margin: 0;"></i>)
+                                    </span>
+                                    <span class="form-group margin-bottom-0 inline-block" attri='low' ng-if="_eventDetail.ImportanceLevel =='L'" style="margin-left: 5px;font-size: 12px;">
+                                        (<i class="fa fa-fw fa-arrow-down" style="color: #3E94C9; margin: 0;"></i>)
+                                    </span>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="schEvtInfo-body fs-13 padding-10">
+                        <!--<div class="clearfix">
+                            <div class="pull-left"><i class="fa fa-fw fa-clock-o margin-left-0" aria-hidden="true"></i></div>
+                            <div class="pull-left">
+                                <span class="info" ng-if="_eventDetail.EventDate==''">{{_eventDetail.StartDateWithTimeZone | date: 'MMM dd, yyyy'}} - {{_eventDetail.EndDateWithTimeZone | date: 'MMM dd, yyyy'}}</span>
+                                <span ng-if="_eventDetail.EventDate" class="info">{{_eventDetail.EventDate | date: 'MMM dd, yyyy': 'UTC'}}</span>
+                                <span class="info" ng-if="_eventDetail.AllDayFlag != true && _eventDetail.EventDate"> at {{_eventDetail.StartDateWithTimeZone | date: 'hh:mm a' : 'UTC'}} - {{_eventDetail.EndDateWithTimeZone | date: 'hh:mm a' : 'UTC'}}</span>
+                                <span class="info" ng-if="_eventDetail.AllDayFlag != true && _eventDetail.EventDate==''"> at {{_eventDetail.StartDateWithTimeZone | date: 'hh:mm a' : 'UTC'}}</span>
+                                <span class="info">({{_eventDetail.TimeZoneShortName}})</span>
+                            </div>
+                        </div>-->
+
+                        <div class="clearfix">
+                            <div>
+                                <label class="margin-bottom-0">
+                                    <i class="fa fa-fw fa-trophy  margin-left-0" aria-hidden="true"></i>Season :
+                                </label>
+                                <span class="ng-binding"> {{_eventDetail.SeasonName}}  </span>
+                            </div><br />
+                            <div class="pull-left"><i class="fa fa-fw fa-clock-o margin-left-0" aria-hidden="true"></i></div>
+                            <div class="pull-left">
+                                <span class="info" ng-if="_eventDetail.EventDate==''">{{_eventDetail.StartDateWithTimeZone | date: 'MMM dd, yyyy' : 'UTC'}} - {{_eventDetail.EndDateWithTimeZone | date: 'MMM dd, yyyy' : 'UTC'}}</span>
+                                <span ng-if="_eventDetail.EventDate" class="info">{{_eventDetail.EventDate | date: 'MMM dd, yyyy': 'UTC'}}</span>
+                                <span class="info" ng-if="_eventDetail.AllDayFlag != true && _eventDetail.EventDate"> at {{_eventDetail.StartDateWithTimeZone | date: 'hh:mm a' : 'UTC'}} - {{_eventDetail.EndDateWithTimeZone | date: 'hh:mm a' : 'UTC'}}</span>
+                                <span class="info" ng-if="_eventDetail.AllDayFlag != true && _eventDetail.EventDate==''"> at {{_eventDetail.StartDateWithTimeZone | date: 'hh:mm a' : 'UTC'}}</span>
+                                <span class="info" title="{{_eventDetail.TimeZoneDisplayName}}">({{_eventDetail.TimeZoneShortName}})</span>
+                            </div>
+                        </div>
+                        <div ng-if="_eventDetail.Location"><span class="info"><b><a class="hover-link" ng-href="https://maps.google.com/maps/?q={{_eventDetail.LocationForMap}}" target="_blank"><i class="fa fa-fw fa-map-marker margin-left-0" aria-hidden="true"></i>{{_eventDetail.Location}}</a></b></span></div>
+                        <div ng-if="_eventDetail.TournamentUrl">
+                            <span class="info"><b><a class="hover-link" ng-href="{{_eventDetail.TournamentUrl}}" target="_blank"><i class="fa fa-fw fa-globe margin-left-0 fs-13" aria-hidden="true"></i> Go to tournament page</a></b></span>
+                        </div>
+                        <div ng-if="_eventDetail.EventDocument">
+                            <span class="info" ng-click="viewEventDoc(_eventDetail.EventDocument)"><b><a class="hover-link" href="javascript:void(0)" target="_blank"><i class="fa fa-fw fa-download margin-left-0 fs-13" aria-hidden="true"></i>Download file</a></b></span>
+                        </div>
+                        <!--<div class="clearfix" ng-show="_eventDetail.EventDocument">
+                            <span class="pull-left"><i class="fa fa-fw fa-download margin-left-0 fs-13" aria-hidden="true"></i></span>
+                            <span class="text-blue pull-left margin-right-5 ng-binding"> {{_eventDetail.EventTitle}} (file)</span>
+                        </div>-->
+                    </div>
+                    <div class="bg-color-div">
+                        <div class="schEvtInfo-body margin-bottom-10 schedule-by-wrapper">
+                            <div class="clearfix">
+                                <div class="fs-13 info">Scheduled By <span style="font-weight: 400;"> {{_eventDetail.OwnerFullName}}</span>    <span class="info" style="color: #3E94C9;" ng-show="_eventDetail.OwnerOrganizationName"> ({{_eventDetail.OwnerOrganizationName}})</span></div>
+                            </div>
+                        </div>
+                        <!--<div class="schEvtInfo-price" ng-if="_eventDetail.IsSignUpRequired==true && _eventDetail.FeeAmount>0 && _eventDetail.PaidForEvent!=true">
+                            <div class="clearfix">
+                                <label class="margin-bottom-0">Event Fee</label>
+                                <span>  ${{_eventDetail.FeeAmount | number:2}}</span>
+                            </div>
+                            <div class="clearfix">
+                                <label class="margin-bottom-0">
+                                    <span ng-if="_eventDetail.CreditCardFeesByInvitee && (_eventDetail.WillPayByCash != 1)">Credit card processing</span>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && (_eventDetail.WillPayByCash != 1) && _eventDetail.CreditCardFeesByInvitee"> and </span>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.WillPayByCash != 1 ">Transaction fee</span>
+                                </label>
+                                <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> {{(_eventDetail.TransactionFee + _eventDetail.CreditCardFee ) | currency}}</span>
+                                <span ng-if="_eventDetail.TransactionFeesByInvitee && !_eventDetail.CreditCardFeesByInvitee"> {{_eventDetail.TransactionFee | currency}}</span>
+                                <span ng-if="_eventDetail.CreditCardFeesByInvitee && (_eventDetail.WillPayByCash != 1) && !_eventDetail.TransactionFeesByInvitee"> {{_eventDetail.CreditCardFee | currency}}</span>
+                            </div>
+                            <div class="clearfix margin-top-5">
+                                <label class="fs-16">Total Fee</label>
+                                <span class="fs-16"><b> ${{_eventDetail.CheckOutPrice | number:2}}</b></span>
+                            </div>
+                        </div>-->
+                        <div ng-if="_eventDetail.IsSeriesIndividual!=true">
+                            <div class="schEvtInfo-price" ng-if="_eventDetail.IsSignUpRequired==true && _eventDetail.FeeAmount>0 && _eventDetail.PaidForEvent!=true">
+                                <div class="clearfix">
+                                    <label class="margin-bottom-0">Event Fee</label>
+                                    <span> {{_eventDetail.FeeAmount | currency}}</span>
+                                </div>
+                                <div class="clearfix" ng-if="_eventDetail.WillPayByCash != 1">
+                                    <label class="margin-bottom-0">
+                                        <span ng-if="_eventDetail.CreditCardFeesByInvitee">Credit card processing</span>
+                                        <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> and </span>
+                                        <span ng-if="_eventDetail.TransactionFeesByInvitee">Transaction fee</span>
+                                    </label>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> {{(_eventDetail.TransactionFee + _eventDetail.CreditCardFee ) | currency}}</span>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && !_eventDetail.CreditCardFeesByInvitee"> {{(_eventDetail.TransactionFee) | currency}}</span>
+                                    <span ng-if="_eventDetail.CreditCardFeesByInvitee && !_eventDetail.TransactionFeesByInvitee"> {{(_eventDetail.CreditCardFee ) | currency}}</span>
+                                </div>
+                                <div class="clearfix margin-top-5">
+                                    <label class="fs-16">Total Fee</label>
+                                    <span class="fs-16"><b> {{_eventDetail.CheckOutPrice | currency}}</b></span>
+                                </div>
+                            </div>
+                            <div class="schEvtInfo-body" ng-if="_eventDetail.IsSignUpRequired==true && _eventDetail.FeeAmount>0 && _eventDetail.PaidForEvent==true">
+                                <div class="clearfix">
+                                    <label class="fs-25">Amount paid</label>
+                                    <div class="fs-25 clearfix  text-red"><b class="pull-left"> {{_eventDetail.CheckOutPrice | currency}}</b></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="_eventDetail.IsSeriesIndividual==true && _eventDetail.SingleFeeForGroupEvent!=true ">
+                            <!--<h4>
+                                Please login ppnsports.com to sign up for this event.
+                                {{_eventDetail.IsSignUpRequired}} --  {{ _selectedGroupEvents.length}} -- {{groupEventFee}}
+                            </h4>-->
+                            <div class="schEvtInfo-price" ng-if="_eventDetail.IsSignUpRequired==true && _selectedGroupEvents.length && groupEventFee>0">
+                                <div class="clearfix">
+                                    <label class="margin-bottom-0">Event Fee</label>
+                                    <span> {{groupEventFee | currency}}</span>
+                                </div>
+                                <div class="clearfix" ng-if="_selectedGroupEvents[0].WillPayByCash != 1">
+                                    <label class="margin-bottom-0">
+                                        <span ng-if="_eventDetail.CreditCardFeesByInvitee">Credit card processing</span>
+                                        <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> and </span>
+                                        <span ng-if="_eventDetail.TransactionFeesByInvitee">Transaction fee</span>
+                                    </label>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> {{(_groupFeeSummary.TransactionFee + _groupFeeSummary.CreditCardFee ) | currency}}</span>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && !_eventDetail.CreditCardFeesByInvitee"> {{_groupFeeSummary.TransactionFee | currency}}</span>
+                                    <span ng-if="_eventDetail.CreditCardFeesByInvitee && !_eventDetail.TransactionFeesByInvitee"> {{(_groupFeeSummary.CreditCardFee ) | currency}}</span>
+                                </div>
+                                <div class="clearfix margin-top-5">
+                                    <label class="fs-16">Total Fee</label>
+                                    <span class="fs-16"><b> {{_groupFeeSummary.AttendeesTotalFee | currency}}</b></span>
+                                </div>
+                            </div>
+                            <hr ng-if="_eventDetail.TotalPaidAmount!=null && _eventDetail.TotalPaidAmount>0" />
+                            <div class="schEvtInfo-body" ng-if="_eventDetail.TotalPaidAmount!=null && _eventDetail.TotalPaidAmount>0">
+                                <div class="clearfix">
+                                    <label class="fs-25">Amount paid</label>
+                                    <div class="fs-25 clearfix  text-red"><b class="pull-left"> {{_eventDetail.TotalPaidAmount | currency}}</b></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-------->
+                        <div ng-if="_eventDetail.IsSeriesIndividual==true && _eventDetail.SingleFeeForGroupEvent==true ">
+                            <div class="schEvtInfo-price" ng-if="_eventDetail.IsSignUpRequired==true && _eventDetail.FeeAmount>0 && _eventDetail.PaidForEvent!=true">
+                                <div class="clearfix">
+                                    <label class="margin-bottom-0">Event Fee</label>
+                                    <span> {{_eventDetail.FeeAmount | currency}}</span>
+                                </div>
+                                <div class="clearfix" ng-if="_eventDetail.WillPayByCash != 1">
+                                    <label class="margin-bottom-0">
+                                        <span ng-if="_eventDetail.CreditCardFeesByInvitee">Credit card processing</span>
+                                        <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> and </span>
+                                        <span ng-if="_eventDetail.TransactionFeesByInvitee">Transaction fee</span>
+                                    </label>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> {{(_eventDetail.TransactionFee + _eventDetail.CreditCardFee ) | currency}}</span>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && !_eventDetail.CreditCardFeesByInvitee"> {{(_eventDetail.TransactionFee) | currency}}</span>
+                                    <span ng-if="_eventDetail.CreditCardFeesByInvitee && !_eventDetail.TransactionFeesByInvitee"> {{(_eventDetail.CreditCardFee ) | currency}}</span>
+                                </div>
+                                <div class="clearfix margin-top-5">
+                                    <label class="fs-16">Total Fee</label>
+                                    <span class="fs-16"><b> {{_eventDetail.CheckOutPrice | currency}}</b></span>
+                                </div>
+                            </div>
+                            <div class="schEvtInfo-body" ng-if="_eventDetail.IsSignUpRequired==true && _eventDetail.FeeAmount>0 && _eventDetail.PaidForEvent==true">
+                                <div class="clearfix">
+                                    <label class="fs-25">Amount paid</label>
+                                    <div class="fs-25 clearfix  text-red"><b class="pull-left"> {{_eventDetail.CheckOutPrice | currency}}</b></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center read-only-btn-set clearfix padding-15" style="visibility:hidden">
+                    <div class="padding-top-15">
+                        <ng-include-partial src="MobileViewAngularApp/src/MobileView/views/MvSignupButtonCasePartial.html?v=1.1"></ng-include-partial>
+                        <div ng-if="_eventDetail.EventStatusName!= 'Cancelled'">
+                            <!--Player Take a survey  Button-->
+                            <div ng-if="isPlayer">
+                                <div ng-if="_eventDetail.IsSignUpRequired==true">
+                                    <div ng-if="_eventDetail.EventAcceptedFlag==true && _eventDetail.SurveyId>0">
+                                        <button id="btnOpenSurvey" ng-click="_openSurveyForm(_eventDetail.SurveyId, _eventDetail.EventMetaId, _eventDetail.EventTitle)"
+                                                class="btn btn-primary" ng-if="_eventDetail.SurveyStatus!=true" style="min-width:140px; float:left;">
+                                            Take survey
+                                        </button>
+                                        <button id="btnOpenSurvey" ng-click="_openSurveyForm(_eventDetail.SurveyId, _eventDetail.EventMetaId, _eventDetail.EventTitle)"
+                                                class="btn btn-primary" ng-if="_eventDetail.SurveyStatus==true" style="min-width:140px; float:left;">
+                                            Re-take survey
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div ng-if="_eventDetail.IsSignUpRequired!=true">
+                                    <div ng-if="_eventDetail.SurveyId>0">
+                                        <button id="btnOpenSurvey" ng-click="_openSurveyForm(_eventDetail.SurveyId, _eventDetail.EventMetaId, _eventDetail.EventTitle)"
+                                                class="btn btn-primary" ng-if="_eventDetail.SurveyStatus!=true" style="min-width:140px; float:left;">
+                                            Take survey
+                                        </button>
+                                        <button id="btnOpenSurvey" ng-click="_openSurveyForm(_eventDetail.SurveyId, _eventDetail.EventMetaId, _eventDetail.EventTitle)"
+                                                class="btn btn-primary" ng-if="_eventDetail.SurveyStatus==true" style="min-width:140px; float:left;">
+                                            Re-take survey
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!--End Player Take a survey  Button-->
+                            <!--Player Execute Program Button-->
+                            <div ng-if="isProgramExecuteEnabled && isPlayer">
+                                <button class="btn btn-primary" style="height:34px;" ng-if="programStatus=='N'"
+                                        ng-click="executeProgram(_eventDetail.EventMetaId, _eventDetail.ProgramTemplateId)">
+                                    Execute program
+                                </button>
+                            </div>
+                            <div ng-if="isProgramExecuteEnabled && isPlayer">
+                                <button class="btn btn-primary btn-save" style="height:34px;" ng-if="programStatus=='S'"
+                                        ng-click="executeProgram(_eventDetail.EventMetaId, _eventDetail.ProgramTemplateId)">
+                                    Continue executing (Partially Completed)
+                                </button>
+                            </div>
+                            <!--End Player Execute Program Button-->
+
+                            <button class="btn btn-primary btn-save" style="height:34px;" ng-if="isProgramExecuteEnabled && programStatus=='C' &&_eventDetail.EventType=='Program'"
+                                    ng-click="executeProgram(_eventDetail.EventMetaId, _eventDetail.ProgramTemplateId,'ViewProgram')">
+                                View Program
+                            </button>
+
+                            <!--Coach Execute Program Button-->
+                            <div ng-if="isProgramExecuteEnabled && isCoach">
+                                <button class="btn btn-primary btn-save" style="height:34px;" ng-if="programStatus=='N'"
+                                        ng-click="executeProgram(_eventDetail.EventMetaId, _eventDetail.ProgramTemplateId)">
+                                    Execute program
+                                </button>
+                            </div>
+                            <div ng-if="isProgramExecuteEnabled && isCoach">
+                                <button class="btn btn-save" style="height:34px;" ng-if="programStatus=='S'"
+                                        ng-click="executeProgram(_eventDetail.EventMetaId, _eventDetail.ProgramTemplateId)">
+                                    Continue executing (Partially Completed)
+                                </button>
+                            </div>
+                            <!--End Coach Execute Program Button-->
+                            <!--Coach Take a survey Button-->
+
+                           
+
+                            <div class="inline-block padding-top-15 " 
+                                 ng-if="isCoach && (isCoachAdmin||isCoachExecutive ) && _eventDetail.EventStatusName == 'Scheduled && _eventDetail.SurveyId>0'">
+                                <button id="btnOpenSurvey" ng-click="_openSurveyForm(_eventDetail.SurveyId, _eventDetail.EventMetaId, _eventDetail.EventTitle)"
+                                        class="btn" ng-class="_eventDetail.SurveyStatus==true?'btn-cancel':'btn-primary'">
+                                    View survey
+                                </button>
+                            </div>
+
+                            <!--Coach Take Attendance and View Attendance Button-->
+
+                            <button class="btn btn-save" style="width:100%;height:34px;"
+                                    ng-click="takeAttendance()" ng-if="_eventDetail.CheckAttendance == true && isCoach && (isCoachAdmin||isCoachExecutive )">
+                                Take Attendance
+                            </button>
+                            <button class="btn btn-save" style="width:100%;height:34px;"
+                                    ng-click="viewAttendance()" ng-if="isCoach && (isCoachAdmin||isCoachExecutive )">
+                                View Attendance
+                            </button>
+                            <!-- End Coach Take Attendance and View Attendance Button-->
+
+                        </div>
+                        <div class="inline-block" ng-if="_eventDetail.EventStatusName!= 'Scheduled' ">
+                            <label class="pull-right"> This is {{_eventDetail.EventStatusName}} Event</label>
+                        </div>
+                    </div>
+                </div>
+                <!--for linked events-->
+                <div class="margin-bottom-15" ng-if="_eventDetail.IsSeriesIndividual==true && _eventDetail.SingleFeeForGroupEvent!=true && _eventDetail.EventList.length>1">
+                    <div class="nTitle">
+                        <span>Events</span><br>
+                        <span style="font-weight: normal; font-size: 12px; text-transform: none;"> (Select events to signup)</span>
+                    </div>
+                    <hr class="margin-top-0 margin-bottom-10" />
+                    <div class="clearfix padding-10 padding-bottom-0 pull-left select-all-linked-event">
+                        <input type="checkbox" class="k-checkbox cursorPointer" id="select-all-grp-events" ng-model="isGrpEvtAllSelected" ng-change="onGroupEventSelectAll(_eventDetail.EventList)" />
+                        <label class="k-checkbox-label cursor-pointer" for="select-all-grp-events">Select All</label><br />
+                        <hr class="margin-0" />
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="linked-events-wrapper">
+                        <div class="linked-event clearfix" ng-repeat="evt in _eventDetail.EventList track by $index">
+                            <div class="clearfix">
+                                <div ng-if="evt.EventAcceptedFlag!=true && evt.PaidForEvent!=true && evt.QuotaLimitReached!=true">
+                                    <input type="checkbox" class="k-checkbox cursorPointer" id="grp-event-{{evt.EventMetaId}}" ng-model="evt.IsGrpEvtSelected" ng-change="onGroupEventSelect(evt)" />
+                                    <label class="k-checkbox-label hover-link margin-bottom-0" for="grp-event-{{evt.EventMetaId}}" style="max-width:77%">{{evt.EventTitle}}</label>
+                                    <span class="pull-right" ng-if="evt.EventFee"><b> {{evt.EventFee | currency}}</b></span>
+                                </div>
+                                <div ng-if="evt.EventAcceptedFlag==true || evt.PaidForEvent==true || evt.QuotaLimitReached==true" style="padding-left: 20px;">
+                                    <label class="hover-link margin-bottom-0" for="grp-event-{{evt.EventMetaId}}" style="max-width:77%">{{evt.EventTitle}}</label>
+                                    <span class="pull-right" ng-if="evt.EventFee"><b> {{evt.EventFee | currency}}</b></span>
+                                </div>
+                                <div class="clearfix">
+                                    <div class="info pull-left fs-12 margin-bottom-5" style="margin-left:20px;min-width:152px">
+                                        {{evt.StartDateWithTimeZone | date: 'EEE, MMM dd, yyyy hh:mm a' : 'UTC'}}
+                                    </div>
+                                    <div class="info pull-left fs-12 margin-left-15" style="margin-top:-4px">
+                                        <span class="info" ng-if="evt.EventFee>0">
+                                            <span class="label label-success" ng-if="evt.EventAcceptedFlag==true && evt.PaidForEvent==true">Signup & Paid</span>
+                                            <span class="label label-warning" ng-if="evt.EventAcceptedFlag==true && evt.PaidForEvent!=true">Signed up but not paid</span>
+                                            <span class="label label-warning" ng-if="evt.EventAcceptedFlag!=true && evt.PaidForEvent==true">Paid but not signed up</span>
+                                            <span class="label label-default" ng-if="evt.EventAcceptedFlag!=true && evt.PaidForEvent!=true && evt.AcceptType=='I'">Need nore info</span>
+                                        </span>
+                                        <span ng-if="evt.EventFee<=0">
+                                            <span class="label label-success" ng-if="evt.EventAcceptedFlag==true">Signed up</span>
+                                        </span>
+                                        <span ng-if="evt.AcceptType==''">
+                                            <span class="label label-info" ng-if="evt.EventAcceptedFlag!=true && evt.PaidForEvent!=true">New</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix mb-main-btn">
+                                <div class="info fs-12 margin-left-15" ng-if="evt.EventAcceptedFlag==true">
+                                    <button class="btn btn-cancel" style="min-width: 140px; font-size: 10px;" ng-click="cancelEvent('S', evt.EventMetaId)" id="cancelSignUp">CANCEL YOUR SIGN UP</button>
+                                </div>
+                                <div class="info fs-12 margin-left-15" ng-if="evt.EventAcceptedFlag!=true && evt.PaidForEvent==true">
+                                    <button class="btn btn-primary" style="min-width: 140px; font-size: 10px;" ng-click="joinEvent('S', evt.EventMetaId)" id="btnSignUp">SIGN UP</button>
+                                </div>
+                                <div class="info fs-12 margin-left-15" ng-if="evt.QuotaLimitReached==true">
+                                    <button class="btn btn-primary" style="min-width: 140px; font-size: 10px;" ng-click="joinEvent('W', evt.EventMetaId)" id="btnSignUp">SIGN UP FOR WAITING LIST</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="linked-event-detail padding-10 margin-bottom-15" ng-if="_eventDetail.IsSeriesIndividual==true && _eventDetail.SingleFeeForGroupEvent==true && _eventDetail.EventList.length>1">
+                    <div class="nTitle">
+                        <span>Events</span><br>
+                        <span style="font-weight: normal; font-size: 12px; text-transform: none;">(Select events to signup)</span>
+                    </div>
+                    <hr class="margin-top-0 margin-bottom-10" />
+                    <div class="clearfix padding-10 padding-bottom-0 pull-left select-all-linked-event">
+                        <input type="checkbox" class="k-checkbox cursorPointer" id="select-all-grp-events" ng-model="isGrpEvtAllSelected" ng-change="onGroupEventSelectAll(_eventDetail.EventList)" />
+                        <label class="k-checkbox-label cursor-pointer" for="select-all-grp-events">Select All</label><br />
+                        <hr class="margin-0" />
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="linked-events-wrapper">
+                        <div class="linked-event clearfix" ng-repeat="evt in _eventDetail.EventList track by $index">
+                            <div class="clearfix">
+                                <div ng-if="evt.EventAcceptedFlag!=true && evt.QuotaLimitReached!=true">
+                                    <input type="checkbox" class="k-checkbox cursorPointer" id="grp-event-{{evt.EventMetaId}}" ng-model="evt.IsGrpEvtSelected" ng-change="onGroupEventSelect(evt)" />
+                                    <label class="k-checkbox-label hover-link margin-bottom-0" for="grp-event-{{evt.EventMetaId}}" style="max-width:77%">{{evt.EventTitle}}</label>
+                                    <!--<span class="pull-right" ng-if="evt.EventFee"><b> {{evt.EventFee | currency}}</b></span>-->
+                                </div>
+                                <div class="clearfix">
+                                    <div class="info pull-left fs-12 margin-bottom-5" style="margin-left:20px;min-width:152px">
+                                        {{evt.StartDateWithTimeZone | date: 'EEE, MMM dd, yyyy hh:mm a' : 'UTC'}}
+                                    </div>
+                                    <div class="info pull-left fs-12 margin-left-15" style="margin-top:-4px">
+                                        <span class="info" ng-if="evt.EventFee>0">
+                                            <span class="label label-success" ng-if="evt.EventAcceptedFlag==true">Signed up</span>
+
+                                            <!--span class="label label-warning" ng-if="evt.EventAcceptedFlag==true && evt.PaidForEvent!=true">Signed up but not paid</span>
+                                            <span class="label label-warning" ng-if="evt.EventAcceptedFlag!=true && evt.PaidForEvent==true">Paid but not signed up</span>
+                                            <span class="label label-default" ng-if="evt.EventAcceptedFlag!=true && evt.PaidForEvent!=true && evt.AcceptType=='I'">Need nore info</span>-->
+                                        </span>
+                                        <span ng-if="evt.EventFee<=0">
+                                            <span class="label label-success" ng-if="evt.EventAcceptedFlag==true">Signed up</span>
+                                        </span>
+                                        <span ng-if="evt.AcceptType==''">
+                                            <span class="label label-info" ng-if="evt.EventAcceptedFlag!=true">New</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix mb-main-btn xs-pull-left">
+                                <div class="info fs-12 margin-left-15" ng-if="evt.EventAcceptedFlag==true">
+                                    <button class="btn btn-cancel" style="min-width: 140px; font-size: 10px;" ng-click="cancelEvent('S', evt.EventMetaId)" id="cancelSignUp">CANCEL YOUR SIGN UP</button>
+                                </div>
+                                <!--<div class="info fs-12 margin-left-15" ng-if="evt.EventAcceptedFlag!=true && evt.PaidForEvent==true">
+                                    <button class="btn btn-primary" style="min-width: 140px; font-size: 10px;" ng-click="joinEvent('S', evt.EventMetaId)" id="btnSignUp">SIGN UP</button>
+                                </div>-->
+                                <div class="info fs-12 margin-left-15" ng-if="evt.QuotaLimitReached==true">
+                                    <button class="btn btn-primary" style="min-width: 140px; font-size: 10px;" ng-click="joinEvent('W', evt.EventMetaId)" id="btnSignUp">SIGN UP FOR WAITING LIST</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="padding-15 description-div" ng-if="_eventDetail.Description !== ''">
+                    <div class="clearfix"><label>Description</label></div>
+                    <div class="description-wrapper">
+                        <pre></pre>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div ng-if="isEventFound == false" style="padding-top: 55px;">
+        <div class='r-below-header'>
+            <div class='col-xs-12 r-page-title'>
+                <h1>Event Not Found.</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //$(document).ready(function () {
+    //    setTimeout(function () {
+    //        var btnNo = $('.read-only-btn-set').find('.btn').length;
+    //        if (btnNo >= 2) {
+    //            $.each($('.read-only-btn-set').find('.btn'), function (k, v) {
+    //                if (k == 0) {
+    //                    $(this).css({ 'max-width': '48% !important', 'float': 'left' });
+    //                } else {
+    //                    $(this).css({ 'max-width': '48% !important', 'float': 'right' });
+    //                }
+    //                //console.log(k);
+    //                if (k == 1) {
+    //                    return false;
+    //                }
+    //            });
+    //        }
+    //        console.log(btnNo);
+    //    }, 2000);
+
+    //});
+
+    //function openUrl(a) {
+    //    try {
+    //        PPN.openLinkInDefBrowser(a);
+    //    } catch (e) {
+
+    //    }
+    //}
+
+
+</script>

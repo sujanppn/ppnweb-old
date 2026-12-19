@@ -1,0 +1,79 @@
+﻿<style>
+    .pro-info-field .multiSelect .button {
+        min-height: 34px !important;
+        padding-right: 18px;
+    }
+</style>
+<div id="OrgBankAccSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="OrgBankAccSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{accTitle}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveBankAcc()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="OrgBankAccSliderCompExp" ng-click="OrgBankAccSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="OrgBankAccSliderCloseBtn" ng-click="OrgBankAccSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="OrgBankAccSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+
+                <div class="modal-body pro-info-field">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label>Account Name<span style="color:red">*</span></label>
+                            <input type="text" class="form-control" placeholder="Bank Account Name" ng-model="_bankAcc.AccountName" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Account Number<span style="color:red">*</span></label>
+                            <input type="text" class="form-control" ng-model="_bankAcc.AccountNumber" placeholder="Bank Account Number" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Routing Number</label>
+                            <input type="text" class="form-control" ng-model="_bankAcc.RoutingNumber" placeholder="Routing Number (9 digit)" maxlength="9">
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Bank Name<span style="color:red">*</span></label>
+                            <input type="text" class="form-control" ng-model="_bankAcc.BankName" placeholder="Bank Name" required>
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label for="address1">Address<span style="color:red">*</span></label>
+                            <input type="text" class="form-control" placeholder="Street Address/P.O. Box" ng-model="_bankAcc.Address" name="address" required>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label for="city">City</label>
+                            <input type="text" class="form-control" placeholder="City" ng-model="_bankAcc.City" name="city">
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label for="country">Country</label>
+                            <select class="form-control" ng-model="_bankAcc.CountryId" ng-options="country.Id as country.Value for country in countryList" ng-change="onSelectedCountryChange(_bankAcc.CountryId)" name="country"></select>
+                        </div>
+                        <div class="clearfix visible-md visible-lg"></div>
+                        <div class="col-md-6 form-group">
+                            <label for="state">State</label>
+                            <select class="form-control" ng-model="_bankAcc.StateId" ng-options="state.Id as state.Value for state in stateList" name="state"></select>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="zip">Zip Code</label>
+                            <input type="text" class="form-control intValidation" placeholder="Zip Code" ng-model="_bankAcc.ZipCode" name="zip" maxlength="10">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Phone Number</label>
+                            <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" ng-model="_bankAcc.PhoneNumber">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

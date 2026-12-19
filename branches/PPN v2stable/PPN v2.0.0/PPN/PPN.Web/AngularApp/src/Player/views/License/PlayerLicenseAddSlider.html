@@ -1,0 +1,74 @@
+﻿<div ng-controller="PlayerLicenseAddCtrl">
+    <div>
+        <div id="PlayerLicenseAddSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+            <div class="row">
+                <div class="col-xs-12 popUpTitleBar" id="PlayerLicenseCreditCardInfoSliderTitleBar">
+                    <div class="row">
+                        <div class="pull-left">Add License</div>
+                        <div class="pull-right">
+                            <span class="expandcompress" id="PlayerLicenseAddSliderCompExp" ng-click="PlayerLicenseAddSliderCompExp()">
+                                <i class="fa fa-compress"></i>
+                            </span>
+                            <span class="callSlide" id="PlayerLicenseAddSliderCloseBtn" ng-click="PlayerLicenseAddSliderCloseBtn()">
+                                <i class="fa fa-times"></i>
+                            </span>
+                        </div>
+                        <button class="btn confirm-btn liSlNxt pull-right margin-bottom-0" style="margin-top:1px;" ng-click="processed()">Proceed</button>
+                    </div>
+                </div>
+                <div id="PlayerLicenseAddSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                    <div class="row">
+                        <div class="license-slider">
+                            <div class="li-slide-page li-first-page">
+                                <div class="clearfix credit-detail-wrapper" style="margin-top:0px;">
+                                    <section class="col-xs-12 col-md-6 items-options">
+                                        <div class="clearfix">
+                                            <div class="items-options-body clearfix">
+                                                <div class="col-xs-6  col-sm-3 top5 form-group"><label>Organization</label></div>
+                                                <div class="col-xs-6 padding-left-0  form-group">
+                                                    <select class="form-control" ng-options="o.Id as o.Value for o in _licenseViewObj.OrgList" ng-model="_licenseViewObj.OrganizationId">
+                                                        <option value="">Select organization.</option>
+                                                    </select>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="col-xs-6  col-sm-3 top5 form-group"><label>License Type</label></div>
+                                                <div class="col-xs-6 padding-left-0  form-group">
+                                                    {{_licenseViewObj.LicenseType[0].LicenseTypeName}}
+                                                    <span ng-if="_licenseViewObj.LicenseType[0].LicenseDescription"> <strong> ( {{_licenseViewObj.LicenseType[0].LicenseDescription}} )</strong></span>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="col-xs-6  col-sm-3  top5 form-group"><label>Frequency</label></div>
+                                                <div class="col-xs-6 padding-left-0 form-group">
+                                                    <div class="btn-group" ng-model="_licenseViewObj.TotalPeriodInMonth" bs-radio-group>
+                                                        <label class="btn btn-default active" style="width: 105px !important">
+                                                            <input type="radio" class="btn btn-default" value="1" ng-click="setNetAmount()">Monthly
+                                                        </label>
+                                                        <label class="btn btn-default" style="width:105px !important">
+                                                            <input type="radio" class="btn btn-default" value="12" ng-click="setNetAmount()">Yearly
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                            <div class="clearfix">
+                                                <div class="col-xs-6  col-sm-3 top5 form-group"><label>Net Total</label></div>
+                                                <div class="col-xs-6 padding-left-0 form-group top5 text-left">
+                                                    <span class="nTitle fs-20">{{_licenseViewObj.TotalLicenseFee|currency}}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 PlayerLicenseAddSliderFoot"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <ng-include-partial src="AngularApp/src/Player/views/License/PlayerLicenseCreditCardInfoSlider.html"></ng-include-partial>
+
+</div>

@@ -1,0 +1,291 @@
+﻿<!--@{
+    ViewBag.Title = "Calendar";
+    Layout = "~/Views/Shared/_LayoutPlayer.cshtml";
+    var emailreg = "^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$";
+}-->
+
+<style>
+    .modal-backdrop {
+        z-index: 999 !important;
+    }
+
+    .selected-filters {
+        float: none;
+        width: 90% !important;
+        padding: 0px 15px !important;
+        height: 50px;
+        overflow: auto;
+    }
+
+        .selected-filters > div {
+            margin-top: 10px;
+            margin-bottom: -10px;
+        }
+</style>
+<link href="Content/scheduler.css" rel="stylesheet" />
+
+<div id="playerCalendarCtrl">
+    <div class="main-content player-pro tryoutScheduler" ng-cloak ng-controller="CalendarCtrl" id="tryoutContent">
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <h1>
+                    CALENDAR
+                </h1>
+            </div>
+        </div>
+
+        <div class="col-xs-12">
+            <div class="clearfix">
+                <div class="">
+                    <div class="search-wrap">
+                        <!--<div class="pull-left" id="bakcToscheduler">
+                            <input type="button" class="btn btn-primary" value="Back To Scheduler" ng-click="backToScheduler()" />
+                        </div>-->
+                        <div class="pull-left" id="bakcToscheduler">
+                            <label class="hover-link info" ng-click="backToScheduler()" style="cursor: pointer;"><b><i class="fa fa-chevron-circle-left fs-14" aria-hidden="true"></i>Back To Scheduler</b></label>
+                        </div>
+
+                        <div class="search-all input-group pro-info-field" style="/*width:260px !important;*/">
+                            <input class="form-control ng-pristine ng-valid ng-touched" type="text" placeholder="Search Events"
+                                   ng-enter="eventTitleSerach()"
+                                   ng-model="txtSearch" style="/*width:210px !important*/">
+                            <span class="input-group-btn">
+                                <button class="btn btn-submit SearchBtn" type="button" ng-click="eventTitleSerach()"><i class="fa fa-search"></i></button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-xs-12" id="palyerDefaultScheduler">
+            <div class="scheduler-wrapper clearfix">
+                <div class="col-xs-12 scheduler-header-wrapper">
+                    <div class="row">
+                        <div class="col-xs-2 col-sm-2">
+                            <input type="button" value="New Event" class="TryOutnewEvent ng-hide" ng-click="schedulerOptions.addEvent({ActionType: 'NewAdd', Data: null})" ng-show="showAddEventButton" />
+                        </div>
+                        <div class="col-xs-10 col-sm-10">
+                            <div class="clearfix filter-section padding-left-0">
+
+                                <div class="addFilterWrapper pull-right clearfix">
+                                    <a class="addFilters" href="">
+                                        Add Filters
+                                        <span class="caret"></span>
+                                    </a>
+                                    <ul class="addFilterOptions addfilterDrop">
+                                        <li id="personalEvent" class="clearfix">
+                                            <input type="checkbox" class="k-checkbox" id="personal" ng-model="_filterParamObj.filterBypersonal" />
+                                            <label for="personal" class="k-checkbox-label"></label>
+                                            <div class="filterL">Personal Event</div>
+
+                                        </li>
+                                        <li id="signupRequired" class="clearfix">
+                                            <input type="checkbox" class="k-checkbox" id="signup" ng-model="_filterParamObj.filterBySingupRequired" />
+                                            <label for="signup" class="k-checkbox-label"></label>
+                                            <div class="filterL">SignUp Required</div>
+
+                                        </li>
+                                        <li id="feeIsRequired" class="clearfix">
+                                            <input type="checkbox" id="paid" class="k-checkbox" ng-model="_filterParamObj.filterByPaid" />
+                                            <label for="paid" class="k-checkbox-label"></label>
+                                            <div class="filterL">Event With Fees</div>
+                                        </li>
+                                        <li id="signedupEventOnly" class="clearfix">
+                                            <input type="checkbox" id="signuponly" class="k-checkbox" ng-model="_filterParamObj.filterBySignedupEventOnly" />
+                                            <label for="signuponly" class="k-checkbox-label"></label>
+                                            <div class="filterL">Signed Up</div>
+                                        </li>
+                                        <li id="filterByEventStatus" class="clearfix">
+                                            <label>By Status</label>
+                                            <select ng-model="_filterParamObj.eventStatusId" data-ng-change="fileterParam()"
+                                                    id="EventTypeId"
+                                                    k-option-label="'All'"
+                                                    kendo-drop-down-list
+                                                    k-data-text-field="'EventStatusName'"
+                                                    k-data-value-field="'EventStatusId'"
+                                                    k-data-source="eventStatusDataSource"></select>
+
+                                        </li>
+                                        <li id="filterByEventType" class="clearfix">
+                                            <label>Event Type</label>
+
+                                            <!--<select ng-model="_filterParamObj.eventTypeId"
+                                            k-option-label="'None'"
+                                            k-data-text-field="'EventTypeName'"
+                                            k-data-value-field="'EventTypeId'"
+                                            kendo-drop-down-list
+                                            k-options="eventTypeDataSource"></select>-->
+
+                                            <select k-ng-model="_filterParamObj.eventTypeId"
+                                                    kendo-drop-down-list
+                                                    options="eventType_kOptions"
+                                                    k-option-label="'None..'"
+                                                    k-ng-delay="eventType_kOptions.dataSource"
+                                                    k-on-change=""></select>
+
+
+                                        </li>
+
+                                        <li id="filterByTeam" class="clearfix">
+                                            <label>By Teams</label>
+                                            <!--<select ng-model="_filterParamObj.seasonTeamId" data-ng-click="fileterParam()"
+                                            k-option-label="'All'"
+                                            kendo-drop-down-list
+                                            k-data-text-field="'SeasonTeamName'"
+                                            k-data-value-field="'SeasonTeamId'"
+                                            k-data-source="TeamDataSource"></select>-->
+
+                                            <select kendo-multi-select
+                                                    id="seasonTeamFilter"
+                                                    k-data-source="seasonTeam_kMultiOptions"
+                                                    k-data-text-field="'SeasonTeamName'"
+                                                    k-data-value-field="'SeasonTeamId'"
+                                                    ng-model="_filterParamObj.seasonTeamIds"
+                                                    k-auto-close="false"
+                                                    placeholder="'Select teams..'"
+                                                    ng-change="onSeasonteamFilterChange()"></select>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="selected-filters">
+                                    <div class="selected-items-wrap" ng-repeat="item in getfilterListName" ng-if="item.Value != 'Event Type:None'">
+                                        <span class="selected-items ng-binding ng-scope" ng-click="removeFilterList(item)">
+                                            {{item.Value}}<span class="k-scheduler-mark" ng-if="item.color!=null" style="background-color:{{item.color}};margin-left:5px;"></span>
+                                            <i class="fa fa-times"></i>
+                                        </span>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--<div class="col-xs-12 padding-left-0">
+                            <div class="selected-filters">
+                                <div class="selected-items-wrap" ng-repeat="item in getfilterListName" ng-if="item.Value != 'Event Type:None'">
+                                    <span class="selected-items ng-binding ng-scope" ng-click="removeFilterList(item)">
+                                        {{item.Value}}<span class="k-scheduler-mark" ng-if="item.color!=null" style="background-color:{{item.color}};margin-left:5px;"></span>
+                                        <i class="fa fa-times"></i>
+                                    </span>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>-->
+                    </div>
+                </div>
+
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div kendo-scheduler="scheduler" k-options="schedulerOptions" id="scheduler">
+                            <span k-event-template class='custom-event1' style="background-color:{{dataItem.color}}" ng-click="schedulerOptions.editEvent($event, dataItem,$event.isRecurrenceHead())">
+                                <span>{{dataItem.eventStatusId == 3 ?'[Cancelled]':''}}{{dataItem.eventStatusId == 2 ?'[Completed]':''}}&emsp;{{dataItem.title}}</span>
+                                <div class="form-group alertIcon" attri='high' ng-if="dataItem.importanceLevel =='H'">
+                                    <i class="fa fa-fw fa-exclamation"></i>
+                                </div>
+                                <div class="form-group alertIcon" attri='low' ng-if="dataItem.importanceLevel =='L'">
+                                    <i class="fa fa-fw fa-arrow-down"></i>
+                                </div>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/x-kendo-template" id="customEditorTemplate" class="editEventModal">
+            <ng-include-partial src='AngularApp/src/CommonUser/views/playerEventTemplate.html'></ng-include-partial>
+        </script>
+
+        <!--<ng-include-partial src='AngularApp/src/CommonUser/views/playerReadOnlyTemplate.html'></ng-include-partial>-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/playerReadOnlyTemplateSlider.html'></ng-include-partial>
+
+        <!--<ng-include-partial src='AngularApp/src/CommonUser/views/programExecute.html'></ng-include-partial>-->
+
+        <div ng-if="_eventDetail.EventType=='Program'||_eventDetail.EventType=='program'">
+            <ng-include-partial src='AngularApp/src/Player/views/Program/ProgramExecutePlayerSlider.html'></ng-include-partial>
+        </div>
+        <ng-include-partial src='AngularApp/src/CommonUser/views/PBTemplateForScheduler.html'></ng-include-partial>
+
+        <ng-include-partial src='AngularApp/src/CommonUser/views/SurveyForm.html'></ng-include-partial>
+
+
+        <div ng-if="_eventDetail.EventType=='HitterHandicap'||_eventDetail.EventType=='hitterhandicap'">
+            <ng-include-partial src='AngularApp/src/CommonUser/views/HitterHandicap/hitterHandicapPlayerEntry.html'></ng-include-partial>
+        </div>
+        <!--Survey report-->
+
+        <div class="col-xs-12">
+            <ng-include-partial src='AngularApp/src/CommonUser/views/surveyReportViewByParentSlider.html'></ng-include-partial>
+        </div>
+
+        <!--scheduler slider hack-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/schedulerSliderPartial.html'></ng-include-partial>
+
+        <ng-include-partial src='AngularApp/src/CommonUser/views/playYoutubeVideoSlider.html'></ng-include-partial>
+        <!--Coach Public Profile Section-->
+        <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+
+        <!--Event Recurrence Date Slider-->
+        <ng-include-partial src="AngularApp/src/CommonUser/views/RecurrenceEventDatesSlider.html"></ng-include-partial>
+        <ng-include-partial src="AngularApp/src/CommonUser/views/addEventRecurrenceDateSlider.html"></ng-include-partial>
+
+        <!----Event Title List------>
+        <div class="col-xs-12">
+            <div class="clearfix table-responsive">
+                <table class="table defaultTablePE table-hover" align="center" ng-if="EventTitleList == '' && initialScheduler!=''">
+                    <thead>
+                        <tr>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Records not found</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="table defaultTablePE table-hover" align="center" id="serchResult" ng-if="EventTitleList!= '' ">
+                    <thead>
+                        <tr>
+                            <th>Event Title</th>
+                            <th>Rules</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!--<tr ng-repeat="item in EventTitleList" class="focus" ng-click="schedulerOptions.addEvent(item)">-->
+                        <tr ng-repeat="item in EventTitleList" class="focus" ng-click="schedulerOptions.addEvent({ActionType: 'EditEvent', Data: item})">
+                            <td>{{item.EventTitle}}</td>
+                            <td>{{item.RecurrenceRules}}</td>
+                            <td>{{item.StartDate | date: 'MM/dd/yyyy' : 'UTC'}}  TO  {{item.EndDate | date: 'MM/dd/yyyy' : 'UTC'}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!--------End-read only view----------->
+
+<script>
+    $(document).ready(function () {
+        $("#user-info").html(localStorage._Username);
+    });
+
+    $(".addFilters").on('click', function (e) {
+        e.stopPropagation();
+        $(".addFilterOptions").toggleClass("open");
+    });
+
+    var stopForThis = $(".addFilterOptions").find('li');
+
+    $(stopForThis).on('click', function (e) {
+        e.stopPropagation();
+    });
+
+    $("body").on('click', function (e) {
+        $(".addFilterOptions").removeClass("open");
+    });
+
+</script>

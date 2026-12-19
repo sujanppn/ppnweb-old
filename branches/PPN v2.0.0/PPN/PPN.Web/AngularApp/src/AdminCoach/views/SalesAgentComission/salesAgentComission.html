@@ -1,0 +1,166 @@
+﻿
+<style>
+    .buttonsalign {
+        margin-bottom: 15px;
+    }
+
+    .printbutton {
+        margin-left: 15px;
+    }
+
+    .btn {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    h4 {
+        margin-bottom: 18px !important;
+        font-weight: bold;
+    }
+
+    .r-below-header .r-page-title {
+        padding-bottom: 25px;
+    }
+
+    .btn-gap {
+        margin-top: 10px;
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .orgname {
+        color: #000000;
+        margin-left: 5px;
+    }
+
+    .for-editor-padding table > tbody > tr:last-child > td {
+        padding: 8px !important;
+    }
+</style>
+
+<div ng-controller="SalesAgentComissionCtrl">
+    <div class="main-content player-pro tryoutScheduler noPadding gameManagement">
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <h1>{{Salesagent2}}</h1>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="col-xs-12">
+                <div class="row" style="margin-bottom:15px;">
+                    <div class="col-xs-6">
+                        <div class="row">
+                            <!--<h4>Commission Detail</h4>-->
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="row">
+                            <input id="start" style="width: 40%;" ng-model="_startDate" />
+                            <input id="end" style="width: 40%;" ng-model="_endDate" />
+                            <button type="button" class="btn btn-primary" ng-click="salesagentRptSearch()"><i class="fa fa-search"></i>Search</button>
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="row">
+                    <div class="col-xs-3">
+                        <div class="row buttonsalign">
+                            <button type="button" class="btn"><i class="fa fa-download" aria-hidden="true"></i>Download</button>
+                            <button type="button" class="btn printbutton"> <i class="fa fa-print" aria-hidden="true"></i>Print</button>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 yesPrint" id="salesagentRptId">
+                    <div class="clearfix">
+                        <div class="table-responsive">
+                            <div class="gridTable">
+                                <div class="maingrid" id="salesagentRptGridId"
+                                     k-options="salesagentRptGridOptions"
+                                     kendo-grid="salesagentRptGridName"
+                                     k-ng-delay="salesagentRptGridOptions.dataSource">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Row template for event list-->
+                <script type="text/x-kendo-template" id="salesagentReportGridOptionsRowTemplate">
+                    <tr>
+                        <td>{{dataItem.EffectiveDate|date:'MM/dd/yyyy' }}</td>
+                        <td>{{dataItem.EffectiveToDate|date:'MM/dd/yyyy' }}</td>
+                        <td>{{dataItem.OrganizationName}}</td>
+                        <td>{{dataItem.PPNLicense}}</td>
+                        <td>{{dataItem.EventFee}}</td>
+                        <td>{{dataItem.DiscountAmount}}</td>
+                        <td>{{dataItem.TransactionFee}}</td>
+                        <td>{{dataItem.CreditCardFee}}</td>
+                        <td>{{dataItem.LicenseCommissionPercent}}</td>
+                        <td>{{dataItem.TxnCommissionPercent}}</td>
+                        <td>{{dataItem.Commission}}</td>
+                        <td><a href="" ng-click="showView(dataItem)">Payment History</a></td>
+                    </tr>
+                </script>
+
+                <div style="float:right; padding-right:50px; margin-top:10px;">
+                    <span id="totalShowId"><b>Total Commission :<span>$</span>{{_totalcomision}}</b> </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-include-partial src="AngularApp/src/AdminCoach/views/PaymentHistory.html"></ng-include-partial>
+  
+</div>
+
+<script>
+    $(document).ready(function () {
+        function startChange() {
+            var startDate = start.value(),
+                endDate = end.value();
+
+            if (startDate) {
+                startDate = new Date();
+                startDate.setDate(startDate.getDate());
+                end.min(startDate);
+            } else if (endDate) {
+                start.max(new Date(endDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        function endChange() {
+            var endDate = end.value(),
+                startDate = start.value();
+
+            if (endDate) {
+                endDate = new Date();
+                endDate.setDate(endDate.getDate());
+                start.max(endDate);
+            } else if (startDate) {
+                end.min(new Date(startDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        var start = $("#start").kendoDatePicker({
+            change: startChange
+        }).data("kendoDatePicker");
+
+        var end = $("#end").kendoDatePicker({
+            change: endChange
+        }).data("kendoDatePicker");
+
+        start.max(end.value());
+        end.min(start.value());
+    });
+
+</script>
+

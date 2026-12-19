@@ -1,0 +1,48 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.License.LicenseFeeRangeModel>
+
+@{
+    ViewBag.Title = "GetLicenseFeeRangeList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>License Fee Ranges</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddLicenseFeeRange")
+</p>
+
+
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.MinPlayer)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MaxPlayer)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LicenseFee)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.MinPlayer)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.MaxPlayer)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LicenseFee)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "EditLicenseFeeRange", new {id = item.PlayerRangeFeeId}) |
+            @Html.ActionLink("Delete", "DeleteLicenseFeeRange", new { id = item.PlayerRangeFeeId }, new { onclick = "return confirm('Are you sure you wish to delete this ?');" })
+        </td>
+    </tr>
+}
+
+</table>

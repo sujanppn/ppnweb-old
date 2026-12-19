@@ -1,0 +1,532 @@
+﻿<style>
+    body {
+        background: rgba(242, 243, 243, 0.22);
+    }
+
+    .mv-web-top-nav {
+        /*background: #282b3c !important;*/
+    }
+    /*New Style css*/
+
+    .groupByDate {
+        /*background: #ddd;
+        padding: 6px 15px;
+        color: #8c8c8c;*/
+        margin-bottom: 2px;
+    }
+
+
+    .ReportEventTitle {
+        display: inherit;
+        font-size: 14px;
+        text-transform: capitalize;
+        letter-spacing: 1px;
+        padding-left: 25px;
+    }
+
+    .ReportEventDate {
+        font-size: 12px;
+        /*padding-left: 25px;*/
+    }
+
+    .PlayerActivitiesSection {
+        float: left;
+        width: 100%;
+    }
+
+        .PlayerActivitiesSection h4 {
+            text-align: center;
+            background: #eaeaea;
+            padding: 10px 0;
+            margin-top: 0;
+        }
+
+        .PlayerActivitiesSection .table th {
+            text-align: center;
+        }
+
+        .PlayerActivitiesSection .table tbody td span {
+            display: block;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+            .PlayerActivitiesSection .table tbody td span:last-child {
+                border-bottom: none;
+            }
+
+        .PlayerActivitiesSection .table > tbody > tr > td {
+            padding: 0 !important;
+            text-align: center;
+        }
+
+        .PlayerActivitiesSection .table thead tr:last-child {
+            font-size: 11px;
+        }
+
+    .PlayerCoachSummarySection {
+        display: inline-block;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+        .PlayerCoachSummarySection .form-control {
+            background-color: #f7f7f7 !important;
+            border: 1px solid #f7f7f7 !important;
+        }
+
+        .PlayerCoachSummarySection label {
+            background: #949494;
+            width: 100%;
+            padding: 10px;
+            margin: 0;
+            color: #fff !important;
+        }
+
+    th {
+        background-color: #c7c5c5;
+        text-align: center;
+    }
+
+    .orgname {
+        padding-top: 10px;
+        font-size: 11px;
+    }
+
+    .eventTitle {
+        max-width: 100%;
+        overflow: hidden;
+        height: 40px;
+    }
+
+    .eventTitle {
+        max-width: 170px;
+        overflow: hidden;
+        display: block;
+        float: left;
+        height: 40px;
+    }
+
+    .scheduler-event-info {
+        background-image: url('/MobileViewAngularAppV2/img/event-details-bg.png');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        color: #fff;
+        box-shadow: 0px 3px 10px #333;
+        -webkit-box-shadow: 0px 3px 10px #333;
+        -moz-box-shadow: 0px 3px 10px #333;
+        -o-box-shadow: 0px 3px 10px #333;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .playerEvaluationOrgLogo {
+        position: absolute;
+        left: -5px;
+        top: -5px;
+    }
+
+    .profile-main-info.profile-general-info {
+        margin-top: 20px;
+    }
+
+    .numberCircle {
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        padding: 3px !important;
+        background: #fff;
+        /* border: 2px solid #ddd; */
+        color: #FFF;
+        text-align: center;
+        font-size: 12px;
+        margin: auto;
+        display: block;
+    }
+
+    .organizatoinRatingListColor {
+        display: inline-block;
+        width: 100%;
+        padding: 10px 15px;
+        background: #eaeaea;
+        /*margin-bottom: 10px;*/
+        border-radius: 5px;
+    }
+
+    .organizatoinRatingListColor em {
+        margin-bottom: 10px;
+        display: block;
+    }
+    .organizatoinRatingListColor ul li{
+        display: inline-block;
+        margin-right: 30px;
+        margin-bottom:10px;
+    }
+
+    .organizatoinRatingListColor ul li strong {
+        display: inline-block;
+        margin-right: 3px;
+        width: 20px;
+        height: 20px;
+        color: #fff;
+        font-weight: normal;
+        text-align: center;
+        border-radius: 40px;
+        padding: 1px;
+    }
+
+    @media screen and (max-width: 767px) {
+        .profile-main-info.profile-general-info {
+            margin-top: 0;
+        }
+    }
+    @media screen and (max-width: 580px){
+        .organizatoinRatingListColor ul li{
+            padding-left: 30px;
+            position: relative;
+            margin-right: 15px;
+        }
+        .organizatoinRatingListColor ul li strong {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    }
+
+    .groupByDate-wrapper {
+        overflow-y: scroll;
+        /*overflow-x: hidden;*/
+        display: block;
+        background: #fff;
+        padding:0px 15px 30px 15px;
+    }
+
+</style>
+
+
+<div class="web-view MvPlayerEvaluationReportViewWrap" ng-controller="MvPlayerEvaluationReportCtrl" ng-cloak>
+    <div class="col-xs-12 mv-web-top-nav">
+        <div class="clearfix" ng-click="goToNetiveApp()">
+            <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+            <div class="pull-left mv-web-top-nav-title"><span class="fs-18"><b>Player Evaluation Report  </b></span></div>
+        </div>
+
+    </div>
+
+    <div class="MvEvaluationReport-Wrap" style="padding-top:55px;">
+        <div class="white-tile white-tile-head clearfix">
+            <div class="container padding-top-10">
+
+                <div class="row padding-bottom-10">
+                    <div class="col-sm-6 col-xs-12">
+                        <div class="groupByDate-list__history-date-picker">
+                            <div class="pull-left">
+                                <select class="with-no-border month pull-left" ng-model="selectedMonthS" ng-change="getSelectedItemMonthS(selectedMonthS)">
+                                    <option ng-repeat="sm in _month">{{sm}}</option>
+                                </select>
+                                <select ng-model="selectedYearS" ng-options="sy.Value as sy.DisplayValue for sy in listOfYear" ng-change="getSelectedItemYearS(selectedYearS)" class="with-no-border year pull-left"></select>
+                            </div>
+                            <div class="pull-left margin-right-10 margin-left-10" style="line-height:27px;">---</div>
+                            <div class="pull-left">
+                                <select class="with-no-border month pull-left" ng-model="selectedMonthE" ng-change="getSelectedItemMonthE(selectedMonthE)">
+                                    <option ng-repeat="em in _month">{{em}}</option>
+                                </select>
+                                <select ng-model="selectedYearE" ng-options="ey.Value as ey.DisplayValue for ey in listOfYear" ng-change="getSelectedItemYearE(selectedYearE)" class="with-no-border year pull-left"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xs-12">
+                        <div class="searchFormWrap" ng-class="windowSize < 761 ? 'margin-top-10': ''">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input type="text" ng-model="FilterModel.SearchText" placeholder="Event Name" class="form-control" id="inputGroupEventName">
+                                    <span class="input-group-addon" ng-click="getPlayerEventsData()"><i class="fa fa-search"></i></span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="groupByDate-wrapper col-xs-12" scrolly="showMore()">
+                        <div class="groupByDate-list clearfix " ng-repeat="dt in _logDates ">
+                            <div class="groupByDate">
+                                <i class="fa fa-calendar" aria-hidden="true"></i><span>{{dt |date:'MM/dd/yyyy'}}</span>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-md-6  groupByDate-list-block-wrap" ng-repeat="item in getDataByDate(dt)" ng-click="getEvalReportByPlayer(item)">
+                                    <div class="groupByDate-list-block inline-block" ng-class="{'groupByDate-list-block-forNoLocation' : !item.EventLocation}">
+                                        <div class="row">
+                                            <div class="clearfix">
+                                                <div class="col-xs-12">
+                                                    <div class="clearfix">
+                                                        <div class="groupByDate-list__player-name text-primary fs-14" style="margin-bottom:5px;"><b>{{item.EventTitle}}</b></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="fs-12 text-secondary col-xs-12 row evalutaionListLocation" ng-show="item.EventLocation" style="margin-bottom:5px;"><i class="fa fa-map-marker col-xs-1 row" aria-hidden="true"></i><span class="col-xs-11 row">{{item.EventLocation}}</span></div>
+                                            <!--<div class="fs-12 text-secondary">{{item.InjuredStatusName}} <span ng-if="item.InjuredTypeName"> (<span> {{item.InjuredTypeName}}</span> )</span></div>-->
+                                            <!--<div class="fs-12 text-secondary col-xs-12 row" style="padding-left:15px;"> <i class="fa fa-calendar col-xs-1 row" aria-hidden="true"></i><span class=" col-xs-11 row"> {{item.StartDate | date}}</span></div>-->
+                                            <div class="pull-right inline-block">
+                                                <span class="svg-img svg-right-arrow-img"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="ppnMbSlider eventwisePlayerReportDetailWrap" id="playerEvaluationListSlider">
+        <div class="clearfix">
+            <div class="col-xs-12 mv-web-top-nav">
+                <div class="clearfix">
+                    <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                    <div class="pull-left mv-web-top-nav-title"><span class="fs-18"><b>{{EventTitle}}</b></span></div>
+                    <!-- <div class="eventTitleWrap mv-web-top-nav-title">
+                        <span class="fs-16 eventTitle"><b>{{EventTitle}}</b></span>
+                        <span class="ReportEventDate pull-right">{{StartDate | date: 'MM/dd/yyyy' : 'UTC'}}</span>
+                    </div> -->
+                </div>
+            </div>
+            <div class="col-xs-12 activity-title margin-bottom-5">
+                <div class="row">
+
+                    <div class="PlayerInfoSection col-xs-12">
+                        <div class="row">
+                            <div class="col-sm-4 col-xs-5 col-xs-12 PlayerInfoLeft" align="center" style="position: relative;">
+                                <div class="playerEvaluationOrgLogo">
+                                    <img alt="{{organizationName}}" ng-src="{{organizationLogo}}" style="width:20px" class="img-circle">
+                                </div>
+
+                                <img alt="{{playerInfoWithADModel.PlayerName}}" src="{{playerInfoWithADModel.ProfileImage?playerInfoWithADModel.ProfileImage:defaultImg}}" class="img-circle" style="width:100px" id="tryOutDetailsReportsProfileImage">
+                                <h4 class="fs-13 margin-bottom-5">{{playerInfoWithADModel.PlayerName}}</h4>
+                                <div class="orgname padding-top-0 padding-bottom-10">({{organizationName}})</div>
+
+                            </div>
+                            <div class="col-sm-8 col-xs-7 col-xs-12 PlayerInfoRight">
+                                <div class="profile-main-info profile-general-info">
+                                    <div class="clearfix" style="background:none;border:none;padding-bottom:0px;padding-top:0px">
+                                        <ul>
+                                            <li ng-hide="playerInfoWithADModel.HeightInFeet == null">
+                                                <label class="labelTagPC">Height : </label>
+                                                <span>{{playerInfoWithADModel.HeightInFeet}}' {{playerInfoWithADModel.HeightInInch}}"</span>
+                                            </li>
+
+                                            <li ng-hide="playerInfoWithADModel.Weight == null">
+                                                <label class="labelTagPC">Weight : </label>
+                                                <span>{{playerInfoWithADModel.Weight}} {{playerInfoWithADModel.WeightUnit}}</span>
+                                            </li>
+
+                                            <li ng-hide="playerInfoWithADModel.GradYear == null">
+                                                <label class="labelTagPC">Graduation Year : </label>
+                                                <span>{{playerInfoWithADModel.GradYear}}</span>
+                                            </li>
+
+                                            <li ng-hide="playerInfoWithADModel.AverageScore == null">
+                                                <label class="labelTagPC">Average Score : </label>
+                                                <span>{{playerInfoWithADModel.AverageScore}}</span>
+                                            </li>
+
+                                            <li ng-hide="playerInfoWithADModel.AverageRanking == null">
+                                                <label class="labelTagPC">Average Ranking : </label>
+                                                <span>{{playerInfoWithADModel.AverageRanking}}</span>
+                                            </li>
+
+                                            <li ng-hide="playerInfoWithADModel.BirthDate == null">
+                                                <label class="labelTagPC">Date of Birth : </label>
+                                                <span>{{playerInfoWithADModel.BirthDate|date: 'MM/dd/yyyy' : 'UTC'}}</span>
+                                            </li>
+
+                                            <li ng-hide="playerInfoWithADModel.PhoneNumber == null || playerInfoWithADModel.PhoneNumber == ''">
+                                                <label class="labelTagPC">Phone Number : </label>
+                                                <span>{{playerInfoWithADModel.PhoneNumber}}</span>
+                                            </li>
+
+                                            <li ng-hide="playerInfoWithADModel.UserEmail == null">
+                                                <label class="labelTagPC">Email : </label>
+                                                <span>{{playerInfoWithADModel.UserEmail}}</span>
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 margin-top-15">
+                        <div class="box-col organizatoinRatingListColor" ng-if="_isShowNoteSection && organizatoinRatingList.length">
+                            <em><strong>Note:</strong></em>
+                            <ul>
+                                <li ng-repeat="item in organizatoinRatingList">
+
+                                    <span ng-if="item.EvaluationDescription">
+                                        <strong ng-style="{'background-color':item.EvaluationColor}">{{item.EvaluationPoint}}</strong>
+                                        <span> {{item.EvaluationDescription}}</span>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12">
+                        <div class="clearfix">
+                            <div class="PlayerActivitiesSection" ng-repeat="item in playerInfoWithADModel.ActivityMeasurements track by $index" style="margin-top:10px;">
+                                <div ng-if="(item.MeasuredValueList.DefaultRankingMeasurement==1 && item.MeasuredValueList.MeasuredValue.length>0 || item.MeasuredValueList.EvaluationPoint.length>0) || (item.MeasuredValueList.DefaultRankingMeasurement==2 && item.MeasuredValueList.MeasuredValue2.length>0 || item.MeasuredValueList.EvaluationPoint.length>0) || (item.MeasuredValueList.DefaultRankingMeasurement==3 && item.MeasuredValueList.MeasuredValue3.length>0 || item.MeasuredValueList.EvaluationPoint.length>0)">
+                                    <h4><b> {{item.ActivityName}}</b></h4>
+                                    <div class="table-responsive">
+                                        <table class="table table-responsive table-bordered">
+                                            <tr>
+                                                <th colspan="3" class="tr-title" ng-if="item.MeasurementType">
+                                                    <b> {{item.MeasurementType}}</b><span ng-show="item.MeasurementUnit"> ({{item.MeasurementUnit}})</span>
+                                                </th>
+
+                                                <th colspan="3" class="tr-title" ng-if="item.MeasurementType2">
+                                                    <b> {{item.MeasurementType2}}</b><span ng-show="item.MeasurementUnit2"> ({{item.MeasurementUnit2}})</span>
+                                                </th>
+
+                                                <th colspan="3" class="tr-title" ng-if="item.MeasurementType3">
+                                                    <b> {{item.MeasurementType3}}</b><span ng-show="item.MeasurementUnit3"> ({{item.MeasurementUnit3}})</span>
+                                                </th>
+                                            </tr>
+                                            <tr>
+                                                <th ng-if="item.MeasurementType">Eval Score</th>
+                                                <th ng-if="item.MeasurementType">Measurement</th>
+                                                <th ng-if="item.MeasurementType">Rank</th>
+
+                                                <th ng-if="item.MeasurementType2">Eval Score</th>
+                                                <th ng-if="item.MeasurementType2">Measurement</th>
+                                                <th ng-if="item.MeasurementType2">Rank</th>
+
+                                                <th ng-if="item.MeasurementType3">Eval Score</th>
+                                                <th ng-if="item.MeasurementType3">Measurement</th>
+                                                <th ng-if="item.MeasurementType3">Rank</th>
+                                            </tr>
+                                            <tr>
+
+
+
+
+                                                <td ng-if="item.MeasurementType">
+                                                    <span ng-repeat="ep in item.MeasuredValueList.EvaluationPoint track by $index" ng-if="$index==0">
+                                                        <span class="numberCircle" style="background-color: {{ep.Code}} !important" ng-if="ep.Score!=-1"> {{ep.Score}} </span>
+                                                    </span>
+                                                    <span ng-if="!item.MeasuredValueList.EvaluationPoint || !item.MeasuredValueList.EvaluationPoint.length" style="border-bottom: none;">N/A</span>
+                                                </td>
+                                                <td ng-if="item.MeasurementType">
+                                                    <span ng-repeat="mt in item.MeasuredValueList.MeasuredValue track by $index">{{mt}} <br /> </span>
+                                                </td>
+                                                <td ng-if="item.MeasurementType!=null && item.MeasurementType!=''" style="border-right:1px solid #d0d0d0;">
+                                                    <span style="border-bottom: none;">{{item.MeasuredValueList.ActivityRank}}</span>
+                                                </td>
+
+
+
+                                                <td ng-if="item.MeasurementType2">
+                                                    <span ng-repeat="ep2 in item.MeasuredValueList.EvaluationPoint track by $index" ng-if="$index==0">
+                                                        <span class="numberCircle" style="background-color: {{ep2.Code}} !important" ng-if="ep2.Score!=-1"> {{ep2.Score}} </span>
+                                                    </span>
+                                                    <span ng-if="!item.MeasuredValueList.EvaluationPoint || !item.MeasuredValueList.EvaluationPoint.length" style="border-bottom: none;">N/A</span>
+                                                </td>
+                                                <td ng-if="item.MeasurementType2">
+                                                    <span ng-repeat="mt1 in item.MeasuredValueList.MeasuredValue2 track by $index">{{mt1}} <br /></span>
+                                                </td>
+                                                <td ng-if="item.MeasurementType2" style="border-right:1px solid #d0d0d0;">
+                                                    <span style="border-bottom: none;">{{item.MeasuredValueList.ActivityRank2}}</span>
+                                                </td>
+
+
+
+
+                                                <td ng-if="item.MeasurementType3">
+                                                    <span ng-repeat="ep3 in item.MeasuredValueList.EvaluationPoint track by $index" ng-if="$index==0">
+                                                        <span class="numberCircle" style="background-color: {{ep3.Code}} !important" ng-if="ep3.Score!=-1"> {{ep3.Score}} </span>
+                                                    </span>
+                                                    <span ng-if="!item.MeasuredValueList.EvaluationPoint || !item.MeasuredValueList.EvaluationPoint.length" style="border-bottom: none;">N/A</span>
+
+                                                </td>
+                                                <td ng-if="item.MeasurementType3">
+                                                    <span ng-repeat="mt3 in item.MeasuredValueList.MeasuredValue3 track by $index">{{mt3}} <br /></span>
+                                                </td>
+                                                <td ng-if="item.MeasurementType3">
+                                                    <span style="border-bottom: none;">{{item.MeasuredValueList.ActivityRank3}}</span>
+                                                </td>
+
+
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div ng-if="item.ActivityName && !item.MeasurementType && !item.MeasurementType2 && !item.MeasurementType3 && item.MeasuredValueList.EvaluationPoint.length">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered" ng-if="!item.MeasurementType && !item.MeasurementType2 && !item.MeasurementType3 && item.MeasuredValueList.EvaluationPoint.length">
+                                                <tr>
+                                                    <th>Eval Score</th>
+                                                </tr>
+                                                <tr>
+                                                    <td style="text-align:center;">
+                                                        <span ng-repeat="ep in item.MeasuredValueList.EvaluationPoint track by $index" ng-if="$index==0">
+                                                            <span class="numberCircle" style="background-color: {{ep.Code}} !important" ng-if="ep.Score!=-1"> {{ep.Score}} </span>
+                                                        </span>
+                                                        <span ng-if="!item.MeasuredValueList.EvaluationPoint || !item.MeasuredValueList.EvaluationPoint.length" style="border-bottom: none;">N/A</span>
+                                                    </td>
+                                                </tr>
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--<div id="evaluationChartWrap"></div>-->
+                    <!--Coach summary-->
+                    <div class="col-xs-12">
+                        <div class="clearfix">
+                            <div class="PlayerCoachSummarySection">
+                                <div class="margin-top-10 margin-bottom-10" ng-show="pbTemplateSummary.Strength">
+                                    <label>Strengths</label>
+                                    <div class="form-control" style=" overflow: auto; min-height:100px;">{{pbTemplateSummary.Strength}}</div>
+                                </div>
+
+                                <div class="margin-top-10 margin-bottom-10" ng-show="pbTemplateSummary.Weakness">
+                                    <label>Weaknesses</label>
+                                    <div class="form-control" style=" overflow: auto; min-height:100px;">{{pbTemplateSummary.Weakness}}</div>
+                                </div>
+
+                                <div class="margin-top-10 margin-bottom-10" ng-show="pbTemplateSummary.ActionPlan">
+                                    <label>Action Plan</label>
+                                    <div class="form-control" style=" overflow: auto; min-height:100px;">{{pbTemplateSummary.ActionPlan}}</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    $(window).ready(function () {
+        $('.closeSlider').on('click', function () {
+            //$(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+            initSlider.closeSlider();
+        });
+
+        setTimeout(function () {
+            $('.groupByDate-wrapper').height($(window).height() - 100);
+        }, 500);
+
+    });
+</script>

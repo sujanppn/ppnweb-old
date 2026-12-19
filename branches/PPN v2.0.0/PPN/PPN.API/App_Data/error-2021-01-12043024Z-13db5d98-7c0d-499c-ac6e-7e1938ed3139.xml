@@ -1,0 +1,189 @@
+﻿<error errorId="13db5d98-7c0d-499c-ac6e-7e1938ed3139" application="/LM/W3SVC/2/ROOT" host="DESKTOP-1F7TJ8Q" type="System.Exception" message="{&quot;IsExceptionUpdateOnly&quot;:null,&quot;IsTryOut&quot;:false,&quot;ActionType&quot;:&quot;ADD&quot;,&quot;EventMetaId&quot;:0,&quot;ProductShortName&quot;:&quot;&quot;,&quot;ProductShortDescription&quot;:&quot;&quot;,&quot;ProgramTypeCode&quot;:&quot;BENCHMARK&quot;,&quot;EventTypeId&quot;:12,&quot;EventTitle&quot;:&quot;nm3&quot;,&quot;EventTimeZone&quot;:&quot;Central Standard Time&quot;,&quot;OwnerOrganizationId&quot;:2,&quot;SeasonId&quot;:14190,&quot;TournamentUrl&quot;:&quot;&quot;,&quot;ProgramTemplateId&quot;:null,&quot;AgeGroupId&quot;:0,&quot;AllDayFlag&quot;:false,&quot;StartDate&quot;:&quot;2021-01-14T08:00:00&quot;,&quot;EndDate&quot;:&quot;2021-01-14T09:00:00&quot;,&quot;IsTeamEvent&quot;:true,&quot;SeasonTeamId&quot;:16402,&quot;EventStatusId&quot;:1,&quot;LocationId&quot;:null,&quot;Location&quot;:null,&quot;UserTimezone&quot;:&quot;345&quot;,&quot;Description&quot;:&quot;&quot;,&quot;CheckAttendance&quot;:false,&quot;RecurrenceID&quot;:null,&quot;OfferedSeasonId&quot;:null,&quot;OfferedSeasonTeamId&quot;:0,&quot;RecurrenceRule&quot;:&quot;&quot;,&quot;RecurrenceException&quot;:&quot;&quot;,&quot;Remarks&quot;:&quot;&quot;,&quot;IsSignUpRequired&quot;:true,&quot;SignUpDueDate&quot;:null,&quot;IsPublicEvent&quot;:false,&quot;IsPublished&quot;:false,&quot;FeeAmount&quot;:0.0,&quot;VisibilityFlag&quot;:true,&quot;MaxMemberAllowed&quot;:100,&quot;IsOrganizationEvent&quot;:false,&quot;WaitingListAllowed&quot;:true,&quot;ReminderFlag&quot;:null,&quot;ReminderTime&quot;:&quot;120&quot;,&quot;Attendees&quot;:[],&quot;EventCoaches&quot;:null,&quot;EmailInvitees&quot;:[],&quot;DisableCashCheck&quot;:null,&quot;Opponent&quot;:&quot;&quot;,&quot;OpponentTeamId&quot;:16403,&quot;CoachPaysForEvent&quot;:null,&quot;SurveyId&quot;:0,&quot;HasSurvey&quot;:false,&quot;EmailInviteesXml&quot;:&quot;&lt;EMAILINVITEES&gt;&lt;/EMAILINVITEES&gt;&quot;,&quot;AttendeesXml&quot;:&quot;&lt;INVITEES&gt;&lt;/INVITEES&gt;&quot;,&quot;EventCoachesXml&quot;:&quot;&lt;EVENTCOACHES&gt;&lt;/EVENTCOACHES&gt;&quot;,&quot;SendNotify&quot;:false,&quot;CustomNotificationMessage&quot;:&quot;&quot;,&quot;IsDragged&quot;:false,&quot;IsCopyEvent&quot;:true,&quot;IsPrivate&quot;:false,&quot;ImportanceLevel&quot;:&quot;&quot;,&quot;CreditCardFeesByInvitee&quot;:true,&quot;TransactionFeesByInvitee&quot;:true,&quot;DiscountIds&quot;:[],&quot;EventImage&quot;:&quot;&quot;,&quot;EventImageRemove&quot;:false,&quot;EventDocument&quot;:&quot;&quot;,&quot;EventDocumentRemove&quot;:false,&quot;PlayerCanExecute&quot;:true,&quot;AddNewInviteesInAllIndividualEvents&quot;:false,&quot;CloneEventId&quot;:0,&quot;UpdateSeriesIndividual&quot;:false,&quot;SingleFeeForGroupEvent&quot;:false,&quot;EventDocumentName&quot;:&quot;&quot;,&quot;ReservationId&quot;:null,&quot;RecurrenceEndDate&quot;:null,&quot;UserId&quot;:0,&quot;ParentEventId&quot;:null,&quot;EventRecurrenceDates&quot;:[],&quot;EventRecurrenceDatesXml&quot;:&quot;&quot;}" detail="System.Exception: {&quot;IsExceptionUpdateOnly&quot;:null,&quot;IsTryOut&quot;:false,&quot;ActionType&quot;:&quot;ADD&quot;,&quot;EventMetaId&quot;:0,&quot;ProductShortName&quot;:&quot;&quot;,&quot;ProductShortDescription&quot;:&quot;&quot;,&quot;ProgramTypeCode&quot;:&quot;BENCHMARK&quot;,&quot;EventTypeId&quot;:12,&quot;EventTitle&quot;:&quot;nm3&quot;,&quot;EventTimeZone&quot;:&quot;Central Standard Time&quot;,&quot;OwnerOrganizationId&quot;:2,&quot;SeasonId&quot;:14190,&quot;TournamentUrl&quot;:&quot;&quot;,&quot;ProgramTemplateId&quot;:null,&quot;AgeGroupId&quot;:0,&quot;AllDayFlag&quot;:false,&quot;StartDate&quot;:&quot;2021-01-14T08:00:00&quot;,&quot;EndDate&quot;:&quot;2021-01-14T09:00:00&quot;,&quot;IsTeamEvent&quot;:true,&quot;SeasonTeamId&quot;:16402,&quot;EventStatusId&quot;:1,&quot;LocationId&quot;:null,&quot;Location&quot;:null,&quot;UserTimezone&quot;:&quot;345&quot;,&quot;Description&quot;:&quot;&quot;,&quot;CheckAttendance&quot;:false,&quot;RecurrenceID&quot;:null,&quot;OfferedSeasonId&quot;:null,&quot;OfferedSeasonTeamId&quot;:0,&quot;RecurrenceRule&quot;:&quot;&quot;,&quot;RecurrenceException&quot;:&quot;&quot;,&quot;Remarks&quot;:&quot;&quot;,&quot;IsSignUpRequired&quot;:true,&quot;SignUpDueDate&quot;:null,&quot;IsPublicEvent&quot;:false,&quot;IsPublished&quot;:false,&quot;FeeAmount&quot;:0.0,&quot;VisibilityFlag&quot;:true,&quot;MaxMemberAllowed&quot;:100,&quot;IsOrganizationEvent&quot;:false,&quot;WaitingListAllowed&quot;:true,&quot;ReminderFlag&quot;:null,&quot;ReminderTime&quot;:&quot;120&quot;,&quot;Attendees&quot;:[],&quot;EventCoaches&quot;:null,&quot;EmailInvitees&quot;:[],&quot;DisableCashCheck&quot;:null,&quot;Opponent&quot;:&quot;&quot;,&quot;OpponentTeamId&quot;:16403,&quot;CoachPaysForEvent&quot;:null,&quot;SurveyId&quot;:0,&quot;HasSurvey&quot;:false,&quot;EmailInviteesXml&quot;:&quot;&lt;EMAILINVITEES&gt;&lt;/EMAILINVITEES&gt;&quot;,&quot;AttendeesXml&quot;:&quot;&lt;INVITEES&gt;&lt;/INVITEES&gt;&quot;,&quot;EventCoachesXml&quot;:&quot;&lt;EVENTCOACHES&gt;&lt;/EVENTCOACHES&gt;&quot;,&quot;SendNotify&quot;:false,&quot;CustomNotificationMessage&quot;:&quot;&quot;,&quot;IsDragged&quot;:false,&quot;IsCopyEvent&quot;:true,&quot;IsPrivate&quot;:false,&quot;ImportanceLevel&quot;:&quot;&quot;,&quot;CreditCardFeesByInvitee&quot;:true,&quot;TransactionFeesByInvitee&quot;:true,&quot;DiscountIds&quot;:[],&quot;EventImage&quot;:&quot;&quot;,&quot;EventImageRemove&quot;:false,&quot;EventDocument&quot;:&quot;&quot;,&quot;EventDocumentRemove&quot;:false,&quot;PlayerCanExecute&quot;:true,&quot;AddNewInviteesInAllIndividualEvents&quot;:false,&quot;CloneEventId&quot;:0,&quot;UpdateSeriesIndividual&quot;:false,&quot;SingleFeeForGroupEvent&quot;:false,&quot;EventDocumentName&quot;:&quot;&quot;,&quot;ReservationId&quot;:null,&quot;RecurrenceEndDate&quot;:null,&quot;UserId&quot;:0,&quot;ParentEventId&quot;:null,&quot;EventRecurrenceDates&quot;:[],&quot;EventRecurrenceDatesXml&quot;:&quot;&quot;}" user="fcdallas" time="2021-01-12T04:30:24.4515728Z">
+  <serverVariables>
+    <item name="ALL_HTTP">
+      <value string="HTTP_CONNECTION:keep-alive&#xD;&#xA;HTTP_CONTENT_LENGTH:2232&#xD;&#xA;HTTP_CONTENT_TYPE:multipart/form-data; boundary=----WebKitFormBoundaryUqy6Z5Is1AwosBMD&#xD;&#xA;HTTP_ACCEPT:application/json, text/plain, */*&#xD;&#xA;HTTP_ACCEPT_ENCODING:gzip, deflate, br&#xD;&#xA;HTTP_ACCEPT_LANGUAGE:en-US,en;q=0.9&#xD;&#xA;HTTP_AUTHORIZATION:Bearer WD8DpFl7xzQnclndo9Ky2OP9vjudi1GcuEMgxpPMoQQyWTVvC2Pdwpac5uqXoZOZlIWErtBImHOr0BXARgMwiedlYQGXUqGmh9AICws1oXtB-pgTONYJOcKHR_JL9zQiGR4uuf-fZ5ZqtdRsGdxaTV1miGY3pBAnfKvZ2iALOAbQsdryESuVbTf8dxH0gL4BjL9ogxiK9Xf6LfALOrshO-9Q0A4y4BWk-xpSlUSECsTVtI-N5stX2vi4ijRiFGO79MmQZu_sksONx2ViVuoPV9d8R5GxMgJPXjIaKMJ19ukiCfPLdGV7J1yktRkznRLjzzExa71MQhWAiOlcT41EhMcqvZPg1cB5yOi6YY29b-kGzL7ZLu53z9oF0iAwMat_N2PyMCyNn9w5eC8GD0Pux1Kmna8u_csAyNN26vayZ24&#xD;&#xA;HTTP_HOST:localhost:1111&#xD;&#xA;HTTP_REFERER:http://localhost:5989/&#xD;&#xA;HTTP_USER_AGENT:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Safari/537.36&#xD;&#xA;HTTP_SEC_CH_UA:&quot;Google Chrome&quot;;v=&quot;87&quot;, &quot; Not;A Brand&quot;;v=&quot;99&quot;, &quot;Chromium&quot;;v=&quot;87&quot;&#xD;&#xA;HTTP_DNT:1&#xD;&#xA;HTTP_SEC_CH_UA_MOBILE:?0&#xD;&#xA;HTTP_ORIGIN:http://localhost:5989&#xD;&#xA;HTTP_SEC_FETCH_SITE:same-site&#xD;&#xA;HTTP_SEC_FETCH_MODE:cors&#xD;&#xA;HTTP_SEC_FETCH_DEST:empty&#xD;&#xA;" />
+    </item>
+    <item name="ALL_RAW">
+      <value string="Connection: keep-alive&#xD;&#xA;Content-Length: 2232&#xD;&#xA;Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryUqy6Z5Is1AwosBMD&#xD;&#xA;Accept: application/json, text/plain, */*&#xD;&#xA;Accept-Encoding: gzip, deflate, br&#xD;&#xA;Accept-Language: en-US,en;q=0.9&#xD;&#xA;Authorization: Bearer WD8DpFl7xzQnclndo9Ky2OP9vjudi1GcuEMgxpPMoQQyWTVvC2Pdwpac5uqXoZOZlIWErtBImHOr0BXARgMwiedlYQGXUqGmh9AICws1oXtB-pgTONYJOcKHR_JL9zQiGR4uuf-fZ5ZqtdRsGdxaTV1miGY3pBAnfKvZ2iALOAbQsdryESuVbTf8dxH0gL4BjL9ogxiK9Xf6LfALOrshO-9Q0A4y4BWk-xpSlUSECsTVtI-N5stX2vi4ijRiFGO79MmQZu_sksONx2ViVuoPV9d8R5GxMgJPXjIaKMJ19ukiCfPLdGV7J1yktRkznRLjzzExa71MQhWAiOlcT41EhMcqvZPg1cB5yOi6YY29b-kGzL7ZLu53z9oF0iAwMat_N2PyMCyNn9w5eC8GD0Pux1Kmna8u_csAyNN26vayZ24&#xD;&#xA;Host: localhost:1111&#xD;&#xA;Referer: http://localhost:5989/&#xD;&#xA;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Safari/537.36&#xD;&#xA;sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;87&quot;, &quot; Not;A Brand&quot;;v=&quot;99&quot;, &quot;Chromium&quot;;v=&quot;87&quot;&#xD;&#xA;DNT: 1&#xD;&#xA;sec-ch-ua-mobile: ?0&#xD;&#xA;Origin: http://localhost:5989&#xD;&#xA;Sec-Fetch-Site: same-site&#xD;&#xA;Sec-Fetch-Mode: cors&#xD;&#xA;Sec-Fetch-Dest: empty&#xD;&#xA;" />
+    </item>
+    <item name="APPL_MD_PATH">
+      <value string="/LM/W3SVC/2/ROOT" />
+    </item>
+    <item name="APPL_PHYSICAL_PATH">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\" />
+    </item>
+    <item name="AUTH_TYPE">
+      <value string="Bearer" />
+    </item>
+    <item name="AUTH_USER">
+      <value string="fcdallas" />
+    </item>
+    <item name="AUTH_PASSWORD">
+      <value string="*****" />
+    </item>
+    <item name="LOGON_USER">
+      <value string="fcdallas" />
+    </item>
+    <item name="REMOTE_USER">
+      <value string="fcdallas" />
+    </item>
+    <item name="CERT_COOKIE">
+      <value string="" />
+    </item>
+    <item name="CERT_FLAGS">
+      <value string="" />
+    </item>
+    <item name="CERT_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SERIALNUMBER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CERT_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CONTENT_LENGTH">
+      <value string="2232" />
+    </item>
+    <item name="CONTENT_TYPE">
+      <value string="multipart/form-data; boundary=----WebKitFormBoundaryUqy6Z5Is1AwosBMD" />
+    </item>
+    <item name="GATEWAY_INTERFACE">
+      <value string="CGI/1.1" />
+    </item>
+    <item name="HTTPS">
+      <value string="off" />
+    </item>
+    <item name="HTTPS_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="INSTANCE_ID">
+      <value string="2" />
+    </item>
+    <item name="INSTANCE_META_PATH">
+      <value string="/LM/W3SVC/2" />
+    </item>
+    <item name="LOCAL_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="PATH_INFO">
+      <value string="/api/Scheduler/SaveProgramEvent_v3" />
+    </item>
+    <item name="PATH_TRANSLATED">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\api\Scheduler\SaveProgramEvent_v3" />
+    </item>
+    <item name="QUERY_STRING">
+      <value string="" />
+    </item>
+    <item name="REMOTE_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_HOST">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_PORT">
+      <value string="49654" />
+    </item>
+    <item name="REQUEST_METHOD">
+      <value string="POST" />
+    </item>
+    <item name="SCRIPT_NAME">
+      <value string="/api/Scheduler/SaveProgramEvent_v3" />
+    </item>
+    <item name="SERVER_NAME">
+      <value string="localhost" />
+    </item>
+    <item name="SERVER_PORT">
+      <value string="1111" />
+    </item>
+    <item name="SERVER_PORT_SECURE">
+      <value string="0" />
+    </item>
+    <item name="SERVER_PROTOCOL">
+      <value string="HTTP/1.1" />
+    </item>
+    <item name="SERVER_SOFTWARE">
+      <value string="Microsoft-IIS/10.0" />
+    </item>
+    <item name="URL">
+      <value string="/api/Scheduler/SaveProgramEvent_v3" />
+    </item>
+    <item name="HTTP_CONNECTION">
+      <value string="keep-alive" />
+    </item>
+    <item name="HTTP_CONTENT_LENGTH">
+      <value string="2232" />
+    </item>
+    <item name="HTTP_CONTENT_TYPE">
+      <value string="multipart/form-data; boundary=----WebKitFormBoundaryUqy6Z5Is1AwosBMD" />
+    </item>
+    <item name="HTTP_ACCEPT">
+      <value string="application/json, text/plain, */*" />
+    </item>
+    <item name="HTTP_ACCEPT_ENCODING">
+      <value string="gzip, deflate, br" />
+    </item>
+    <item name="HTTP_ACCEPT_LANGUAGE">
+      <value string="en-US,en;q=0.9" />
+    </item>
+    <item name="HTTP_AUTHORIZATION">
+      <value string="Bearer WD8DpFl7xzQnclndo9Ky2OP9vjudi1GcuEMgxpPMoQQyWTVvC2Pdwpac5uqXoZOZlIWErtBImHOr0BXARgMwiedlYQGXUqGmh9AICws1oXtB-pgTONYJOcKHR_JL9zQiGR4uuf-fZ5ZqtdRsGdxaTV1miGY3pBAnfKvZ2iALOAbQsdryESuVbTf8dxH0gL4BjL9ogxiK9Xf6LfALOrshO-9Q0A4y4BWk-xpSlUSECsTVtI-N5stX2vi4ijRiFGO79MmQZu_sksONx2ViVuoPV9d8R5GxMgJPXjIaKMJ19ukiCfPLdGV7J1yktRkznRLjzzExa71MQhWAiOlcT41EhMcqvZPg1cB5yOi6YY29b-kGzL7ZLu53z9oF0iAwMat_N2PyMCyNn9w5eC8GD0Pux1Kmna8u_csAyNN26vayZ24" />
+    </item>
+    <item name="HTTP_HOST">
+      <value string="localhost:1111" />
+    </item>
+    <item name="HTTP_REFERER">
+      <value string="http://localhost:5989/" />
+    </item>
+    <item name="HTTP_USER_AGENT">
+      <value string="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Safari/537.36" />
+    </item>
+    <item name="HTTP_SEC_CH_UA">
+      <value string="&quot;Google Chrome&quot;;v=&quot;87&quot;, &quot; Not;A Brand&quot;;v=&quot;99&quot;, &quot;Chromium&quot;;v=&quot;87&quot;" />
+    </item>
+    <item name="HTTP_DNT">
+      <value string="1" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_MOBILE">
+      <value string="?0" />
+    </item>
+    <item name="HTTP_ORIGIN">
+      <value string="http://localhost:5989" />
+    </item>
+    <item name="HTTP_SEC_FETCH_SITE">
+      <value string="same-site" />
+    </item>
+    <item name="HTTP_SEC_FETCH_MODE">
+      <value string="cors" />
+    </item>
+    <item name="HTTP_SEC_FETCH_DEST">
+      <value string="empty" />
+    </item>
+  </serverVariables>
+  <form>
+    <item name="eventMeta">
+      <value string="{&quot;startTimezone&quot;:&quot;&quot;,&quot;endTimezone&quot;:&quot;&quot;,&quot;IsDragged&quot;:false,&quot;UserId&quot;:0,&quot;ActionType&quot;:&quot;ADD&quot;,&quot;EventMetaId&quot;:0,&quot;EventTitle&quot;:&quot;nm3&quot;,&quot;EventTimeZone&quot;:&quot;Central Standard Time&quot;,&quot;OwnerOrganizationId&quot;:&quot;2&quot;,&quot;EventTypeId&quot;:12,&quot;ProgramTypeCode&quot;:&quot;BENCHMARK&quot;,&quot;AllDayFlag&quot;:0,&quot;StartDate&quot;:&quot;01/14/2021 08:00 AM&quot;,&quot;EndDate&quot;:&quot;01/14/2021 9:00 AM&quot;,&quot;IsTeamEvent&quot;:true,&quot;SeasonTeamId&quot;:16402,&quot;EventStatusId&quot;:&quot;1&quot;,&quot;Location&quot;:null,&quot;Description&quot;:&quot;&quot;,&quot;CheckAttendance&quot;:false,&quot;ProductShortName&quot;:&quot;&quot;,&quot;ProductShortDescription&quot;:&quot;&quot;,&quot;OwnerUserID&quot;:0,&quot;RecurrenceID&quot;:&quot;&quot;,&quot;RecurrenceRule&quot;:&quot;&quot;,&quot;RecurrenceException&quot;:&quot;&quot;,&quot;Remarks&quot;:&quot;&quot;,&quot;IsSignUpRequired&quot;:true,&quot;SignUpDueDate&quot;:null,&quot;IsPublicEvent&quot;:false,&quot;IsPublished&quot;:false,&quot;PublishedDate&quot;:&quot;&quot;,&quot;FeeAmount&quot;:0,&quot;VisibilityFlag&quot;:true,&quot;MaxMemberAllowed&quot;:100,&quot;IsOrganizationEvent&quot;:false,&quot;WaitingListAllowed&quot;:true,&quot;CoachPaysForEvent&quot;:&quot;&quot;,&quot;DisableCashCheck&quot;:&quot;&quot;,&quot;ReminderTime&quot;:120,&quot;Attendees&quot;:[],&quot;EventCoaches&quot;:null,&quot;EmailInvitees&quot;:[],&quot;Invitees&quot;:[],&quot;Opponent&quot;:&quot;&quot;,&quot;OpponentTeamId&quot;:16403,&quot;Color&quot;:&quot;&quot;,&quot;AllowAddEdit&quot;:false,&quot;AgeGroupId&quot;:0,&quot;SendNotify&quot;:false,&quot;JoinedCount&quot;:0,&quot;IsCopyEvent&quot;:true,&quot;IsPrivate&quot;:false,&quot;ImportanceLevel&quot;:&quot;&quot;,&quot;IsGameRoster&quot;:false,&quot;ISRosterApproved&quot;:false,&quot;AllPlayerFlag&quot;:false,&quot;EventStatusName&quot;:&quot;&quot;,&quot;IsTryOut&quot;:false,&quot;ProgramTemplateName&quot;:&quot;&quot;,&quot;CustomNotificationMessage&quot;:&quot;&quot;,&quot;SelectedSeasionId&quot;:&quot;&quot;,&quot;CreatedOn&quot;:&quot;&quot;,&quot;CreatedBy&quot;:null,&quot;LastUpdatedOn&quot;:&quot;&quot;,&quot;LastUpdatedBy&quot;:null,&quot;TeamRosterStatus&quot;:&quot;&quot;,&quot;SurveyId&quot;:0,&quot;SurveyStatus&quot;:false,&quot;HasSurvey&quot;:false,&quot;TournamentUrl&quot;:&quot;&quot;,&quot;OfferedSeasonId&quot;:&quot;&quot;,&quot;OfferedSeasonTeamId&quot;:0,&quot;LocationId&quot;:&quot;&quot;,&quot;UserTimezone&quot;:345,&quot;HasInvitees&quot;:true,&quot;CreditCardFeesByInvitee&quot;:true,&quot;TransactionFeesByInvitee&quot;:true,&quot;SingleFeeForGroupEvent&quot;:false,&quot;DiscountIds&quot;:[],&quot;DiscountList&quot;:[],&quot;DiscountAmount&quot;:0,&quot;EventImage&quot;:&quot;&quot;,&quot;EventImageRemove&quot;:false,&quot;PlayerCanExecute&quot;:true,&quot;IsSeriesIndividual&quot;:false,&quot;AddNewInviteesInAllIndividualEvents&quot;:false,&quot;EventDocument&quot;:&quot;&quot;,&quot;EventDocumentRemove&quot;:false,&quot;EventDocumentName&quot;:&quot;&quot;,&quot;EventList&quot;:&quot;&quot;,&quot;CloneEventId&quot;:0,&quot;UpdateSeriesIndividual&quot;:false,&quot;ReservationId&quot;:null,&quot;CoachId&quot;:null,&quot;SignupedCount&quot;:null,&quot;ProgramTemplateId&quot;:&quot;&quot;,&quot;SeasonId&quot;:&quot;14190&quot;,&quot;EventRecurrenceDates&quot;:[]}" />
+    </item>
+  </form>
+</error>

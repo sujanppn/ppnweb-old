@@ -1,0 +1,98 @@
+﻿
+<div class="main-content" ng-controller="ReportInjuryCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-xs-12 r-page-title'>
+            <h1>Availability Report</h1>
+            <!--<div class="pull-right">
+                <div ng-click ="excelRpt()" class="hover-link info margin-right-15"><i class="fa fa-fw fa-file-excel-o margin-0"></i> <span>Export to Excel</span></div>
+                <div ng-click="printReport()" class="hover-link info"><i class="fa fa-fw fa-print  margin-0"></i><span>Print</span></div>
+            </div>-->
+            <br />
+            <br />
+        </div>
+    </div>
+    <div class="clearfix"></div>
+     
+    <div class="col-xs-12">
+        <div class="pro-info-field row">
+            <div class="col-xs-12 col-sm-3 noPrint col-sm-push-9 form-group">
+                <div>
+                    <label>&nbsp;</label>
+                </div>
+                <div class="clearfix">
+                    <div class="pull-right">
+                        <a class="btn k-button k-scheduler-cancel text-center margin-bottom-5" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="printReport()">
+                            <i class="fa fa-print"> </i> print
+                        </a>
+                        <a class="btn k-button k-scheduler-cancel text-center margin-bottom-5" href="javascript:void(0);" style="margin-top: 0px;  min-width: 100px !important;" ng-click="excelRpt()">
+                            <i class="fa fa-file-excel-o"> </i> export
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-9 col-sm-pull-3 form-group">
+                <div class="row">
+                    <div class="col-xs-6 col-sm-3">
+                        <label>From</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filterInjuryModel.FromDate" style="width:100%;" placeholder="From" />
+                    </div>
+                    <div class="col-xs-6 col-sm-3">
+                        <label>To</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filterInjuryModel.ToDate" style="width:100%;" placeholder="To" />
+                    </div>
+                    <div class="col-xs-6 col-sm-3">
+                        <label>&nbsp;</label>
+                        <select class="form-control" ng-options="t.Id as t.Value group by t.Type for t in teamAndGroupLookup" ng-model="filterInjuryModel.TeamOrGroupId">
+                            <option value="">Select team or group..</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-6 col-sm-3">
+                        <div>
+                            <label>&nbsp;</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="isInjury" class="k-checkbox" ng-model="filterInjuryModel.IsInjuredOnly" ng-click="" /> <label class="k-checkbox-label" for="isInjury" style="margin-top:10px;"> Injured Only </label>
+                            <button class="btn btn-submit SearchBtn margin-left-10" type="button" ng-click="readDate()"><i class="fa fa-search"></i> Search</button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="table-responsive">
+            <div class="gridTable">
+                <div class="maingrid" id="rptInjuryGrid"
+                     options="rptInjuryGridOptions"
+                     kendo-grid="rptInjuryGrid"
+                     k-ng-delay="rptInjuryGridOptions.dataSource"></div>
+            </div>
+        </div>
+    </div>
+    <!--Row template for org players-->
+    <script type="text/x-kendo-template" id="rptInjuryRowTemplate">
+        <tr>
+            <!--<td class='k-hierarchy-cell kendo-row-count text-center'><img class='img-thumbnail' width='100%' ng-src='{{dataItem.ProfileImage?dataItem.ProfileImage:defaultUserImage}}' alt='' /> </td>-->
+            <td class='k-hierarchy-cell kendo-row-count '><img class='img-thumbnail' width='100%' ng-src='{{dataItem.ProfileImage?dataItem.ProfileImage:defaultUserImage}}' alt='' /> <span>{{dataItem.UserFullName}}</span></td>
+            <!--<td>{{dataItem.UserFullName}}</td>-->
+            <td style="line-height:15px;">
+                <div class="available-status__dot pull-left margin-right-5" ng-style="{'background-color': dataItem.ColorCode};"></div>
+                <span class="pull-left available-status_AvailState">{{dataItem.AvailState}}</span>
+            </td>
+            <td>{{dataItem.InjuredStatusName}}</td>
+            <td>{{dataItem.InjuredTypeName}}</td>
+            <td>{{dataItem.UnavailableFrom | date:'MM/dd/yyyy'}}</td>
+            <td>{{dataItem.UnavailableTo | date:'MM/dd/yyyy' }}</td>
+            <td>{{dataItem.CreatedByName}}</td>
+            <td>
+                <a href="javascript:void(0);" ng-if="dataItem.Remarks && dataItem.Remarks.length>0" class="ellipsis" ng-click="viewNoteStatus(dataItem)">{{dataItem.Remarks}}</a>
+            </td>
+        </tr>
+    </script>
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/PlayerStatusNoteSlider.html'></ng-include-partial>
+    
+</div>

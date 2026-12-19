@@ -1,0 +1,212 @@
+DatabaseModification.Compare
+
+12-Jun-2019 (on Live server || Database : PPN_Live)
+
+07-Jun-2019 (on Live server || Database : PPN_Live)
+
+23-May-2019 (on Live server || Database : PPN_Live)
+
+15-May-2019 (on Live server || Database : PPN_Live)
+
+9-May-2019 (on Live server || Database : PPN_Live)
+
+2-May-2019 (on Live server || Database : PPN_Live)
+
+29-Apr-2019 (on Live server || Database : PPN_Live)
+
+18-Apr-2019 (on Live server || Database : PPN_Live)
+
+08-Apr-2019 (on Live server || Database : PPN_Live)
+
+12-Mar-2019 (on Live server || Database : PPN_Live)
+
+07-Mar-2019 (on Live server || Database : PPN_Live)
+
+26-Feb-2019 (on Live server || Database : PPN_Live)
+
+22-Feb-2019 (on Live server || Database : PPN_Live)
+
+14-Feb-2019 (on Live server || Database : PPN_Live)
+
+08-Feb-2019 (on Live server || Database : PPN_Live)
+
+31-Jan-2019 (on Live server || Database : PPN_Live)
+
+25-Jan-2019 (on Live server || Database : PPN_Live)
+
+16-Jan-2019 (on Live server || Database : PPN_Live)
+
+4-Jan-2019 (on Live server || Database : PPN_Live)
+
+14-Dec-2018 (on Live server || Database : PPN_Live)
+
+04-Dec-2018 (on Live server || Database : PPN_Live)
+
+30-Nov-2018 (on Live server || Database : PPN_Live)
+
+06-Nov-2018 (on Live server || Database : PPN_Live)
+
+26-Oct-2018 (on Live server || Database : PPN_Live)
+
+09-Oct-2018 (on Live server || Database : PPN_Live)
+
+02-Oct-2018 (on Live server || Database : PPN_Live)
+
+28-Sep-2018 (on Live server || Database : PPN_Live)
+
+24-Sep-2018 (on Live server || Database : PPN_Live)
+
+14-Sep-2018 (on Live server || Database : PPN_Live)
+
+12-Sep-2018 (on Live server || Database : PPN_Live)
+
+06-Sep-2018 (on Live server || Database : PPN_Live)
+
+24-Aug-2018 (on Live server || Database : PPN_Live)
+
+15-Aug-2018 (on Live server || Database : PPN_Live)
+
+10-Aug-2018 (on Live server || Database : PPN_Live)
+
+03-Aug-2018 (on Live server || Database : PPN_Live)
+
+26-July-2018 (on Live server || Database : PPN_Live)
+
+11-July-2018 (on Live server || Database : PPN_Live)
+
+24-May-2018 (on Live server || Database : PPN_Live)
+
+19-Apr-2018 (on Live server || Database : PPN_Live)
+
+13-Mar-2018 (on Live server || Database : PPN_Live)
+
+22-Feb-2018 (on Live server || Database : PPN_Live)
+
+26-Dec-2017 (on Live server || Database : PPN_Live)
+
+03-Nov-2017 (on Live server || Database : PPN_Live)
+
+06-Oct-2017 (on Live server || Database : PPN_Live)
+
+26-Sep-2017 (on Live server || Database : PPN_Live)
+
+19-Sep-2017 (on Live server || Database : PPN_Live)
+
+7-Sep-2017 (on Live server || Database : PPN_Live)
+
+30-Aug-2017 (on Live server || Database : PPN_Live)
+
+11-Aug-2017 (on Live server || Database : PPN_Live)
+
+24-Jul-2017 (on Live server || Database : PPN_Live)
+
+11-Jul-2017 (on Live server || Database : PPN_Live)
+
+28-Jun-2017 (on Live server || Database : PPN_Live)
+
+27-Jun-2017 (on Live server || Database : PPN_Live)
+
+22-Jun-2017 (on Live server || Database : PPN_Live)
+
+18-May-2017 (on Live server || Database : PPN_Live)
+
+09-May-2017 (on Live server || Database : PPN_Live)
+
+06-Apr-2017 (on Live server || Database : PPN_Live)
+
+21-Mar-2017 (on Live server || Database : PPN_Live)
+
+23-Feb-2017 (on Live server || Database : PPN_Live)
+
+17-Feb-2017 (on Live server || Database : PPN_Live)
+
+09-Feb-2017 (on Live server || Database : PPN_Live)
+
+25-Jan-2017 (on Live server || Database : PPN_Live)
+
+24-Jan-2017 (on Live server || Database : PPN_Live)
+
+23-Jan-2017 (on Live server || Database : PPN_Live)
+
+11-Jan-2017 (on Live server || Database : PPN_Live)
+
+04-Jan-2017 (on Live server || Database : PPN_Live)
+
+20-Dec-2016 (on Live server || Database : PPN_Live)
+
+08-Dec-2016 (on Live server || Database : PPN_Live)
+
+01-Dec-2016 (on Live server || Database : PPN_Live)
+
+24-Nov-2016 (on Live server || Database : PPN_Live)
+
+22-Nov-2016 (on Live server || Database : PPN_Live)
+
+18-Nov-2016 (on Live server || Database : PPN_Live)
+
+11-Nov-2016 (on Live server || Database : PPN_Live)
+
+07-Nov-2016 (on Live server || Database : PPN_Live)
+
+05-Oct-2016 (on Live server || Database : PPN_Live)
+
+30-Sep-2016 (on Live server || Database : PPN_Live)
+
+27-Sep-2016 (on Live server || Database : PPN_Live)
+
+21-Sep-2016 (on Live server || Database : PPN_Live)
+
+15-Sep-2016 (on Live server || Database : PPN_Live)
+
+02-Sep-2016 (on Live server || Database : PPN_Live)
+
+12-Aug-2016 (on Live server || Database : PPN_Live)
+
+28-Jul-2016 (on Live server || Database : PPN_Live)
+
+19-Jul-2016 (on Live server || Database : PPN_Live) 
+
+30-Jun-2016 (on Live server || Database : PPN_Live) 
+
+24-Jun-2016 (on Live server || Database : PPN_Live) 
+
+08-Jun-2016 (on Live server || Database : PPN_Live) 
+
+02-Jun-2016 (on Live server || Database : PPN_Live) 
+
+12-May-2016 (on Live server || Database : PPN_Live) 
+11-May-2016 (on Live server || Database : PPN_Live) (SP of 11-May is remaining)
+
+29-Apr-2016 (on Live server || Database : PPN_Live)
+
+24-Mar-2016 (on Live server || Database : PPN_Live)
+
+16-Mar-2016 (on Live server || Database : PPN_Live)
+
+15-Mar-2016 (on Live server || Database : PPN_Live)
+
+09-Mar-2016 (on Live server || Database : PPN_Live)
+
+04-Mar-2016 (On Live Server || Database : PPN_Live)
+
+25-Feb-2016
+
+24-Feb-2016
+
+18-Feb-2016 (on Live server || Database : PPN_Live)
+
+12-Feb-2016 
+
+11-Feb-2016 (on Live Server Database: PPN_Live)
+
+25 Jan 2016
+
+13 Jan 2016 ( on Live server database: 'DEV_May182015_SPA')
+
+04 Jan 2016
+
+03 Jan 2016
+
+02 Jan 2016
+
+28 Dec 2015

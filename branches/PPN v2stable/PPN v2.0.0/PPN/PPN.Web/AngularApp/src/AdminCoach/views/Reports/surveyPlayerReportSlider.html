@@ -1,0 +1,113 @@
+﻿<div id="surveyPlayerReportSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">Survey Report 
+                    <span ng-show="_selectedSurveyName">({{_selectedSurveyName}})</span>               
+                </div>
+                <span class="pull-left" style="display:none">
+                    <i ng-show="_showReport" class="fa fa-print btn-media noPrint cursorPointer" style="padding: 5px 0 0 15px" ng-click="printSurveyReport()"></i>
+                </span>
+                <div class="pull-right">
+                    <span class="expandcompress" id="surveyPlayerReportSliderCompExp" ng-click="surveyPlayerReportSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="surveyPlayerReportSliderCloseBtn" ng-click="surveyPlayerReportSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="surveyPlayerReportSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="col-xs-12">
+                    <div class="row noPrint">
+                        <div class="col-xs-12 form-group">
+                            <div class="row">
+                                <div class="col-xs-6 add-new-items-hitter multiselct">
+                                    <label>Players</label>
+                                    <multi-select output-model="_selectedInvitees"
+                                                  input-model="_lookupInviteeList"
+                                                  button-label="UserFullName"
+                                                  item-label="UserFullName"
+                                                  tick-property="IsChecked"
+                                                  helper-elements="all none filter" class="multiselectHeightControl">
+                                    </multi-select>
+                                </div>
+                                <div class="col-xs-6 col-xxs-text-right">
+                                    <button class="btn btn-submit SearchBtn" type="button" ng-click="getSurveyReportOfInvitees(_selectedInvitees)" style="margin-top: 28px; width: 138px;"><i class="fa fa-search"></i> Search</button>
+                                
+                                    <a class="btn k-button k-scheduler-cancel text-center" href="javascript:void(0);" style="margin-top: 28px; min-width: 100px !important; float:right;" ng-click="printPreviewSurveyReport()" >
+                                        <i class="fa fa-print"> </i> print
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Summary data-->
+                <div class="col-xs-12 visible-xs visible-sm noPrint">
+                    <hr style="margin-top:10px;margin-bottom:10px;" />
+                </div>
+                <div class="col-xs-12 margin-bottom-15 yesPrint">
+                    <div ng-show="_showReport" class="clearfix summary-top-wrapper">
+                        <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                            <div class="clearfix">
+                                <img class="pull-left summary-div-img noPrint" src="Content/assets/images/ppn/injury.png" alt="Total Injuries" />
+                                <div class="pull-left summary-div-info">
+                                    <div><label>{{_surveyTotals.TotalInjured}}</label></div>
+                                    <div><span>Total Injuries</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                            <div class="clearfix">
+                                <img class="pull-left summary-div-img noPrint" src="Content/assets/images/ppn/muscle.png" alt="Total Muscle Injuries" />
+                                <div class="pull-left summary-div-info">
+                                    <div><label>{{_surveyTotals.MuscleInjuries}}</label></div>
+                                    <div><span>Total Muscle Injuries</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                            <div class="clearfix">
+                                <img class="pull-left summary-div-img noPrint" src="Content/assets/images/ppn/compliance.png" alt="Compliance" />
+                                <div class="pull-left summary-div-info">
+                                    <div><label>{{_surveyTotals.Compliance}} %</label></div>
+                                    <div><span>Compliance</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-3 col-xxs-6 padding-left-right-0 summary-div-wrapper">
+                            <div class="clearfix">
+                                <img class="pull-left summary-div-img noPrint" src="Content/assets/images/ppn/intensity-difference.png" alt="Intensity Difference" />
+                                <div class="pull-left summary-div-info">
+                                    <div><label>N/A</label></div>
+                                    <div><span>Intensity Difference</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-xs-12 yesPrint">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="clearfix">
+                                <div ng-show="_showReport">
+                                    <!--Footable report data-->
+                                    <div id="tblSurveyDataWrapper">
+                                        <table class="footable table table-striped table-bordered" id="tblSurveyData"></table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix col-md-12" ng-show="noReportFound">
+                <h3>Data not found.</h3>
+            </div>
+        </div>
+    </div>
+</div>

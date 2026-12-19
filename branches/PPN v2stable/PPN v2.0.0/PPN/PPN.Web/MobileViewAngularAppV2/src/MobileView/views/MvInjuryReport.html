@@ -1,0 +1,500 @@
+﻿<style>
+    .btn {
+        width: 100% !important;
+        min-height: 34px;
+        margin-bottom: 15px;
+        background: #ff8c21 !important;
+        color: #fff;
+        text-transform: capitalize;
+        border: none !important;
+        display: table-cell;
+        vertical-align: middle;
+        white-space: normal;
+        line-height: 13px;
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    .linked-event-detail > .linked-event {
+        border-bottom: 1px solid #e7e7e7;
+        padding-bottom: 5px;
+        padding-top: 5px;
+        border-top: 2px solid #fff;
+    }
+
+        .linked-event-detail > .linked-event:last-child {
+            border-bottom: none !important;
+        }
+
+    .select-all-linked-event {
+        width: 100%;
+        padding-left: 0;
+    }
+</style>
+<div ng-controller="MvInjuryReportCtrl" class="web-view" ng-cloak>
+    <!--<div class="col-xs-12 mv-web-top-nav">
+        <div class="clearfix">
+            <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true" ng-click="goToNetiveApp()"></span></div>
+            <div class="pull-left"><span class="fs-16"><b>Injury Report</b></span></div>
+        </div>
+    </div>-->
+    <div class="col-xs-12 mv-web-top-nav">
+        <div class="row">
+            <div class="col-xs-4 padding-right-0 padding-left-5" ng-click="goToNetiveApp()">
+                <div class="pull-left closeSlider margin-right-10"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                <div class="pull-left"><span class="fs-16"><b>Reports</b></span></div>
+            </div>
+            <div class="col-xs-8 padding-left-right-0">
+                <div class="text-left"><span class="fs-16"><b>Injury Reports</b></span></div>
+            </div>
+        </div>
+
+    </div>
+    <div style="padding-top: 55px;">
+        <div class="col-xs-12 program-name-section-wrapper">
+            <div class="row">
+                <div class="program-address-section clearfix" style="padding:0px;">
+                    <div class="col-xs-4 survey-section-logo">
+                        <img alt="" src="{{_orgLogo}}">
+                    </div>
+                    <div class="col-xs-8">
+                        <!--<div class="nTitle survey-name-section padding-0"> {{_orgName}} </div>-->
+
+                        <div class="nTitle survey-name-section padding-0">
+                            <div ng-bind-html="_orgName | to_trusted"></div>
+                        </div>
+
+                        <div class="info fs-12 text-secondary"><span>{{_seasonName}}</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-12 ppn-mv-tab-panel-wrapper" style="background: #e7e7e7;">
+            <div class="ppn-mv-tab row">
+                <div class="col-xs-6 triggerPanel active" targetpanel="#today" id="todayId">Today </div>
+                <div class="col-xs-6  triggerPanel" targetpanel="#history" ng-click="getHistoryData()">History</div>
+            </div>
+            <div class="ppn-mv-panel-wrapper row">
+                <div class="ppn-mv-panel  injury-report-list-panel" id="today">
+                    <div class="injury-report-list clearfix" ng-repeat="item in _availabilityReportList track by $index" ng-click="_openDetailInjuryReport(item)">
+                        <div class="col-xs-3">
+                            <div class="row">
+                                <div class="col-xs-4 padding-left-right-0">
+                                    <span class="injury-report-list__color-capsule margin-top-10" ng-style="{'background-color': item.ColorCode};"></span>
+                                </div>
+                                <div class="col-xs-8 padding-left-right-0 injury-report-list__avatar">
+                                    <img ng-src="{{item.ProfileImage  || 'MobileViewAngularAppV2/img/svg/user.svg'}}" alt="" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-9">
+                            <div class="row">
+                                <div class="clearfix">
+                                    <div class="col-xs-12">
+                                        <div class="row">
+                                            <div class="pull-left injury-report-list__jursy-no fs-14 margin-right-5"><b>#{{item.JerseyNumber}}</b></div>
+                                            <div class="pull-left injury-report-list__player-name fs-14"><b>{{item.UserFullName}}</b></div>
+                                        </div>
+                                    </div>
+                                    <!--<div class="col-xs-3">
+                                        <div class="row">
+                                            <span class="fs-11 text-secondary injury-report-list__status"><b>{{item.AvailState}}</b></span>
+                                        </div>
+                                    </div>-->
+                                </div>
+                                <div class="fs-12 text-secondary">{{item.TeamName}}</div>
+                                <div class="fs-12 text-secondary">{{item.InjuredStatusName}}<span ng-if="item.InjuredTypeName"> (<span>{{item.InjuredTypeName}}</span>)</span></div>
+                                <div class="fs-12"><label> Expected return date : </label><span class="text-secondary"> {{item.UnavailableTo | date}}</span></div>
+                            </div>
+                        </div>
+                        <div class="pull-left injury-report-list__next">
+                            <span class="svg-img svg-right-arrow-img"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ppn-mv-panel" id="history" style="display:none;">
+                    <div class="text-center padding-top-10">
+                        <div class="injury-report-list__history-date-picker padding-left-5 padding-right-5 inline-block" style=" width: 300px;">
+                            <div class="pull-left">
+                                <!--<div class="pull-left">
+                                    <div class="ppn-dropdown" style="width:40px">
+                                        <div class="p-d-placeholder-wrapper trigger-dropdown" style="min-width:40px">
+                                            <div class="p-d-placeholder" style=" min-width: 40px; padding-right: 0px !important;">
+                                                {{selectedMonthS}}
+                                            </div>
+                                        </div>
+                                        <div class="p-d-options" style="left:0px;">
+                                            <div class="clearfix" ng-repeat="item in _month track by $index" ng-click="getSelectedItemMonthS($index,item)">
+                                                <span class="pull-left">{{item}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>-->
+                                <!--<div class="pull-left">
+                                    <div class="ppn-dropdown" style="width:75px">
+                                        <div class="p-d-placeholder-wrapper trigger-dropdown" style="min-width:75px">
+                                            <div class="p-d-placeholder">
+                                                {{selectedYearS}}
+                                            </div>
+                                            <div class="trigger-dropdown">
+                                                <div id="iconId"><span class="hover-active-focus svg-img svg-down-dir-img" style="background-color:white;"></span></div>
+                                            </div>
+                                        </div>
+                                        <div class="p-d-options">
+                                            <div class="clearfix" ng-repeat="item in listOfYear track by $index" ng-click="getSelectedItemYearS(item.Value)">
+                                                <span class="pull-left">{{item.DisplayValue}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>-->
+                                <!--<select class="with-no-border month pull-left">
+                                    <option value="value" selected>{{selectedMonthS}}</option>
+                                    <option ng-repeat="item in _month track by $index" value="{{item}}" ng-change="getSelectedItemMonthS($index,item)">{{item}}</option>
+                                </select>-->
+                                <!--month-->
+                                <select class="with-no-border month pull-left" ng-model="selectedMonthS" ng-change="getSelectedItemMonthS(selectedMonthS)">
+                                    <option ng-repeat="sm in _month">{{sm}}</option>
+                                </select>
+
+                                <!--<select class="with-no-border year pull-left">
+                                    <option value="value" selected>{{selectedYearS}}</option>
+                                    <option ng-repeat="item in listOfYear track by $index" value="{{item}}" ng-change="getSelectedItemYearS(item.Value)">{{item.DisplayValue}}</option>
+                                </select>-->
+                                <!--year-->
+                                <select ng-model="selectedYearS" ng-options="sy.Value as sy.DisplayValue for sy in listOfYear" ng-change="getSelectedItemYearS(selectedYearS)" class="with-no-border year pull-left"></select>
+
+                            </div>
+                            <div class="pull-left margin-right-10 margin-left-10" style="line-height:27px;">---</div>
+                            <div class="pull-left">
+                                <!--<div class="pull-left">
+                                    <div class="ppn-dropdown" style="width:40px">
+                                        <div class="p-d-placeholder-wrapper trigger-dropdown" style="min-width:40px">
+                                            <div class="p-d-placeholder" style=" min-width: 40px; padding-right: 0px !important;">
+                                                {{selectedMonthE}}
+                                            </div>
+                                        </div>
+                                        <div class="p-d-options">
+                                            <div class="clearfix" ng-repeat="item in _month track by $index" ng-click="getSelectedItemMonthE($index,item)">
+                                                <span class="pull-left">{{item}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pull-left">
+                                    <div class="ppn-dropdown" style="width:75px">
+                                        <div class="p-d-placeholder-wrapper trigger-dropdown" style="min-width:75px">
+                                            <div class="p-d-placeholder" style="min-width:60px">
+                                                {{selectedYearE}}
+                                            </div>
+                                            <div class="trigger-dropdown">
+                                                <div id="iconId"><span class="hover-active-focus svg-img svg-down-dir-img" style="background-color:white;"></span></div>
+                                            </div>
+                                        </div>
+                                        <div class="p-d-options">
+                                            <div class="clearfix" ng-repeat="item in listOfYear track by $index" ng-click="getSelectedItemYearE(item.Value)">
+                                                <span class="pull-left">{{item.DisplayValue}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>-->
+                                <!--<select class="with-no-border month pull-left">
+                                    <option value="value" selected>{{selectedMonthE}}</option>
+                                    <option ng-repeat="item in _month track by $index" value="{{item}}" ng-click="getSelectedItemMonthE($index,item)">{{item}}</option>
+                                </select>-->
+
+                                <!--month-->
+                                <select class="with-no-border month pull-left" ng-model="selectedMonthE" ng-change="getSelectedItemMonthE(selectedMonthE)">
+                                    <option ng-repeat="em in _month">{{em}}</option>
+                                </select>
+
+                                <!--<select class="with-no-border year pull-left">
+                                    <option value="value" selected>{{selectedYearE}}</option>
+                                    <option ng-repeat="item in listOfYear track by $index" value="{{item}}" ng-click="getSelectedItemYearE(item.Value)">{{item.DisplayValue}}</option>
+                                </select>-->
+                                <!--year-->
+
+                                <select ng-model="selectedYearE" ng-options="ey.Value as ey.DisplayValue for ey in listOfYear" ng-change="getSelectedItemYearE(selectedYearE)" class="with-no-border year pull-left"></select>
+                            </div>
+                            <div class="pull-right">
+                                <span class="svg-img svg-search-img" style="margin-top:5px" aria-hidden="true" ng-click="getPastInjuryData()"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="injury-report-list-panel">
+                        <div class="injury-report-list clearfix" ng-repeat="item in _availabilityReportListHistory track by $index" ng-click="_openDetailInjuryReport(item)">
+                            <div class="col-xs-3">
+                                <div class="row">
+                                    <div class="col-xs-4 padding-left-right-0">
+                                        <span class="injury-report-list__color-capsule margin-top-10" ng-style="{'background-color': item.ColorCode};"></span>
+                                    </div>
+                                    <div class="col-xs-8 padding-left-right-0 injury-report-list__avatar">
+                                        <img ng-src="{{item.ProfileImage  || 'MobileViewAngularAppV2/img/svg/user.svg'}}" alt="" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-9">
+                                <div class="row">
+                                    <div class="clearfix">
+                                        <div class="col-xs-12">
+                                            <div class="row">
+                                                <div class="pull-left injury-report-list__jursy-no fs-14 margin-right-5"><b>#{{item.JerseyNumber}}</b></div>
+                                                <div class="pull-left injury-report-list__player-name fs-14"><b>{{item.UserFullName}}</b></div>
+                                            </div>
+                                        </div>
+                                        <!--<div class="col-xs-3">
+                                            <div class="row">
+                                                <span class="fs-11 text-secondary injury-report-list__status"><b>{{item.AvailState}}</b></span>
+                                            </div>
+                                        </div>-->
+                                    </div>
+                                    <div class="fs-12 text-secondary">{{item.TeamName}}</div>
+                                    <div class="fs-12 text-secondary">{{item.InjuredStatusName}} <span ng-if="item.InjuredTypeName"> (<span> {{item.InjuredTypeName}}</span> )</span></div>
+                                    <div class="fs-12"><label>Returned date : </label><span class="text-secondary"> {{item.UnavailableTo | date}}</span></div>
+                                </div>
+                            </div>
+                            <div class="pull-left injury-report-list__next">
+                                <span class="svg-img svg-right-arrow-img"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ppnMbSlider" id="surveyPlayerInjuryReport">
+                <div class="clearfix">
+                    <!--<div class="col-xs-12 mv-web-top-nav">
+                        <div class="clearfix">
+                            <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                            <div class="pull-left"><span class="fs-16"><b>Injury Report</b></span></div>
+                        </div>
+                    </div>-->
+                    <div class="col-xs-12 mv-web-top-nav">
+                        <div class="row">
+                            <div class="col-xs-4 padding-right-0 padding-left-5">
+                                <div class="pull-left closeSlider margin-right-10"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                                <div class="pull-left"><span class="fs-15"><b>Reports</b></span></div>
+                            </div>
+                            <div class="col-xs-8 padding-left-right-0">
+                                <div class="text-left"><span class="fs-15"><b>Injury Detail</b></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 single-player-injury-report" style="margin-top:50px;">
+                        <div class="row">
+                            <div class="col-xs-12  padding-top-10 padding-bottom-10">
+                                <div class="row">
+                                    <div class="col-xs-2 padding-left-5 padding-right-0">
+                                        <div class="injury-report-list__avatar">
+                                            <img ng-src="{{_selectedPlayer.ProfileImage  || 'MobileViewAngularAppV2/img/svg/user.svg'}}" alt="" />
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-10 padding-left-10 padding-right-5">
+                                        <div class="clearfix">
+                                            <div class="pull-left nTitle injury-report-list__jursy-no">#{{_selectedPlayer.JerseyNumber}}</div>
+                                            <div class="pull-left nTitle injury-report-list__player-name">{{_selectedPlayer.UserFullName}}</div>
+                                        </div>
+                                        <div class="text-secondary top5">{{_selectedPlayer.TeamName}}</div>
+                                        <div class="text-secondary" ng-if="_selectedPlayer.Age"><label>Age: </label> <span ng-if="_selectedPlayer.Age"> {{_selectedPlayer.Age}} yrs</span></div>
+                                    </div>
+                                    <div class="col-xs-12 padding-left-5 padding-right-5 margin-top-5 margin-bottom-5">
+                                        <div class="clearfix">
+                                            <div class="pull-left margin-right-5">
+                                                <span class="injury-report-list__color-capsule" ng-style="{'background-color': _selectedPlayer.ColorCode};"></span>
+                                            </div>
+                                            <div class="pull-left">
+                                                <div class="text-primary"><b>{{_selectedPlayer.AvailState}}</b></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 padding-left-5 padding-right-5" ng-if="_selectedPlayer.UnavailableFrom">
+                                        <div class="row">
+                                            <div class="col-xs-6"><div class="text-secondary fs-12">Injury reported date</div></div>
+                                            <div class="col-xs-6 text-secondary fs-12 "><b>{{_selectedPlayer.UnavailableFrom | date}}</b></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 padding-left-5 padding-right-5 top2" ng-if="_selectedPlayer.UnavailableTo">
+                                        <div class="row">
+                                            <div class="col-xs-6"><div class="text-secondary fs-12">Return Date</div></div>
+                                            <div class="col-xs-6 text-secondary fs-12 "><b>{{_selectedPlayer.UnavailableTo | date}}</b></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 padding-left-5 padding-right-5 top2" ng-if="_selectedPlayer.CreatedByName">
+                                        <div class="row">
+                                            <div class="col-xs-6"><div class="text-secondary fs-12">Reported by</div></div>
+                                            <div class="col-xs-6 text-secondary fs-12 "><b>{{_selectedPlayer.CreatedByName}}</b></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 padding-top-10 padding-bottom-5 padding-left-5 padding-right-5" ng-if="_selectedPlayer.Remarks">
+                                        <div><label>Notes</label></div>
+                                        <div>
+                                            <pre class="fs-11">{{_selectedPlayer.Remarks}}</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 single-player-injury-report-history margin-top-5">
+                                <div class="row">
+                                    <div class="col-xs-12 text-center  single-player-injury-report-history__title">
+                                        <div class="nTitle fs-14">Injury History</div>
+                                    </div>
+                                    <div class="col-xs-12  single-player-injury-report-history__body-items-wrapper">
+                                        <div class="row">
+                                            <!--<div class="injury-report-list__history-date-picker col-xs-12 margin-top-5">
+                                                <div class="row">
+                                                    <div class="col-xs-3"><label class="fs-12 margin-top-10">From </label></div>
+                                                    <div class="col-xs-4">
+                                                        <div class="ppn-dropdown">
+                                                            <div class="p-d-placeholder-wrapper">
+                                                                <div class="p-d-placeholder">
+                                                                    {{selectedMonthS}}
+                                                                </div>
+                                                                <div class="trigger-dropdown">
+                                                                    <div id="iconId"><span class="hover-active-focus svg-img svg-down-dir-img" style="background-color:white;"></span></div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="p-d-options">
+                                                                <div class="clearfix" ng-repeat="item in _month track by $index" ng-click="getSelectedItemMonthS($index,item)">
+                                                                    <span class="pull-left">{{item}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-5">
+                                                        <div class="ppn-dropdown">
+                                                            <div class="p-d-placeholder-wrapper">
+                                                                <div class="p-d-placeholder">
+                                                                    {{selectedYearS}}
+                                                                </div>
+                                                                <div class="trigger-dropdown">
+                                                                    <div id="iconId"><span class="hover-active-focus svg-img svg-down-dir-img" style="background-color:white;"></span></div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="p-d-options">
+                                                                <div class="clearfix" ng-repeat="item in listOfYear track by $index" ng-click="getSelectedItemYearS(item.Value)">
+                                                                    <span class="pull-left">{{item.DisplayValue}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-xs-3"><label class="fs-12 margin-top-10">To </label></div>
+                                                    <div class="col-xs-4">
+                                                        <div class="ppn-dropdown">
+                                                            <div class="p-d-placeholder-wrapper">
+                                                                <div class="p-d-placeholder">
+                                                                    {{selectedMonthE}}
+                                                                </div>
+                                                                <div class="trigger-dropdown">
+                                                                    <div id="iconId"><span class="hover-active-focus svg-img svg-down-dir-img" style="background-color:white;"></span></div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="p-d-options">
+                                                                <div class="clearfix" ng-repeat="item in _month track by $index" ng-click="getSelectedItemMonthE($index,item)">
+                                                                    <span class="pull-left">{{item}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-5">
+                                                        <div class="ppn-dropdown">
+                                                            <div class="p-d-placeholder-wrapper">
+                                                                <div class="p-d-placeholder">
+                                                                    {{selectedYearE}}
+                                                                </div>
+                                                                <div class="trigger-dropdown">
+                                                                    <div id="iconId"><span class="hover-active-focus svg-img svg-down-dir-img" style="background-color:white;"></span></div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="p-d-options">
+                                                                <div class="clearfix" ng-repeat="item in listOfYear track by $index" ng-click="getSelectedItemYearE(item.Value)">
+                                                                    <span class="pull-left">{{item.DisplayValue}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix">
+                                                    <button class="btn search-btn pull-right margin-top-10" ng-click="userPastList()">search</button>
+                                                </div>
+                                            </div>-->
+                                            <div class="col-xs-12 single-player-injury-report-history__body-items padding-left-right-0" ng-repeat="item in _availabilityReportUserListHistory track by $index">
+                                                <div class="clearfix">
+                                                    <div class="col-xs-6 padding-left-5 padding-right-5"><div class="text-secondary fs-12">{{item.UnavailableFrom|date:"MM/dd/yyyy"}} - {{item.UnavailableTo|date:"MM/dd/yyyy"}}</div></div>
+                                                    <!--<div class="col-xs-4"><label>Injured type</label></div>-->
+                                                    <div class="col-xs-6 padding-left-5 padding-right-5"><div class="text-secondary fs-12 text-right">{{item.InjuredTypeName}}</div></div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="col-xs-12 padding-left-5 padding-right-5 clearfix">
+                                                        <label class="pull-left margin-right-5 fs-12">Reported by : </label>
+                                                        <div class="text-secondary pull-left  fs-12"><b>{{item.CreatedByName}}</b></div>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="col-xs-12 single-player-injury-report-history__note padding-top-5 padding-bottom-5 padding-left-5 padding-right-5" ng-if="item.Remarks">
+                                                        <div ng-if="item.Remarks" class="fs-12"><label>Notes</label></div>
+                                                        <div>
+                                                            <pre class="fs-11">{{item.Remarks}}</pre>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('.activity-section-accr-header').on('click', function () {
+        $(this).find('i.fa').toggleClass('fa-chevron-down fa-chevron-up')
+        $(this).parents('.activity-section-accr').find('.activity-section-accr-body').slideToggle(400);
+    });
+    $('.triggerPanel').on('click', function () {
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.triggerPanel').removeClass('active');
+        $(this).addClass('active');
+        var targetPanel = $(this).attr('targetPanel');
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.ppn-mv-panel').css({ 'display': 'none' });
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find(targetPanel).css({ 'display': 'block' });
+    });
+    $(document).ready(function () {
+        $('.closeSlider').on('click', function () {
+            $(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+        });
+    });
+</script>
+<script>
+    $('.triggerPanel').on('click', function () {
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.triggerPanel').removeClass('active');
+        $(this).addClass('active');
+        var targetPanel = $(this).attr('targetPanel');
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find('.ppn-mv-panel').css({ 'display': 'none' });
+        $(this).parents('.ppn-mv-tab-panel-wrapper').find(targetPanel).css({ 'display': 'block' });
+    });
+    $(window).ready(function () {
+        $('.closeSlider').on('click', function () {
+            initSlider.closeSlider();
+        });
+    });
+    $(document).ready(function () {
+        $('.trigger-dropdown').on('click', function (e) {
+            e.stopPropagation();
+            //$(this).parents('.ppn-dropdown').find('.p-d-options').css({ 'height': '220px', 'padding': '5px', 'top': '-75px', 'box-shadow': '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)', 'border': '1px solid #ccc', 'opacity': 1 });
+            $(this).parents('.ppn-dropdown').find('.p-d-options').css({ 'height': '220px', 'padding': '5px', 'top': '-75px', 'box-shadow': '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)', 'border': '1px solid #ccc', 'opacity': 1, 'display': 'block' });
+        });
+        $('.p-d-options >div').on('click', function (e) {
+            e.stopPropagation();
+            $(this).parents('.ppn-dropdown').find('.p-d-placeholder').html($(this).html());
+        });
+        $('body').on('click', function () {
+            setTimeout(function () {
+                //$('.p-d-options').css({ 'height': '0px', 'padding': '0px', 'top': '0px', 'box-shadow': 'none', 'border': 'none', 'opacity': 0 });
+                $('.p-d-options').css({ 'height': '0px', 'padding': '0px', 'top': '0px', 'box-shadow': 'none', 'border': 'none', 'opacity': 0, 'display': 'none' });
+            }, 100);
+        });
+    });
+</script>

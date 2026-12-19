@@ -1,0 +1,55 @@
+﻿<div ng-controller="SurveyReportCtrl">
+
+    <div class="main-content noPadding" id="surveyreport_content">
+
+        <div class='r-below-header'>
+            <div class='col-xs-12 r-page-title'>
+                <h1>Survey Reports</h1>
+            </div>
+        </div>
+
+        <div class="col-xs-12">
+
+            <div class="row pro-info-field">
+                <!--<div class="col-xs-12" style="margin-bottom:10px;">
+                    <div style="max-width:200px;" class="pull-left"><input type="text" class="form-control" ng-model="_search.EventTitle" ng-enter="_searchEvents()" placeholder="Search events" /></div>
+                    <button class="btn btn-submit SearchBtn pull-left" type="button" ng-click="reloadtryOutReportGrid()"><i class="fa fa-search"></i> </button>
+                </div>-->
+                <div class="col-xs-12 margin-bottom-15">
+                    <div class="search-all input-group pro-info-field pull-right">
+                        <input class="form-control ng-pristine ng-valid ng-touched" type="text" ng-model="_search.EventTitle" placeholder="Search events" ng-enter="_searchEvents()">
+                        <span class="input-group-btn">
+                            <button class="btn btn-submit mero-bttn" type="button" ng-click="reloadtryOutReportGrid()"><i class="fa fa-search"></i></button>
+                        </span>
+                    </div>
+
+                </div>
+                <div class="col-xs-12 gridTable">
+                    <div class="maingrid"
+                         id="surveyEventGrid"
+                         options="surveyEventGridOptions"
+                         kendo-grid="surveyEventGridKendo"
+                         k-ng-delay="surveyEventGridOptions.dataSource"></div>
+                </div>
+            </div>
+        </div>
+
+        <!--row template for event grid-->
+        <script type="text/x-kendo-template" id="surveyEventRowTemplate">
+            <tr>
+                <td>{{dataItem.EventTitle}}</td>
+                <td>{{dataItem.SurveyName}}</td>
+                <td>{{dataItem.StartDate | date: 'MMM dd, yyyy' : 'UTC'}}</td>
+                <td>{{dataItem.EndDate | date: 'MMM dd, yyyy' : 'UTC'}}</td>
+                <td>
+                    <i class='fa fa-eye' ng-click='_viewSurveyReport(dataItem)' title='View'> View</i>
+                </td>
+            </tr>
+        </script>
+
+        <!--Survey invitee slider-->
+        <ng-include src="'AngularApp/src/CommonUser/views/SurveyReportSlider.html'"></ng-include>
+
+    </div>
+
+</div>

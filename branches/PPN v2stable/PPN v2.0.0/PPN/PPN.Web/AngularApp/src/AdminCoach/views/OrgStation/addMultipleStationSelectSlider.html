@@ -1,0 +1,58 @@
+﻿<style>
+    td, th {
+        vertical-align: middle !important;
+    }
+</style>
+<div id="AddMultipleStationSelectCtrl" class="popupSlide" ng-controller="AddMultipleStationSelectCtrl"
+     style="display:none;margin-right:0px !important; min-height: 999px">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar noPrint" id="addMultipleStationSelectSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Select Activity Area</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_addSelectedStations()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Add Selected</span>
+                    </span>
+                    <span class="callSlide" id="addMultipleStationSelectSliderCloseBtn" ng-click="addMultipleStationSelectSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="addMultipleStationSelectSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;padding-top:15px;">
+            <div class="clearfix">
+                <div class="nTitle fs-14" ng-if="_availableStationList.length >0">Available activity areas..</div>
+                <div class="nTitle fs-14 text-center" ng-if="_availableStationList.length ==0">Activity Areas Not Available.</div>
+
+                <table class="table table-bordered" ng-show="_availableStationList.length">
+                    <thead>
+                        <tr>
+                            <th width="50">
+                                <input type="checkbox" ng-model="_selectAllMultipleStation" class="ams-checkbox-all" 
+                                       ng-change="_onChangeAllMultipleStationChkbox(_selectAllMultipleStation)" />
+                            </th>
+                            <th width="150">Activity Area</th>
+                            <th width="150">Activity Area Type</th>
+                            <th width="100">Fee (per hr)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="st in _availableStationList track by $index">
+                            <td>
+                                <input type="checkbox" ng-model="st.IsSelected" class="ams-checkbox" />
+                            </td>
+                            <td>
+                                <!--<span ng-show="st.ThumbnailPath">
+                                    <img ng-src="st.Thumbnail" alt="" />
+                                </span>-->
+                                <span>{{st.StationName}}</span>
+                            </td>
+                            <td>{{st.StationTypeName}}</td>
+                            <td>{{(st.FeePerThirtyMinutes * 2) | currency}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

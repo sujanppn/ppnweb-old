@@ -1,0 +1,56 @@
+﻿@model IEnumerable<PPN.Entities.Models.Survey.Survey>
+
+@{
+    ViewBag.Title = "SurveyList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Survey List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddSurvey") |
+    @Html.ActionLink("Copy Survey", "CopySurvey")
+   
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.OrganizationInfo.OrganizationName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SurveyName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SurveyDescription)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+       
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.OrganizationInfo.OrganizationName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SurveyName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SurveyDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+       
+        <td>
+            @Html.ActionLink("Edit", "EditSurvey", new { id = item.SurveyId }) |
+            @Html.ActionLink("Survey Questions", "SurveyQuestionsList", new { id = item.SurveyId }) |
+            @Html.ActionLink("Delete", "DeleteSurvey", new { id = item.SurveyId })
+        </td>
+    </tr>
+}
+
+</table>

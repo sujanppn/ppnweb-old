@@ -1,0 +1,31 @@
+﻿@using System.Web.Mvc.Html
+@using PPN.API.Helper
+@model PPN.API.ViewModel.Parent.PlayerParentMapRequestEmailViewModel
+@{
+    var url = UtilityHelpers.GetAppSettings("weburl") + "/Web/ParentRequestLand?guid=" + Model.Guid + "&email=" + Model.Email;
+}
+
+
+<div style="font-family: 'Open Sans', sans-serif; max-width: 800px; margin: 0 auto; padding-top: 20px">
+    @{
+        Html.RenderPartial("~/Views/EmailTemplates/Common/DoNotReply.cshtml");
+    }
+    <div style="border: 1px solid #f9f6f6; padding: 15px 0 0; margin-bottom: 30px; background-color: #fdfdfd;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="text-align: left; padding: 15px 6% 0">
+                @*<div style="color: #0b9dd9; margin-bottom: 10px; margin-top: 0; text-transform: uppercase;">@Model.RequestFromName</div>*@
+                <p style="font-size: 13px; margin-top: 0px;">
+                    <b>Hello, @Model.FirstName</b>
+                    <br />
+                    <strong> You have joined as parent to manage profile for @Model.RequestFromName .</strong>.
+                    <br />
+                    <br />
+                </p>
+            </div>
+        </div>
+        @{
+            Html.RenderPartial("~/Views/EmailTemplates/Common/PoweredByTemplate.cshtml");
+        }
+    </div>
+
+</div>

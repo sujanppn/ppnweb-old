@@ -1,0 +1,116 @@
+﻿@model IEnumerable<PPN.Entities.StoredProcedures.Models.Org.OrgPaymentEnableModel>
+
+@{
+    ViewBag.Title = "Organization Payment Setting";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Organization Payment Setting</h2>
+<div class="row">
+    <div class="col-md-12">
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.Label("labelOrgName", "Organization")
+                <input id="searchOrgName" />
+            </div>
+        </div>
+        <div class="col-md-2" >
+            <input type="button" id="SearchButton" value="Search">
+        </div>
+    </div>
+</div>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.OrganizationId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.OrgName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.OrgDomain)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EnableEventFee)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EnableCashNCheque)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EnableOrgAccessToken)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.EnableOrgMembershipFee)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.EnableStationReservation)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EnableLicenseFee)
+        </th>*@
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.OrganizationId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.OrgName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.OrgDomain)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EnableEventFee)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EnableCashNCheque)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EnableOrgAccessToken)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.EnableOrgMembershipFee)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.EnableStationReservation)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EnableLicenseFee)
+        </td>*@
+       
+        <td>
+            @Html.ActionLink("Edit", "EditOrgPaymentEnable", new
+       {
+           OrganizationId = item.OrganizationId,
+           OrgName = item.OrgName,
+           OrgDomain = item.OrgDomain,
+           EnableEventFee = item.EnableEventFee,
+           EnableCashNCheque = item.EnableCashNCheque,
+           EnableOrgMembershipFee = item.EnableOrgMembershipFee,
+           EnableLicenseFee = item.EnableLicenseFee,
+           EnableStationReservation = item.EnableStationReservation,
+           EnableOrgAccessToken = item.EnableOrgAccessToken
+
+       })
+
+        </td>
+    </tr>
+}
+
+</table>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var orgname = "";
+        $("#SearchButton").click(function () {
+            orgname = $("#searchOrgName").val();
+            window.location.href = '@Url.Action("GetOrgPaymentEnableList", "Admin")?name=' + orgname;
+        });
+    });
+</script>

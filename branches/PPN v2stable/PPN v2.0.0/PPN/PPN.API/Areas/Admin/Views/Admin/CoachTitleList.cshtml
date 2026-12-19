@@ -1,0 +1,53 @@
+﻿@model IEnumerable<PPN.Entities.Models.Coach.CoachTitleModel>
+
+@{
+    ViewBag.Title = "CoachTitleList";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Coach Title List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddCoachTitle")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.CoachTitle)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ShortName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Remarks)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+       
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.CoachTitle)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ShortName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Remarks)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+      
+        <td>
+            @Html.ActionLink("Edit", "EditCoachTitle", new { id = item.CoachTitleId }) |
+            @Html.ActionLink("Delete", "DeleteCoachTitle", new { id = item.CoachTitleId })
+        </td>
+    </tr>
+}
+
+</table>

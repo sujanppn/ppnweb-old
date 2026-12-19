@@ -1,0 +1,227 @@
+﻿<style>
+    .inner-video-control-wrapper {
+        position: absolute;
+        top: calc(50% - 60px);
+        width: 100%;
+    }
+
+        .inner-video-control-wrapper a {
+            color: #fff !important;
+        }
+
+            .inner-video-control-wrapper a#PlayPrev1 {
+                position: absolute;
+                left: 19px;
+            }
+
+            .inner-video-control-wrapper a#PlayNext1 {
+                position: absolute;
+                right: 50px;
+            }
+
+            .inner-video-control-wrapper a > i {
+                font-size: 65px !important;
+                text-shadow: 0px 0px 0px #fff;
+            }
+
+    .inner-video-thumbnail {
+        border-top: 1px solid #000;
+        padding-top: 10px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 10px;
+    }
+
+    .inner-video-thumbnail-list-wrapper {
+        /*height: 400px;*/
+        overflow: auto;
+    }
+
+    .inner-video-thumbnail-list {
+        width: 100%;
+        height: 100px;
+        position: relative;
+        text-align: center;
+        left: 0px;
+    }
+
+        .inner-video-thumbnail-list span {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: #fff;
+            left: 0px;
+        }
+
+            .inner-video-thumbnail-list span > i {
+                position: absolute;
+                top: calc(50% - 30px);
+                left: calc(50% - 35px);
+                font-size: 60px !important;
+                z-index: 9;
+                color: #fff;
+                opacity: 0.9;
+            }
+
+                .inner-video-thumbnail-list span > i:hover {
+                    opacity: 0.8;
+                }
+
+        .inner-video-thumbnail-list img {
+            width: 100%;
+            height: 100%;
+        }
+
+    #playVideoPreviewIdURL > iframe {
+        width: 100%;
+    }
+
+    .inner-video-thumbnail-list-desc {
+        height: 60px;
+        overflow: hidden;
+        display: block;
+    }
+
+    .inner-video-thumbnail-list-title {
+        max-height: 45px;
+        overflow: hidden;
+    }
+
+    .inner-video-list {
+        background: #ebf1f5;
+        padding: 15px;
+    }
+
+        .inner-video-list:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        .inner-video-list:hover, .list-playing {
+            background: #e4e4e4 !important;
+        }
+
+    .inner-video-control-wrapper a:hover {
+        color: rgba(0, 0, 0, 0.64) !important;
+    }
+</style>
+<div id="ProfileVideoPlaySlider" class="popupSlide" style="display:none;margin-right:0px !important" ng-controller="ProfileVideoPlayCtrl">
+    <div class="row">
+
+        <div class="col-xs-12 popUpTitleBar" id="ProfileVideoPlaySliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Profile Videos</div>
+                <div class="pull-right">
+                    <span class="btn btn-add pull-left margin-bottom-0" ng-click="UploadProfileVideoFromPlay()" style="margin-top:3px;" ng-if="isShowAddButton"><i class="fa fa-plus fs-15 notThisClass"></i> Add New Video</span>
+
+                    <!--<span class="expandcompress" id="ProfileVideoPlaySliderCompExp" ng-click="ProfileVideoPlaySliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="ProfileVideoPlaySliderCloseBtn" ng-click="ProfileVideoPlaySliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="ProfileVideoPlaySliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row" ng-show="videoListWithThumb.length>0">
+                
+                <br /><br />
+                <div class="col-xs-12 col-sm-7 col-sm-push-5 xs-margin-bottom-15">
+                    <div class="clearfix">
+                        <div class="col-xs-12 hide-while-thirdparty-url" ng-show="isUploadVideo">
+                            <div id="playVideoPreviewId" style="width: 100%;height: 410px;" class="videoPreview">
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 hide-while-thirdparty-url" ng-show="isYoutubeUrlVideo">
+                            <div id="playVideoPreviewIdURL" style="width: 100%;height: 410px;" class="videoPreview">
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12" ng-show="!isYoutubeUrlVideo && !isUploadVideo">
+                            <div style="width: 100%; height: 410px; color: #fff; line-height: 410px;" class="videoPreview">
+                                <h3 class="inline-block">No preview available !</h3>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12">
+                            <h4>{{currentPlayVideoTitle}}</h4>
+                            <div class="info">{{description}}</div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="inner-video-control-wrapper" ng-show="isUploadVideo || isYoutubeUrlVideo">
+                            <a id="PlayPrev1" class="prev" href="javaScript:void(0);" ng-click="previousPlay();"><i class="fa fa-angle-left"></i></a>
+                            <a id="PlayNext1" class="next" href="javaScript:void(0);" ng-click="nextPlay();"><i class="fa fa-angle-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <hr />
+                </div>
+                <div class="col-xs-12 col-sm-5 col-sm-pull-7">
+                    <div class="row ProfileVideoPlaySliderFilter">
+                        <div class="col-lg-4 col-md-6 col-sm-6 col-xs-4">
+                            <select ng-model='videoCategory.CategoryId'
+                                    ng-options="item.FileCategoryId as item.FileCategoryName for item in videoCategory.VideoCategoryList"
+                                    class="form-control SelectFilter" ng-change="_videoCategoryChange(videoCategory.CategoryId);"></select>
+                        </div>
+                        <div class="col-lg-5 col-md-6 col-sm-6 col-xs-5">
+                            <div class="search-all input-group pro-info-field pull-left">
+                                <input class="form-control" type="text" ng-model="videoCategory.SearchText" placeholder="File title" ng-enter="orgPlayerSearch()">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-submit mero-bttn" type="button" ng-click="_videoCategoryChange(videoCategory.CategoryId);"><i class="fa fa-search"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-12 col-sm-12 col-xs-3">
+                            <div class="pull-right margin-bottom-10">
+                                <button class="btn btn-primary" style="font-size:24px; height: 34px; padding: 6px !important;" ng-click="_previousClicked()" ng-disabled="isPrevDisabled"> <i class="fa fa-arrow-left block"></i></button>
+                                <button class="btn btn-primary" style="font-size:24px; height: 34px; padding: 6px !important;" ng-click="_nextClicked()" ng-disabled="isNextDisabled"> <i class="fa fa-arrow-right block"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix inner-video-thumbnail-list-wrapper">
+                        <div class="col-xs-12 cursorPointer inner-video-list" ng-repeat="item in videoListWithThumb track by $index" ng-click="playVideoInSlider(item,$index)" title="{{item.FileTitle}}">
+                            <div class="row">
+                                <div class="col-xs-4 col-sm-6 col-md-4">
+                                    <div class="inner-video-thumbnail-list">
+                                        <!--<span ng-show="item.FilePath!=null && item.FilePath!=''">
+                                            <i class="fa fa-fw fa-play-circle-o margin-0"></i>
+                                        </span>-->
+                                        <span ng-show="!item.ThumbnailPath">
+                                            <i class="fa fa-fw fa-play-circle-o margin-0"></i>
+                                        </span>
+                                        <span ng-show="item.ThumbnailPath">
+                                            <img ng-src="{{item.ThumbnailPath}}" />
+                                        </span>
+
+                                    </div>
+                                </div>
+                                <div class="col-xs-8 col-sm-6 col-md-8 row">
+                                    <span class="nTitle fs-14 top5 text-capitalize inner-video-thumbnail-list-title">{{item.FileTitle}}</span>
+                                    <div class="info inner-video-thumbnail-list-desc">{{item.Description}}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="row" ng-if="videoListWithThumb.length==0">
+                <div class="col-sm-2 col-xs-2">
+                    <select ng-model='videoCategory.CategoryId'
+                            ng-options="item.FileCategoryId as item.FileCategoryName for item in videoCategory.VideoCategoryList"
+                            class="form-control SelectFilter" ng-change="_videoCategoryChange(videoCategory.CategoryId);"></select>
+                </div>
+                <br />
+               <h4 style="padding-left: 45%">Video not found.</h4>
+            </div>
+
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,97 @@
+﻿@model PPN.Entities.StoredProcedures.Models.SalesAgent.OrgSalesAgentPagination
+
+@{
+    ViewBag.Title = "OrgSalesAgent";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<h2>Agent Organizations</h2>
+
+<div class="col-md-12">
+    <div class="col-md-2" style="display:inline-block">
+        <h4></h4>
+    </div>
+    <form method="get">
+        <div class="col-md-4">
+          
+        </div>
+        <div class="col-md-3">
+           
+        </div>
+        <div class="col-md-1">
+          
+        </div>
+    </form>
+    <div class="col-md-2">
+       <a class="btn btn-primary"  href="@Url.Action("OrgSalesAgentCreate",new {salesAgentId=ViewBag.salesAgentId,name=ViewBag.Name })">Add Organization</a>
+    </div>
+</div>
+<div class="clearfix"></div>
+
+
+<table class="table">
+    <tr>
+        <th>
+          Name
+        </th>
+        <th>
+            Organization
+        </th>
+
+        <th>
+            EffectiveFrom
+        </th>
+        <th>
+            EffectiveTo
+        </th>
+
+        <th>
+          Commission(%)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model.SalesAgents)
+    {
+        <tr>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.UserFullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrganizationName)
+            </td>
+            <td>
+                @if(item.EffectiveDate.HasValue)
+                {
+                    <text>
+                @Convert.ToDateTime(item.EffectiveDate).ToShortDateString()
+                </text>
+                }
+            </td>
+            <td>
+                @if (item.EffectiveToDate.HasValue)
+                {
+                    <text>
+                        @Convert.ToDateTime(item.EffectiveToDate).ToShortDateString()
+                    </text>
+                }
+
+               
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SalesAgentCommissionStr)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "OrgSalesAgentUpdate", new { orgSalesAgentId = item.OrgSalesAgentId }) ||
+                @Html.ActionLink("Commission Summary", "GetAgentCommissionTransactionSummaryDetail", "SalesAgent", new { userid = @item.UserId }, null)||
+                <a href="@Url.Action("DeleteSalesAgent",new { id = item.OrgSalesAgentId })" class="btn btn-danger" onclick="return confirm('are you sure?')">Delete</a>
+                
+            </td>
+        </tr>
+    }
+
+</table>
+

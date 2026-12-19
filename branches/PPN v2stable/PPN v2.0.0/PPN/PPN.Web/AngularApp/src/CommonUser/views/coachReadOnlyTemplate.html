@@ -1,0 +1,442 @@
+﻿<style>
+    .partial-btn-wrapper .btn {
+        margin-bottom: 5px;
+    }
+
+    .read-only-btn-set .btn {
+        width: 180px !important;
+    }
+</style>
+<!---------read only view----------->
+<div class="modal fade" id="radOnlyEvent" tabindex="-1" role="dialog" aria-labelledby="uploadDoc" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width:650px;">
+        <div class="modal-content">
+            <div class="modal-header clearfix">
+                <button type="button" class="close col-xs-1" data-dismiss="modal" aria-label="Close" ng-click="close()">
+                    <span aria-hidden="true" ng-click="reverseClass()">×</span>
+                </button>
+                <div class="col-xs-11">
+                    <div class="row">
+                        <span class="pull-left">
+                            Event Details
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body pro-info-field" style="padding-top:0px">
+                <div class="row form-group">
+                    
+                    <div class="scheduler-event-info clearfix">
+                        <div class="schEvtInfo-header">
+                            <div ng-if="_eventDetail.EventImage !=='' || _eventDetail.OrgBrandImage !==''">
+                                <img ng-src="{{_eventDetail.EventImage !=='' ? _eventDetail.EventImage :  _eventDetail.OrgBrandImage}}" />
+                            </div>
+
+                            <div class="clearfix">
+                                <div class="inline-block sltw-orglogo">
+                                    <img ng-src="{{ _eventDetail.OrganizationLogo ? _eventDetail.OrganizationLogo : dummyOrgLogoURLForReadOnly }}" alt="org logo" />
+                                </div>
+                                <div class="inline-block sltw-title margin-left-15">
+                                    <h3 class=" margin-top-0 margin-bottom-0">
+                                        <span class="inline-block text-capitalize"> {{_eventDetail.EventTitle}} </span>
+                                        <span class="form-group margin-bottom-0 inline-block" attri='high' ng-if="_eventDetail.ImportanceLevel =='H'" style="margin-left:5px;font-size:12px;">
+                                            (<i class="fa fa-fw fa-exclamation" style="color: #FF5F00; margin: 0;"></i>)
+                                        </span>
+                                        <span class="form-group margin-bottom-0 inline-block" attri='low' ng-if="_eventDetail.ImportanceLevel =='L'" style="margin-left: 5px;font-size: 12px;">
+                                            (<i class="fa fa-fw fa-arrow-down" style="color: #3E94C9; margin: 0;"></i>)
+                                        </span>
+                                    </h3>
+                                </div>
+                                <!--<div class="see-who-is-attending-btn cursorPointer" ng-click="showWhoAreSigning()" kendo-tooltip k-content="'See Who Is Attending'" k-position="'right'">
+                                    <i class="fa fa-fw fa-users"></i>
+                                </div>-->
+                            </div>
+                        </div>
+                        <div class="schEvtInfo-body fs-13 padding-10">
+                            <div class="clearfix">
+                                <div class="pull-left" ng-if="_eventDetail.SeasonName">
+                                    <div class="pull-left">
+                                        <label class="margin-0 margin-right-5"><i class="fa fa-fw fa-trophy  margin-left-0" aria-hidden="true"></i> Season : </label>
+                                    </div>
+                                    <div class="pull-left info">
+                                        <span class="pull-left" style="word-wrap: break-word; word-break: break-all;"> {{_eventDetail.SeasonName}}</span>
+                                    </div>
+                                </div>
+                                <div class="pull-right event-status">
+                                    <span><i class="fa fa-fw  fa-info-circle margin-left-0 margin-right-0" aria-hidden="true"></i></span>
+
+                                    <div class="info" ng-if="_eventDetail.FeeAmount>0">
+                                        <span ng-if="_eventDetail.PaidForEvent==true">
+                                            {{(_eventDetail.AcceptType=='A' || _eventDetail.AcceptType=='S')?'Signup & Paid': _eventDetail.AcceptType=='W' ? 'In waiting list': _eventDetail.AcceptType=='I'?'Need more info': ''}}
+                                        </span>
+                                        <span ng-if="_eventDetail.PaidForEvent!=true">
+                                            {{(_eventDetail.AcceptType=='A' || _eventDetail.AcceptType=='S')?'Signed up but not paid': _eventDetail.AcceptType=='W' ? 'In waiting list': _eventDetail.AcceptType=='I'?'Need more info': ''}}
+                                        </span>
+                                        <span ng-if="_eventDetail.EventAcceptedFlag!=true && _eventDetail.PaidForEvent==true">Paid</span>
+                                    </div>
+                                    <div ng-if="_eventDetail.FeeAmount<=0">
+                                        <span class="info">
+                                            {{(_eventDetail.AcceptType=='A' || _eventDetail.AcceptType=='S')?'Signed up': _eventDetail.AcceptType=='W' ? 'In waiting list': _eventDetail.AcceptType=='I'?'Need more info': ''}}
+                                        </span>
+                                    </div>
+                                    <div ng-if="_eventDetail.AcceptType==''">
+                                        <span ng-if="_eventDetail.EventAcceptedFlag!=true && _eventDetail.PaidForEvent!=true">
+                                            New
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix">
+                                <div class="pull-left"><i class="fa fa-fw fa-clock-o margin-left-0" aria-hidden="true"></i></div>
+                                <div class="pull-left">
+                                    <span class="info" ng-if="_eventDetail.EventDate==''">{{_eventDetail.StartDate | date: 'MMM dd, yyyy'}} - {{_eventDetail.EndDate | date: 'MMM dd, yyyy'}}</span>
+                                    <span ng-if="_eventDetail.EventDate" class="info">{{_eventDetail.EventDate | date: 'MMM dd, yyyy': 'UTC'}}</span>
+                                    <span class="info" ng-if="_eventDetail.AllDayFlag != true && _eventDetail.EventDate"> at {{_eventDetail.StartDate | date: 'hh:mm a' : 'UTC'}} - {{_eventDetail.EndDate | date: 'hh:mm a' : 'UTC'}}</span>
+                                    <span class="info" ng-if="_eventDetail.AllDayFlag != true && _eventDetail.EventDate==''"> at {{_eventDetail.StartDate | date: 'hh:mm a' : 'UTC'}}</span>
+                                </div>
+                            </div>
+                            <div ng-if="_eventDetail.Location"><span class="info"><b><a class="hover-link" ng-href="http://maps.google.com/maps/?q={{_eventDetail.LocationForMap}}" target="_blank"><i class="fa fa-fw fa-map-marker margin-left-0" aria-hidden="true"></i> {{_eventDetail.Location}}</a></b></span></div>
+                            <div ng-if="_eventDetail.TournamentUrl">
+                                <span class="info"><b><a class="hover-link" ng-href="{{_eventDetail.TournamentUrl}}" target="_blank"><i class="fa fa-fw fa-globe margin-left-0 fs-13" aria-hidden="true"></i> Go to tournament page</a></b></span>
+                            </div>
+                            <div ng-if="_eventDetail.EventDocument">
+                                <span class="info" ng-click="viewEventDoc(_eventDetail.EventDocument)"><b><a class="hover-link" href="javascript:void(0)" target="_blank"><i class="fa fa-fw fa-download margin-left-0 fs-13" aria-hidden="true"></i>Download file</a></b></span>
+                            </div>
+                        </div>
+                        <div class="bg-color-div">
+                            <div class="schEvtInfo-body margin-bottom-10">
+                                <div class="clearfix">
+                                    <div class="fs-13 info">Scheduled By <span style="font-weight: 400;"> {{_eventDetail.OwnerFullName}}</span>    <span class="info" style="color: #3E94C9;" ng-show="_eventDetail.OwnerOrganizationName"> ({{_eventDetail.OwnerOrganizationName}})</span></div>
+                                </div>
+                            </div>
+
+                            <div class="schEvtInfo-price" ng-if="_eventDetail.IsSignUpRequired==true && _eventDetail.FeeAmount>0 && _eventDetail.PaidForEvent!=true">
+                                <div class="clearfix">
+                                    <label class="margin-bottom-0">Event Fee</label>
+                                    <span>  ${{_eventDetail.FeeAmount | number:2}}</span>
+                                </div>
+                                <div class="clearfix" ng-if="_eventDetail.WillPayByCash != 1">
+                                    <label class="margin-bottom-0">
+                                        <span ng-if="_eventDetail.CreditCardFeesByInvitee">Credit card processing</span>
+                                        <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> and </span>
+                                        <span ng-if="_eventDetail.TransactionFeesByInvitee">Transaction fee</span>
+                                    </label>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && _eventDetail.CreditCardFeesByInvitee"> {{(_eventDetail.TransactionFee + _eventDetail.CreditCardFee ) | currency}}</span>
+                                    <span ng-if="_eventDetail.TransactionFeesByInvitee && !_eventDetail.CreditCardFeesByInvitee"> {{(_eventDetail.TransactionFee) | currency}}</span>
+                                    <span ng-if="_eventDetail.CreditCardFeesByInvitee && !_eventDetail.TransactionFeesByInvitee"> {{(_eventDetail.CreditCardFee ) | currency}}</span>
+                                </div>
+                                <div class="clearfix margin-top-5">
+                                    <label class="fs-16">Total Fee</label>
+                                    <span class="fs-16"><b> ${{_eventDetail.CheckOutPrice | number:2}}</b></span>
+                                </div>
+                            </div>
+
+                            <div class="schEvtInfo-body" ng-if="_eventDetail.IsSignUpRequired==true && _eventDetail.FeeAmount>0 && _eventDetail.PaidForEvent==true">
+                                <div class="clearfix">
+                                    <label class="fs-25">You have paid</label>
+                                    <div class="fs-25 clearfix"><b class="pull-left"> {{_eventDetail.CheckOutPrice | currency}}</b> </div>
+                                    <!--<span class="cancle-your-signup-btn-link info fs-14 hover-link margin-left-15 pull-left" ng-if="_eventDetail.EventAcceptedFlag==true" ng-click="cancelEvent('S')">cancle your signup <i class="fa fa-fw fa-times-circle-o reg-btn margin-left-0"></i></span>-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center read-only-btn-set ">
+                        <!--<div class="inline-block padding-top-15">
+                            <button class="btn btn-success" ng-click="showWhoAreSigning()" style="min-width:140px; float:left;">
+                                SEE WHO IS ATTENDING
+                            </button>
+                        </div>-->
+                        <div class="inline-block padding-top-15 ">
+                            <ng-include-partial src="AngularApp/src/CommonUser/views/signupButtonCasePartial.html"></ng-include-partial>
+                        </div>
+                    </div>
+                    <div class="padding-15 description-div" ng-if="_eventDetail.Description !== ''">
+                        <div class="clearfix"><label>Description</label></div>
+                        <div class="description-wrapper">
+                            <pre>{{_eventDetail.Description}}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!------Get Sign up requrired List------>
+<div class="modal fade second-popup-wrap" id="sign_up_required" tabindex="-1" role="dialog" aria-labelledby="signUpRequiredLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 850px;">
+        <div class="modal-content second-popup">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="close()">
+                    <span aria-hidden="true" ng-click="close()">×</span>
+                </button>
+                <h4 class="modal-title" id="signUpRequiredLabel">Attendees</h4>
+            </div>
+            <div class="modal-body pro-info-field">
+                <div>
+                    <div class="clearfix">
+                        <div class="pull-left nTitle margin-top-15">
+                            Attendees
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                            <tr>
+                                <th>Profile Image</th>
+                                <th>Player/Coach Name </th>
+                                <th>Signup Date</th>
+                                <th>Team Name</th>
+                                <th>Paid Amount($)</th>
+                                <th>Paid Date</th>
+                                <th>Action</th>
+                            </tr>
+                            <tr ng-repeat="c in SignUpRequiredList.ATTENDEES">
+                                <td class="td-img">
+                                    <img ng-if="c.UserProfileImage ==''" ng-src="{{defaultProfileImage}}" style="width:50px">
+                                    <img ng-if="c.UserProfileImage!=''" ng-src="{{baseURL}}{{c.UserProfileImage}}" style="width:50px">
+                                </td>
+                                <td>{{c.Value}}</td>
+                                <td>{{c.SignupDate | date: 'MM/dd/yyyy hh:mm a': 'UTC'}}</td>
+                                <td>{{c.TeamName}}</td>
+                                <td>{{c.PaidAmount | number:2}}</td>
+                                <td>{{c.PaidDate | date: 'MM/dd/yyyy hh:mm a': 'UTC'}}</td>
+                                <td>
+                                    <button class="btn btn-cancel" ng-click="cancelEvent('S', c.UserId)">CANCEL SIGN UP</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div ng-show="(inviteeListByStatus | filter:{ 'AcceptType': 'I' }).length>0" class="margin-top-15">
+                    <div class="nTitle">Interested Players/Coaches</div>
+                    <div class="table-responsive">
+                        <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                            <tr>
+                                <th width="110">Profile Image</th>
+                                <th>Player/Coach Name </th>
+                            </tr>
+                            <tr ng-repeat="c in inviteeListByStatus | filter:{ 'AcceptType': 'I' }">
+                                <td class="td-img">
+                                    <img ng-src="{{c.UserProfileImage?c.UserProfileImage:defaultProfileImage}}" style="width:50px">
+                                </td>
+                                <td>{{c.FullName}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div ng-show="(inviteeListByStatus | filter:{ 'AcceptType': 'W' }).length>0" class="margin-top-15">
+                    <div class="nTitle">Waiting List</div>
+                    <div class='table-responsive'>
+                        <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                            <tr>
+                                <th width="110">Profile Image</th>
+                                <th>Player/Coach Name </th>
+                            </tr>
+                            <tr ng-repeat="c in inviteeListByStatus | filter:{ 'AcceptType': 'W' }">
+                                <td class="td-img">
+                                    <img ng-src="{{c.UserProfileImage?c.UserProfileImage:defaultProfileImage}}" style="width:50px">
+                                </td>
+                                <td>{{c.FullName}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="clearfix"></div>
+
+<!------Get Attending List------->
+<div class="modal fade second-popup-wrap" id="attendaceViewModel" tabindex="-1" role="dialog" aria-labelledby="signUpRequiredLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width: 850px;">
+        <div class="modal-content second-popup">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="close()">
+                    <span aria-hidden="true" ng-click="close()">×</span>
+                </button>
+                <h4 class="modal-title" id="signUpRequiredLabel">Attendees</h4>
+            </div>
+            <div style="padding:15px;">
+                <span class="margin-right-15">
+                    <input type="checkbox" class="k-checkbox" ng-model="filterInvities" ng-click="showWhoAreAttending(filterInvities,filterWaitingList,filterInterestedList)" id="checkBoxForAllAttending" />
+                    <label for="checkBoxForAllAttending" class="k-checkbox-label">All Invitees</label>
+                </span>
+                <span class="margin-right-15">
+                    <input type="checkbox" class="k-checkbox" ng-model="filterWaitingList" ng-click="showWhoAreAttending(filterInvities,filterWaitingList,filterInterestedList)" id="showWaitingListFlag" />
+                    <label for="showWaitingListFlag" class="k-checkbox-label">Show Waiting List</label>
+                </span>
+                <span>
+                    <input type="checkbox" class="k-checkbox" ng-model="filterInterestedList" ng-click="showWhoAreAttending(filterInvities,filterWaitingList,filterInterestedList)" id="showInterestedListFlag" />
+                    <label for="showInterestedListFlag" class="k-checkbox-label">Show Interested List</label>
+                </span>
+            </div>
+            <div class="modal-body pro-info-field">
+                <div class='table-responsive'>
+                    <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                        <tr>
+                            <th>
+                                <input type="checkbox" ng-model="_checkedAll" ng-change="onAttendanceCheckAllHandle(_checkedAll)" />All
+                            </th>
+                            <th>Profile Image</th>
+                            <th>Player/Coach </th>
+                            <th>Status</th>
+                            <th>Paid Date</th>
+                            <th>Paid Amount($)</th>
+                        </tr>
+                        <tr ng-repeat="c in PlayerAttancceList.EventAttendance">
+                            <td>
+                                <input type="checkbox" id="checkbox{{$index+1}}" ng-model="c.AttendanceFlag" ng-click="checkUncleckedLength()">
+                            </td>
+                            <td class="td-img">
+                                <img ng-if="c.UserProfileImage ==''" ng-src="{{defaultProfileImage}}" style="width:50px">
+                                <img ng-if="c.UserProfileImage!==''" ng-src="{{c.UserProfileImage}}" style="width:50px">
+                            </td>
+                            <td>{{c.FullName}}</td>
+                            <td>
+                                <span ng-show="c.PaidDate">Paid <span ng-show="c.AcceptType">& </span></span>                                
+                                <span>{{(c.AcceptType=='A' || c.AcceptType=='S')?'Signed up': c.AcceptType=='W' ? 'In waiting list': c.AcceptType=='I'?'Need more info': ''}}</span>
+                            </td>
+                            <td>{{c.PaidDate | date: 'MM/dd/yyyy': 'UTC'}}</td>
+                            <td><span ng-show="c.PaidDate">{{c.PaidAmount | number: 2}}</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <input type="button" class="btn btn-primary" value="Complete Attendance" ng-click="tackAttendance(_eventDetail.EventMetaId)" ng-if="PlayerAttancceList.AllowEdit == true" />
+                <span ng-if="PlayerAttancceList.AllowEdit == false"><label class="red">Event has been expired</label></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--credit card-->
+<!--<ng-include-partial src="AngularApp/src/CommonUser/views/eventPayment.html"></ng-include-partial>-->
+
+<!-- Event attendee message -->
+<!--<ng-include-partial src="AngularApp/src/AdminCoach/views/CoachMessage/eventAttendeeMessage.html"></ng-include-partial>-->
+
+<!-- Event Attendee Message -->
+<div id="eventAttendeeMessageSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="eventAttendeeMessageSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Select Recipients</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="eventAttendeeMessageSliderCompExp" ng-click="eventAttendeeMessageSliderCompExp()">
+                        <i class="fa fa-compress"></i>
+                    </span>
+                    <span class="callSlide" id="eventAttendeeMessageSliderCloseBtn" ng-click="eventAttendeeMessageSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="eventAttendeeMessageSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="pro-info-field">
+                    <div>
+                        <div class="clearfix">
+                            <div class="pull-left nTitle margin-top-15">
+                                Attendees
+                            </div>
+                            <button class="btn btn-small btn-add pull-right" ng-click="openCoachMessageSlider()">
+                                <i class="ace-icon fa fa-comments"></i> compose a message
+                            </button>
+                            <div class="pull-right" style="line-height: 35px; margin-right: 15px;">
+                                <input type="checkbox" class="k-checkbox cursorPointer" id="include-all-invitees" ng-model="msg.IsAllInviteeIncluded" />
+                                <label class="k-checkbox-label" for="include-all-invitees">Include invitees also</label>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                                <tr>
+                                    <th>
+                                        <input type="checkbox" class="k-checkbox cursorPointer" id="select-all-attendees" ng-model="msg.IsAllAttendeeSelected" ng-change="onAttendeeSelectAll(SignUpRequiredList.ATTENDEES, 'signup')" />
+                                        <label class="k-checkbox-label" for="select-all-attendees"></label>
+                                    </th>
+                                    <th>Profile Image</th>
+                                    <th>Player/Coach Name </th>
+                                    <th>Signup Date</th>
+                                    <th>Team Name</th>
+                                    <th>Paid Amount($)</th>
+                                    <th>Paid Date</th>
+                                </tr>
+                                <tr ng-repeat="c in SignUpRequiredList.ATTENDEES">
+                                    <td>
+                                        <input type="checkbox" class="k-checkbox cursorPointer" id="msg-attendee-{{c.UserId}}" ng-model="c.IsSelected" ng-change="onAttendeeSelect(c.UserId, c.Value, 'signup')" />
+                                        <label class="k-checkbox-label" for="msg-attendee-{{c.UserId}}"></label>
+                                    </td>
+                                    <td class="td-img">
+                                        <img ng-if="c.UserProfileImage ==''" ng-src="{{defaultProfileImage}}" style="width:50px">
+                                        <img ng-if="c.UserProfileImage!=''" ng-src="{{baseURL}}{{c.UserProfileImage}}" style="width:50px">
+                                    </td>
+                                    <td>{{c.Value}}</td>
+                                    <td>{{c.SignupDate | date: 'MM/dd/yyyy hh:mm a': 'UTC'}}</td>
+                                    <td>{{c.TeamName}}</td>
+                                    <td>{{c.PaidAmount | number:2}}</td>
+                                    <td>{{c.PaidDate | date: 'MM/dd/yyyy hh:mm a': 'UTC'}}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div ng-show="(inviteeListByStatus | filter:{ 'AcceptType': 'I' }).length>0" class="margin-top-15">
+                        <div class="nTitle">Interested Players/Coaches</div>
+                        <div class="table-responsive">
+                            <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                                <tr>
+                                    <th width="40">
+                                        <input type="checkbox" class="k-checkbox cursorPointer" id="select-all-interested" ng-model="msg.IsAllInterestedSelected" ng-change="onAttendeeSelectAll(inviteeListByStatus, 'interested')" />
+                                        <label class="k-checkbox-label" for="select-all-interested"></label>
+                                    </th>
+                                    <th width="110">Profile Image</th>
+                                    <th>Player/Coach Name </th>
+                                </tr>
+                                <tr ng-repeat="c in inviteeListByStatus | filter:{ 'AcceptType': 'I' }">
+                                    <td>
+                                        <input type="checkbox" class="k-checkbox cursorPointer" id="msg-attendee-{{c.UserId}}" ng-model="c.IsSelected" ng-change="onAttendeeSelect(c.UserId, c.FullName, 'interested')" />
+                                        <label class="k-checkbox-label" for="msg-attendee-{{c.UserId}}"></label>
+                                    </td>
+                                    <td class="td-img">
+                                        <img ng-src="{{c.UserProfileImage?c.UserProfileImage:defaultProfileImage}}" style="width:50px">
+                                    </td>
+                                    <td>{{c.FullName}}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div ng-show="(inviteeListByStatus | filter:{ 'AcceptType': 'W' }).length>0" class="margin-top-15">
+                        <div class="nTitle">Waiting List</div>
+                        <div class='table-responsive'>
+                            <table width="100%" cellpadding="0" cellspacing="0" class="listTableView table">
+                                <tr>
+                                    <th width="30">
+                                        <input type="checkbox" class="k-checkbox cursorPointer" id="select-all-waiting" ng-model="msg.IsAllWaitingSelected" ng-change="onAttendeeSelectAll(inviteeListByStatus, 'waiting')" />
+                                        <label class="k-checkbox-label" for="select-all-waiting"></label>
+                                    </th>
+                                    <th width="110">Profile Image</th>
+                                    <th>Player/Coach Name </th>
+                                </tr>
+                                <tr ng-repeat="c in inviteeListByStatus | filter:{ 'AcceptType': 'W' }">
+                                    <td>
+                                        <input type="checkbox" class="k-checkbox cursorPointer" id="msg-attendee-{{c.UserId}}" ng-model="c.IsSelected" ng-change="onAttendeeSelect(c.UserId, c.FullName, 'waiting')" />
+                                        <label class="k-checkbox-label" for="msg-attendee-{{c.UserId}}"></label>
+                                    </td>
+                                    <td class="td-img">
+                                        <img ng-src="{{c.UserProfileImage?c.UserProfileImage:defaultProfileImage}}" style="width:50px">
+                                    </td>
+                                    <td>{{c.FullName}}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    {{isAllAttendeeSelected}}
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 eventAttendeeMessageSliderFoot"></div>
+    </div>
+
+</div>

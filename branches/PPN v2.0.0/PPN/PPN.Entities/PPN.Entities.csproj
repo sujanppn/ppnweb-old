@@ -1,0 +1,393 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FF262F79-C781-4C1A-B96C-C45D12F89767}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PPN.Entities</RootNamespace>
+    <AssemblyName>PPN.Entities</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.1.0\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.1.0\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.6.0.8\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CodeFirstStoredProcsV2.cs" />
+    <Compile Include="Core\IPagedList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Core\PagedList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Helper\EncryptionHelper.cs" />
+    <Compile Include="Mapping\Coach\CoachTitleMap.cs" />
+    <Compile Include="Mapping\Lookups\LicenseSubTypeMap.cs" />
+    <Compile Include="Mapping\Notification\EmailUnsubscribedMap.cs" />
+    <Compile Include="Mapping\Organization\OrgEmailAccountMap.cs" />
+    <Compile Include="Mapping\Organization\RecruitingCoachMap.cs" />
+    <Compile Include="Mapping\Partner\PartnersMap.cs" />
+    <Compile Include="Mapping\SurveyMap.cs" />
+    <Compile Include="Mapping\User\BioMeasurementMap.cs" />
+    <Compile Include="Mapping\User\GuardianMap.cs" />
+    <Compile Include="Mapping\User\PlayerImportMap.cs" />
+    <Compile Include="Mapping\User\ExternalLoginMap.cs" />
+    <Compile Include="Mapping\User\UserLibraryMap.cs" />
+    <Compile Include="Models\Coach\CoachTitle.cs" />
+    <Compile Include="Models\Lookups\LicenseSubType.cs" />
+    <Compile Include="Models\Lookups\PPNBill.cs" />
+    <Compile Include="Models\Notification\EmailUnsubscribed.cs" />
+    <Compile Include="Models\Organization\OrgEmailAccount.cs" />
+    <Compile Include="Models\Organization\RecruitingCoach.cs" />
+    <Compile Include="Models\Partner\Partner.cs" />
+    <Compile Include="Models\Survey\QuestionType.cs" />
+    <Compile Include="Models\Survey\Survey.cs" />
+    <Compile Include="Models\User\BioMeasurement.cs" />
+    <Compile Include="Helper\EmailTagHelper.cs" />
+    <Compile Include="Mapping\Coach\CoachRoleMap.cs" />
+    <Compile Include="Mapping\Coach\CoachSpecialityMap.cs" />
+    <Compile Include="Mapping\Coach\CoachWiseSpecialityMap.cs" />
+    <Compile Include="Mapping\Help\HelpMap.cs" />
+    <Compile Include="Mapping\Lookups\AvailableStateMap.cs" />
+    <Compile Include="Mapping\Lookups\DivisionMap.cs" />
+    <Compile Include="Mapping\Lookups\DocumentTypeMap.cs" />
+    <Compile Include="Mapping\Lookups\GoverningBodyMap.cs" />
+    <Compile Include="Mapping\Lookups\HitterTypeMap.cs" />
+    <Compile Include="Mapping\Lookups\PlayLevelMap.cs" />
+    <Compile Include="Mapping\Lookups\RelationMap.cs" />
+    <Compile Include="Mapping\Lookups\TeamSkillLevelMap.cs" />
+    <Compile Include="Mapping\Lookups\TeamTypeMap.cs" />
+    <Compile Include="Mapping\Measurement\BioCategoryMap.cs" />
+    <Compile Include="Mapping\Measurement\BioSubCategoryMap.cs" />
+    <Compile Include="Mapping\Measurement\UserBioMeasurementMap.cs" />
+    <Compile Include="Mapping\Notification\EmailAccountMap.cs" />
+    <Compile Include="Mapping\Notification\MessageTemplateMap.cs" />
+    <Compile Include="Mapping\Notification\NoticeReceiverMap.cs" />
+    <Compile Include="Mapping\Notification\NotificationMap.cs" />
+    <Compile Include="Mapping\Notification\QueuedEmailMap.cs" />
+    <Compile Include="Mapping\Organization\OrganizationCoachMap.cs" />
+    <Compile Include="Mapping\Organization\OrganizationHierarchyMap.cs" />
+    <Compile Include="Mapping\Organization\OrgDesignationMap.cs" />
+    <Compile Include="Mapping\Organization\OrgInvitationMap.cs" />
+    <Compile Include="Mapping\Organization\OrgSeasonMap.cs" />
+    <Compile Include="Mapping\Organization\OrgSeasonTeamMap.cs" />
+    <Compile Include="Mapping\Organization\OrgTeamMap.cs" />
+    <Compile Include="Mapping\ProgramBuilder\PBActivityMap.cs" />
+    <Compile Include="Mapping\ProgramBuilder\ActivitySubTypeMap.cs" />
+    <Compile Include="Mapping\ProgramBuilder\PBTemplateMap.cs" />
+    <Compile Include="Mapping\Scheduler\EventTypeMap.cs" />
+    <Compile Include="Mapping\Scheduler\TaskMap.cs" />
+    <Compile Include="Mapping\Sports\PlayerDominantSideMap.cs" />
+    <Compile Include="Mapping\Sports\SportsDominantPlaceMap.cs" />
+    <Compile Include="Mapping\User\AcademicInfoMap.cs" />
+    <Compile Include="Mapping\User\AuthRefreshTokenMap.cs" />
+    <Compile Include="Mapping\User\BHAGMap.cs" />
+    <Compile Include="Mapping\User\BhagMilestoneMap.cs" />
+    <Compile Include="Mapping\User\BioMeasurementDetailsMap.cs" />
+    <Compile Include="Mapping\User\BiometricInformationMap.cs" />
+    <Compile Include="Mapping\User\CoachSportsInfoMap.cs" />
+    <Compile Include="Mapping\User\DocSharedWithMap.cs" />
+    <Compile Include="Mapping\User\FamilyInfoMap.cs" />
+    <Compile Include="Mapping\User\PlayerCollegeChoiceMap.cs" />
+    <Compile Include="Mapping\User\PlayerDraftMap.cs" />
+    <Compile Include="Mapping\User\PlayerHitterTypeMap.cs" />
+    <Compile Include="Mapping\User\PlayerPositionMap.cs" />
+    <Compile Include="Mapping\User\PlayerUniformMeasurementMap.cs" />
+    <Compile Include="Mapping\User\PreviousPositionMap.cs" />
+    <Compile Include="Mapping\User\PreviousTeamMap.cs" />
+    <Compile Include="Mapping\User\UniformsMap.cs" />
+    <Compile Include="Mapping\User\UserAgentMap.cs" />
+    <Compile Include="Mapping\User\UserDocMap.cs" />
+    <Compile Include="Mapping\User\UserUnavailableNoteMap.cs" />
+    <Compile Include="Mapping\VerifyTokenMap.cs" />
+    <Compile Include="Models\Coach\CoachRole.cs" />
+    <Compile Include="Models\Coach\CoachSpeciality.cs" />
+    <Compile Include="Models\Coach\CoachWiseSpeciality.cs" />
+    <Compile Include="Models\Help\Help.cs" />
+    <Compile Include="Models\Lookups\AgeGroup.cs" />
+    <Compile Include="Models\Lookups\AvailableState.cs" />
+    <Compile Include="Models\Lookups\Country.cs" />
+    <Compile Include="Models\Lookups\Division.cs" />
+    <Compile Include="Models\Lookups\EditionCategory.cs" />
+    <Compile Include="Models\Lookups\Ethnicity.cs" />
+    <Compile Include="Models\Address.cs" />
+    <Compile Include="Models\Lookups\GoverningBody.cs" />
+    <Compile Include="Models\Lookups\HitterType.cs" />
+    <Compile Include="Models\Lookups\LicenseType.cs" />
+    <Compile Include="Models\Lookups\DocumentType.cs" />
+    <Compile Include="Models\Lookups\TeamSkillLevel.cs" />
+    <Compile Include="Models\Lookups\TeamType.cs" />
+    <Compile Include="Models\Measurement\BioCategory.cs" />
+    <Compile Include="Models\Measurement\BioMeasurementMap.cs" />
+    <Compile Include="Models\Measurement\BioSubCategory.cs" />
+    <Compile Include="Models\Measurement\UserBioMeasurement.cs" />
+    <Compile Include="Models\Notification\EmailAccount.cs" />
+    <Compile Include="Models\Notification\MessageTemplate.cs" />
+    <Compile Include="Models\Notification\NoticeReceiver.cs" />
+    <Compile Include="Models\Notification\Notification.cs" />
+    <Compile Include="Models\Notification\QueuedEmail.cs" />
+    <Compile Include="Models\Organization\OrganizationCoach.cs" />
+    <Compile Include="Models\Organization\OrganizationHierarchy.cs" />
+    <Compile Include="Models\Organization\OrgDesignation.cs" />
+    <Compile Include="Models\Organization\OrgInvitation.cs" />
+    <Compile Include="Models\Organization\OrgSeason.cs" />
+    <Compile Include="Models\Organization\OrgSeasonTeam.cs" />
+    <Compile Include="Models\Organization\OrgTeam.cs" />
+    <Compile Include="Models\ProgramBuilder\ActivitySubType.cs" />
+    <Compile Include="Models\ProgramBuilder\PBActivity.cs" />
+    <Compile Include="Models\ProgramBuilder\PBTemplate.cs" />
+    <Compile Include="Models\Scheduler\EventType.cs" />
+    <Compile Include="Models\Scheduler\GetEvent.cs" />
+    <Compile Include="Models\Scheduler\Task.cs" />
+    <Compile Include="Models\Scheduler\Team.cs" />
+    <Compile Include="Models\Sports\PlayerDominantSide.cs" />
+    <Compile Include="Models\Sports\SportsDominantPlace.cs" />
+    <Compile Include="Models\User\AcademicInfo.cs" />
+    <Compile Include="Models\User\AuthRefreshToken.cs" />
+    <Compile Include="Models\User\BHAG.cs" />
+    <Compile Include="Models\User\BhagMilestone.cs" />
+    <Compile Include="Models\User\BioMeasurementDetails.cs" />
+    <Compile Include="Models\User\BiometricInformation.cs" />
+    <Compile Include="Models\User\CoachSportsInfo.cs" />
+    <Compile Include="Models\User\DocSharedWith.cs" />
+    <Compile Include="Models\User\FamilyInfo.cs" />
+    <Compile Include="Models\Lookups\PlayLevel.cs" />
+    <Compile Include="Models\Lookups\Relation.cs" />
+    <Compile Include="Models\User\Guardian.cs" />
+    <Compile Include="Models\User\OrganizationUser.cs" />
+    <Compile Include="Models\User\PlayerCollegeChoice.cs" />
+    <Compile Include="Models\User\PlayerDraft.cs" />
+    <Compile Include="Models\User\PlayerHitterType.cs" />
+    <Compile Include="Models\User\PlayerImport.cs" />
+    <Compile Include="Models\User\PlayerPosition.cs" />
+    <Compile Include="Models\User\PlayerUniformMeasurement.cs" />
+    <Compile Include="Models\User\PreviousPosition.cs" />
+    <Compile Include="Models\User\PreviousTeam.cs" />
+    <Compile Include="Models\User\Uniforms.cs" />
+    <Compile Include="Models\User\UserAgent.cs" />
+    <Compile Include="Models\User\UserDoc.cs" />
+    <Compile Include="Mapping\AddressMap.cs" />
+    <Compile Include="Mapping\Lookups\AgeGroupMap.cs" />
+    <Compile Include="Mapping\Lookups\CountryMap.cs" />
+    <Compile Include="Mapping\Lookups\EditionCategoryMap.cs" />
+    <Compile Include="Mapping\Lookups\EthnicityMap.cs" />
+    <Compile Include="Mapping\Lookups\LicenseTypeMap.cs" />
+    <Compile Include="Mapping\Measurement\MeasurementMapMap.cs" />
+    <Compile Include="Mapping\Measurement\MeasurementTypeMap.cs" />
+    <Compile Include="Mapping\Measurement\MeasurementUnitMap.cs" />
+    <Compile Include="Mapping\Lookups\MembershipTypeMap.cs" />
+    <Compile Include="Mapping\Lookups\MemberStatusMap.cs" />
+    <Compile Include="Mapping\Lookups\MemberTypeMap.cs" />
+    <Compile Include="Mapping\Organization\OrganizationInfoMap.cs" />
+    <Compile Include="Mapping\Lookups\PositionMap.cs" />
+    <Compile Include="Mapping\Sports\SportsPositionMap.cs" />
+    <Compile Include="Mapping\Sports\SportsTypeMap.cs" />
+    <Compile Include="Mapping\Lookups\StateProvinceMap.cs" />
+    <Compile Include="Mapping\User\UserInfoMap.cs" />
+    <Compile Include="Mapping\User\UserProfileMap.cs" />
+    <Compile Include="Mapping\User\UserQuestionAnsMap.cs" />
+    <Compile Include="Mapping\User\UserQuestionMap.cs" />
+    <Compile Include="Models\Measurement\MeasurementMap.cs" />
+    <Compile Include="Models\Measurement\MeasurementType.cs" />
+    <Compile Include="Models\Measurement\MeasurementUnit.cs" />
+    <Compile Include="Models\Lookups\MembershipType.cs" />
+    <Compile Include="Models\Lookups\MemberStatus.cs" />
+    <Compile Include="Models\Lookups\MemberType.cs" />
+    <Compile Include="Models\Organization\OrganizationInfo.cs" />
+    <Compile Include="Models\Lookups\Position.cs" />
+    <Compile Include="Models\Sports\SportsPosition.cs" />
+    <Compile Include="Models\Sports\SportsType.cs" />
+    <Compile Include="Models\Lookups\StateProvince.cs" />
+    <Compile Include="Models\User\ExternalLogin.cs" />
+    <Compile Include="Models\User\UserInfo.cs" />
+    <Compile Include="Models\User\UserLibrary.cs" />
+    <Compile Include="Models\User\UserProfile.cs" />
+    <Compile Include="Models\User\UserQuestion.cs" />
+    <Compile Include="Models\User\UserQuestionAns.cs" />
+    <Compile Include="Models\User\UserUnavailableNote.cs" />
+    <Compile Include="Models\VerifyToken.cs" />
+    <Compile Include="PPNChatContext.cs" />
+    <Compile Include="PPNContext.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StoredProcedures\IPPNStoredProcedures.cs" />
+    <Compile Include="StoredProcedures\Lookup\Pagination.cs" />
+    <Compile Include="StoredProcedures\Models\Chat\ChatModel.cs" />
+    <Compile Include="StoredProcedures\Models\CommonModel.cs" />
+    <Compile Include="StoredProcedures\Models\Contract\OrgContract.cs" />
+    <Compile Include="StoredProcedures\Models\Contract\PlayerContract.cs" />
+    <Compile Include="StoredProcedures\Models\CustomerOrderDetail.cs" />
+    <Compile Include="StoredProcedures\Models\CustomerOrderHistory.cs" />
+    <Compile Include="StoredProcedures\Models\Discount\Discount.cs" />
+    <Compile Include="StoredProcedures\Models\EmailScheduler\EmailSchedularModel.cs" />
+    <Compile Include="StoredProcedures\Models\ExternalLogin\ExternalLoginModel.cs" />
+    <Compile Include="StoredProcedures\Models\GameManagement\GameManagementPlayerStat.cs" />
+    <Compile Include="StoredProcedures\Models\GameManagement\GameRosterNotificationModel.cs" />
+    <Compile Include="StoredProcedures\Models\GameManagement\GameRosterTeamScoreModel.cs" />
+    <Compile Include="StoredProcedures\Models\HitterHandicap\HHSingleDataSaveModel.cs" />
+    <Compile Include="StoredProcedures\Models\Kpm\KpmModel.cs" />
+    <Compile Include="StoredProcedures\Models\Library\LibraryModel.cs" />
+    <Compile Include="StoredProcedures\Models\License\LicenseBillModel.cs" />
+    <Compile Include="StoredProcedures\Models\License\LicenseIssueModel.cs" />
+    <Compile Include="StoredProcedures\Models\License\LicenseModel.cs" />
+    <Compile Include="StoredProcedures\Models\License\LicensePaymentModel.cs" />
+    <Compile Include="StoredProcedures\Models\License\OrgLicense.cs" />
+    <Compile Include="StoredProcedures\Models\License\PlayerLicense.cs" />
+    <Compile Include="StoredProcedures\Models\Message\PrivateMessageSendModel.cs" />
+    <Compile Include="StoredProcedures\Models\OrganizationUses.cs" />
+    <Compile Include="StoredProcedures\Models\OrgLeaderBoard\OrgLeaderBoard.cs" />
+    <Compile Include="StoredProcedures\Models\OrgOccasion\OrgOccasion.cs" />
+    <Compile Include="StoredProcedures\Models\Org\BankAccountModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrganizationAppModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgGroupModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgMembershipModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgPaymentSettingModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgPlayerDocModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgPlayerModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgSearchModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgSeasonModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgSeasonPlayerModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgSetting.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgSharedFile.cs" />
+    <Compile Include="StoredProcedures\Models\Org\PPNTransctionFeeModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\RecruitingCoachModel.cs" />
+    <Compile Include="StoredProcedures\Models\Parent.cs" />
+    <Compile Include="StoredProcedures\Models\Payment\CardNumber.cs" />
+    <Compile Include="StoredProcedures\Models\Payment\PaymentReportsModel.cs" />
+    <Compile Include="StoredProcedures\Models\Payment\RecurringProductCyclePeriod.cs" />
+    <Compile Include="StoredProcedures\Models\Permission\PPNModule.cs" />
+    <Compile Include="StoredProcedures\Models\ProgramBuilder\ActivityBuilderDetail.cs" />
+    <Compile Include="StoredProcedures\Models\ProgramBuilder\ActivityBuilderSearchModel.cs" />
+    <Compile Include="StoredProcedures\Models\ProgramBuilder\PlayerDailyActivityLogModel.cs" />
+    <Compile Include="StoredProcedures\Models\ProgramBuilder\ProgramTemplate.cs" />
+    <Compile Include="StoredProcedures\Models\Reports\PlayerRankingModel.cs" />
+    <Compile Include="StoredProcedures\Models\Reports\ReportsModel.cs" />
+    <Compile Include="StoredProcedures\Models\Reservation\Reservation.cs" />
+    <Compile Include="StoredProcedures\Models\Reservation\ReservationType.cs" />
+    <Compile Include="StoredProcedures\Models\Reservation\Station.cs" />
+    <Compile Include="StoredProcedures\Models\Reservation\StationType.cs" />
+    <Compile Include="StoredProcedures\Models\ProgramBuilder\ActivityMeasurement.cs" />
+    <Compile Include="StoredProcedures\Models\SalesAgent\SalesAgent.cs" />
+    <Compile Include="StoredProcedures\Models\Scheduler\EventModel.cs" />
+    <Compile Include="StoredProcedures\Models\Scheduler\Location.cs" />
+    <Compile Include="StoredProcedures\Models\Scheduler\SchedulerModel.cs" />
+    <Compile Include="StoredProcedures\Models\Scheduler\TryoutInvitationUpdateModel.cs" />
+    <Compile Include="StoredProcedures\Models\Scheduler\TryoutPlayer.cs" />
+    <Compile Include="StoredProcedures\Models\Setting\Setting.cs" />
+    <Compile Include="StoredProcedures\Models\Sports\SportsModel.cs" />
+    <Compile Include="StoredProcedures\Models\Survey\SurveySelectModel.cs" />
+    <Compile Include="StoredProcedures\Models\User\Goal.cs" />
+    <Compile Include="StoredProcedures\Models\User\PublicProfile.cs" />
+    <Compile Include="StoredProcedures\Notification\EmailSubscriptionModel.cs" />
+    <Compile Include="StoredProcedures\Notification\InvitationModel.cs" />
+    <Compile Include="StoredProcedures\Notification\NotificationModel.cs" />
+    <Compile Include="StoredProcedures\Models\OrgKPM\OrgKPMModel.cs" />
+    <Compile Include="StoredProcedures\Models\OrganizationInfoModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\CoachNoteModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\EventTicker.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrganizationCoachModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrganizationPlayerModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgBioSettingsModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgSeasonInputModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgSeasonTeamModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\OrgSponsorSpModuel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\PlayerTrackerModel.cs" />
+    <Compile Include="StoredProcedures\Models\Org\PlayingCategoryModel.cs" />
+    <Compile Include="StoredProcedures\Models\RetrunMessageModel.cs" />
+    <Compile Include="StoredProcedures\Models\Scheduler\EventCoach.cs" />
+    <Compile Include="StoredProcedures\Models\Scheduler\GetCoach.cs" />
+    <Compile Include="StoredProcedures\Models\Scheduler\TeamAndPlayerModel.cs" />
+    <Compile Include="StoredProcedures\Models\SelectModel.cs" />
+    <Compile Include="StoredProcedures\Models\Team\MyTeamsModel.cs" />
+    <Compile Include="StoredProcedures\Models\User\UserKPMModel.cs" />
+    <Compile Include="StoredProcedures\Models\User\UserSettingModel.cs" />
+    <Compile Include="StoredProcedures\PPNContext.cs" />
+    <Compile Include="Validation\DateFormatValidation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Frameworks\Repository.Pattern.Ef6\Repository.Pattern.Ef6.csproj">
+      <Project>{f68a1d19-93fb-47c1-a22b-42bea3e4fd8c}</Project>
+      <Name>Repository.Pattern.Ef6</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Frameworks\Repository.Pattern\Repository.Pattern.csproj">
+      <Project>{6e682a14-c872-4813-b620-76e108dea683}</Project>
+      <Name>Repository.Pattern</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="Code First Stored Procedures.pdf" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Mapping\Payment\" />
+    <Folder Include="Models\Payment\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

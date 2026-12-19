@@ -1,0 +1,136 @@
+﻿
+<div class="main-content noPadding" ng-controller="LibraryCtrl">
+
+    <div class='r-below-header clearfix'>
+        <div class="col-md-4 col-sm-12">
+            <div class=' r-club-name'>
+                <span class='arrow-thing'>
+                    <span class="fa fa-angle-left"></span>
+                </span>
+                <span class='arrow-thing'>
+                    <span class="fa fa-angle-right"></span>
+                </span>
+            </div>
+        </div>
+
+        <div class='col-md-12'>
+            <div class="r-page-title">
+                <h1>
+                    Library
+                </h1>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row" id="coachDoc">
+        <div class="col-sm-12">
+            <div class="clearfix">
+                <div>
+                    <div id="my_document">
+                        <form name="docForm">
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <div class="modal-title" style="background-color: white;" id="myModalLabel">
+                                        <div class="input-group">
+                                            <span class="input-group-btn choose-btn">
+                                                <span class="btn btn-primary btn-file">
+                                                    Choose File <input type="file" multiple ng-file-select="onFileSelect($files)" id="uploadFile" onchange="readImageName()">
+                                                </span>
+                                            </span>
+                                            <input type="text" class="form-control" readonly>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <button ng-click="saveDocument()" class="btn-add">upload</button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="col-sm-12">
+            <div class="clearfix">
+                <table class="table table-striped">
+                    <thead>
+                        <tr style="border-bottom:2px solid gray;">
+                            <th width="25%">File Name</th>
+                            <th width="15%">Public</th>
+                            <th width="15%">Show In Profile</th>
+                            <!--<th>Action</th>-->
+                        </tr>
+                    </thead>
+                    <tbody ng-show="isFileList">
+                        <tr ng-repeat="item in listOfFiles track by $index">
+                            <td>{{item.FileGuid}}</td>
+                            <td>
+                                <span ng-if="item.IsPublic">Yes</span>
+                                <span ng-if="!item.IsPublic">No</span>
+                            </td>
+                            <td>
+                                <span ng-if="item.ShowInProfile">Yes</span>
+                                <span ng-if="!item.ShowInProfile">No</span>
+                            </td>
+                            <td>
+                                <button ng-click="downloadFile(item.FileGuid)" class="btn">Download</button>
+
+                            </td>
+
+                        </tr>
+                        <tr ng-show="listOfFiles.length==0">
+                            <td colspan="10">Files not found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<script>
+
+    function readImageName() {
+        var imageName = '';
+        var files = document.getElementById("uploadFile").files;
+        for (var i = 0; i < files.length; i++)
+            imageName = (files[i].name);
+        $('#txtDocName').val(imageName);
+        var scope = angular.element($("#coachDoc")).scope();
+        scope.$apply(function () {
+            scope.CoachDocument.DocName = imageName;
+        });
+    }
+
+    $(document).on('change', '.btn-file :file', function () {
+        var input = $(this),
+            numFiles = input.get(0).files ? input.get(0).files.length : 1,
+            label = input.val().replace(/\\/g, '/').replace(/.*\//, '');
+        input.trigger('fileselect', [numFiles, label]);
+    });
+
+    $(document).ready(function () {
+        $('.btn-file :file').on('fileselect', function (event, numFiles, label) {
+            var input = $(this).parents('.input-group').find(':text'),
+                log = numFiles > 1 ? numFiles + ' files selected' : label;
+            if (input.length) {
+                input.val(log);
+            } else {
+                if (log) alert(log);
+            }
+
+        });
+    });
+
+</script>
+
+
+

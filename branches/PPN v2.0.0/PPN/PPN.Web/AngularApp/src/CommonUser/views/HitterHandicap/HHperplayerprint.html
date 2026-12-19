@@ -1,0 +1,102 @@
+﻿
+
+<style>
+    .page-header, .ppn-float-notification, .menu-wraper {
+        display: none;
+    }
+
+    @page {
+        size: A4 landscape;
+    }
+
+    .PlayerInfoLeft {
+        /* float: left;
+        width: 25%;*/
+        text-align: center;
+        padding-top: 10px;
+    }
+
+
+    .PlayerInfoRight .profile-general-info ul li:nth-child(2n+1) {
+        /*width: 45%;*/
+        margin-right: 10px;
+    }
+
+    .profile-general-info ul li .labelTagPC {
+        margin-bottom: 3px;
+    }
+
+    /*.profile-general-info ul li .labelTagPC, .profile-general-info ul li span {
+        width: 100% !important;
+    }*/
+
+    .PlayerInfoLeft img {
+        border-radius: 100% !important;
+    }
+
+    .profile-general-info ul li .labelTagPC {
+        width: 42%;
+    }
+
+    .table > thead > tr > th {
+        text-align: center;
+        background: #f5f5f5;
+        font-size: 12px;
+        /*padding: 4px;*/
+    }
+    
+    .table > thead > tr > th, .table > tbody > tr > td{
+        padding: 6px;
+    }
+
+    /*table {
+        page-break-inside: auto
+    }
+
+    tr {
+        page-break-inside: auto;
+        page-break-after: auto
+    }
+
+    thead {
+        display: table-header-group
+    }
+
+    tfoot {
+        display: table-footer-group
+    }*/
+
+    .normalEntryScore span{
+        padding: 0 !important;
+    }
+    #hitterHandicapSliderBody .table tr{
+        font-size: 13px !important;
+    }
+
+</style>
+
+
+<!--<script src="Content/isotop/isotope.pkgd.min.js"></script>-->
+
+
+<div ng-controller="HitterHandicapCtrl" id="rs_content">
+    <div class="clearfix">
+
+        <div class="reportPrintWrap">
+
+            <div class="container-fluid">
+                <div class="PlayerInfoSection">
+                    <div class="row">
+
+                        <ng-include-partial src='AngularApp/src/CommonUser/views/HitterHandicap/HHPlayerProfile.html'></ng-include-partial>
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <ng-include-partial src='AngularApp/src/CommonUser/views/HitterHandicap/HHperPlayerDetails.html'></ng-include-partial>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

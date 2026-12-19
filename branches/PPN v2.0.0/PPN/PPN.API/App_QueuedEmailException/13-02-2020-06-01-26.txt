@@ -1,0 +1,8 @@
+Exception: 
+abingalaxy@gmail.com
+System.ArgumentNullException: Value cannot be null.
+Parameter name: address
+   at System.Net.Mail.MailAddress..ctor(String address, String displayName, Encoding displayNameEncoding)
+   at System.Net.Mail.MailAddress..ctor(String address, String displayName)
+   at PPN.API.Job.EmailSender.SendEmail(EmailAccount emailAccount, String subject, String body, String fromAddress, String fromName, String toAddress, String toName, String replyTo, String replyToName, IEnumerable`1 bcc, IEnumerable`1 cc, String attachmentFileName, String attachmentFilePath) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Job\SendQueueEmailJob.cs:line 185
+   at PPN.API.Job.SendQueueEmailJob.Execute(IJobExecutionContext context) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Job\SendQueueEmailJob.cs:line 85

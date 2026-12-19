@@ -1,0 +1,820 @@
+﻿<!--@{
+    ViewBag.Title = "OrgRulesAndSettings";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+}-->
+
+<style>
+    .disabledTab {
+        pointer-events: none;
+    }
+</style>
+
+<div class="main-content noPadding">
+
+    <div ng-controller="SetOrganizationSportsCtrl">
+        <div class='r-below-header'>
+            <!-- eo club name -->
+            <div class='col-md-12 r-page-title'>
+                <h1>Rules & Settings</h1>
+
+                <div class="GameType"><span>[</span>{{sport}}<span>]</span></div>
+            </div>
+            <!-- eo list carousel -->
+        </div>
+        <div class="row paddingAllBig bodyCont">
+            <ul class="tabs nav nav-pills">
+                <li><a href="" class="clickhereTabOrg current">Organization</a></li>
+                <li><a href="" class="clickhereTabGame" ng-click="getRosterAndGame()">Rosters & Games</a></li>
+                <li><a href="" class="clickhereTabPlayer" ng-click="getPlayeAndEligibility()">Player Eligibility</a></li>
+                <li><a href="" class="clickhereTabTeam" ng-click="getTeamAndSettings()">Team Settings</a></li>
+                <li><a href="" class="clickhereTabNotifications disabled disabledTab">Notifications</a></li>
+                <li><a href="" class="clickhereTabTicker" ng-click="getTicker()">Ticker</a></li>
+                <li><a href="" class="clickhereSponsor" ng-click="getSponsor()">Sponsor</a></li>
+                <li><a href="" class="clickherePayment" ng-click="getPaymentAndSetting()">Payment Setting</a></li>
+                <li><a href="" class="clickhereMembership" ng-click="getMemberShipSetting()">Membership Setting</a></li>
+
+                <li permission-check permission-name="rentalreservation"><a href="javascript:void(0);" class="clickhereReservation" ng-click="getReservationSetting()">Reservation</a></li>
+            </ul>
+            <div class="col-md-12">
+
+                <div class="thisTab thisTabOrg row checkboxalign boxWrapper" style="display:block;" ng-controller="OrganizationCtrl">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="margin-top-15 margin-bottom-15">
+                                <div class="margin-top-0 yes-teacher-student nTitle">Use a Player Evaluation Scoring System</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-8">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="pull-left" style="margin:10px 0px;">
+                                        <span class="pull-left">Set Scoring Range from best score</span>
+                                        <div class="ors-check pull-left">
+                                            <input kendo-numeric-text-box k-min="1" k-max="100" ng-model="_orgManageSetting.BestScore" k-format="'0'" class="withCheckbox" id="bestScore">
+                                        </div>
+                                    </div>
+                                    <div class="pull-left" style="margin:10px 0px 10px 10px;">
+                                        <span class="pull-left">to worst score</span>
+                                        <div class="ors-check pull-left">
+                                            <input kendo-numeric-text-box k-min="0" k-max="100" ng-model="_orgManageSetting.WorstScore" k-format="'0'" class="withCheckbox" id="worst">
+                                        </div>
+                                    </div>
+                                    <div class="pull-left" style="margin:3px 15px 10px;">
+                                        <input type="button" value="Apply" ng-click="chngePositionArrow()" class="btn btn-primary" />
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="">
+                                        <!--<input type="checkbox" id="UseColorCodes" class="k-checkbox" ng-model="_orgManageSetting.UseColorCode">-->
+                                        <!--<label class="k-checkbox-label" for="UseColorCodes">Use Color Codes</label>-->
+
+                                        <label class="margin-right-15">Use Color Codes</label>
+                                        <input type="checkbox" kendo-mobile-switch ng-model="_orgManageSetting.UseColorCode"
+                                               k-on-label="'YES'" k-off-label="'NO'">
+
+                                        <div class="clearfix"></div>
+                                        <div class="rating margin-top-10" ng-if="_orgManageSetting.UseColorCode">
+                                            <div class="demo-section k-content">
+                                                <table cellpadding="2" cellspacing="0" width="100%">
+                                                    <tr>
+                                                        <th colspan="2">Organization Rating Table</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            {{upText}}<br />
+                                                            <i class="fa fa-long-arrow-{{addArrowClass}}" style="font-size:130px;height:150px;"></i>
+
+                                                            <br />{{downText}}
+                                                        </td>
+                                                        <td>
+                                                            <div class="box-col" style="padding-top:20px;">
+                                                                <ul>
+                                                                    <li ng-repeat="item in organizatoinRatingList">
+
+                                                                        <span style=" width: 30px; display: inline-block; text-align: right; padding-right: 25px;"> {{item.EvaluationPoint}}.</span> <input kendo-color-picker ng-model="item.EvaluationColor" k-buttons="false" k-preview="false" k-input="false" id="Index{{item.EvaluationPoint}}" />
+
+                                                                        <div class="col-xs-8" style="float:right;">
+                                                                            <input type="text" ng-model="item.EvaluationDescription" class="form-control" placeholder="Evaluation description" />
+                                                                        </div>
+
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 xs-margin-top-15 text-right padding-right-0">
+                        <input type="button" class="btn btn-save xs-margin-top-0" value="Save" ng-click="saveBestWorstRating()" style="margin-top:85px;">
+                    </div>
+                </div>
+
+                <div class="thisTabGame thisTab row boxWrapper" style="display:none;" ng-controller="OrgRosterAndGamesCtrl">
+
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="row">
+                                    <div class="margin-all">
+                                        <h4>Set Roster And Games</h4>
+                                    </div>
+                                    <div class="clearfix">
+                                        <span style="font-size:15px; display:block; padding-bottom:8px;">Approve Team and Game Rosters</span>
+
+                                        <span class="pull-left"><label class="coach-lebal" style="font-size:13px;">Who can approve Rosters : </label></span>&nbsp;
+                                        <div class="visible-xs"><br /></div>
+                                        <div class="pull-left" ng-repeat="a in TournamentGameList.GameRosterApprovals" style="margin-left:10px;">
+                                            <input type="checkbox" value="{{a.CanApproveFlag}}" id='{{$index+1}}' ng-model="a.CanApproveFlag" class="k-checkbox" ng-click="saveApproveGameRoster()">
+                                            <label class="k-checkbox-label" for="{{$index+1}}">{{a.DisplayName}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs"><hr /></div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="row text-center">
+                                    <div class="pull-right pi-select">
+                                        <label>Select Chart Type</label>
+                                        <select class="form-control" ng-model="charttype" ng-change="SelectChartType()">
+                                            <option value="pie" selected>Pie Chart</option>
+                                            <option value="bar">Bar Chart</option>
+                                            <option value="line">Line Chart</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <hr />
+                            <div class="">
+                                <a data-toggle="modal" href="#" ng-click="addTournamentGame()" class="btn btn-add pull-right"><i class="fa fa-plus"></i> Add New</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+
+                    <div class="col-md-12">
+                        <div class="row">
+                            <ul id="panelbar" class="panelbar" style="color:black;">
+                                <li ng-repeat="item in TournamentGameList.TournamentsAPIModels">
+                                    <span class="k-link">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="50%"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>{{item.TournamentName}}</td>
+                                                <td>{{item.PlayingCategoryName}}</td>
+                                            </tr>
+                                        </table>
+                                    </span>
+                                    <div class="wrap-accordian">
+                                        <div class="panel-body">
+                                            <h4>Minimum Roster Size 15</h4>
+                                            <hr />
+                                            <div class="col-md-5 margin-top-15">
+                                                <div class="form-group info">
+                                                    Select the number of players by position needed for each tournament type. This helps determine the number players needed by position to support the Tournament length
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <table width="100%" class="tournamentTable" cellpadding="0" cellspacing="0">
+                                                    <tr ng-repeat="TP in item.TournamentPlayerSettingsAPIModels">
+                                                        <td class="text-right" width="40%">{{TP.PositionName}}:</td>
+                                                        <td>{{TP.PlayerNumber}}</td>
+                                                    </tr>
+                                                </table>
+                                                <div class="clearfix"></div>
+                                                <div class="form-group info">
+                                                    Maximum number of games that can be played on the final day of the tournament.
+                                                </div>
+                                                <table width="100%" class="tournamentTable" cellpadding="0" cellspacing="0">
+                                                    <tr>
+                                                        <td class="text-right" width="40%">Max Games:</td>
+                                                        <td>{{item.MaxGameNumber}}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-right">Final Day Games:</td>
+                                                        <td>{{item.FinalDayGameNumber}}</td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            <div class="col-md-7 margin-top-15" style="text-align:center; height:500px;">
+                                                <b>Chart</b>
+                                                <div class="pie-ko-lagi" kendo-chart k-options="{{charttype}}" k-data-source="item.TournamentPlayerSettingsAPIModels" style="min-height: 400px !important;" />
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <hr />
+                                            <div class="pull-right" style="margin-bottom:10px;">
+                                                <input type="button" class="btn btn-save" value="Edit" ng-click="UpdateTournamentGames(item)">
+                                            </div>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <div class="clearfix"></div>
+                    <!-------Add Roster and Games Slider-->
+
+                    <ng-include src="'AngularApp/src/AdminCoach/views/organization/addTurnamentGameSlider.html'"></ng-include>
+
+                    <!-------End Add Roster and Games Slider-->
+                    <!-----update roster and games Slider-->
+
+                    <ng-include src="'AngularApp/src/AdminCoach/views/organization/updateTurnamentGameSlider.html'"></ng-include>
+
+                    <!-----update roster and games Slider-->
+
+
+                    <script type="text/javascript">
+
+                        $(document).ready(function () {
+                            $("#panelbar").kendoPanelBar();
+                        });
+
+                    </script>
+
+
+                </div>
+
+                <div class="thisTabPlayer thisTab row boxWrapper" style="display:none;" ng-controller="OrgplayerEligibilityCtrl">
+
+                    <div class="col-md-6 margin-all checkboxalign">
+                        <div class="clearfix">
+                            <span class="info" style="min-height:36px;"> Set player’s team and roster eligibility requirements. Mark the following items the organization requires For each player to be eligible to play.</span>
+                            <hr />
+                            <div class="checkboxMargin fixmp" ng-repeat="item in OrgEligibilitiesList">
+                                <input type="checkbox" ng-checked="{{item.IsActive}}" id='mph{{$index+1}}' ng-model="item.IsActive" class="k-checkbox">
+                                <label class="k-checkbox-label" for="mph{{$index+1}}">{{item.EligibleCriteriaName}}</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 margin-all  checkboxalign">
+                        <span class="info" style="min-height:36px;">Set the fields for the Player Tracker Roster view.</span>
+                        <hr />
+                        <div class="checkboxMargin fixmp" ng-repeat="items in OrgTrackerViewsList">
+                            <input type="checkbox" value="{{items.IsActive}}" id='sun{{$index+1}}' ng-model="items.IsActive" class="k-checkbox">
+                            <label class="k-checkbox-label" for="sun{{$index+1}}">{{items.ViewName}}</label>
+                        </div>
+                    </div>
+                    <div class="wizard-footer col-md-12 margin-footer">
+                        <input type="button" class="btn btn-save pull-right" value="Save" ng-click="saveEligibility()">
+                    </div>
+                </div>
+
+                <div class="thisTabTeam thisTab row boxWrapper" style="display:none;" ng-controller="OrgKpmAndStatisticsCtrl" id="orgKpmAndStatistics_content">
+
+                    <div class="col-md-12">
+                        <div class="row">
+                            <h4 class="clearfix">
+                                <span class="pull-left">Playing Category</span>
+                                <a href="" data-toggle="modal" ng-click="AddPlayingCategory()" class="btn btn-add pull-right"><i class="fa fa-plus"></i>Add New</a>
+                            </h4>
+                            <div class="table-responsive">
+                                <table cellpadding="0" cellspacing="0" width="100%" class="defaultTable">
+                                    <tr>
+                                        <th width="100">Play Level</th>
+                                        <th width="100">Age Level</th>
+                                        <th width="100">Playing Category</th>
+                                        <th width="100">Min Roster Size</th>
+                                        <th width="100">Max Roster Size</th>
+                                        <th width="100">Settings</th>
+                                        <th width="100">Action</thwidth>
+                                    </tr>
+                                    <tr ng-repeat="item in PlayingCategoryList">
+                                        <td>{{item.TeamSkillName}}</td>
+                                        <td>{{item.GroupName}}</td>
+                                        <td>{{item.PlayingCategoryName}}</td>
+                                        <td>{{item.MinRosterSize}}</td>
+                                        <td>{{item.MaxRosterSize}}</td>
+                                        <td>
+                                            <div class="for-kpm-stat-setting">
+                                                <a href="" ng-click="AddKPM(item)" ng-if="_sportsName=='baseball'">Set KPM & Stats</a>
+                                                <span ng-if="_sportsName!='baseball'">Set KPM & Stats</span>
+                                                <span ng-if="item.HasSettings==true" class="fa fa-check-square"></span>
+                                                <span ng-if="item.UseSettingsToAll==true" class="fa fa-asterisk fa-1"></span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <i class="fa fa-pencil" ng-click="UpdatePlayingCatagory(item)" title=" edit"> Edit</i>
+                                            <i class="fa fa-trash" ng-click="deleteKLM(item.PlayingCategoryId)" title="Delete"> Delete</i>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!----show details get by id------>
+                    <!--<div class="col-md-12" id="refreshPanel">
+                        <div class="clearfix"></div>
+                        <ul id="kpmPanelBar" class="panelbar" style="color:black;">
+
+                            <li ng-repeat="item in PlayingCategoryList track by $index">
+
+                                <span class="k-link" ng-click="ShowKpmDetaiils(item.PlayingCategoryId,$index)"><i class="fa fa-caret-right"></i><i class="fa fa-caret-up"></i>{{item.PlayingCategoryName}}</span>
+                                <div class="wrap-accordian">
+
+                                    <div class="col-md-4">
+
+                                        <h4 class="top15">{{bioTitle}}</h4>
+                                        <table cellpadding="0" cellspacing="0" width="100%" class="listTable" id="bio_{{$index}}"></table>
+                                    </div>
+
+                                    <div class="col-md-7">
+                                        <div class="hidden-md hidden-lg"> <br /></div>
+                                        <span ng-if="IsApplied===false || item.UseSettingsToAll=== true">
+                                            <input type="checkbox" style="display:block" id="name{{$index}}" ng-model="item.PlayingCategory" data-ng-click="ApplyThisSetting(item)" ng-checked="item.UseSettingsToAll">
+                                            <label>Apply This Settings for all Playing Categories</label>
+                                        </span>
+
+                                        <h4>{{stsTitle}}</h4>
+                                        <table cellpadding="0" cellspacing="0" width="100%" class="listTable orgrules-table" id="statistics_{{$index}}"></table>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+
+                            </li>
+                        </ul>
+                    </div>-->
+                    <!---Start modal kpm and statistics----->
+
+                    <ng-include src="'AngularApp/src/AdminCoach/views/organization/setKpmAndStatsPlayingCategorySlider.html'"></ng-include>
+
+                    <!---add Playing catagory-->
+
+                    <ng-include src="'AngularApp/src/AdminCoach/views/organization/addPlayingCategorySlider.html'"></ng-include>
+
+                    <script type="text/javascript">
+
+                        $(document).ready(function () {
+                            $("#kpmPanelBar").kendoPanelBar();
+                        });
+
+                    </script>
+
+                </div>
+
+                <div class="thisTabNotifications thisTab row boxWrapper" style="display:none;" ng-controller="OrgNotificationCtrl">
+
+                    <div class="col-md-6 margin-all checkboxalign">
+                        <label for="SendnotificationsCoachesandAdmins">Send notifications to all Coaches and Admins</label>
+                        <hr />
+                        <div class="checkboxMargin" style="padding-top:0px;">
+                            <div ng-repeat="item in NotificationSettingList" style="padding-bottom:8px;">
+                                <input type="checkbox" id="noti{{$index+1}}" ng-checked="{{item.IsActive}}" class="k-checkbox" ng-model="item.IsActive">
+                                <label class="k-checkbox-label" for="noti{{$index+1}}">{{item.NotificationSettingsName}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wizard-footer col-md-12 margin-footer">
+                        <input type="button" class="btn btn-save pull-right" value="Save" ng-click="saveNotiSetting()">
+                    </div>
+                </div>
+
+                <div class="thisTabTicker thisTab row boxWrapper" style="display:none;" ng-controller="OrgTickerCtrl">
+
+                    <div class="row">
+                        <!--<div class=" col-md-12 form-group top10">
+                            <a href="" ng-click="AddForm()" class="btn btn-add pull-right"><i class="fa fa-plus"></i> ADD NEW</a>
+                        </div>-->
+                        <div class="col-md-12 margin-all">
+                            <a href="" ng-click="AddForm()" class="btn btn-add pull-right"><i class="fa fa-plus"></i> ADD NEW</a>
+                            <div class="clearfix"></div>
+                            <table cellpadding="0" cellspacing="0" width="100%" class="defaultTable">
+                                <tr>
+                                    <th>Ticker Data</th>
+                                    <th>Ticker Date</th>
+                                    <th>Valid Date</th>
+                                    <th width="150">Action</th>
+                                </tr>
+                                <tr ng-repeat="item in TickerList">
+                                    <td>{{item.TickerData}}</td>
+                                    <td>{{item.StartDate | date:"MM/dd/yyyy"}}</td>
+
+                                    <td>{{item.ValidUpto | date:"MM/dd/yyyy"}}</td>
+                                    <td>
+
+                                        <i class="fa fa-pencil" ng-click="UpdateTicker(item)" title=" edit"> Edit</i>
+                                        <i class="fa fa-trash" ng-click="deleteTicker(item.EventTickerId)" title="Delete"> Delete</i>
+
+                                        <!--@*<i class="fa fa-edit" ng-click="UpdateTicker(item)"></i>
+                                        <i class="fa fa-trash-o" ng-click="deleteTicker(item.EventTickerId)"></i>*@-->
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </div>
+                        <!--@*<div class="wizard-footer col-md-12 margin-footer">
+                            <input type="button" class="btn btn-save pull-right" value="Save" ng-click="AddForm()">
+                        </div>*@-->
+
+                        <ng-include src="'AngularApp/src/AdminCoach/views/organization/addTickerSlider.html'"></ng-include>
+                        <script>
+                            $(function () {
+                                var dateFormat = $(".dateFormat");
+                                dateFormat.kendoMaskedTextBox({
+                                    mask: "00/00/0000"
+                                });
+                                dateFormat.kendoDatePicker();
+                                dateFormat.closest(".k-datepicker").add(dateFormat).removeClass("k-textbox");
+                            });
+                        </script>
+                    </div>
+                </div>
+
+                <div class="thisTabSponsor thisTab row boxWrapper" style="display:none;" ng-controller="OrgSponsorCtrl">
+                    <div class="row">
+                        <div class="col-md-12 margin-all">
+                            <a href="#" data-toggle="modal" ng-click="_addSponsor()" class="btn btn-add pull-right"><i class="fa fa-plus"></i> Add New</a>
+                            <div class="clearfix"></div>
+
+                            <div class="table-responsive">
+                                <table cellpadding="0" cellspacing="0" width="100%" class="defaultTable table">
+                                    <tr>
+                                        <th>Company Name</th>
+                                        <th>Address</th>
+                                        <th>Contact Person</th>
+                                        <th>Team</th>
+                                        <th>Amount</th>
+                                        <th>Email</th>
+                                        <th>Phone Number</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    <tr ng-repeat="item in SponsorList">
+                                        <td>{{item.SponsorName}}</td>
+                                        <td>{{item.SponsorAddress}}</td>
+                                        <td>{{item.ContactPerson}}</td>
+                                        <td>{{item.SeasonTeamName}}</td>
+                                        <td style="text-align:right;">{{item.Amount | currency}}</td>
+                                        <td>{{item.Email}}</td>
+                                        <td>{{item.PhoneNumber}}</td>
+                                        <td>
+                                            <i class="fa fa-pencil" ng-click="updateSponsor(item)" title=" edit"> Edit</i>
+                                            <i class="fa fa-trash" ng-click="deleteSponsor(item.SponsorId)" title="Delete"> Delete</i>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <ng-include src="'AngularApp/src/AdminCoach/views/organization/addSponsorSlider.html'"></ng-include>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="thisTabPayment thisTab clearfix boxWrapper" style="display:none;" ng-controller="OrgPaymentSettingCtrl">
+
+                    <form class="form-horizontal" ng-if="_payment.EnablePaymentSystem">
+                        <div class="form-group clearfix">
+                            <label class="control-label pull-left text-left" for="ccfbi" style="width:200px;">
+                                Credit Card Fee To User
+                            </label>
+                            <div class="pull-left">
+                                <input type="checkbox" kendo-mobile-switch ng-model="_payment.CreditCardFeesByInvitee"
+                                       k-on-label="'YES'" k-off-label="'NO'">
+                            </div>
+                        </div>
+                        <div class="form-group clearfix">
+                            <label class="control-label pull-left text-left" for="tftu" style="width:200px;">Transaction Fee To User</label>
+                            <div class="pull-left">
+                                <input type="checkbox" kendo-mobile-switch ng-model="_payment.TransactionFeesByInvitee"
+                                       k-on-label="'YES'" k-off-label="'NO'">
+                            </div>
+                        </div>
+
+                        <div class="form-group clearfix">
+                            <label class="control-label pull-left text-left" for="cashcheck" style="width:200px;">Enable Cash/Check</label>
+                            <div class="pull-left">
+                                <input type="checkbox" kendo-mobile-switch ng-model="_payment.EnableCashNCheque"
+                                       k-on-label="'YES'" k-off-label="'NO'">
+                            </div>
+                        </div>
+
+                        <br /><br />
+
+                        <div class="form-group">
+                            <div class="col-sm-offset-1 col-sm-4">
+                                <a href="javascript:void(0);" data-toggle="modal" ng-click="saveOrgPaymentSetting()" class="btn btn-save">Save </a>
+                            </div>
+                        </div>
+
+                    </form>
+
+                    <div ng-if="!_payment.EnablePaymentSystem">
+                        <h4 ng-show="isMessage">Payment setting is not enabled for this organization.Please contact with PPN for further information.</h4>
+                    </div>
+
+                </div>
+
+                <div class="thisTabReservation thisTab clearfix boxWrapper" style="display:none;" ng-controller="OrgReservationSettingCtrl">
+
+                    <form class="form-horizontal" ng-if="_reservationEnabled">
+                        <div class="form-group clearfix">
+                            <label class="control-label pull-left text-left" for="umpfr">
+                                Users must pay at the time of reservation
+                            </label>
+                            <div class="pull-left margin-left-15">
+                                <input type="checkbox" kendo-mobile-switch ng-model="_userMustPayReservation.Value"
+                                       k-on-label="'YES'" k-off-label="'NO'" name="umpfr">
+                            </div><br />
+                            
+                        </div>
+
+                        <div class="form-group clearfix fs-13">
+                            <p>
+                                (If this flag is set to <b>"YES"</b>, users must pay immediately at the time of reservation.
+                                If set to <b>"NO"</b>, user accounts will be charged 24 hour prior to the reservation date.)
+                            </p>
+                        </div>
+
+                        <div class="form-group clearfix">
+                            <label class="control-label pull-left text-left" for="umpfr">
+                                Show Facility In Organizaton Public Profile 
+                            </label>
+                            <div class="pull-left margin-left-15">
+                                <input  kendo-mobile-switch type="checkbox" ng-model="_userMustPayReservation.ShowFacilityInPulbicProfile"
+                                       k-on-label="'YES'" k-off-label="'NO'"  ng-change="getSFPulbicProfileValue(_userMustPayReservation.ShowFacilityInPulbicProfile);">
+                            </div>
+                        </div>
+
+                        <div>
+                            <a href="javascript:void(0);"  ng-click="saveReservationSetting()" class="btn btn-save">Save </a>
+                        </div>
+                        <hr />
+                    </form>
+
+                    <div ng-if="!_reservationEnabled">
+                        <h4>Reservation setting is not enabled for this organization. Please contact with PPN for further information.</h4>
+                    </div>
+
+                </div>
+
+                <div class="thisTabMembership thisTab clearfix boxWrapper" style="display:none;" ng-controller="OrgMembershipSettingCtrl">
+
+                    <form class="form-horizontal">
+                        <div class="form-group">
+                            <label class="margin-left-10 pull-left"  style="width: 240px; margin-top:8px;">Enable auto membership payment. </label>
+                            <div class="col-sm-1">
+                                <input type="checkbox" kendo-mobile-switch ng-model="currentSetting.EnableAutoPayment"
+                                       k-on-label="'YES'" k-off-label="'NO'">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="margin-left-10 pull-left" style="width: 240px; margin-top:8px;">Enable multiple membership  </label>
+                            <div class="col-sm-1">
+                                <input type="checkbox" kendo-mobile-switch ng-model="currentSetting.EnableMultipleMembership"
+                                       k-on-label="'YES'" k-off-label="'NO'">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="pull-left margin-left-10">
+                                <input type="button" value="Save" ng-click="saveMembershipSetting()" class="btn btn-primary" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    var IsItemChecked = false;
+    function UpdateIdinHF(obj) {
+        var id = $(obj).attr('id');
+        var name = $(obj).attr('name');
+        var value = parseInt($(obj).attr('value'));
+        var IsChecked = $(obj).is(':checked');
+        var hf = $("#hf_" + name).get(0);
+
+        if (value != 0) {
+            UpdateIdInHiddenField(hf, value, IsChecked);
+
+            var totalchk = $('input[id*="chk_' + name + '"]').not("#chk_" + name + "_0").length;
+            var checkedchk = $('input[id*="chk_' + name + '"]:checked').not("#chk_" + name + "_0").length;
+
+            if (totalchk == checkedchk) {
+                $("#chk_" + name + "_0").prop("checked", true);
+            }
+            else {
+                $("#chk_" + name + "_0").prop("checked", false);
+            }
+        }
+        else {
+            $('input[id*="chk_' + name + '"]').each(function () {
+                if (parseInt($(this).val()) != 0) {
+                    if (IsChecked == true) {
+                        $(this).prop("checked", true);
+                        UpdateIdInHiddenField(hf, $(this).val(), IsChecked);
+                    }
+                    else {
+                        $(this).prop("checked", false);
+                        UpdateIdInHiddenField(hf, $(this).val(), IsChecked);
+                    }
+                }
+            });
+        }
+        IsItemChecked = true;
+    }
+    function onClose(e) {
+        if (IsItemChecked == true) {
+            IsItemChecked = false;
+            e.preventDefault();
+        }
+        else {
+            ShowSelectedItem();
+        }
+    }
+    function ShowSelectedItem() {
+        $("#spanfabric").html($("#hf_fabric").val());
+    }
+
+    function UpdateIdInHiddenField(hf, id, IsAdd) {
+        if (hf.value == "") {
+            hf.value = ",";
+        }
+
+        if (IsAdd == true) {
+            if (hf.value.indexOf("," + id + ",") == -1) {
+                hf.value = hf.value + id + ",";
+            }
+        }
+        else if (IsAdd == false) {
+            if (hf.value.indexOf("," + id + ",") >= 0) {
+                hf.value = hf.value.replace("," + id + ",", ",");
+            }
+        }
+    }
+    function onChange(e) {
+        e.sender.value(null);
+    }
+</script>
+
+<script type="text/javascript">
+
+
+    $(".clickhereTabOrg").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabOrg").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+
+    });
+    $(".clickhereTabGame").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabGame").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+    $(".clickhereTabPlayer").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabPlayer").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+    $(".clickhereTabTeam").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabTeam").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+    $(".clickhereTabNotifications").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabNotifications").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+    $(".clickhereTabTicker").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabTicker").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+
+    $(".clickhereSponsor").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabSponsor").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+
+    $(".clickherePayment").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabPayment").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+
+
+    $(".clickhereMembership").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabMembership").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+
+    $(".clickhereReservation").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabReservation").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+        setTimeout(function () {
+            global.changeCoachPlayerIntoTeacherStudent();
+        }, 1000);
+    });
+
+    $("input[type='image']").click(function () {
+        $("input[id='my_file']").click();
+    });
+
+    $(".add-management").click(function () {
+        $('.add-management-form').show();
+    });
+
+    $(".addDetail").click(function () {
+        $('.detailAdd').show();
+    });
+
+    $(".addDetailBlue").click(function () {
+        $('.bluedetailAdd').show();
+    });
+
+
+
+
+</script>
+<script>
+
+    $(document.body).keydown(function (e) {
+        if (e.altKey && e.keyCode == 87) {
+            $("#verticalMenu").focus();
+        }
+    });
+    $(document).ready(function () {
+        //called when key is pressed in textbox
+        $(".zipCodeValidator").keypress(function (e) {
+            //if the letter is not digit then display error and don't type anything
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                //display error message
+                $("#errmsg1").html("Digits Only").show().fadeOut("slow");
+                return false;
+            }
+        });
+
+        $("#user-info").html(localStorage._Username);
+        // $('.modal').appendTo('body');
+
+        $("#verticalMenu").kendoMenu({ orientation: "vertical" });
+
+
+    });
+</script>

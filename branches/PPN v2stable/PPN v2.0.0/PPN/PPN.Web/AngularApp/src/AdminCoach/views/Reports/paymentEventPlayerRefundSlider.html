@@ -1,0 +1,68 @@
+﻿
+<div id="PaymentEventPlayerRefundSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar">
+            <div class="row">
+                <div class="pull-left">{{refund.PlayerName}}</div>
+                <div class="pull-right">
+                    <!--<span class="save-edit">
+
+                    </span>-->
+                    <span class="expandcompress" id="PaymentEventPlayerRefundSliderCompExp" ng-click="PaymentEventPlayerRefundSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="PaymentEventPlayerRefundSliderCloseBtn" ng-click="PaymentEventPlayerRefundSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="PaymentEventPlayerRefundSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+
+                <center>
+                    <img class='img-thumbnail' ng-src='{{refund.ProfileImage||defaultUserImage}}' alt='' style="width:15%;" />
+                    <br /> <h4>{{refund.PlayerName}}</h4>
+                </center>
+
+                <br />
+
+                <center>
+                    <div class="col-md-4">
+
+                    </div>
+                    <div class="col-md-4">
+                        <label>Refund Amount <span class="fs-16">($)</span></label>
+                        <!--<input type="text" ng-model="refund.Amount" class="form-control text-center"/>-->
+                        <input type="text" class="form-control text-center" ng-model="refund.Amount" valid-number />
+
+                    </div>
+                    <div class="col-md-4">
+
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-xs-12 text-center margin-top-15">
+                        <div class="inline-block info">
+                            <span>Maximum refundable amount </span>
+                            <span class="fs-16"><b> $</b></span><span><b>{{refund.MaxRefundAmount|number:2}}</b></span>
+                        </div>
+                    </div>
+
+                </center>
+
+            </div>
+            <br />
+
+
+            <center>
+
+                <button class="btn btn-save" ng-click="saveRefundAmount()" style="float:none;">Submit</button>
+
+            </center>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+
+    </div>
+</div>

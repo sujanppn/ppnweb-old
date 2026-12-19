@@ -1,0 +1,80 @@
+﻿
+
+<div id="contractPreviewSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="uploadPreviewSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Download Document</div>
+                <div class="pull-right">
+                    <!--<span class="save-edit" ng-click="SummitPerAddress()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>-->
+
+                    <span class="expandcompress" id="contractPreviewSliderCompExp" ng-click="contractPreviewSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="contractPreviewSliderCloseBtn" ng-click="contractPreviewSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="contractPreviewSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="clearfix">
+                <div class="" id="upload-preview" aria-hidden="true">
+                    <div class="">
+                        <div class="">
+
+                            <div class="pro-info-field">
+                                <div class="row form-group">
+                                    <div class="col-xs-2 text-center">
+                                        <div style="height:150px;">
+                                            <img ng-src="{{documentDetails.DocumentPath}}" style="max-width:90px;height:auto;">
+                                        </div>
+                                        <i class="fa fa-download for-img-download" ng-show="documentDetails.FileType.indexOf('image') != -1" ng-click="ImageUrl(documentDetails.UserDocId,documentDetails.FileName)" id="documentDownloadId"></i>
+                                    </div>
+                                    <!--<div class="col-xs-10 documentDownload">
+                                    <label><span>Document Type:</span>{{documentDetails.DocumentTypeName}}</label><br />
+                                    <label><span>Document Name:</span>{{documentDetails.DocName}}</label><br />
+                                    <label><span>File Type :</span>{{documentDetails.FileType}}</label><br />
+                                    <label><span>File Name :</span>{{documentDetails.FileName}}</label><br />
+                                    <label><span>Shared with:</span>{{documentDetails.DocSharedOrgNames}}</label>
+                                </div>-->
+
+
+                                    <div class="profile-main-info profile-general-info col-xs-10">
+                                        <div class="clearfix">
+                                            <ul class="col-xs-12">
+                                                <li class="clearfix"><label class="labelTagPC">Document Type</label><span>{{documentDetails.DocumentTypeName}}</span></li>
+                                                <li class="clearfix"><label class="labelTagPC">Document Name </label><span>{{documentDetails.DocName}}</span></li>
+                                                <li class="clearfix"><label class="labelTagPC">File Type</label><span>{{documentDetails.FileType}}</span></li>
+                                                <li class="clearfix"><label class="labelTagPC">File Name</label><span>{{documentDetails.FileName}}</span></li>
+                                              
+                                            </ul>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="clearfix"></div>
+                                    <hr />
+                                    <div style="width:100%;height:auto;padding:10px;">
+                                        <img ng-src="{{documentDetails.DocumentPath}}" class="img-preview" ng-show="documentDetails.FileType.indexOf('image') != -1">
+                                    </div>
+                                    <a ng-click="DocumentDownloadUrl(documentDetails.UserDocId,documentDetails.FileName)" class="bth btn-save pull-right text-center" id="documentDownloadId">
+                                        Download
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

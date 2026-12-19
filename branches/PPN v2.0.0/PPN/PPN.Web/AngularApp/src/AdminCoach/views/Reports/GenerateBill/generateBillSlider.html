@@ -1,0 +1,57 @@
+﻿
+<div>
+    <div id="generateBillSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="generateBillSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{_selectedPlayer.FeeCategory}}</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_saveBill()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+                        <span class="expandcompress" id="generateBillSliderCompExp" ng-click="generateBillSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="generateBillSliderCloseBtn" ng-click="generateBillSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="generateBillSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix"> </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-8 col-sm-offset-2">
+                        <div class="row">
+                            <div>
+                                <label style="font-size: 28px; font-weight: normal; margin-top: 0px; margin-bottom: 10px;">{{_selectedPlayer.UserFullName}}</label>
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label>Bill From Date<span style="color:red;">*</span></label>
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="gbModel.FromDate" style="width:100%; padding:5px;">
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label>Bill To Date<span style="color:red;">*</span></label>
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="gbModel.ToDate" style="width:100%; padding:5px;" ng-change="getDates(_memReg.EffectiveFromDate,_memReg.EffectiveToDate)">
+                            </div>
+                            <div class="col-xs-12 form-group">
+                                <label>Bill Amount <span style="color:red;">*</span></label><br />
+                                <input type="number" class="form-control" ng-model="gbModel.BillAmount" />
+                            </div>
+
+                            <div class="col-xs-12 form-group">
+                                <label>Remarks<span style="color:red;">*</span></label>
+                                <input type="text" class="form-control" ng-model="gbModel.Remarks" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+</div>

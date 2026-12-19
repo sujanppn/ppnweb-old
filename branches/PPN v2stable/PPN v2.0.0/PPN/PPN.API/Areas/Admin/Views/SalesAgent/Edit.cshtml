@@ -1,0 +1,94 @@
+﻿@using PPN.API.ViewModel.SalesAgent
+@using PPN.Entities.StoredProcedures.Models.SalesAgent
+@model SalesAgentUpdateModelViewModel
+
+@{
+    ViewBag.Title = "Modify Agent Detail";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h4>@ViewBag.Title</h4>
+@using (Html.BeginForm("Edit", "SalesAgent", FormMethod.Post))
+{
+     <div class="form-horizontal">
+        <hr/>
+        @if (ViewData.ModelState.Any(x => x.Value.Errors.Any()))
+        {
+        <div class="alert alert-danger alert-error">
+            <a class="close" data-dismiss="alert">&times;</a>
+            @Html.ValidationSummary(true, "Errors: ")
+        </div>
+        }
+        <div class="form-group">
+            <div class="col-md-4">
+                @Html.HiddenFor(model => model.SalesAgentId)
+                @Html.HiddenFor(model => model.UserId)
+                @Html.HiddenFor(model => model.SalesAgentName)
+                @Html.HiddenFor(model => model.OrganizationId)
+                
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrganizationId, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.Label(Model.OrganizationName, new { @class = "control-label" })
+                @Html.ValidationMessageFor(model => model.OrganizationId)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Select Agent", new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                <h3 id="selectedName">@Model.SalesAgentName</h3>
+                @Html.ValidationMessageFor(model => model.UserId)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.EffectiveFrom, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.TextBoxFor(model => model.EffectiveFrom, new { @class = "form-control", @data_provider = "datepicker" })
+                @Html.ValidationMessageFor(model => model.EffectiveFrom)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.EffectiveTo, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.TextBoxFor(model => model.EffectiveTo, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.EffectiveTo)
+            </div>
+        </div>
+        <div class="form-group">
+            <h4 class="col-md-2" style="text-decoration: underline;">Packages: </h4>
+        </div>
+        @if (ViewBag.CommissionTypeList != null && new List<CommissionTypeModel>(ViewBag.CommissionTypeList).Count > 0)
+        {
+            foreach (var item in new List<CommissionTypeModel>(ViewBag.CommissionTypeList))
+            {
+                var ct=Model.Commissions.FirstOrDefault(x => x.Id == item.Id);
+                var chk = new CommissionTypeInputViewModel {Id = item.Id, Checked = false, CommissionPercent = 0, Value = item.Value};
+                if (ct != null)
+                {
+                    chk.CommissionPercent = ct.CommissionPercent;
+                    chk.Checked = true;
+                }
+                Html.RenderPartial("_PartialCommissionType", chk);
+            }
+
+        }
+        <hr/>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-2">
+                <input type="submit" value="Update" class="btn btn-default btn-primary"/>
+            </div>
+            <div class="col-md-offset-1 col-md-2">
+                @Html.ActionLink("Back to Agent List", "Index")
+            </div>
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    
+    $(document).ready(function () {
+        $(".datepicker").datepicker();
+    });
+</script>

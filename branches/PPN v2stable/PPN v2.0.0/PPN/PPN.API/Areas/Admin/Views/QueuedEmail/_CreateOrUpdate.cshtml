@@ -1,0 +1,159 @@
+﻿@model PPN.Entities.Models.Notification.QueuedEmail
+@Html.ValidationSummary(true)
+@Html.HiddenFor(model => model.Id)
+
+<table class="adminContent">
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.Priority):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.Priority)
+            @Html.ValidationMessageFor(model => model.Priority)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.From):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.From)
+            @Html.ValidationMessageFor(model => model.From)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.FromName):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.FromName)
+            @Html.ValidationMessageFor(model => model.FromName)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.To):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.To)
+            @Html.ValidationMessageFor(model => model.To)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.ToName):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.ToName)
+            @Html.ValidationMessageFor(model => model.ToName)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.ReplyTo):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.ReplyTo)
+            @Html.ValidationMessageFor(model => model.ReplyTo)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.ReplyToName):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.ReplyToName)
+            @Html.ValidationMessageFor(model => model.ReplyToName)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.CC):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.CC)
+            @Html.ValidationMessageFor(model => model.CC)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.Bcc):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.Bcc)
+            @Html.ValidationMessageFor(model => model.Bcc)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.Subject):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.Subject)
+            @Html.ValidationMessageFor(model => model.Subject)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.Body):
+        </td>
+        <td class="adminData">
+            @Html.TextAreaFor(model => model.Body, new { @class = "ckeditor", @id="textbody" })
+            @Html.ValidationMessageFor(model => model.Body)
+        </td>
+    </tr>
+    @if (!String.IsNullOrEmpty(Model.AttachmentFilePath))
+    {
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.AttachmentFilePath):
+        </td>
+        <td class="adminData">
+            @Html.DisplayFor(model => model.AttachmentFilePath)
+        </td>
+    </tr>
+    }
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.CreatedOnUtc):
+        </td>
+        <td class="adminData">
+            @Html.DisplayFor(model => model.CreatedOnUtc)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.SentTries):
+        </td>
+        <td class="adminData">
+            @Html.EditorFor(model => model.SentTries)
+            @Html.ValidationMessageFor(model => model.SentTries)
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.SentOnUtc):
+        </td>
+        <td class="adminData">
+            @if (Model.SentOnUtc.HasValue)
+            {
+                @Html.DisplayFor(model => model.SentOnUtc)
+            }
+            else
+            {
+               <text>Not Sent</text>
+            }
+        </td>
+    </tr>
+    <tr>
+        <td class="adminTitle">
+            @Html.LabelFor(model => model.EmailAccountId):
+        </td>
+        <td class="adminData">
+            @Html.DisplayFor(model => model.EmailAccountId)
+        </td>
+    </tr>
+</table>
+<script type="text/javascript">
+    CKEDITOR.replace('textbody', { htmlEncodeOutput: false });
+</script>

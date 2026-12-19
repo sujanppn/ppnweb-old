@@ -1,0 +1,361 @@
+<style>
+    .org-license-wrapper label {
+        margin-bottom: 0px;
+    }
+
+    .org-license-wrapper {
+        border: 1px solid #ececec;
+        margin-bottom: 25px;
+        box-shadow: rgba(0,0,0,0.5) 0px 14px 10px -7px;
+    }
+
+        .org-license-wrapper header {
+            background: #ececec;
+            padding: 15px 15px 10px;
+            margin-bottom: 15px;
+            height: initial !important;
+        }
+
+    .license-org-body > div.row > div:first-child {
+        border-bottom: 3px solid red;
+        padding: 0px 15px 5px;
+        margin-bottom: 15px;
+    }
+
+    .license-org-name-sec {
+        margin-bottom: 15px;
+    }
+
+    .license-org-date-sec {
+        background: #ececec;
+        padding: 15px;
+        border-top: 1px solid #ececec;
+        border-bottom: 1px solid #ececec;
+    }
+
+        .license-org-date-sec > div.row > div:last-child {
+            padding-top: 23px;
+        }
+
+    .license-org-main-sec > div.row {
+        display: -webkit-flex; /* Safari */
+        -webkit-flex-flow: row-reverse wrap; /* Safari 6.1+ */
+        display: flex;
+        flex-flow: row-reverse wrap;
+    }
+
+    .license-org-main-sec {
+        padding: 15px;
+    }
+
+    .title-th {
+        background: #ff8c21;
+        padding: 5px 15px;
+        color: #fff;
+        border: 1px solid #ff8c21;
+    }
+
+    .title-tr {
+        padding: 0px 15px 5px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #847777;
+    }
+
+    .license-item-div {
+        border: 1px solid #ccc;
+        margin-top: 1px;
+        padding: 5px 15px 10px;
+        background: rgb(242, 242, 242);
+    }
+
+    .title-tr-sub {
+        font-weight: 400;
+        color: #646464;
+        display: inline-block;
+        font-size: 13px;
+        padding: 1px 15px;
+    }
+
+    .license-price-adj-div {
+        border: 1px solid #ccc;
+        padding: 5px 15px;
+        margin-top: 1px;
+        margin-bottom: 15px;
+    }
+
+    /*summary div override*/
+    .summary-div-wrapper > div {
+        padding: 7px 0px 15px 0px;
+    }
+    .summary-div-info {
+        text-align: left;
+        width:81% !important;
+        padding-left:0px;
+    }
+    .summary-div-wrapper > div {
+        padding: 7px 0px 15px 7px;
+    }
+    .summary-div-wrap-org-info {
+        position: relative;
+        line-height: 16px;
+        padding: 2px 0;
+        border: 1px dashed #bdbbbb;
+        margin: 2px 0 5px;
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+        .summary-div-wrap-org-info span i {
+            position: absolute;
+            right: 0;
+            top: 0;
+            margin: 0px;
+            background: #ececec;
+            width: 15px;
+            height: 23px;
+            text-align: center;
+            line-height: 23px !important;
+            font-size: 13px !important;
+            border-left: 1px dotted #ccc;
+        }
+    .org-license-wrapper:after {
+        content: "";
+        display: block;
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        bottom: -15px;
+        width: 100%;
+        height: 13px;
+        background-color: #fff;
+        border-radius: 350% 350% 0% 0% / 670% 670% 0% 0%;
+        box-shadow: #fff 0 -2px 5px;
+    }
+
+</style>
+<script src="Components/Common/Global64Images.js"></script>
+
+
+<div class="main-content" ng-controller="PlayerLicenseCtrl">
+
+    <div class='r-below-header row paddingAllBig'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Player License</h1>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="container margin-bottom-15 noPrint">
+        <div class="row">
+            <div class="clearfix">
+                <div class="col-xs-6 col-sm-4 col-md-3" ng-repeat="p in _playerActiveLicenseList track by $index">
+                    <div class="padding-left-right-0 summary-div-wrapper" style="padding: 5px;">
+                        <div class="clearfix">
+                            <i class="fa fa-file-text pull-left" style="font-size:25px"></i>
+                            <div class="pull-left summary-div-info" style="padding-top:0">
+                                <div style="height: 15px;font-weight:bold">{{p.PlayerLicenseName || 'Player License'}}</div>
+                                <div class="clearfix summary-div-wrap-org-info" ng-show="p.HasOrgAttached" >{{p.OrganizationName}}
+                                    <span ng-click="_detachOrgFromLicense(p.PlayerLicenseForOrgId)" class="pull-right"><i class="fa fa-fw fa-times-circle" style="color: #c62f2b;"></i></span>
+                                 </div>
+                                
+                                <div style="height: 15px;" ng-show="p.LicenseToDate">Valid upto: {{p.LicenseToDate | date: 'MM/dd/yyyy':'UTC'}}</div>
+
+                                <!--<div class="clearfix summary-div-wrap-org-info cursorPointer" ng-click="mapLicense()" ng-show="! p.HasOrgAttached" style="background: #3ab54a;color:#fff;border-style:solid; padding-left: 10px">
+                                    <span>Map License<i class="fa fa-fw fa-plus-circle" style="color: #000; top: -3px;"></i></span>
+                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                    <!--<div class="text-center" ng-show="p.HasOrgAttached">
+                        <i class="fa fa-trash" ng-click="_detachOrgFromLicense(p.PlayerLicenseForOrgId)" title="Remove Organization" style="max-width:150px"> Remove Organization</i>
+                    </div>-->
+                </div>
+                <div class="col-xs-3" ng-if="_playerActiveLicenseList.length==0">
+                    <div class="padding-left-right-0 summary-div-wrapper" style="height: auto; padding: 5px;">
+                        <div class="clearfix" style="height:40px;">
+                            <i class="fa fa-file-text pull-left" style="font-size: 25px"></i>
+                            <div class="pull-left summary-div-info" style="padding-top:0;height:auto">
+                                <div style="font-weight: bold; font-size: 16px; line-height: 29px; ">{{_noLicenseText}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-include-partial src="AngularApp/src/Player/views/License/license.html?dt=1"></ng-include-partial>
+    <ng-include-partial src="AngularApp/src/Player/views/License/playerLicenseMap.html?dt=1"></ng-include-partial>
+    
+    <div class="tbl-billing-wrapper">
+        <div class="clearfix"></div>
+
+        <div class="row">
+            <div class="col-xs-10 col-xs-offset-1 org-license-wrapper">
+                <div class="row">
+
+                    <header class="col-xs-12 noPrint">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 col-sm-push-4 r-below-header paddingAllBig">
+                                <div class="r-page-title">
+                                    <h1>{{_orgName}}</h1>
+                                    <div class="nTitle">Billings & Invoices</div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-sm-push-4" style="margin-top: 19px;">
+
+                                <div class="pull-right">
+                                    <!--<div><label>License : </label><span class="fs-13"> {{_orgActiveLicense.LicenseTypeName}} ({{_orgActiveLicense.LicenseSubTypeName}})</span></div>
+                                    <div><label>Expires on : </label><span class="fs-13"> {{_orgActiveLicense.EffectiveToDate | date: 'MMM dd, yyyy' : 'UTC'}}</span></div>-->
+                                    <div class="text-left margin-top-15">
+                                        <button class="btn btn-add right" ng-click="mapLicense()" ng-if="_playerActiveLicenseList.length>0">Map License</button>
+                                        <button class="btn btn-add right" ng-click="addLicense()">Add License</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-sm-pull-8">
+                                <a class="info hover-link fs-13" href="user-p#/billing" style="padding-top: 55px;font-weight:500">
+                                    <i class="fa fa-fw fa-history" aria-hidden="true"></i> Billing History
+                                </a>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="col-xs-12 license-org-body yesPrint">
+                        <div class="row" ng-if="playerBill.InvoiceNumber!=null && playerBill.InvoiceNumber>0">
+                            <div class="col-xs-12 noPrint">
+                                <div class="clearfix">
+                                    <span class="pull-left info top5"><i class="fa fa-warning margin-0 margin-right-5"></i>View a breakdown of your bill's detail, navigate your subscriptions and much more..</span>
+                                    <span class="pull-right"><button class="btn btn-delete" ng-click="payNow()">PAY NOW</button></span>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 license-org-name-sec">
+                                <div class="clearfix">
+                                    <span class="pull-left"><b>MY PPN BILL</b></span>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 license-org-date-sec">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6">
+                                        <div><label>Invoice Date : </label> <span class="info"><b>{{playerBill.InvoiceDate | date: 'MMM dd, yyyy' : 'UTC'}}</b></span></div>
+                                        <div><label>Invoice Number : </label> <span class="info"><b>{{playerBill.InvoiceNumber}}</b></span></div>
+                                        <div><label>Account Holder : </label> <span class="info"><b>{{playerBill.UserFullName}}</b></span></div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 text-right noPrint">
+                                        <div ng-click="playerLicensePrint()" class="cursorPointer"><span><i class="fa fa-print margin-0 margin-right-5"></i>Print</span></div>
+                                        <div ng-click="downloadPlayerLicensePdf()" class="cursorPointer"><span><i class="fa fa-download margin-0 margin-right-5"></i>Download PDF</span></div>
+                                        <div class="info hover-link">Terms & Conditions</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 license-org-main-sec">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-3 margin-bottom-5">
+                                        <div class="nTitle title-th">Bill Summary</div>
+                                        <div class="license-item-div" style="padding-left:0px;padding-right:0px;">
+                                            <div class="title-tr">
+                                                Billing Period
+                                            </div>
+                                            <div class="title-tr-sub" ng-show="playerBill.BillFromDate">
+                                                <span>{{playerBill.BillFromDate | date: 'MMM dd, yyyy' : 'UTC'}}</span> - <span>{{playerBill.BillToDate | date: 'MMM dd, yyyy' : 'UTC'}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-9 margin-bottom-5">
+                                        <div class="clearfix">
+                                            <div class="col-xs-8 nTitle title-th">Item Description</div>
+                                            <div class="col-xs-4 nTitle title-th">Amount</div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-xs-12 license-item-div">
+                                                <div class="row">
+                                                    <div class="col-xs-8">
+                                                        <div class="row">
+                                                            <div class="col-xs-12 title-tr">Your Last Due Bill</div>
+                                                            <div class="col-xs-12 title-tr-sub">Previous balance</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-4">
+                                                        <div class="row">
+                                                            <div class="col-xs-12 title-tr">&nbsp;</div>
+                                                            <div class="col-xs-12 info text-left title-tr-sub"><b>$ {{playerBill.PreviousBalance || 0}}</b></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-12 license-item-div">
+                                                <div class="row">
+                                                    <div class="col-xs-8">
+                                                        <div class="row">
+                                                            <div class="col-xs-12 title-tr">Your Current Bill</div>
+                                                            <!--<div class="col-xs-12 title-tr-sub">Advance Amount </div>-->
+                                                            <div class="col-xs-12 title-tr-sub">License Charge</div>
+                                                            <div class="col-xs-12 title-tr-sub">Taxes</div>
+                                                            <div class="col-xs-12 title-tr-sub"><b>Current Balance</b></div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-4">
+                                                        <div class="row">
+                                                            <div class="col-xs-12 title-tr">&nbsp;</div>
+                                                            <!--<div class="col-xs-12 info text-left title-tr-sub">$ {{playerBill.AdvanceAmount}}</div>-->
+
+                                                            <div class="col-xs-12 info text-left title-tr-sub">$ {{playerBill.LicenseCharge}}</div>
+                                                            <div class="col-xs-12 info text-left title-tr-sub">$ {{playerBill.TotalVat}}</div>
+                                                            <div class="col-xs-12 info text-left title-tr-sub"><b>$ {{playerBill.CurrentBalance}}</b></div>
+
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 license-price-adj-div">
+                                                <div class="row">
+                                                    <div class="col-xs-8">
+                                                        <div class="row">
+                                                            <div class="col-xs-12 info title-tr-sub"><b>Adjusment</b></div>
+                                                            <div class="col-xs-12 info title-tr-sub"><b>Total balance</b></div>
+                                                            <div class="col-xs-12 info title-tr-sub"><b>Total balance due by</b></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-4">
+                                                        <div class="row">
+                                                            <div class="col-xs-12 info text-left title-tr-sub"><b>{{(playerBill.AdvanceAmount || 0) | currency}}</b></div>
+                                                            <div class="col-xs-12 info text-left title-tr-sub"><b>{{playerBill.TotalDueBalance | currency}}</b></div>
+                                                            <div class="col-xs-12 info text-left title-tr-sub"><b>{{playerBill.DueDate | date: 'MMM dd, yyyy' : 'UTC'}}</b></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 noPrint">
+                                                <div class="row">
+                                                    <button class="btn btn-delete pull-right" ng-click="payNow()">PAY NOW</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div ng-if="playerBill.InvoiceNumber==null || playerBill.InvoiceNumber==''">
+                            <h3 style=" margin: 0 auto; width: 100px;">No due..</h3>
+                            <h4 style=" margin: 0 auto; width: 200px;" ng-if="playerBill.AdvanceAmount>0">Advance Amount: {{playerBill.AdvanceAmount | currency}}</h4>
+                            <br />
+                        </div>
+                                       
+                        <!--credit card-->
+                        <ng-include-partial src="AngularApp/src/Player/views/License/creditCardinfo.html"></ng-include-partial>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,68 @@
+﻿@model PPN.Entities.Models.Survey.Survey
+
+@{
+    ViewBag.Title = "AddSurvey";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add Survey</h2>
+
+@using (Html.BeginForm()) 
+{
+<div class="form-horizontal">
+    <h4>Survey</h4>
+    <hr />
+    @Html.ValidationSummary(true)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.SurveyName, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.SurveyName)
+            @Html.ValidationMessageFor(model => model.SurveyName)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.SurveyDescription, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.SurveyDescription)
+            @Html.ValidationMessageFor(model => model.SurveyDescription)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.SurveyInstruction, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(model => model.SurveyInstruction, 10, 80, null)
+            @Html.ValidationMessageFor(model => model.SurveyInstruction)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.OrganizationId, "OrganizationId", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownList("OrganizationId", "--Select Organization--")
+            @Html.ValidationMessageFor(model => model.OrganizationId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.IsActive, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.IsActive)
+            @Html.ValidationMessageFor(model => model.IsActive)
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Create" class="btn btn-default" />
+        </div>
+    </div>
+</div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "SurveyList")
+</div>

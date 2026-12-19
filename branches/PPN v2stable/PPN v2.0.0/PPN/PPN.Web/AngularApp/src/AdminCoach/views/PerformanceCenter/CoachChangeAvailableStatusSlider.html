@@ -1,0 +1,77 @@
+﻿
+<div id="CoachChangeAvailableStatusSlider" class="popupSlide" style="display:none;margin-right:0px !important" ng-controller="CoachChangeAvailableStatusCtrl">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="CoachChangeAvailableStatusSliderTitleBar">
+            <div class="row">
+                <div class="pull-left"> {{headerText}} </div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="ChangeAvailableStatus()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <!--<span class="expandcompress" id="CoachChangeAvailableStatusSliderCompExp" ng-click="CoachChangeAvailableStatusSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="CoachChangeAvailableStatusSliderCloseBtn" ng-click="CoachChangeAvailableStatusSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="CoachChangeAvailableStatusSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="form-group">
+                    <div class="row form-group">
+                        <div class="col-sm-6">
+                            <label> {{availabeUnaviableLbl}} </label>
+                            <div> <select class="form-control" ng-model="_newNote.AvailabilityId" ng-options="avid.Id as avid.Value for avid in GetAvailableList" ng-change="unavailableReasonChange(_newNote.AvailabilityId)"></select></div>
+                        </div>
+
+                        <div class="col-sm-6" ng-if="isSelectAvailable">
+                            <label for="fname">Available from</label>
+                            <div> <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_availableModel.AvailableDate" /></div>
+                        </div>
+                    </div>
+                    <!---->
+                    <div ng-if="!isSelectAvailable">
+                        <div class="row" ng-if="_newNote.IsShowInjury">
+                            <div class=" col-xs-6 form-group">
+                                <label for="fname">Injury Status</label>
+                                <select class="form-control" ng-model="_newNote.InjuryStatusId" ng-options="InjuryStatus.InjuryStatusId as InjuryStatus.InjuryStatusName for InjuryStatus in _newNote.InjuryStatusLookupList"></select>
+                            </div>
+                            <div class="col-xs-6 form-group">
+                                <label for="fname">Injury Type</label>
+                                <select class="form-control" ng-model="_newNote.InjuryTypeId" ng-options="Injury.InjuryTypeId as Injury.InjuryTypeName for Injury in _newNote.InjuryTypeLookupList"></select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class=" col-xs-6 form-group">
+                                <label for="fname">{{unavailableLbl}}  <br /></label>
+
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%;" ng-model="_newNote.StartDate" />
+                            </div>
+
+                            <div class="col-xs-6 form-group">
+
+                                <label for="fname">Expected Return Date <br /></label>
+                                <input kendo-date-picker k-format="'MM/dd/yyyy'" style="width:100%;" ng-model="_newNote.EndDate" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>Notes</label>
+                                <textarea class='avail-note form-control' ng-model="_newNote.Note" maxlength="500"></textarea>
+                                <!--<span>{{100 - _newNote.Note.length}} left</span>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+

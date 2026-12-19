@@ -1,0 +1,131 @@
+﻿<style>
+    .nTitle {
+        margin-bottom: 10px;
+    }
+</style>
+<div ng-controller="ReportRankingActivityCtrl">
+
+    <div class="main-content noPadding" id="rs_content">
+
+        <div class='r-below-header'>
+            <div class='col-md-12 r-page-title'>
+                <i ng-if="_avtivityReportList.length>0" class="fa fa-print btn-media pull-right" style=" padding-top: 20px; margin: -5px;" ng-click="printReport()"></i>
+                <h1>Player Ranking Report</h1>
+                <div class="nTitle">(Activity)</div>
+                <br /><br />
+            </div>
+        </div>
+
+        <div class="clearfix pro-info-field">
+            <div class="col-xs-12  form-group">
+                <div class="row">
+                    <div class="col-xs-3 col-xxs-6">
+                        <label>From</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filter.FromDate" style="width:100%;" />
+                    </div>
+                    <div class="col-xs-3 col-xxs-6">
+                        <label>To</label>
+                        <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="filter.ToDate" style="width:100%;" />
+                    </div>
+                    <div class="col-xs-3 col-xxs-12 col-xxs-text-right">
+                        <!--<button class="btn btn-action" style="margin-top:26px" ng-click="getEventList()">Find events</button>-->
+                        <button class="btn btn-submit SearchBtn" type="button" ng-click="getEventList()" style="margin-top: 28px; width: 138px;"><i class="fa fa-search"></i> Find events</button>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-xs-12 form-group" ng-show="_lookupEvents.length>0">
+                <div class="row">
+                    <div class="col-xs-4 col-xxs-6">
+                        <label>Events</label>
+                        <select class="form-control" ng-options="s.EventMetaId as s.EventName for s in _lookupEvents" ng-model="filter.EventMetaId" ng-change="getActivityLookUP(filter.EventMetaId)">
+                            <option value="" disabled selected>Choose one event</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-3 col-xxs-6 form-group add-new-items-hitter multiselct">
+                        <label>Activity  </label>
+                        <multi-select output-model="filter.SelectedActivity"
+                                      input-model="_lookupActivity"
+                                      button-label="Value"
+                                      item-label="Value"
+                                      tick-property="IsChecked"
+                                      helper-elements="all none filter" class="multiselectHeightControl">
+                        </multi-select>
+                    </div>
+
+                    <div class="col-xs-2 col-xxs-6">
+                        <label>Top</label>
+                        <select ng-model="filter.NumOfRow" class="form-control">
+                            <option value="10" selected>Top 10</option>
+                            <option value="0">All</option>
+                            <!--<option value="50">Top 50</option>
+            <option value="100">Top 100</option>-->
+                        </select>
+
+                    </div>
+
+                    <div class="col-xs-3 col-xxs-6 col-xxs-text-right">
+
+                        <button class="btn btn-submit SearchBtn" type="button" ng-click="_searchReports()" disabled ng-if="_lookupEvents.length<=0 || filter.SelectedActivity.length<=0" style="margin-top: 25px; width: 138px;"><i class="fa fa-search"></i> Search</button>
+
+                        <button class="btn btn-submit SearchBtn" type="button" ng-click="_searchReports()" ng-if="_lookupEvents.length>0 && filter.SelectedActivity.length>0 " style="margin-top: 25px; width: 138px;"><i class="fa fa-search"></i> Search</button>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-xs-12">
+                <hr style="margin-top:10px;margin-bottom:10px;" />
+            </div>
+            <div class="col-xs-12">
+                <div class="row" ng-show="_lookupEvents.length>0 && filter.EventMetaId>0">
+
+                    <div class="col-xs-12" id="toNewWindow">
+                        <div class="text-center nTitle form-group" ng-if="_avtivityReportList.length>0">Combine Results -  <span ng-if="filter.NumOfRow!=0"> <span>Top</span> {{filter.NumOfRow}} </span> <span ng-if="filter.NumOfRow==0"> All </span>in Each Activity</div>
+                        <div ng-repeat="item in _avtivityReportList" ng-if="_avtivityReportList.length>0">
+                            <div class="nTitle">{{item.ActivityName}}</div>
+                           
+                             <table class="footable table table-striped table-bordered report-footable-table" data-page-size="{{item.ActivityReportMeasurements.length}}">
+                                 <thead>
+                                     <tr>
+                                         <th width="50">Pos.</th>
+                                         <th>Player Name</th>
+                                         <th width="20%" ng-if="item.MeasuredValue!=null && item.MeasuredValue!='' ">{{item.MeasuredValue}} ({{item.MeasuredValueUnit}})</th>
+                                         <th width="20%" ng-if="item.MeasuredValue2!=null && item.MeasuredValue2!='' ">{{item.MeasuredValue2}} ({{item.MeasuredValueUnit2}})</th>
+                                         <th width="20%" ng-if="item.MeasuredValue3!=null && item.MeasuredValue3!='' ">{{item.MeasuredValue3}} ({{item.MeasuredValueUnit3}})</th>
+                                         <th width ="20%">Evaluation</th>
+                                     </tr>
+                                     <tr></tr>
+                                 </thead>
+                                 <tbody ng-if="item.ActivityReportMeasurements.length>0 ||item.ActivityReportMeasurements.length!=null ">
+<tr ng-repeat="itemInner in item.ActivityReportMeasurements track by $index" footable-load-directive 
+    ng-if="(itemInner.MeasuredValue || itemInner.MeasuredValue2 || itemInner.MeasuredValue3 || itemInner.EvaluationPoint)">
+                                         <td>{{$index+1}}</td>
+                                         <td>{{ itemInner.PlayerName }}</td>
+                                         <td ng-if="item.MeasuredValue!=null && item.MeasuredValue!='' ">{{ itemInner.MeasuredValue }}</td>
+                                         <td ng-if="item.MeasuredValue2!=null && item.MeasuredValue2!='' ">{{ itemInner.MeasuredValue2 }}</td>
+                                         <td ng-if="item.MeasuredValue3!=null && item.MeasuredValue3!='' ">{{ itemInner.MeasuredValue3 }}</td>
+                                         <td>{{ itemInner.EvaluationPoint }}</td>
+                                     </tr>
+
+                                 </tbody>
+
+                                <tfoot ng-if="item.ActivityReportMeasurements.length<=0 ||item.ActivityReportMeasurements.length==null ">
+                                    <tr style=" background: #f9f9f9;"> <th align=LEFT colspan=7>Data not found.</th>  </tr>
+                                </tfoot>
+
+                            </table>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row" ng-show="_lookupEvents.length<=0 && !_isFirstlookupEvents"> <div class="nTitle">Data not found.</div></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,126 @@
+﻿@using Microsoft.AspNet.Identity.Owin
+@model IEnumerable<PPN.Entities.StoredProcedures.Models.Org.OrgPaymentPPNToOrgModel>
+
+
+@{
+    ViewBag.Title = "OrgPaymentDetails";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    decimal sum = 0;
+}
+
+<h2>@ViewBag.OrgTitle: Payment Details </h2>
+
+
+<table class="table">
+    <tr>
+        <th>          
+
+            PPN Paid To
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.PaidDate)
+        </th>
+
+        <th>
+         Payment Method
+        </th>
+
+
+        <th>
+            @Html.DisplayNameFor(model => model.PlayerName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EventTitle)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EventFee)
+        </th> 
+       
+        @*<th>
+            @Html.DisplayNameFor(model => model.TotalPaidAmt)
+        </th>*@
+
+        @*<th>
+            @Html.DisplayNameFor(model => model.RefundedAmount)
+        </th>*@
+        
+        @*<th>
+            @Html.DisplayNameFor(model => model.TransactionFee)
+        </th>
+        
+        <th>
+            @Html.DisplayNameFor(model => model.CreditCardFee)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.OrgCommission)
+        </th>*@
+        
+        
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        if (item.Payable != null)
+        {
+            sum += item.Payable;
+        }
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Payable)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.PaidDate)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentMethodDisplayName)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerName)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.EventTitle)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.EventFee)
+            </td>
+
+            @*<td>
+                @Html.DisplayFor(modelItem => item.TotalPaidAmt)
+            </td>*@
+
+            @*<td>
+                @Html.DisplayFor(modelItem => item.RefundedAmount)
+            </td>*@
+
+            @*<td>
+                @Html.DisplayFor(modelItem => item.TransactionFee)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.CreditCardFee)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgCommission)
+            </td>*@
+
+            
+        </tr>
+    }
+    <tr>
+
+        <td><b>Total Amount = </b><b>@sum</b></td>
+        
+        <td><b>Total Amount from list = </b><b>@(Request.QueryString["amount"])</b></td>
+    </tr>
+</table>
+
+

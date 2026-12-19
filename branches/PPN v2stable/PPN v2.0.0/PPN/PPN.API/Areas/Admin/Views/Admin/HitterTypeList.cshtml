@@ -1,0 +1,45 @@
+﻿@model IEnumerable<PPN.Entities.Models.Lookups.HitterType>
+
+@{
+    ViewBag.Title = "HitterType List";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Hitter Type List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddHitterType")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.HitterTypeName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ShortName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.HitterTypeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ShortName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "EditHitterType", new { id = item.HitterTypeId }) |
+            @Html.ActionLink("Delete", "DeleteHitterType", new { id = item.HitterTypeId })
+        </td>
+    </tr>
+}
+
+</table>

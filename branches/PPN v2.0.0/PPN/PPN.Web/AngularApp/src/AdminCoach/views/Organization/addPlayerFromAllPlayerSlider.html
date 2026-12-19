@@ -1,0 +1,204 @@
+﻿<style>
+    .modal, .modal-backdrop {
+        position: absolute !important;
+    }
+</style>
+<div ng-controller="AddOrgPlayerFromAllPlayerCtrl">
+    <div id="AddPlayerFromAllPlayerSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <!-- Modal -->
+        <div class="modal fade" id="dialog_confirm_map" tabindex="-1" role="dialog" aria-labelledby="dialog_confirm_mapLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title" id="myModalLabel">Confirm !</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>This will add fee into your monthly invoice.</p>
+                        <p> Do you want to continue?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <a class="btn btn-success" ng-click="confirmOk()">OK</a>
+                    </div>
+                </div>
+                <!-- /.modal-content -->
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="AddPlayerFromAllPlayerSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{Heading}}</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_savePlayerInfo()" data-toggle="modal" data-target="#confirm-delete">
+                            <!--<span class="save-edit"  data-toggle="modal" data-target="#confirm-delete">-->
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+                        <span class="expandcompress" id="AddPlayerFromAllPlayerSliderCompExp" ng-click="AddPlayerFromAllPlayerSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="AddPlayerFromAllPlayerSliderCloseBtn" ng-click="AddPlayerFromAllPlayerSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="AddPlayerFromAllPlayerSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div>
+                    <div>
+                        <div class="pro-info-field">
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="fname">First Name<span style="color:red;">*</span> </label>
+                                    <input type="text" class="form-control" placeholder="First Name" ng-model="_info.FirstName" id="FirstName">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="lname">Last Name <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Last Name" ng-model="_info.LastName" id="LastName">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="Uname">Username <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Username" ng-model="_info.UserName" id="UserName">
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <label for="PhoneNumber">Phone Number <span style="color:red;">*</span></label>
+                                    <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" placeholder="Phone Number" ng-model="_info.PhoneNumber" id="PhoneNumber"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group" id="dob">
+                                    <label>Date of Birth (MM/DD/YYYY)<span style="color:red;">*</span> </label>
+                                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_info.DateOfBirth" style="width:100%; padding:5px;" id="DateOfBirth">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <div class="clearfix">
+                                        <!--<div class="col-xs-4 col-md-3"><label>Gender</label></div>
+                                        <div class="col-xs-8 col-md-9">
+
+                                            <div class="btn-group" ng-model="_info.Gender" bs-radio-group style="border: 1px solid rgb(161, 199, 218);">
+                                                <label class="btn btn-default male" id="genderMale"><input type="radio" class="btn btn-primary" value="M"> Male</label>
+                                                <label class="btn btn-default female" id="genderFemale"><input type="radio" class="btn btn-default" value="F" ng-click=""> Female</label>
+                                            </div>
+                                        </div>-->
+                                        <label>Gender</label>
+                                        <div class="padding-left-15">
+                                            <div class="btn-group" ng-model="_info.Gender" bs-radio-group style="border: 1px solid rgb(161, 199, 218);">
+                                                <label class="btn btn-default male" id="genderMale"><input type="radio" class="btn btn-primary" value="M"> Male</label>
+                                                <label class="btn btn-default female" id="genderFemale"><input type="radio" class="btn btn-default" value="F" ng-click=""> Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <!--<div class="col-md-6 form-group">
+                                    <label>Sport</label>
+                                    <select ng-model="_info.SportsId" class="form-control" ng-options="d.Id as d.Value for d in _d.SportsList" id="SportsId"></select>
+                                </div>-->
+                                <div class="col-md-6 form-group">
+                                    <label>Email <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Email" ng-model="_info.PlayerEmail" id="Email">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label>Graduation Year</label>
+                                    <input type="text" class="form-control" placeholder="Graduation Year" ng-model="_info.Graduation" id="Graduation">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 form-group" style="height:34px; line-height:34px;">
+                                    <input id="noemail" type="checkbox" class="form-control col-xs-1 padding-right-0 k-checkbox" ng-model="_info.DontSendEmail" style="margin-right:0" />
+                                    <label for="noemail" class="col-xs-10 k-checkbox-label" style="margin-right:0">Don't Send Email <span style="font-size:12px; font-weight:normal;">(Note: Please check this if email is not valid)</span></label>
+                                </div>
+                            </div>
+
+                            <div class="">
+                                <div class="row">
+                                    <div class="col-xs-12 col-lg-6 col-lg-push-6">
+                                        <div class="row">
+                                            <!--<div class="col-xs-12  bmi-pos-correction">
+                                                <label>Ethnicity</label>
+                                                <select ng-model="_info.Ethnicity" class="form-control" ng-options="d.Id as d.Value for d in _d.Ethnicities" id="Ethnicity">
+                                                    <option value="">--Select--</option>
+                                                </select>
+                                            </div>-->
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-lg-6 col-lg-pull-6">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-12 col-md-6">
+                                                        <div class="row">
+                                                            <div class="col-sm-12">
+                                                                <label>Height</label>
+                                                            </div>
+                                                            <div class="col-sm-6 form-group padding-right-0 text-center">
+                                                                <input kendo-numeric-text-box k-min="3" k-max="7" ng-model="_info.HeightFeet" k-format="'#.'" style="width: 100%;">
+                                                                <label>FT</label>
+                                                            </div>
+                                                            <div class="col-sm-6 form-group padding-right-0 text-center">
+                                                                <input kendo-numeric-text-box k-max="11" ng-model="_info.HeightInch" k-format="'#.'" style="width:100%;" />
+                                                                <label>IN</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-12 col-md-6">
+                                                        <div class="row">
+                                                            <div class="col-xs-12">
+                                                                <label>Weight</label>
+                                                            </div>
+                                                            <div class="col-xs-7 form-group padding-right-0">
+                                                                <input kendo-numeric-text-box k-min="20" k-max="700" ng-model="_info.Weight" k-format="'#'" style="width:100%;" />
+                                                            </div>
+                                                            <div class="col-xs-5 form-group padding-left-right-0 padding-left-5">
+                                                                <div class="btn-group pull-left" ng-model="_info.WeightUnitId" bs-radio-group style=" border: 1px solid rgb(161, 199, 218); border-radius: 5px;">
+                                                                    <label class="btn btn-default binfo lb"><input type="radio" class="btn btn-primary" value="{{_info.WeightUnitId}}" ng-click="calculateBmi1()"> lbs</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix">
+                                <hr />
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>User Status</label>
+                                    <select class="form-control" ng-options="s.Id as s.Value for s in userStatusLookup" ng-model="_info.UserStatusId" ng-change="getStaust(_info.UserStatusId)">
+                                        <option value="">Select user status..</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label>Season</label>
+                                    <select class="form-control" ng-options="s.SeasonId as s.SeasonName for s in seasonList" ng-model="_info.SeasonId"></select>
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <label>Group</label>
+                                    <select class="form-control" ng-options="s.OrgGroupId as s.Name for s in groupList" ng-model="_info.OrgGroupId"></select>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="alert alert-warning fade in" style="width: 100%; text-align: left; margin-top: 10px; font-size: 12px;" ng-show="IsShowAlert">
+                                <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">&times;</a>
+                                <p>This will add fee into your monthly invoice.</p>
+                            </div>
+                        </div>
+                        <!-- eo row -->
+                    </div>
+                </div>
+                <div class="col-xs-12 addProgramFoot"></div>
+            </div>
+        </div>
+    </div>
+</div>

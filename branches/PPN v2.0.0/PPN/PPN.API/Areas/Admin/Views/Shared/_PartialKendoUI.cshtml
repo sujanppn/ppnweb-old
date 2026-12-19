@@ -1,0 +1,16 @@
+﻿@using System.Web.Configuration
+@{
+   
+    var weburl = WebConfigurationManager.AppSettings["WebURL"].ToString();
+}
+
+<script src='@(weburl)/Content/assets/kendo_new_new/kendo.all.min.js'></script>
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.dataviz.material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.dataviz.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.material.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.material.mobile.min.css" rel="stylesheet" />
+<link href="@(weburl)/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+@*<link href="@(weburl)/Content/assets/kendo_new_new/kendo.rtl.min.css" rel="stylesheet" />*@
+<script src="@(weburl)/Content/js/moment.min.js"></script>
+

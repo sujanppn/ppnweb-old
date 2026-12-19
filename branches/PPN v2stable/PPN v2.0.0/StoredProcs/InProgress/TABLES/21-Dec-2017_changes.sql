@@ -1,0 +1,4 @@
+
+
+ALTER TABLE SeasonTeamCoach ALTER COLUMN CoachTitle VARCHAR(5);
+ALTER TABLE SeasonTeamCoach DROP CONSTRAINT ChkTeamCoach1;

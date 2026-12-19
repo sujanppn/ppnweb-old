@@ -1,0 +1,16 @@
+﻿<script>
+
+    var host = window.location.hostname.toString().toLowerCase();
+    var apiBaseURL = '@System.Web.Configuration.WebConfigurationManager.AppSettings["apiBaseURL"]';
+    window.apiBaseURL = apiBaseURL;
+
+    if (host.indexOf("localhost") != -1) {
+        window.baseURL = '@Request.Url.GetLeftPart(UriPartial.Authority)';
+    } else {
+        window.baseURL = '@System.Web.Configuration.WebConfigurationManager.AppSettings["baseURL"]';
+    }
+
+    window.apiURL = apiBaseURL + '/api';
+    window.tokenURL = apiBaseURL + '/Token';
+    
+</script>

@@ -1,0 +1,48 @@
+﻿<!--<div class="modal fade" id="previewImgModal" tabindex="-1" role="dialog" aria-labelledby="previewImgModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" style="width:600px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="previewImgModalLabel">Image preview</h4>
+            </div>
+
+            <div class="modal-body">
+                <img ng-src="{{_previewImgURL}}" alt="" width="570" style="width:570px;" />
+                <span ng-show="_previewImgURL == ''">No Preview Available</span>
+            </div>
+        </div>
+    </div>
+</div>-->
+
+
+
+<div id="DocumentPreviewImgInPlayerTracker" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="DocumentPreviewImgInPlayerTrackerTitleBar">
+            <div class="row">
+                <div class="pull-left">Image preview</div>
+                <div class="pull-right">
+                    <!--<span class="save-edit" ng-click="_savePlayerTracker()">
+                    <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                </span>-->
+                    <span class="expandcompress" id="DocumentPreviewImgInPlayerTrackerCompExp" ng-click="DocumentPreviewImgInPlayerTrackerCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="DocumentPreviewImgInPlayerTrackerCloseBtn" ng-click="DocumentPreviewImgInPlayerTrackerCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="DocumentPreviewImgInPlayerTrackerBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="modal-body">
+                    <img ng-src="{{_previewImgURL}}" alt="" width="570" style="width:570px;" />
+                    <span ng-show="_previewImgURL == ''">No Preview Available</span>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

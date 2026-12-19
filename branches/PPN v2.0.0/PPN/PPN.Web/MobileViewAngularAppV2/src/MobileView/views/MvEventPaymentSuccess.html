@@ -1,0 +1,79 @@
+﻿<div class="web-view">
+    <div class="clearfix profile-general-info" ng-controller="MvPaymentSuccessCtrl">
+        <div class="col-xs-12 mv-web-top-nav">
+            <div class="clearfix" ng-click="goEventDetailPage()">
+                <div class="pull-left closeSlider margin-right-20"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                <div class="pull-left mv-web-top-nav-title"><span class="fs-18"><b>Payment Success</b></span></div>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-10 col-sm-offset-1">
+            <div class="row sign-up-summary">
+               
+                <div class="col-xs-12 text-center" style="margin-top: 60px;">
+                    <div class="alert alert-warning fade in" style="position: relative; width: 100%; text-align: left;  margin-bottom: 5px; font-size: 12px; z-index: 0;">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">×</a>
+                        <div class="clearfix">
+                            <span>Thank you for your payment and registration. See you at the event.</span>
+                        </div>
+                    </div>
+                    <div><img ng-src="{{_confirmationNumber.OrganizationLogo || PPNlogo}}" alt="org logo" style="width:45px;height:45px" /></div>
+                    <div class="padding-top-10 nTitle">{{_confirmationNumber.EventTitle || 'Event'}} - Sign up</div>
+                </div>
+                <div class="col-xs-12">
+                    <hr />
+                </div>
+                <ul class="col-xs-12 form-group">
+                    <li class="nTitle"><label>Payment Detail</label></li>
+                    <li class="clearfix">
+                        <label class="labelTagPC">Amount paid</label>
+                        <span class="pull-left"><b>{{_confirmationNumber.PaidAmount}}</b></span>
+                    </li>
+                    <li class="clearfix">
+                        <label class="labelTagPC">Card #</label>
+                        <!--<span class="pull-left">{{cc.MaskedCreditCardNumber | limitTo : - 4}}</span>-->
+                        <span class="pull-left">{{_confirmationNumber.MaskedCreditCardNumber}}</span>
+                    </li>
+                    <li class="clearfix">
+                        <label class="labelTagPC">Card type</label>
+                        <span class="pull-left">{{_confirmationNumber.CardType}}</span>
+                    </li>
+                    <li class="clearfix">
+                        <label class="labelTagPC">Confirmation #</label>
+                        <span class="pull-left">{{_confirmationNumber.ConfirmationNumber}}</span>
+                    </li>
+                </ul>
+                <div class="col-xs-12">
+                    <hr />
+                </div>
+                <ul class="col-xs-12 form-group">
+                    <li class="nTitle"><label>Registration Detail</label></li>
+                    <li class="clearfix">
+                        <label class="labelTagPC">Event name</label>
+                        <span class="pull-left">{{_confirmationNumber.EventTitle}}</span>
+                    </li>
+                    <li class="clearfix">
+                        <label class="labelTagPC">Date time</label>
+                        <!--<span class="pull-left">{{_confirmationNumber.EventDate | date: 'MM/dd/yyyy hh:mm a': 'UTC'}}</span>-->
+                        <span class="pull-left" style="width:56%;">{{_confirmationNumber.StartDateWithTimeZone | date: 'MM/dd/yyyy hh:mm a':'UTC'}} {{_confirmationNumber.TimeZoneDisplayName }}</span>
+                    </li>
+                    <li class="clearfix">
+                        <label class="labelTagPC">Location</label>
+                        <span class="pull-left">{{_confirmationNumber.Location}}</span>
+                    </li>
+                </ul>
+                <div class="col-xs-12">
+                    <hr />
+                </div>
+                <div class="col-xs-6 bottom-info-tag form-group">
+                    <span class="info"><b>For more info, please check your email. <!--<a href="javascript:void(0)" class="hover-link">link to the event</a>--></b></span>
+
+                    <div class="col-xs-6 bottom-info-tag form-group text-right">
+                        <button class="btn btn-cancel" ng-click="evtPaymentMsgSliderCloseBtn()">CLOSE</button>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </div>
+</div>

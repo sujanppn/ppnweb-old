@@ -1,0 +1,40 @@
+﻿
+<div id="updateNextInvoiceDateSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="updateNextInvoiceDateSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Update Invoice Date of "<span> {{_updateNextInvoiceDate.UserFullName}}</span>"</div>
+                <div class="pull-right">
+                    <span class="callSlide" id="updateNextInvoiceDateSliderCloseBtn" ng-click="updateNextInvoiceDateSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="updateNextInvoiceDateSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+            <div class="row">
+                <div class="col-xs-6">
+                    <label class="margin-right-15">Next Invoice Date</label>
+                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_updateNextInvoiceDate.GenerateNextBillOn" />
+                    
+                </div>
+
+                <div class="col-xs-6" style="float:right;">
+                    <button class="btn btn-save" ng-click="_saveNextInvoiceDateUpdate()">Save</button>
+                </div>
+
+            </div>
+            <div class="row" style="padding:15px;" ng-if="_updateNextInvoiceDate.InfoMessage">
+                <div class="col-xs-12" style="background-color:#d9edf7; padding:10px; border-radius:5px;">
+                    <b>Note:</b> <br />
+                    {{_updateNextInvoiceDate.InfoMessage}}
+                </div>
+               
+
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+﻿<div id="msgSnippetListSlider" class="popupSlide" style="display:none;">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="msgSnippetListSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Message Templates</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="msgSnippetListSliderCompExp" ng-click="sliderMinMax('#msgSnippetListSlider', 'M')">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="msgSnippetListSliderCloseBtn" ng-click="sliderClose('#msgSnippetListSlider', 'M')">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div id="msgSnippetListSliderBody" class="col-xs-12 popupSlideBody">
+            <div class="row">
+                <div class="col-xs-12">
+                    <button class="btn btn-add pull-right" ng-if="rs_IsOrgAdmin==true" ng-click="openAddMsgSnippetSlider()">Add New Template</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <table class="table gridTableMimic table-bordered" style="table-layout: fixed; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="width:50px;">S.N.</th>
+								<th style="width:200px;">Title</th>
+                                <th style="width:200px;">Subject</th>
+                                <th style="width:250px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="s in _msgSnippetList track by $index">
+                                <td>{{$index + 1}}</td>
+								<td>{{s.Title}}</td>
+                                <td>{{s.Subject}}</td>
+                                <!--<td style="display:none;" ng-bind-html="s.Body"></td>-->
+                                <td>
+                                    <i class="fa fa-eye" ng-click="useThisSnippet(s)"> Select</i>
+                                    <i class="fa fa-pencil" ng-click="openAddMsgSnippetSlider(s)" ng-show="rs_IsOrgAdmin==true"> Edit</i>
+                                    <i class="fa fa-trash" ng-click="_deleteMsgSnippet(s.SnippetId)" ng-show="rs_IsOrgAdmin==true"> Delete</i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

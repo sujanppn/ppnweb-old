@@ -1,0 +1,26 @@
+{
+  "AdminCoachReportsMenu": [
+    {
+      "Name": "Injury Reports",
+      "Icon": "https://ppnsports.com/MobileViewAngularAppV2/img/png/injury-report.png",
+      "Action": "/mobileviewv2/#/report/injury/"
+    },
+    {
+      "Name": "Suvery Reports",
+      "Icon": "https://ppnsports.com/MobileViewAngularAppV2/img/png/survey-report.png",
+      "Action": "/mobileviewv2/#/report/survey/"
+    },
+    {
+      "Name": "Evaluation Reports",
+      "Icon": "https://ppnsports.com/MobileViewAngularAppV2/img/png/evaluation-report.png",
+      "Action": "/mobileviewv2/#/report/evaluation/"
+    }
+  ],
+  "CoachReportsMenu": [
+    {
+      "Name": "Evaluation Reports",
+      "Icon": "https://ppnsports.com/MobileViewAngularAppV2/img/png/evaluation-report.png",
+      "Action": "/mobileviewv2/#/report/evaluation/"
+    }
+  ]
+}

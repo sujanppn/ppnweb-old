@@ -1,0 +1,118 @@
+﻿<div class="row">
+    <div class="col-sm-8">
+        <div ng-repeat="(key, value) in PlayerHitterHandicapDetails | groupBy: 'RetakeNo'">
+            <div class="table-responsive">
+                <table class="table table-striped text-center">
+                    <thead>
+                        <tr>
+                            <th ng-if="key==0" colspan="10">
+                                <span>Take Date: {{PlayerInfoDetail.EventDate | date: 'MM/dd/yyyy'}}</span>
+                            </th>
+                            <th ng-if="key==1" colspan="10">
+                                <span>Retake Date : {{ReTakeDateHHEnable.LatestRetakeDate | date: 'MM/dd/yyyy'}} </span>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th rowspan="2">Round <span ng-if="key >0">(Retake :{{key}})</span></th>
+                            <th class="normalEntryScore">
+                                <span ng-repeat="n in [].constructor(10) track by $index">
+                                    {{ $index+1}}
+                                </span>
+                            </th>
+                            <th>Total</th>
+                            <th><span ng-if="key >0">Imp </span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="attendee-list-item" ng-repeat="(key1 ,value1) in value | groupBy: 'HitterRound'">
+                            <td class="sn">{{key1}}</td>
+                            <td class="normalEntryScore">
+                                <span ng-repeat="n in [].constructor(10) track by $index">
+                                    {{ GetScoreFromArrayIndex(value1,$index+1);}}
+                                </span>
+
+                            </td>
+                            <td>
+                                <span ng-repeat="item in HitterHandicapSummary | filter : {'HitterRound' : key1, 'RetakeNo' : key}"> {{item.TotalScore}}</span>
+                            </td>
+                            <td>
+                                <span ng-repeat="item in HitterHandicapSummary | filter : {'HitterRound' : key1, 'RetakeNo' : key}"> {{item.Improvement}}</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2" align="right">
+                                <strong> Total Velocity :</strong>
+                            </td>
+                            <td>
+                                <strong> {{HHRoundGrandTotal(key);}}</strong>
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4" ng-repeat="(key, value) in HitterHandicapSummary | groupBy: 'RetakeNo'">
+        <div class="table-responsive" style="text-align: center;">
+            <table class="table table-striped" style="margin-top:30px;">
+                <thead>
+                    <tr style="border-top:2px solid #dddddd">
+                        <th>High</th>
+                        <th>Low</th>
+                        <th>HH</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="attendee-list-item" ng-repeat="b in value track by $index">
+                        <td>{{b.HighScore}}</td>
+                        <td>{{b.LowScore}}</td>
+                        <td>{{b.HitterHandicap}}</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="2" align="right">
+                            <strong> Overall Hitter Handicap :</strong>
+                        </td>
+                        <td>
+                            <strong> {{HHRoundGrandAverage(key)}} </strong>
+                        </td>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+<div class="row" ng-if="PlayerHitterHandicapDetails.length> 0">
+    <div class="col-sm-6">
+        <div class="HitterHandicapLogo pull-right">
+            <img src="../../../../../Content/assets/images/hitter_handicap.png" alt="Hitter Handicap" width="110px;" />
+        </div>
+    </div>
+    <div class="col-sm-6">
+        <table class="table table-striped text-center" ng-if="PlayerHitterHandicapDetails.length> 0">
+            <thead>
+                <tr>
+                    <th>Improvement</th>
+                    <th>MPH Per Swing</th>
+                    <th>Hitter Handicap Improvement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td> {{ImprovementHH}} </td>
+                    <td>{{MPHPerSwing}}</td>
+                    <td>{{HHRoundImprovement}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

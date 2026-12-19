@@ -1,0 +1,107 @@
+﻿@using System.Activities.Statements
+@model IEnumerable<PPN.Entities.StoredProcedures.Models.Org.PPNTransctionFeeModel>
+
+@{
+    ViewBag.Title = "PPN Transaction Fee";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>PPN Transaction Fee </h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddPPNTransactionFee", "Admin", new { }, new { @class = "btn btn-primary" })
+</p>
+<form method="POST" action="/Admin/Admin/PPNTranOrgCommissionUpdate">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.Label("labelOrgName", "Organization")
+                    @Html.DropDownList("OrganizationId", "Default")
+                    <input type="button" id="SearchButton" value="Search">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                @Html.Label("labelOrgName", "Organization Commission %")
+                <input type="text" id="OrgCommissionPercent" name="OrgCommissionPercent" >
+                <input type="submit" id="UpdateOrgCommissionPercent" value="Update" onclick="return confirm('Are you sure?')">
+            </div>
+
+        </div>
+    </div>
+</form>
+<table class="table">
+    <tr>
+        <th>
+            Organization
+        </th>
+        <th>
+            Up to Cost
+        </th>
+        <th>
+            Transaction Fee
+        </th>
+        <th>
+            Organization Commission Percent
+        </th>
+
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @if (string.IsNullOrEmpty(item.OrganizationName))
+                {
+                    <text>Default</text>
+                }
+                else
+                {
+                    <text>
+                        @Html.DisplayFor(modelItem => item.OrganizationName)
+                    </text>
+
+                }
+
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UptoCost)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TransactionFee)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgCommissionPercent)
+            </td>
+
+            <td>
+
+                @if (item.OrganizationId == null || item.OrganizationId == 0)
+                {
+                    <text>
+                        @Html.ActionLink("Edit", "EditPPNTransactionFee", new { id = item.PPNTransactionFeeId }) |
+                        @Html.ActionLink("Delete", "DeleteTransactionFee", new { id = item.PPNTransactionFeeId, orgId = item.PPNTransactionFeeId }, new { onclick = "return confirm('Are you sure you want to delete?');" })
+                    </text>
+
+                }
+
+            </td>
+        </tr>
+    }
+
+</table>
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+
+        $("#SearchButton").click(function () {
+            val1 = $("#OrganizationId").val();
+            window.location.href = '@Url.Action("PPNTransactionFeeList", "Admin")?orgId=' + val1;
+
+        });
+    });
+</script>

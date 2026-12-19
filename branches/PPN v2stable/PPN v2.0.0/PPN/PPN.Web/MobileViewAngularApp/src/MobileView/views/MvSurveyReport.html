@@ -1,0 +1,371 @@
+﻿<style>
+    .btn {
+        width: 100% !important;
+        min-height: 34px;
+        margin-bottom: 15px;
+        background: #ff8c21 !important;
+        color: #fff;
+        text-transform: capitalize;
+        border: none !important;
+        display: table-cell;
+        vertical-align: middle;
+        white-space: normal;
+        line-height: 13px;
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    .linked-event-detail > .linked-event {
+        border-bottom: 1px solid #e7e7e7;
+        padding-bottom: 5px;
+        padding-top: 5px;
+        border-top: 2px solid #fff;
+    }
+
+        .linked-event-detail > .linked-event:last-child {
+            border-bottom: none !important;
+        }
+
+    .select-all-linked-event {
+        width: 100%;
+        padding-left: 0;
+    }
+
+    hr {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+</style>
+<div ng-controller="MvSurveyReportCtrl" class="web-view" ng-cloak>
+    <div class="col-xs-12 mv-web-top-nav">
+        <div class="row">
+            <div class="col-xs-5" ng-click="goToNetiveApp()">
+                <div class="pull-left closeSlider margin-right-10"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                <div class="pull-left"><span class="fs-16"><b>Reports</b></span></div>
+            </div>
+            <div class="col-xs-7 padding-left-right-0">
+                <div class="text-left"><span class="fs-16"><b>Survey Reports</b></span></div>
+            </div>
+        </div>
+    </div>
+    <div style="padding-top: 55px;">
+        <div class="col-xs-12 program-name-section-wrapper">
+            <div class="row">
+                <div class="program-address-section clearfix" style="padding:0px;">
+                    <div class="col-xs-4 survey-section-logo">
+                        <img alt="" src="{{_orgLogo}}">
+                    </div>
+                    <div class="col-xs-8">
+                        <!--<div class="nTitle survey-name-section padding-0">{{_orgName}}</div>-->
+
+                        <div class="nTitle survey-name-section padding-0">
+                            <div ng-bind-html="_orgName | to_trusted"></div>
+                        </div>
+
+                        <div class="info fs-12 text-secondary"><span>{{_seasonName}}</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12">
+            <div class="row" style=" margin-bottom: 80px; background: #e7e7e7;">
+                 <div class="text-center padding-top-10 padding-bottom-10">
+                     <div class="clearfix injury-report-list__history-date-picker inline-block" style="padding-right:50px;">
+                         <div class="clearfix">
+                             
+                             <!--<div class="pull-left">
+                                 <div class="ppn-dropdown" style="width:40px">
+                                     <div class="p-d-placeholder-wrapper trigger-dropdown" style="min-width:40px">
+                                         <div class="p-d-placeholder" style=" min-width: 40px; padding-right: 0px !important;">
+                                             {{selectedMonthS}}
+                                         </div>
+                            
+                                     </div>
+                                     <div class="p-d-options">
+                                         <div class="clearfix" ng-repeat="item in _month track by $index" ng-click="getSelectedItemMonthS($index,item)">
+                                             <span class="pull-left">{{item}}</span>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+                             <div class="pull-left">
+                                 <div class="ppn-dropdown" style="width:75px">
+                                     <div class="p-d-placeholder-wrapper trigger-dropdown" style="min-width:70px">
+                                         <div class="p-d-placeholder">
+                                             {{selectedYearS}}
+                                         </div>
+                                         <div class="trigger-dropdown">
+                                             <div id="iconId"><span class="hover-active-focus svg-img svg-down-dir-img" style="background-color:white;"></span></div>
+                                         </div>
+                                     </div>
+                                     <div class="p-d-options">
+                                         <div class="clearfix" ng-repeat="item in listOfYear track by $index" ng-click="getSelectedItemYearS(item.Value)">
+                                             <span class="pull-left">{{item.DisplayValue}}</span>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>-->
+
+
+                             <!--<select class="with-no-border month pull-left">
+                                 <option value="value" selected>{{selectedMonthS}}</option>
+                                 <option ng-repeat="item in _month track by $index" value="{{item}}" ng-click="getSelectedItemMonthS($index,item)">{{item}}</option>
+                             </select>-->
+
+                             <!--month-->
+                             <select class="with-no-border month pull-left" ng-model="selectedMonthS" ng-change="getSelectedItemMonthS(selectedMonthS)">
+                                 <option ng-repeat="sm in _month">{{sm}}</option>
+                             </select>
+
+
+                             <!--<select class="with-no-border year pull-left">
+                                 <option value="value" selected>{{selectedYearS}}</option>
+                                 <option ng-repeat="item in listOfYear track by $index" value="{{item}}" ng-click="getSelectedItemYearS(item.Value)">{{item.DisplayValue}}</option>
+                             </select>-->
+
+                             <!--year-->
+                             <select ng-model="selectedYearS" ng-options="sy.Value as sy.DisplayValue for sy in listOfYear" ng-change="getSelectedItemYearS(selectedYearS)" class="with-no-border year pull-left"></select>
+
+
+                             <div class="pull-right" style=" position: absolute; right: 10px; bottom: -3px">
+                                 <!--<button class="btn search-btn" ng-click="getPastInjuryData()">search</button>-->
+                                 <span class="svg-img svg-search-img" aria-hidden="true" ng-click="_getSurveyReportList()"></span>
+                             </div>
+                         </div>
+                     </div>
+
+                 </div>   
+                
+                <div class="activity-section-accr-wrapper">
+                    <div class="activity-section-accr" ng-repeat="item in _surveyReportList track by $index" ng-click="getPlayeListOfSurvey(item,$index);">
+                        <div class="activity-section-accr-header survey-info-section-accr-header sisah-space-adjusted clearfix" id="surveyReportList{{$index}}" ng-click="callAccordion('#surveyReportList'+$index)">
+                            <div class="clearfix">
+                                <div class="nTitle survey-name-section fs-14">
+                                    {{item.EventName}}
+                                </div>
+                                <div class="survey-info-section clearfix">
+                                    <div class="col-xs-7 padding-5">
+                                        <div class="clearfix info fs-12">
+                                            <!-- <label class="pull-left margin-right-5">Type</label>-->
+                                            <span class="pull-left text-secondary">{{item.SurveyName}}</span>
+                                        </div>
+                                        <div class="clearfix info fs-12">
+                                            <label class="pull-left margin-right-5">Scheduled by : </label>
+                                            <span class="pull-left text-secondary"><b>{{item.CreatedByName}}</b></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-5 padding-5">
+                                        <div class="clearfix info">
+                                            <span class="pull-left text-secondary  fs-12">{{item.EventDate | date: 'MMM dd, yyyy': 'UTC'}}</span>
+                                        </div>
+                                        <div class="clearfix info">
+                                            <label class="pull-left margin-right-5 fs-12" style="width:71px">Compliance</label>
+                                            <span class="pull-left text-primary fs-14"><b>{{item.Compliance}}%</b></span>
+                                        </div>
+                                        <div class="clearfix info">
+                                            <label class="pull-left margin-right-5 fs-12" style="width:71px">Total injuries</label>
+                                            <span class="pull-left text-primary fs-14"><b>{{item.MuscleInjuries +item.OtherInjuries}}</b></span>
+                                        </div>
+                                    </div>
+                                    <div class="survey-info-section-next" ng-if="item.RecurrenceCount<=1">
+                                        <span class="svg-img svg-right-arrow-img"></span>
+                                    </div>
+                                    <div class="survey-info-section-next survey-info-section-down-up" ng-if="item.RecurrenceCount>1">
+                                        <span class="svg-img svg-down-arrow-img"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--accordion body and lists-->
+                        <div class="activity-section-accr-body" id="accrBody{{$index}}" style="display:none;" ng-if="item.RecurrenceCount>1">
+                            <div class="activity-section-list clearfix">
+                                <div class="clearfix">
+                                    <div class="margin-left-5 margin-right-5 padding-top-5">
+                                        <div ng-repeat="itm in _groupEventList track by $index" ng-click="getPlayeListOfSurvey(itm);">
+                                            <div class="nTitle fs-14 survey-name-section padding-top-0 padding-bottom-0">
+                                                {{itm.EventName}}
+                                            </div>
+                                            <div class="survey-info-section clearfix">
+                                                <div class="col-xs-7 padding-5">
+                                                    <div class="clearfix info">
+                                                        <!--<label class="pull-left margin-right-5">Type</label>-->
+                                                        <span class="pull-left text-secondary">{{itm.SurveyName}}</span>
+                                                    </div>
+                                                    <div class="clearfix info">
+                                                        <label class="pull-left margin-right-5">Scheduled by : </label>
+                                                        <span class="pull-left text-secondary"><b>{{itm.CreatedByName}}</b></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-5 padding-5">
+                                                    <div class="clearfix info">
+                                                        <!--<label class="pull-left margin-right-5">Date</label>-->
+                                                        <span class="pull-left text-secondary">{{itm.EventDate | date: 'MMM dd, yyyy': 'UTC'}}</span>
+                                                    </div>
+                                                    <div class="clearfix info" ng-if="itm.Compliance>0">
+                                                        <label class="pull-left margin-right-5">Compliance</label>
+                                                        <span class="pull-left text-primary fs-14"><b>{{itm.Compliance}}%</b></span>
+                                                    </div>
+                                                    <div class="clearfix info">
+                                                        <label class="pull-left margin-right-5">Total injuries</label>
+                                                        <span class="pull-left text-primary fs-14"><b>{{itm.MuscleInjuries +itm.OtherInjuries}}</b></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--accordion end-->
+                </div>
+            </div>
+        </div>
+        <div class="ppnMbSlider" id="surveyPlayerList">
+            <div class="clearfix">
+               
+                <div class="col-xs-12 mv-web-top-nav">
+                    <div class="row">
+                        <div class="col-xs-5">
+                            <div class="pull-left closeSlider margin-right-10"><span class="svg-img svg-head-top-back-img" aria-hidden="true"></span></div>
+                            <div class="pull-left"><span class="fs-16"><b>Reports</b></span></div>
+                        </div>
+                        <div class="col-xs-7 padding-left-right-0">
+                            <div class="text-left"><span class="fs-16"><b>Survey Reports</b></span></div>
+                        </div>
+                    </div>
+                </div>
+             
+                <div class="col-xs-12 survey-info-section-wrapper" style="margin-top:50px;">
+                    <div class="row">
+                        <div class="nTitle survey-name-section">
+                            {{_selectedSurveyItem.EventName}}
+                        </div>
+                        <div class="survey-info-section clearfix">
+                            <div class="col-xs-7 padding-5 padding-top-0">
+                                <div class="clearfix top2">
+                                    <!--<label class="pull-left margin-right-5">Type</label>-->
+                                    <span class="pull-left text-secondary fs-12">{{_selectedSurveyItem.SurveyName}}</span>
+                                </div>
+                                <div class="clearfix top2">
+                                    <span class="pull-left text-secondary fs-12">{{_selectedSurveyItem.EventDate | date:'MMM d, y h:mm a':'UTC'}} </span>
+                                </div>
+                                <div class="clearfix top2">
+                                    <label class="pull-left margin-right-5  fs-12">Scheduled by : </label>
+                                    <span class="pull-left text-secondary fs-12"><b>{{_selectedSurveyItem.CreatedByName}}</b></span>
+                                </div>
+                            </div>
+                            <div class="col-xs-5 padding-5 padding-top-0">
+                                <div class="clearfix top2">
+                                    <label class="pull-left margin-right-5 fs-12" style="width:71px">Compliance</label>
+                                    <span class="pull-left text-primary fs-14" style="margin-top:-2px;"><b>{{_selectedSurveyItem.Compliance}}%</b></span>
+                                </div>
+                                <div class="clearfix top2">
+                                    <label class="pull-left margin-right-5 fs-12" style="width:71px">Total injuries</label>
+                                    <span class="pull-left text-primary fs-14" style="margin-top:-2px;"><b>{{_selectedSurveyItem.MuscleInjuries +_selectedSurveyItem.OtherInjuries}}</b></span>
+                                </div>
+                                <div class="clearfix" style="margin-top: 2px;">
+                                    <span class="pull-left svg-img svg-alarm-clock-img margin-right-5" aria-hidden="true"></span>
+                                    <span class="pull-left text-green border-div--green fs-12" ng-click="_sentReminder()">Send Reminder</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="col-xs-12">
+                    <div class="row" style=" margin-bottom: 80px;">
+                        <div class="activity-section-accr-wrapper survey-info-section-accr-wrapper">
+                            <!--accordion start-->
+                            <div class="activity-section-accr" ng-repeat="invitee in _surveyInviteeList">
+                                <!--accordion header title-->
+                                <div class="activity-section-accr-header survey-info-section-accr-header  clearfix" id="surveyInviteeList{{$index}}" ng-click="callAccordion('#surveyInviteeList'+$index)">
+                                    <div class="pull-left survey-info-section-avatar">
+                                        <img ng-src="{{invitee.UserProfileImage||MobileViewAngularApp/img/svg/user.svg}}" alt="" src="{{invitee.UserProfileImage||MobileViewAngularApp/img/svg/user.svg}}">
+                                    </div>
+                                    <span class="pull-left margin-right-10 survey-info-section-player-name">{{invitee.UserFullName}}</span>
+                                    <span class="pull-left survey-info-section-status info fs-11 text-primary">{{invitee.SurveyStatus}}</span>
+                                    <!--<span class="pull-right">
+                                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
+                                    </span>-->
+                                    <div class="survey-info-section-next survey-info-section-down-up pull-right">
+                                        <span class="svg-img svg-down-arrow-img"></span>
+                                    </div>
+                                </div>
+                                <!--accordion body and lists-->
+                                <div class="activity-section-accr-body" style="display:none;">
+                                    <div class="activity-listview">
+                                        <div class="activity-section-list servey-info-section-list clearfix" ng-repeat="quesAns in _surveyData">
+                                            <div class="clearfix fs-12 survey-info-section-question"><span class="col-xs-2 margin-right-5 text-right" style="width:15px;">{{$index + 1}}.</span><span class="col-xs-10 padding-left-right-0">{{quesAns.Question}}</span></div>
+                                            <div ng-repeat="itm in quesAns.PlayerAnswers">
+                                                <div class="padding-left-15 padding-right-15">
+                                                    <div ng-if="invitee.UserId==itm.UserId && itm.Answer" class="clearfix survey-info-section-ans fs-13">
+                                                        <!--<span class="pull-left margin-right-15 ">&rArr;</span>-->
+                                                        <span class="pull-left margin-right-10">:</span>
+                                                        <span class="pull-left">{{itm.Answer}}</span>
+                                                    </div>
+                                                    <div ng-if="itm.BodyParts.length>0 && invitee.UserId==itm.UserId" class="margin-top-10">
+                                                        <table class="table survey-info-section-table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Body Part</th>
+                                                                    <th>Pain Type</th>
+                                                                    <th>Severity</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr ng-repeat="bp in itm.BodyParts">
+                                                                    <td>{{bp.BodyPart}}</td>
+                                                                    <td>{{bp.BodyPainType}}</td>
+                                                                    <td>{{bp.Severity}}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--accordion end-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+<script>
+    $(window).load(function () {
+        $('.closeSlider').on('click', function () {
+            initSlider.closeSlider();
+        });
+    });
+    $(document).ready(function () {
+        $('.see-who-is-attending').on('click', function () {
+            initSlider.callSlider('#activityAttendee');
+        });
+        $('.closeSlider').on('click', function () {
+            $(this).parents('.ppnMbSlider').css({ 'width': '0px' });
+        });
+        $('.trigger-dropdown').on('click', function (e) {
+            e.stopPropagation();
+            $(this).parents('.ppn-dropdown').find('.p-d-options').css({ 'height': '220px', 'padding': '5px', 'top': '-75px', 'box-shadow': '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)', 'border': '1px solid #ccc', 'opacity': 1, 'display': 'block' });
+        });
+        $('.p-d-options >div').on('click', function (e) {
+            e.stopPropagation();
+            $(this).parents('.ppn-dropdown').find('.p-d-placeholder').html($(this).html());
+        });
+        $('body').on('click', function () {
+            setTimeout(function () {
+                $('.p-d-options').css({ 'height': '0px', 'padding': '0px', 'top': '0px', 'box-shadow': 'none', 'border': 'none', 'opacity': 0,'display':'none' });
+            }, 100);
+        });
+    });
+
+
+
+</script>

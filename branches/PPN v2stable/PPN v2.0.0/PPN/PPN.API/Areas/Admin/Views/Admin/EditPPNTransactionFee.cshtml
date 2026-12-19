@@ -1,0 +1,72 @@
+﻿<style>
+    .form-control-in-inside-elem > input:not([type='submit']):not([type='checkbox']) {
+        display: block;
+        width: 100%;
+        height: 34px;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.428571429;
+        color: #555;
+        vertical-align: middle;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+        box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+        -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    }
+</style>
+@model PPN.API.Areas.Admin.Models.PPNTransactionFeeViewModel
+
+@{
+    ViewBag.Title = "Edit PPN Transaction Fee";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Edit PPN Transaction Fee</h2>
+
+@using (Html.BeginForm())
+{
+    
+    <div class="form-horizontal">
+       
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.PPNTransactionFeeId)
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.UpToCost, new { @class = "control-label col-md-2" })
+            <div class="col-md-10 form-control-in-inside-elem ">
+                @Html.EditorFor(model => model.UpToCost)
+                @Html.ValidationMessageFor(model => model.UpToCost)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TransactionFee, new {@class = "control-label col-md-2"})
+            <div class="col-md-10 form-control-in-inside-elem ">
+                @Html.EditorFor(model => model.TransactionFee)
+                @Html.ValidationMessageFor(model => model.TransactionFee)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.OrgCommissionPercent, new { @class = "control-label col-md-2" })
+            <div class="col-md-10 form-control-in-inside-elem ">
+                @Html.EditorFor(model => model.OrgCommissionPercent)
+                @Html.ValidationMessageFor(model => model.OrgCommissionPercent)
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "PPNTransactionFeeList")
+</div>

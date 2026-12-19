@@ -1,0 +1,381 @@
+﻿
+<style>
+    .page-header {
+        display: none;
+    }
+
+    .menu-wraper {
+        display: none;
+    }
+
+    .roster-bld-right {
+        padding-top: 20px !important;
+    }
+
+    .ch-image {
+        width: 45px;
+        margin-right: 15px;
+    }
+
+    .coach-content, .player-content {
+        box-sizing: border-box;
+        padding-left: 35px;
+    }
+
+    .margin-top-40 {
+        margin-top: 40px;
+    }
+
+    .margin-bottom-40 {
+        margin-bottom: 40px;
+    }
+
+    .player-content {
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+    .build-roster {
+        padding-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 5px;
+    }
+
+    hr {
+        border-color: rgba(211, 211, 211, 0.52);
+    }
+
+    .top-info-table.table-print th, .top-info-table.table-print td {
+        text-align: left;
+        font-size: 8px;
+    }
+
+    .table-print th, .table-print td {
+        text-align: center;
+    }
+
+    .inside-build-roster {
+        background: #F6F6F6;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+        .inside-build-roster h3 {
+            margin-top: 0px;
+        }
+
+    .table.table-striped.table-bordered th {
+        font-size: 8px;
+        padding: 1px;
+    }
+
+    tbody tr td {
+        font-size: 7px;
+    }
+
+    .top-info-table tbody tr td:nth-of-type(3) {
+        width: 90px;
+    }
+
+    .top-info-table tbody tr td:nth-of-type(2) {
+        /*min-width: 150px;*/
+        width: 200px;
+        word-wrap: break-word;
+        word-break: break-all;
+    }
+
+    .top-info-table tbody tr td:nth-of-type(1) {
+        min-width: 120px;
+    }
+    /*.lg-table tbody tr td:nth-of-type(1) {
+        width: 70px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(4) {
+        width: 125px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(5) {
+        width: 50px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(2) {
+        width: 35px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(6) {
+        width: 80px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(7) {
+        width: 35px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(8) {
+        width: 35px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(9) {
+        width: 35px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(10) {
+        width: 35px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(11) {
+        width: 35px;
+    }
+
+    .lg-table tbody tr td:nth-of-type(12) {
+        width: 35px;
+    }*/
+
+    .lg-table tbody tr td:nth-of-type(13) {
+        word-wrap: break-word;
+        word-break: break-all;
+        /*width: 170px !important;*/
+    }
+
+    /*.lg-table tbody tr td:nth-of-type(14) {
+        width: 90px;
+    }*/
+    .info-wrapper-title {
+        font-size: 16px;
+        color: #4a4a4a;
+        font-weight: 500;
+    }
+
+        .info-wrapper-title > span.evaluation {
+            border-radius: 0;
+        }
+
+    .profile-general-info ul li .labelTagPC {
+        width: 30%;
+    }
+
+        .profile-general-info ul li .labelTagPC + div {
+            width: 60%;
+        }
+
+    .inside-build-roster .player-name {
+        font-size: 7px;
+    }
+
+    .top-info-table.table > thead > tr > th, .top-info-table.table > tbody > tr > td {
+        border: none !important;
+        padding: 1px 5px 0 1px;
+        font-size: 8px;
+    }
+
+    .lg-table.table > tbody > tr > td {
+        /*border: none !important;*/
+        border-right: 1px solid #ddd !important;
+        padding: 1px 3px !important;
+    }
+
+    .main-content {
+        padding-top: 20px;
+    }
+
+    div.nTitle {
+        margin-top: 8px;
+    }
+
+    .nTitle {
+        font-size: 8px;
+    }
+
+    .teamRosterContentPrintHeaderLeft .info {
+        font-size: 7px !important;
+    }
+
+    .PlayerJerseyNo {
+        width: 14px;
+        display: inline-block;
+    }
+
+    @media print {
+        .inside-build-roster {
+            background-color: #f6f6f6 !important;
+        }
+    }
+</style>
+
+<div class="main-content noPadding" ng-controller="TeamRosterGeneralCtrl" id="teamRosterContent">
+
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-xs-12">
+                <img class="pull-left" style="width: 50px; height: 50px;  padding: 0 0px;" ng-src="{{teamLogo}}" id="teamLogo" />
+
+                <div class="pull-left teamRosterContentPrintHeaderLeft" style="width:35%;line-height:10px;padding:0 4px; font-size: 7px;">
+                    <div class="clearfix">
+                        <div class="clearfix"><span class="nTitle fs-13 pull-left" style="text-transform:uppercase; font-size: 7px !important;">{{_seasonTeam.SeasonTeamName}}</span><span class="info pull-left">({{_seasonTeam.Gender}})</span></div>
+
+                        <div><span class="info">{{_seasonTeam.PlayingCategoryName}}</span></div>
+
+                        <div>
+                            <label class="margin-bottom-0">Sponsor :</label>
+                            <span class="info" ng-repeat="sponsor in _seasonTeam.SeasonSponsorJSON track by $index">{{sponsor.Value}}{{$last ? '' : ', '}}</span>
+                        </div>
+                        <div>
+                            <label class="margin-bottom-0">League :</label>
+                            <span class="info">{{_seasonTeam.League}}</span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="pull-left" style="width: 50%; padding: 0 4px;">
+                    <table class="table table-print top-info-table margin-bottom-0">
+                        <thead>
+                            <tr>
+                                <th style="text-decoration:underline">COACH(S)</th>
+                                <th style="text-decoration:underline">EMAIL</th>
+                                <th style="text-decoration:underline">PHONE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="c in _OrgCoachConfigListPrint track by $index">
+                                <td style="text-transform: capitalize; font-weight: 500;">
+                                    {{c.FullName}}
+                                    ({{c.CoachTitleFull}})
+                                </td>
+                                <td>{{c.UserEmail}}</td>
+                                <td>{{c.PhoneNumber}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12">
+                <div class="clearfix">
+                    <!--<h2 class="margin-bottom-40 margin-top-40">Team Roster</h2>-->
+                    <div class="nTitle margin-bottom-0" style="font-size: 8px; margin-top:3px">TEAM ROSTER</div>
+                    <div>
+                        <table class="table table-striped table-bordered table-print lg-table" style="margin-bottom: 3px !important;">
+                            <thead>
+                                <tr>
+                                    <th width="25">Interest</th>
+                                    <th width="20">#</th>
+                                    <th width="200">Player</th>
+                                    <th width="150">School</th>
+                                    <th width="50">Grad Year</th>
+                                    <th width="75">Pos</th>
+                                    <!--<th width="35">B/T</th>-->
+                                    <th width="38">HT.</th>
+                                    <th width="35">WT.</th>
+                                    <th width="120">GPA / ACT / SAT</th>
+                                    <!--<th width="35">ACT</th>
+                            <th width="35">SAT</th>-->
+                                    <th width="200">Email</th>
+                                    <th width="90">Phone</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- <tr ng-repeat="a in b" ng-style="{'background-color': (a.name == 'user1') ? ($index % 2 === 0 ? 'orange' : 'red') : 'auto'}"> -->
+
+                                <tr ng-repeat="p in _roster | orderBy : _orderBy.forRoster track by $index" ng-style="{'background-color': '#333 !important'}">
+                                    <td>Y N M</td>
+                                    <td>{{p.JerseyNumber}}</td>
+                                    <!--<td style="text-align:center;width:62px;">
+                                <img class="img-thumbnail ch-image" style="margin:0;" ng-src="{{p.UserProfileImage?p.UserProfileImage:dummyUserPhoto}}">
+                            </td>-->
+                                    <td>{{p.UserFullName}}</td>
+                                    <td><span ng-if="p.School !== null">{{p.School}}</span><span ng-if="p.School === null">NA</span></td>
+                                    <td><span ng-if="p.GraduationYear !== null">{{p.GraduationYear}}</span><span ng-if="p.GraduationYear === null">NA</span></td>
+                                    <!--<td>{{p.GraduationYear}}</td>-->
+                                    <td>{{p.PlayerPosition}}</td>
+                                    <!--<td>
+                                <span ng-repeat="d in p.DominantJSON track by $index">
+                                    <span ng-if="$index > 0"> / </span>{{d.DominantType}}
+                                </span>
+                            </td>-->
+                                    <td>{{p.Height}}</td>
+                                    <td>{{p.Weight}}</td>
+                                    <td><span ng-if="p.GPA !== null">{{p.GPA}}</span><span ng-if="p.GPA === null">NA</span> / <span ng-if="p.ACTScore !== null">{{p.ACTScore}}</span><span ng-if="p.ACTScore === null">NA</span> / <span ng-if="p.SATScore !== null">{{p.SATScore}}</span><span ng-if="p.SATScore === null">NA</span></td>
+                                    <!--<td>{{p.ACTScore}}</td>
+                            <td>{{p.SATScore}}</td>-->
+                                    <td>{{p.PlayerEmail}}</td>
+                                    <td>{{p.PlayerPhone | phoneNumber}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <div class="col-xs-12">
+                <div class="clearfix">
+                    <!--<h2>Depth Chart</h2>-->
+                    <div class="nTitle margin-bottom-0 margin-top-0" style="font-size: 8px;">DEPTH CHART</div>
+
+                </div>
+                <div class="row build-roster">
+                    <!--<div class="col-xs-2">
+                <div class="inside-build-roster">
+                    <div class="nTitle fs-12 margin-bottom-0 margin-top-0" style="font-size: 7px !important;">Left Field</div>
+                    <ul>
+                        <li class="player-name" ng-repeat="p in _rosterPosition['LF'] track by $index">
+                            <span>{{p.PositionPriority + 1}}. </span>
+                            <span class="PlayerJerseyNo">#{{p.JerseyNumber}}</span> {{p.UserFullName}}
+                        </li>
+                    </ul>
+
+                </div>
+            </div>-->
+
+
+                    <div class="col-xs-2" ng-repeat="p in _rosterPositionList track by $index">
+                        <div class="inside-build-roster">
+                            <div class="nTitle fs-12 margin-bottom-0 margin-top-0" style="font-size: 7px !important; text-transform: uppercase;">{{p.PositionName}}</div>
+                            <ul>
+                                <li class="player-name" ng-repeat="item in _orgRosterPositionList | filter: { PositionId: p.PositionId } track by $index">
+                                    <span>{{item.PositionPriority + 1}}. </span>
+                                    <span class="PlayerJerseyNo">#{{item.JerseyNumber}}</span> {{item.UserFullName}}
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-xs-12" style="margin-left:15px;">
+                <div class="clearfix">
+                    <div class="nTitle margin-bottom-0 margin-top-0" style="font-size: 8px;"><u>Line Up Cards</u></div>
+                </div>
+                <div class="row build-roster">
+                    <table class="table table-striped table-bordered table-print lg-table" style="margin-bottom: 3px !important;width:50%;">
+                        <thead>
+                            <tr>
+                                <th width="20">#</th>
+                                <th width="200">Player</th>
+                                <th width="75">Pos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="p in _roster | orderBy : _orderBy.forRoster track by $index" ng-style="{'background-color': '#333 !important'}">
+                                <td>{{p.JerseyNumber}}</td>
+                                <td>{{p.UserFullName}}</td>
+                                <td>{{p.PlayerPosition}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

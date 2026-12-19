@@ -1,0 +1,60 @@
+﻿
+<div ng-controller="GBPlayerListTemplateCtrl">
+
+    <div class="col-sm-12">
+        <div class="row">
+
+            <div class="col-xs-12 col-sm-6 col-sm-push-6 padding-right-0 padding-bottom-15" style="margin-top: -50px;">
+                <div class="clearfix pull-right">
+                    <div class="clearfix" id="srchSectionId" style="display: block;">
+                        <div class="pull-left margin-right-15 padding-top-10">
+                            <label>Membership Category</label>
+                        </div>
+                        <div class="pull-left margin-right-15">
+                            <select ng-model='_selectedCategoryId' ng-options="item.OrgMemberShipFeeCategoryId as item.FeeCategory for item in _listOfMemberShipCategory" class="form-control" ng-change="getListOfPlayerByCategory();"></select>
+                        </div>
+                        <div class="pull-left">
+                            <input class="form-control ng-pristine ng-untouched ng-valid" id="srchtxbplnm" type="text" ng-model="_searchPlayerName" placeholder="Search by player name">
+                        </div>
+                        <div class="pull-left margin-left-10">
+                            <button class="btn btn-submit SearchBtn" type="button" ng-click="reloadMembershipPlayerListGrid()"><i class="fa fa-search"></i> Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clearifx"></div>
+            <div class="col-xs-12 padding-left-right-0">
+
+                <div class="table-responsive">
+                    <div class="gridTable">
+                        <div class="maingrid" id="MemberShipBillGenerateGrid"
+                             options="MemberShipBillGenerateGridOptions"
+                             kendo-grid="MemberShipBillGenerateGrid"
+                             k-ng-delay="MemberShipBillGenerateGridOptions.dataSource"></div>
+                    </div>
+                </div>
+
+                <script type="text/x-kendo-template" id="MemberShipBillGenerateTemplate">
+                    <tr>
+                        <td width="100"><img class='img-thumbnail' ng-src='{{dataItem.UserProfileImage?dataItem.UserProfileImage:defaultUserImage}}' alt='' style="width:50px;" /></td>
+                        <td><span class="hover-link" ng-click="getPlayerPublicProfile(dataItem.UserId)">{{dataItem.UserFullName}}</span></td>
+                        <td>{{dataItem.EffectiveDate|date:'MM/dd/yyyy':'UTC'}}</td>
+                        <td>{{dataItem.EffectiveToDate|date:'MM/dd/yyyy':'UTC'}}</td>
+                        <td width="100">{{dataItem.FeeCategory}}</td>
+                        <td width="100">{{dataItem. MembershipTypeName}}</td>
+                        <td width="100">{{dataItem.TotalAmt | currency}}</td>
+                        <td width="200">
+                            <i class="fa fa-pencil generateBtn" ng-click="_generateBill(dataItem)" title="Edit" style="min-width:100px">Generate Bill</i>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+
+        </div>
+
+    </div>
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/Reports/GenerateBill/generateBillSlider.html'></ng-include-partial>
+
+</div>

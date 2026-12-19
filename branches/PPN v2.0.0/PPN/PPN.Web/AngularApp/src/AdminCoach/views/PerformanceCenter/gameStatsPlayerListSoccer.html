@@ -1,0 +1,79 @@
+﻿
+
+<div id="OrgGameStatPlayerLst" class="popupSlide" style="display:none;margin-right:0px !important">
+
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="OrgGameStatPlayerLstTitleBar">
+            <div class="row">
+                <div class="pull-left">Game Stats Details </div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="OrgGameStatPlayerLstCompExp" ng-click="OrgGameStatPlayerLstCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="OrgGameStatPlayerLstCloseBtn" ng-click="OrgGameStatPlayerLstCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div id="OrgGameStatPlayerLstBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="widget-body">
+                        <div class="widget-main table-responsive">
+                            <div>
+                                <center> <div><h4>{{SelectedGameName}}</h4></div> </center>
+
+                            </div>
+
+                            <table class="table table-striped table-bordered">
+                                <thead style="background-color:#bfbdbd;">
+                                    <tr>
+                                        <th style="width:18%;">Player Name</th>
+                                        <th style="width:4.7142%;">GST</th>
+                                        <th style="width:4.7142%;">G</th>
+                                        <th style="width:4.7142%;">ASST</th>
+                                        <th style="width:4.7142%;">PM</th>
+                                        <th style="width:4.7142%;">YC</th>
+                                        <th style="width:4.7142%;">RC</th>
+                                        <th style="width:4.7142%;">TS</th>
+                                        <th style="width:4.7142%;">SOG</th>
+                                        <th style="width:4.7142%;">T</th>
+                                        <th style="width:4.7142%;">OSG</th>
+                                        <th style="width:4.7142%;">OG</th>
+                                        <th style="width:4.7142%;">GSV</th>
+                                        <th style="width:4.7142%;">W/L/D</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="item in GameStatOrgGamePlayerListTest">
+                                        <td class="center">{{item.PlayerName}}</td>
+                                        <td class="center">{{item.GameStarted?'Y':'N'}}</td>
+                                        <td class="center">{{item.Goals}}</td>
+                                        <td class="center">{{item.Assists}}</td>
+                                        <td class="center">{{item.PenaltyMissed}}</td>
+                                        <td class="center">{{item.YellowCards}}</td>
+                                        <td class="center">{{item.RedCards}}</td>
+                                        <td class="center">{{item.Shots}}</td>
+                                        <td class="center">{{item.ShotsOnGoal}}</td>
+                                        <td class="center">{{item.Tackles}}</td>
+                                        <td class="center">{{item.OpponentShotsOnGoal}}</td>
+                                        <td class="center">{{item.OwnGoal}}</td>
+                                        <td class="center">{{item.GoalSaves}}</td>
+                                        <td class="center">{{item.GamewinLoss}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <hr />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+

@@ -1,0 +1,104 @@
+﻿
+
+
+<div id="AddTurnamentGameSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="AddTurnamentGameSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Add Tournament / Game <div class="pull-right gameTypeHeader">[{{sport}}]</div></div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="saveTournament('add')">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="AddTurnamentGameSliderCompExp" ng-click="AddTurnamentGameSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="AddTurnamentGameSliderCloseBtn" ng-click="AddTurnamentGameSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="AddTurnamentGameSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="form-group col-xs-5">
+                        <label>Describe the type of Tournament or Game</label>
+                    </div>
+                    <div class="form-group col-xs-7 blinput">
+                        <input type="text" class="form-control" ng-model="_tournamentGame.TournamentName" />
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="form-group col-xs-5">
+                        <label>Playing Age Level</label>
+                    </div>
+                    <div class="form-group col-xs-7">
+                        <select ng-options="p.Id as p.Value for p in GetPlayList" ng-model="_tournamentGame.PlayingCategoryId" class="form-control"></select>
+                    </div>
+                    <div class="form-group col-xs-5">
+                        <label>Minimum Roster Size</label>
+                    </div>
+                    <div class="form-group col-xs-7 blinput">
+                        <input kendo-numeric-text-box k-min="2" k-max="100" ng-model="_tournamentGame.MinRosterSize" k-format="'0'" style="width:100%; ">
+                    </div>
+                </div>
+                <div class="form-group col-xs-12">
+                    <h4>Set Roster Size</h4>
+                    <hr />
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                Select the number of players by position needed for each tournament type. This helps determine the number players needed by position to support the Tournament length
+                            </div>
+                            <div ng-repeat="item in TournamentPlayerSettingsList track by $index">
+                                <div class="col-xs-5 form-group">
+                                    <label>{{item.Value}}</label>
+                                </div>
+                                <div class="col-xs-7 form-group blinput">
+                                    <input kendo-numeric-text-box k-min="1" k-max="20" ng-model="item.PlayerNumber" k-format="'0'" style="width:100%; ">
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <h4>Set Number Of Games</h4>
+                            <hr />
+                            <div class="col-xs-12 form-group">
+                                Set the maximum number of games for each tournament and the number of games. That can be played on the final day of the tournament.
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+
+                            <div class="col-xs-5 form-group">
+                                <label>Max Games</label>
+                            </div>
+                            <div class="col-xs-7 form-group blinput">
+
+                                <input kendo-numeric-text-box k-min="0" k-max="20" ng-model="_tournamentGame.MaxGameNumber" k-format="'0'" style="width:100%;">
+
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-xs-5 form-group">
+                                <label>Final Day Games</label>
+                            </div>
+                            <div class="col-xs-7 form-group blinput">
+                                <input kendo-numeric-text-box k-min="0" k-max="20" ng-model="_tournamentGame.FinalDayGameNumber" k-format="'0'" style="width:100%;">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>
+
+

@@ -1,0 +1,189 @@
+﻿<style>
+    .summary-top-wrapper .summary-div-wrapper img {
+        background: #fff !important;
+    }
+
+    .summary-div-wrapper > div {
+        padding: 15px 30px;
+    }
+
+    .summary-div-img {
+        max-width: 34px;
+        margin-top: 4px;
+        padding: 4px;
+    }
+
+    .summary-div-info label {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+</style>
+<div class="main-content noPadding" id="orgMemSettting" ng-controller="PlayerLeaguePlayoffsCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title margin-bottom-15'>
+            <h1>League Playoffs</h1>
+        </div>
+    </div>
+
+    <div>
+        <div style="margin:0px 10px 0px 15px;">
+
+            <div class="alert alert-warning fade in" style=" width:auto; text-align: center; margin-top: 10px; font-size: 14px;">
+                <p>Select Organization and Season to view the Playoff Brackets of particular Season/ League </p>
+            </div>
+        </div>
+
+        <div class="row margin-left-15 margin-bottom-10">
+            <div class="col-xs-6 col-sm-3 form-group teams-season margin-bottom-0">
+                <div class="row" style="display:inline-block">
+                    <span style="margin-left:5px;"><strong>Organization</strong> </span>
+                    <select style="height: initial !important;" class="form-control" ng-options="s.OrgCode as s.OrgName for s in _lookupLeagueOrgList" ng-model="_searchParamsOrg.OrgCode" ng-change="listSeasonsOnOrgChange()">
+                        <!-- <option value="">Select Organization</option>-->
+                        <option value='' ng-show="!_lookupLeagueOrgList.length">Select Organization</option>
+
+                    </select>
+
+                </div>
+            </div>
+
+
+            <div class="col-xs-6 col-sm-3 form-group teams-season margin-bottom-0">
+                <div class="row" style="display:inline-block">
+                    <span style="margin-left:5px;"><strong>Season</strong> </span>
+                    <select style="height: initial !important;" class="form-control" ng-options="s.SeasonId as s.SeasonName for s in _lookupSeasonList" ng-model="_searchParams.SeasonId" ng-change="getLeagueBracketImagesBySeasonId()">
+                        <!--<option value="">Select Season</option>-->
+                        <option value='' ng-show="!_lookupSeasonList.length">Select Season</option>
+
+                    </select>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <div id="orgLeaguePlayoffImageUploadSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="PlayerImageUploadSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">Image</div>
+                    <div class="pull-right">
+
+                        <span class="expandcompress" id="PlayerImageUploadSliderCompExp" ng-click="PlayoffImageUploadSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="UploadProfileVideoCloseBtn" ng-click="PlayoffImageUploadSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="PlayerImageUploadSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-4 col-sm-push-8 xs-margin-top-15">
+                        <div class="clearfix">
+                            <div><span class="nTitleUImg"> {{currentImageTitle}} </span></div>
+                            <div ng-if="imgPath">
+                                <img class="thumbnail" ng-src="{{imgPath}}" style="max-width:100%">
+                                <div class="containerImg">
+                                    <p>{{currentImageDescription}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 visible-xs">
+                        <hr class="margin-top-8 margin-bottom-10" />
+                    </div>
+
+                    <div class="col-xs-12 col-sm-8 col-sm-pull-4">
+                        <div class="row" style="background-color: white;" id="myModalLabel">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="nTitle pull-left">Upload Image</div>
+                                    </div>
+                                    <div class="col-xs-12 form-group media-section">
+                                        <input class="form-control margin-bottom-5 ppn-require" type="text" data-ng-model="imageTitle" placeholder="* Title" />
+                                        <textarea class="form-control margin-bottom-5 notThisClass" rows="2" type="text" data-ng-model="imageDescription" placeholder="Description"></textarea>
+
+
+                                        <input name="images"
+                                               type="file"
+                                               kendo-upload="images"
+                                               k-options="_imagesConfig"
+                                               accept="image/jpeg,image/png" />
+                                        <span style="color:red;">* Image upload size limit is 5MB.</span>
+                                        <div class="table-responsive">
+                                            <table cellpadding="0" cellspacing="0" width="100%" class="defaultTablePE table">
+                                                <tbody>
+                                                    <tr ng-repeat="f in _activity.ImagePath track by $index">
+                                                        <td>{{f.FileName}}</td>
+                                                        <td class="ab-td-106">{{(f.FileSizeInBytes/1024)| number:0}} KB</td>
+                                                        <td class="ab-btn-right ab-td-230"><i class="fa fa-trash" ng-click="_deleteActivityFile(f.ActivityFileId, 'ImagePath')"> Delete</i></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!--<div class="col-xs-12 addProgramFoot"></div>-->
+
+
+        </div>
+    </div>
+
+
+    <div>
+        <div class="col-xs-12 col-xs-6 col-sm-4 col-lg-2 evt-repeat-div" ng-repeat="item in listOfImages track by $index " style="height:232px">
+            <div class="playerProfileImage_Wrap playerProfiledoc_Wrap">
+                <div class="org-events-div p-doc-item" data-target="#upload-preview">
+                    <div class="video-div inline-block">
+                        <a class="fancybox video-img" data-fancybox-group="gallery" href="{{item.FilePath}}" title="{{item.Description}}" ng-if="item.FilePath" target="_blank">
+                            <img resize-srcbase resizewidth="170" resizeheight="135" srcimage="{{item.FilePath}}" />
+                        </a>
+                        <div class="video-title nTitle fs-13 margin-top-5">
+                            {{item.FileTitle}}
+                            <div class="uploadedDate">
+                                <span>Uploaded On : {{item.CreatedDate | date}}</span>
+                            </div>
+                        </div>
+                        <div class="video-description info fs-11">
+                            {{item.Description}}
+                        </div>
+                    </div>
+                </div>
+                <div class="playerProfiledocAction_Wrap">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="playerProfiledocID  deleteDoc_UserDocId">
+                                <a href="" data-ng-if="_userInfo.AllowEditPlayerProfile" ng-click="deleteImage(item)" title="Delete">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </div>
+                            <div class="playerProfiledocID downloadUserDoc_OrgPlayerDocId">
+                                <a href="" data-ng-if="_userInfo.AllowEditPlayerProfile" ng-click="_editImage(item)" style="background:#f0ad4e" title="Edit">
+                                    <i class="fa fa-pencil-square-o"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>

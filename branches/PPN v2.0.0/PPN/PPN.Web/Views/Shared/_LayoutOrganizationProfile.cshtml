@@ -1,0 +1,55 @@
+﻿@{
+    var rootUrl = Url.Content("~/");
+    @*<link href="~/WebContent/assets/css/main.css" rel="stylesheet">*@
+    var hubURL = System.Web.Configuration.WebConfigurationManager.AppSettings["apiBaseURL"].ToString() + "/signalr/hubs";
+    bool useBundle = true;
+    try { useBundle = bool.Parse(System.Web.Configuration.WebConfigurationManager.AppSettings["UseBundle"]); }
+    catch (Exception) { }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta charset="utf-8" />
+    <title></title>
+    <base href="@rootUrl" />
+    <meta name="description" content="overview &amp; stats" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+   
+    <link rel='stylesheet' href='~/Content/assets/css/bootstrap.min.css'>
+    <link href="~/Content/ngTagsInput/ng-tags-input.min.css" rel="stylesheet" />
+    <link href="~/Content/ngTagsInput/ng-tags-input.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/block-ui/Content/angular-block-ui.css" rel="stylesheet" />
+    <link href="~/Content/css/loading-bar.css" rel="stylesheet" />
+    <link href="~/WebContent/assets/WebCss/quick-fixes.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,700italic,700,500italic,500,400italic,300italic,300' rel='stylesheet' type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+
+    <link rel="shortcut icon" href="~/WebContent/assets/images/ico/ppn.ico">
+    <link href="~/Content/assets/apple-touch-icon.png" rel="apple-touch-icon">
+    <script src="~/Content/js/moment.min.js"></script>
+
+       
+</head>
+<body class="glossed nooverflow">
+    <div class="slider-overlay"></div>
+    @Html.Partial("_AppArea")
+    <script src="@Scripts.Url("~/bundles/commonJs")"></script>
+    <script src="@hubURL"></script>
+    <script>
+        var isTab = "@PPN.Web.Helper.DeviceHelper.IsTablet(Request.UserAgent, true)";
+        var isMobile = "@Request.Browser.IsMobileDevice";
+        window.global.isTabOrMobile = isTab == "True" || isMobile == "True";
+    </script>
+    <div class="all-wrapper fixed-header hide-side-menu">
+        @RenderBody()
+    </div>
+    <!--AngularJS dependencies-->
+    <script src="@Scripts.Url("~/bundles/coachJs")"></script>
+    @RenderSection("CommonScript", required: false)
+</body>
+</html>

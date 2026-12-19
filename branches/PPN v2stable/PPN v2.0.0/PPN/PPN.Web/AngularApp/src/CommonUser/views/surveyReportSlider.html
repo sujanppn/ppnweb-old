@@ -1,0 +1,161 @@
+﻿<style type="text/css">
+
+    .txtarealabeldesign {
+        background: rgba(0,0,0,0);
+        border: none;
+    }
+
+    textarea {
+        border: none;
+        overflow: visible;
+    }
+</style>
+<!--Survey Report slider-->
+<div ng-controller="SurveyReportSliderCtrl">
+
+    <div id="surveyReportSlider" class="popupSlide" ng-class="{mobileView:isMobNTab}" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="surveyReportSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{_selectedEvent.EventTitle}} ({{_selectedEvent.SurveyName}})</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_viewQuestions(_selectedEvent)">View Questions</span>
+                        <span ng-show="! isMobNTab" class="expandcompress" id="surveyReportSliderCompExp" ng-click="surveyReportSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="surveyReportSliderCloseBtn" ng-click="surveyReportSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="surveyReportSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+                    <div class="pro-info-field clearfix" style="padding-top:0">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="row" ng-if="_surveyUserList.length>0">
+
+                                    <!--User List-->
+                                    <div class="col-sm-3 col-xs-4">
+                                        <div class="clearfix">
+                                            <div class="playerEvalPlayerDetail">
+                                                <div class="col-xs-12">
+                                                    <div class="row search-wrap">
+                                                        <div class="search-all input-group pro-info-field" style="width:100%">
+                                                            <input class="form-control" type="text" placeholder="Search by name" style="width:100% !important;border-radius:4px 4px 0px 0px !important;" ng-model="searchText" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12">
+                                                    <div class="row">
+                                                        <ul id="listScroll" style="max-height:500px;overflow-y:scroll;">
+                                                            <li> User Lists</li>
+                                                            <li class="clearfix" ng-repeat="s in _surveyUserList | filter:searchText track by $index " ng-click="getUserSurveyAnswers(s)" ng-class="(_selectedUser.UserSurveyId==s.UserSurveyId)?'active':''">
+                                                                <div class="tauko-wraper">
+                                                                    <div class="teamImg">
+                                                                        <div>
+                                                                            <img class="img-max" ng-src="{{s.UserProfileImage==''?dafaultImg:s.UserProfileImage}}" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="jiu-wraper game">
+                                                                    <div class="jersy-no gmsc-page">{{s.UserFullName}}</div>
+                                                                    <div class="clearfix"></div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--Survey Q.Ans-->
+                                    <div class="col-xs-8 col-sm-9">
+                                        <div class="clearfix">
+                                            <div class="questionAnsWrapper" style="max-height:100%;overflow-y:scroll;">
+                                                <div class="survayInfo">
+                                                    <div class="survey-user clearfix">
+
+                                                        <img class="img-max pull-left" ng-src="{{_selectedUser.UserProfileImage==''?dafaultImg:_selectedUser.UserProfileImage}}" />
+                                                        <div class="pull-left">
+                                                            <span>{{_selectedUser.UserFullName}} </span><br />
+                                                            <span><i class="fa fa-globe"></i>Surveyed on: {{_selectedUser.SubmittedDate | date: 'MMM dd, yyyy hh:mm a'}}</span>
+                                                        </div><br />
+
+                                                    </div>
+                                                </div>
+                                                <hr />
+
+                                                <div ng-repeat="a in _surveyAnswers track by $index">
+                                                    <!--{{a}}-->
+                                                    <div class="questionWrap clearfix">
+                                                        <span class="questionNo pull-left">Q. </span>
+                                                        <span class="question pull-left">{{a.Question}}</span>
+                                                    </div>
+
+                                                    <div class="answerWrap clearfix" ng-if="a.UserSurveyAns.length==1 && a.QuestionTypeLookUpName!=='checkbox'">
+                                                        <div class="ans1" ng-if="a.UserSurveyAns[0].AnsOptionName"> &rArr; {{a.UserSurveyAns[0].AnsOptionName}} </div>
+                                                        <div class="ans2" ng-if="a.UserSurveyAns[0].AnsText">
+
+                                                            <div ng-if="a.QuestionTypeLookUpName==='longtext'">
+                                                                <textarea rows="3" cols="40" class="form-control txtarealabeldesign" ng-model="a.UserSurveyAns[0].AnsText" disabled></textarea>
+                                                            </div>
+
+                                                            <div ng-if="!(a.QuestionTypeLookUpName==='longtext')">
+                                                                &rArr; {{a.UserSurveyAns[0].AnsText}}
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="ans3" ng-if="a.UserSurveyAns[0].BodypartName"> &rArr; {{a.UserSurveyAns[0].BodypartName}}</div>
+                                                    </div>
+
+                                                    <div class="answerWrap clearfix" ng-if="a.QuestionTypeLookUpName=='checkbox'">
+                                                        <!--<div class="ans1" ng-if="a.UserSurveyAns[0].AnsOptionName"> &rArr; {{a.UserSurveyAns[0].AnsOptionName}} </div>
+                                                        <div class="ans2" ng-if="a.UserSurveyAns[0].AnsText">
+                                                            <div ng-if="a.QuestionTypeLookUpName==='longtext'">
+                                                                <textarea rows="3" cols="40" class="form-control txtarealabeldesign" ng-model="a.UserSurveyAns[0].AnsText" disabled></textarea>
+                                                            </div>
+                                                            <div ng-if="!(a.QuestionTypeLookUpName==='longtext')">
+                                                                &rArr; {{a.UserSurveyAns[0].AnsText}}
+                                                            </div>
+                                                        </div>
+                                                        <div class="ans3" ng-if="a.UserSurveyAns[0].BodypartName"> &rArr; {{a.UserSurveyAns[0].BodypartName}}</div>-->
+
+                                                        <div class="table-responsive">
+                                                            <table class="table table-bordered">
+                                                                <tbody>
+                                                                    <tr ng-repeat="item in a.UserSurveyAns track by $index">
+                                                                        <td> {{item.AnsOptionName}} </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+
+                                                    <hr />
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row" ng-if="_surveyUserList.length==0"><center> <h4> No users have surveyed yet.</h4></center></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 surveyReportSliderFoot"></div>
+        </div>
+
+    </div>
+    <!--Survey Questions form-->
+    <div class="col-xs-12">
+        <ng-include src="'AngularApp/src/CommonUser/views/SurveyForm.html'"></ng-include>
+    </div>
+</div>

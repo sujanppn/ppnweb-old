@@ -1,0 +1,42 @@
+﻿
+
+<ul>
+    <li>
+        <div ng-controller="InvitationRequestCtrl">
+            <a data-toggle="dropdown" class="dropdown-toggle" href="#" ng-click="getRequestList()">
+                @*<i class="ace-icon fa fa-envelope"></i>*@
+                <i class="ace-icon fa fa-user-plus"></i>
+
+                <span class="badge badge-grey" ng-if="_inviteReq.invitationCount!=0">{{_inviteReq.invitationCount}}</span>
+            </a>
+            <ul class="dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close some-custom-hai">
+
+                <li ng-repeat="req in InviteRequestList">
+
+                    <a href="#" class="clearfix">
+                        <div class="for-tauko">
+                            <img class="img-thumbnail" ng-src="{{req.ProfilePhoto}}" alt="img" />
+                        </div>
+                        <div class="for-noti">
+                            <span class="for-noti1" title="{{req.OrganizationName}}">{{req.OrganizationName}}</span><br />
+                            <span class="for-noti2">invited as {{req.JoinType}}</span>
+                        </div>
+                        <div class="for-btn">
+                            <button class="btn btn-close" ng-click="denyRequest(req.InvitationGuid)">Deny</button>
+                            <button class="btn btn-submit" ng-click="acceptRequest(req.InvitationGuid)">Accept</button>
+                        </div>
+                    </a>
+                </li>
+                <li class="dropdown-footer yesso-see-more" ng-if="InviteRequestList.length > 0">
+                    <a href="#">
+                        See all invitation
+                        <i class="ace-icon fa fa-arrow-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </li>
+
+
+</ul>

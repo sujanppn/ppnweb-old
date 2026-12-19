@@ -1,0 +1,242 @@
+﻿<style>
+    .reservation-panel__body {
+        position: relative;
+        padding: 40px 15px 25px;
+        border-bottom: 1px solid #f2f3f3;
+        margin-bottom: 15px;
+        background: #F8FAFA;
+    }
+    .search-all {
+        width: 300px;
+        position:relative;
+    }
+    .search-all input {
+        width: 250px !important;
+    }
+    .search-result {
+        position: absolute;
+        top: 35px;
+        width: 100%;
+        padding: 0;
+        z-index: 99;
+        background: #fff;
+        max-height: 200px;
+        overflow-y: scroll;
+        border:none;
+    }
+    .search-result__list {
+        padding: 5px 15px;
+        border-bottom: 1px solid #f2f3f3;
+        color: #777;
+    }
+    .search-result__list:nth-child(odd) {
+        background: #f2f3f3;
+    }
+    .search-result__list:hover {
+        background: rgb(235, 235, 235);
+    }
+    .search-result-waiting {
+        padding: 20px;
+    }
+    .search-result-waiting img {
+        width: 45px;
+        height: 45px;
+    }
+</style>
+<div class="main-content" id="kpm_content">
+
+    <div class="container-fluid">
+        <div class='r-below-header clearfix'>
+            <div class='col-md-12 r-page-title'>
+                <h1>KPM Settings</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="clearfix">
+        <div class="col-sm-12">
+            <button class='btn btn-add pull-right' ng-click="addKpm()"><i class="fa fa-plus"></i>Add KPM</button>
+            <div class="clearfix"></div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-sm-12">
+            <div class="table-responsive gridTable" style="display:block;">
+                <div class="maingrid"
+                     options="kpmGrid_kOptions"
+                     kendo-grid="kpmGrid"
+                     k-ng-delay="kpmGrid_kOptions.dataSource"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="kpmSlider" class="popupSlide" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="kpmSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">KPM</div>
+                    <div class="pull-right">
+                        <span class="save-edit" ng-click="_saveKpm()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>SAVE</span>
+                        </span>
+                        <span class="expandcompress" id="kpmSliderCompExp">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="kpmSliderCloseBtn">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kpmSliderBody" class="col-xs-12 popupSlideBody">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12 reservation-panel__body">
+                                <div class="clearfix text-center">
+                                    <div class="search-all input-group pro-info-field">
+                                        <input class="form-control" type="text" id="searchActivity" placeholder="Search an activity" ng-model="_selectedActivity.ActivityName">
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-submit mero-bttn" type="button" ng-click="setSelectedActivity(_selectedActivity);"><i class="fa fa-search"></i></button>
+                                        </span>
+                                        <div class="search-result highlight-div text-left" id="searchResult">
+                                            <div class="search-result-waiting text-center" style="display:none;">
+                                                <img src="../../../../Content/assets/images/ppn/loading.GIF" />
+                                            </div>
+                                            <div class="search-result__list-wrapper" style="display:none">
+
+                                                <div class="search-result__list cursorPointer" ng-repeat="item in _lookup.ActivityList | filter:_selectedActivity.ActivityName" ng-click="_getSelectedActivityName(item)">{{item.ActivityName}}</div>
+
+                                                <!--<div class="search-result__list cursorPointer">result list one</div>
+                                                <div class="search-result__list cursorPointer">result list one</div>
+                                                <div class="search-result__list cursorPointer">result list one</div>
+                                                <div class="search-result__list cursorPointer">result list one</div>
+                                                <div class="search-result__list cursorPointer">result list one</div>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="row">
+
+                                    <div>
+                                        <div class="col-sm-5 col-md-4 top5 form-group"><label>Sport</label></div>
+                                        <div class="col-sm-7 col-md-8 form-group">
+                                            <span>{{_sportsName}}</span>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+
+
+                                    <div class="col-sm-5 col-md-4 top5 form-group"><label>KPM Type</label><span style="color:red">*</span></div>
+                                    <div class="col-sm-7 col-md-8 form-group">
+                                        <select class='form-control' ng-model="_newKpm.KpmTypeId" ng-options="a.Id as a.Value for a in _lookup.KpmTypeList" ng-change="onKpmTypeChange()">
+                                            <option value="">--- Select KPM type ---</option>
+                                        </select>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+
+                                    <!--<div ng-show="kpmTypeText=='Drill' || kpmTypeText=='Exercise'">
+                                        <div class="col-sm-5 col-md-4 top5 form-group"><label>Activity Category</label><span style="color:red">*</span></div>
+                                        <div class="col-sm-7 col-md-8 form-group">
+                                            <select class='form-control' ng-model="_newKpm.ActivityCategoryId" ng-options="a.Id as a.Value for a in _lookup.ActivityCategoryList">
+                                                <option value="">--- Select activity category ---</option>
+                                            </select>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>-->
+
+                                    <div ng-show="kpmTypeText=='Biometrics'">
+                                        <div class="col-sm-5 col-md-4 top5 form-group"><label>Bio Category</label><span style="color:red">*</span></div>
+                                        <div class="col-sm-7 col-md-8 form-group">
+                                            <select class='form-control' ng-model="_newKpm.BioCategoryId" ng-options="a.Id as a.Value for a in _lookup.BioCategoryList" ng-change="getBioCategoryName(_newKpm.BioCategoryId)">
+                                                <option value="">--- Select bio category ---</option>
+                                            </select>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+
+                                    <div ng-show="kpmTypeText=='Stats'">
+                                        <div class="col-sm-5 col-md-4 top5 form-group"><label>Stats Type</label><span style="color:red">*</span></div>
+                                        <div class="col-sm-7 col-md-8 form-group">
+                                            <select class='form-control' ng-model="_newKpm.StatsTypeId" ng-options="a.Id as a.Value for a in _lookup.StatTypeList" ng-change="onStatTypeChange()">
+                                                <option value="">--- Select stats type ---</option>
+                                            </select>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+
+                                    <div ng-show="kpmTypeText=='Drill' || kpmTypeText=='Exercise'">
+                                        <div class="col-sm-5 col-md-4 top5 form-group"><label>Activity</label></div>
+                                        <div class="col-sm-7 col-md-8 form-group">
+                                            <select class='form-control' ng-model="_newKpm.ActivityId" ng-options="a.PBActivityId as a.ActivityName for a in _lookup.ActivityList" ng-change="getActivityName(_newKpm.ActivityId)">
+                                                <option value="">--- Select activity ---</option>
+                                            </select>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+
+                                    <div ng-show="kpmTypeText=='Stats'">
+                                        <div class="col-sm-5 col-md-4 top5 form-group"><label>Game Stats</label></div>
+                                        <div class="col-sm-7 col-md-8 form-group">
+                                            <select class='form-control' ng-model="_newKpm.GameStatsId" ng-options="a.Id as a.Value for a in _lookup.GameStatList" ng-change="getGameStateName(_newKpm.GameStatsId)">
+                                                <option value="">--- Select stats ---</option>
+                                            </select>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+
+                                    <div class="col-sm-5 col-md-4 top5 form-group"><label>KPM Name</label><span style="color:red">*</span></div>
+                                    <div class="col-sm-7 col-md-8 form-group">
+                                        <input type="text" class="form-control" ng-model="_newKpm.KpmName" />
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-xs-12 kpmSliderFoot"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-include-partial src='AngularApp/src/Player/views/kpmMeasurementDisplay.html'></ng-include-partial>
+    <!--Row template for KPM list-->
+    <script type="text/x-kendo-template" id="kpmRowTemplate">
+        <tr>
+            <td>{{dataItem.KpmName}}</td>
+            <td>{{dataItem.KpmTypeName}}</td>
+            <td>{{dataItem.KpmSubTypeName}}</td>
+            <td>{{dataItem.KpmOfName}}</td>
+            <td>
+                <i class="fa fa-pencil" ng-click="_editKpm(dataItem)"> Edit</i>
+                <i class="fa fa-trash" ng-click="_deleteKpm(dataItem.KpmId)"> Delete</i>
+
+                <i class="fa fa-pencil" ng-click="_kpmMeasurementView(dataItem)"> View</i>
+            </td>
+        </tr>
+    </script>
+
+    <script>
+        $(window).load(function () {
+            $('#searchActivity').on('click keyup', function (e) {
+                e.stopPropagation();
+                $('#searchResult').show(400, function () {
+                    $('.search-result-waiting').slideDown();
+                });
+                setTimeout(function () {
+                    $('.search-result-waiting').slideUp(400);
+                    $('.search-result__list-wrapper').slideDown(400);
+                }, 1000);
+            });
+            $('body').on('click', function () {
+                $('#searchResult').slideUp(400);
+                $('.search-result__list-wrapper').slideUp(400);
+            });
+        });
+    </script>
+</div>

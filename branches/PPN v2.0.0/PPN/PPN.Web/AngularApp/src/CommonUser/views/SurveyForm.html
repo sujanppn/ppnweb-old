@@ -1,0 +1,51 @@
+﻿<style>
+    .k-animation-container {
+        z-index: 100014 !important;
+    }
+</style>
+<div ng-controller="SurveyFormViewerCtrl as vm">
+    <div id="surveyFormSlider" class="popupSlide" ng-class="{mobileView:isMobNTab}" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="surveyFormSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left">{{_surveyName}}
+                    </div>
+                    <div class="pull-right">
+                        <span ng-click="vm._skipSurvey()" style="float:left; padding-right:20px;padding-top:5px;" ng-show="vm.showOnlyPlayer"><a href="javascript:void(0);"> <u>Skip Survey </u></a></span>
+                        <span> &nbsp;&nbsp;&nbsp;</span>
+                        <span></span>
+                        <span class="save-edit" ng-if="isReadOnly==false" ng-click="vm.form.submit()">Submit</span>
+                        <span ng-show="!isMobNTab" class="expandcompress" id="surveyFormSliderCompExp" ng-click="vm.surveyFormSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                      
+                        <span class="callSlide" id="surveyFormSliderCloseBtn" ng-click="vm.surveyFormSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="surveyFormSliderBody" class="col-xs-12 popupSlideBody">
+                <div class="clearfix">
+                    <div class="modal-body pro-info-field" style="padding-top:0">
+                        <div class="margin-bottom-10" ng-if="_userType=='Coach'">
+                            <button class="btn btn-add margin-left-15" ng-if="isReadOnly==false" ng-click="_getPlayerListSlider()"><i class="fa fa-plus"></i> Select Player</button>
+                            <br />
+                            <span ng-if="selectedPlayerName"><b>Selected Player :</b> {{selectedPlayerName}} </span>
+                        </div>
+                        <div ng-if="surveyInstruction" style="margin-bottom:10px; padding:10px; border:1px solid #808080">
+                            <b>Instruction: </b>
+                            {{surveyInstruction}}
+                        </div>
+                        <form id="survey" name="survey" style=""></form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 surveyFormSliderFoot"></div>
+        </div>
+    </div>
+   
+    <ng-include src="'AngularApp/src/CommonUser/views/BodyPartsSlider.html'"></ng-include>
+    <ng-include-partial src='AngularApp/src/CommonUser/views/showOrgPlayerSlider.html'></ng-include-partial>
+
+</div>

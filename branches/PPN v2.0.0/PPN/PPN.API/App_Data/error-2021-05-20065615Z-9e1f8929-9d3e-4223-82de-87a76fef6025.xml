@@ -1,0 +1,195 @@
+﻿<error errorId="9e1f8929-9d3e-4223-82de-87a76fef6025" application="/LM/W3SVC/2/ROOT" host="DESKTOP-1F7TJ8Q" type="System.Exception" message="Error reading from stored proc dbo.[sp.EventMeta.GetDetail]: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding." source="PPN.Entities" detail="System.AggregateException: One or more errors occurred. ---&gt; System.Exception: Error reading from stored proc dbo.[sp.EventMeta.GetDetail]: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---&gt; System.Data.SqlClient.SqlException: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---&gt; System.ComponentModel.Win32Exception: The wait operation timed out&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at System.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__180_0(Task`1 result)&#xD;&#xA;   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;&#xA;   at System.Threading.Tasks.Task.Execute()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3352&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3396&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)&#xD;&#xA;   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)&#xD;&#xA;   at System.Threading.Tasks.Task`1.get_Result()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.CallStoredProc[T](DbContext context, StoredProc`1 procedure, T data) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3139&#xD;&#xA;   at PPN.Entities.PPNContextSp.ExecSp[T](StoredProc`1 procedure, T data) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\StoredProcedures\PPNContext.cs:line 17&#xD;&#xA;   at PPN.Service.Scheduler.TaskService.GetEventDetail(EventDetailGetModel&amp; model) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Service\Scheduler\TaskService.cs:line 325&#xD;&#xA;   at PPN.API.Controllers.SchedulerController.&lt;GetEventDetail&gt;d__29.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Controllers\SchedulerController.cs:line 394&#xD;&#xA;---&gt; (Inner Exception #0) System.Exception: Error reading from stored proc dbo.[sp.EventMeta.GetDetail]: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---&gt; System.Data.SqlClient.SqlException: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---&gt; System.ComponentModel.Win32Exception: The wait operation timed out&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at System.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__180_0(Task`1 result)&#xD;&#xA;   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;&#xA;   at System.Threading.Tasks.Task.Execute()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3352&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3396&lt;---&#xD;&#xA;" user="david" time="2021-05-20T06:56:15.0338965Z">
+  <serverVariables>
+    <item name="ALL_HTTP">
+      <value string="HTTP_CONNECTION:keep-alive&#xD;&#xA;HTTP_ACCEPT:application/json, text/plain, */*&#xD;&#xA;HTTP_ACCEPT_ENCODING:gzip, deflate, br&#xD;&#xA;HTTP_ACCEPT_LANGUAGE:en-US,en;q=0.9&#xD;&#xA;HTTP_AUTHORIZATION:Bearer Ucf49zUeH0VX5uBi4EDKyZCLATJYJwBWYzjigEprw6FLgnq7F53cVQY0pFUymMuiqhOJIh92Rcr6oWspXevayKq8QOBYGaE7--XwClfv5ZopBNMOS5qG_thXJ61OPay72jlfJxgDAx2t-CC2U93MJddDdY5y3IAGp-Lx_UW27WuFeRcJCD-xGKQDOgNz59sw70ybDIxf8DG2I1Oa4eB1nbzgW_kVogkpmwfNxbZSgYqyVZJqtZUrCFwV-b1omSDuVp4GWqNW_9O92rmBkOHpBzXJ3SJdvLwkUSlQ1wDSYEHjdpfrf27Iy7aP-5c2PX4yTxRFFk_t4ioxjeGXj1O4r-6R2l7wH6hJpmI5_CoKmJZcw5KYeHz-jH7NYKonNzxbuy1cYShmDxI1JrHMYZe8Qqfa06oytTzaWrNuIDPDZf2HQZBPJet5_Qq9Qgu_kvcX&#xD;&#xA;HTTP_HOST:localhost:1111&#xD;&#xA;HTTP_REFERER:http://localhost:5989/&#xD;&#xA;HTTP_USER_AGENT:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36&#xD;&#xA;HTTP_SEC_CH_UA:&quot; Not A;Brand&quot;;v=&quot;99&quot;, &quot;Chromium&quot;;v=&quot;90&quot;, &quot;Google Chrome&quot;;v=&quot;90&quot;&#xD;&#xA;HTTP_DNT:1&#xD;&#xA;HTTP_SEC_CH_UA_MOBILE:?0&#xD;&#xA;HTTP_ORIGIN:http://localhost:5989&#xD;&#xA;HTTP_SEC_FETCH_SITE:same-site&#xD;&#xA;HTTP_SEC_FETCH_MODE:cors&#xD;&#xA;HTTP_SEC_FETCH_DEST:empty&#xD;&#xA;" />
+    </item>
+    <item name="ALL_RAW">
+      <value string="Connection: keep-alive&#xD;&#xA;Accept: application/json, text/plain, */*&#xD;&#xA;Accept-Encoding: gzip, deflate, br&#xD;&#xA;Accept-Language: en-US,en;q=0.9&#xD;&#xA;Authorization: Bearer Ucf49zUeH0VX5uBi4EDKyZCLATJYJwBWYzjigEprw6FLgnq7F53cVQY0pFUymMuiqhOJIh92Rcr6oWspXevayKq8QOBYGaE7--XwClfv5ZopBNMOS5qG_thXJ61OPay72jlfJxgDAx2t-CC2U93MJddDdY5y3IAGp-Lx_UW27WuFeRcJCD-xGKQDOgNz59sw70ybDIxf8DG2I1Oa4eB1nbzgW_kVogkpmwfNxbZSgYqyVZJqtZUrCFwV-b1omSDuVp4GWqNW_9O92rmBkOHpBzXJ3SJdvLwkUSlQ1wDSYEHjdpfrf27Iy7aP-5c2PX4yTxRFFk_t4ioxjeGXj1O4r-6R2l7wH6hJpmI5_CoKmJZcw5KYeHz-jH7NYKonNzxbuy1cYShmDxI1JrHMYZe8Qqfa06oytTzaWrNuIDPDZf2HQZBPJet5_Qq9Qgu_kvcX&#xD;&#xA;Host: localhost:1111&#xD;&#xA;Referer: http://localhost:5989/&#xD;&#xA;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36&#xD;&#xA;sec-ch-ua: &quot; Not A;Brand&quot;;v=&quot;99&quot;, &quot;Chromium&quot;;v=&quot;90&quot;, &quot;Google Chrome&quot;;v=&quot;90&quot;&#xD;&#xA;DNT: 1&#xD;&#xA;sec-ch-ua-mobile: ?0&#xD;&#xA;Origin: http://localhost:5989&#xD;&#xA;Sec-Fetch-Site: same-site&#xD;&#xA;Sec-Fetch-Mode: cors&#xD;&#xA;Sec-Fetch-Dest: empty&#xD;&#xA;" />
+    </item>
+    <item name="APPL_MD_PATH">
+      <value string="/LM/W3SVC/2/ROOT" />
+    </item>
+    <item name="APPL_PHYSICAL_PATH">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\" />
+    </item>
+    <item name="AUTH_TYPE">
+      <value string="Bearer" />
+    </item>
+    <item name="AUTH_USER">
+      <value string="david" />
+    </item>
+    <item name="AUTH_PASSWORD">
+      <value string="*****" />
+    </item>
+    <item name="LOGON_USER">
+      <value string="david" />
+    </item>
+    <item name="REMOTE_USER">
+      <value string="david" />
+    </item>
+    <item name="CERT_COOKIE">
+      <value string="" />
+    </item>
+    <item name="CERT_FLAGS">
+      <value string="" />
+    </item>
+    <item name="CERT_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SERIALNUMBER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CERT_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CONTENT_LENGTH">
+      <value string="0" />
+    </item>
+    <item name="CONTENT_TYPE">
+      <value string="" />
+    </item>
+    <item name="GATEWAY_INTERFACE">
+      <value string="CGI/1.1" />
+    </item>
+    <item name="HTTPS">
+      <value string="off" />
+    </item>
+    <item name="HTTPS_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="INSTANCE_ID">
+      <value string="2" />
+    </item>
+    <item name="INSTANCE_META_PATH">
+      <value string="/LM/W3SVC/2" />
+    </item>
+    <item name="LOCAL_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="PATH_INFO">
+      <value string="/api/Scheduler/GetEventDetailById" />
+    </item>
+    <item name="PATH_TRANSLATED">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\api\Scheduler\GetEventDetailById" />
+    </item>
+    <item name="QUERY_STRING">
+      <value string="EventMetaId=847326&amp;OverrideByEventTimeZone=true&amp;OwnerOrganizationId=0&amp;UserId=0&amp;UserTimezone=345" />
+    </item>
+    <item name="REMOTE_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_HOST">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_PORT">
+      <value string="57635" />
+    </item>
+    <item name="REQUEST_METHOD">
+      <value string="GET" />
+    </item>
+    <item name="SCRIPT_NAME">
+      <value string="/api/Scheduler/GetEventDetailById" />
+    </item>
+    <item name="SERVER_NAME">
+      <value string="localhost" />
+    </item>
+    <item name="SERVER_PORT">
+      <value string="1111" />
+    </item>
+    <item name="SERVER_PORT_SECURE">
+      <value string="0" />
+    </item>
+    <item name="SERVER_PROTOCOL">
+      <value string="HTTP/1.1" />
+    </item>
+    <item name="SERVER_SOFTWARE">
+      <value string="Microsoft-IIS/10.0" />
+    </item>
+    <item name="URL">
+      <value string="/api/Scheduler/GetEventDetailById" />
+    </item>
+    <item name="HTTP_CONNECTION">
+      <value string="keep-alive" />
+    </item>
+    <item name="HTTP_ACCEPT">
+      <value string="application/json, text/plain, */*" />
+    </item>
+    <item name="HTTP_ACCEPT_ENCODING">
+      <value string="gzip, deflate, br" />
+    </item>
+    <item name="HTTP_ACCEPT_LANGUAGE">
+      <value string="en-US,en;q=0.9" />
+    </item>
+    <item name="HTTP_AUTHORIZATION">
+      <value string="Bearer Ucf49zUeH0VX5uBi4EDKyZCLATJYJwBWYzjigEprw6FLgnq7F53cVQY0pFUymMuiqhOJIh92Rcr6oWspXevayKq8QOBYGaE7--XwClfv5ZopBNMOS5qG_thXJ61OPay72jlfJxgDAx2t-CC2U93MJddDdY5y3IAGp-Lx_UW27WuFeRcJCD-xGKQDOgNz59sw70ybDIxf8DG2I1Oa4eB1nbzgW_kVogkpmwfNxbZSgYqyVZJqtZUrCFwV-b1omSDuVp4GWqNW_9O92rmBkOHpBzXJ3SJdvLwkUSlQ1wDSYEHjdpfrf27Iy7aP-5c2PX4yTxRFFk_t4ioxjeGXj1O4r-6R2l7wH6hJpmI5_CoKmJZcw5KYeHz-jH7NYKonNzxbuy1cYShmDxI1JrHMYZe8Qqfa06oytTzaWrNuIDPDZf2HQZBPJet5_Qq9Qgu_kvcX" />
+    </item>
+    <item name="HTTP_HOST">
+      <value string="localhost:1111" />
+    </item>
+    <item name="HTTP_REFERER">
+      <value string="http://localhost:5989/" />
+    </item>
+    <item name="HTTP_USER_AGENT">
+      <value string="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36" />
+    </item>
+    <item name="HTTP_SEC_CH_UA">
+      <value string="&quot; Not A;Brand&quot;;v=&quot;99&quot;, &quot;Chromium&quot;;v=&quot;90&quot;, &quot;Google Chrome&quot;;v=&quot;90&quot;" />
+    </item>
+    <item name="HTTP_DNT">
+      <value string="1" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_MOBILE">
+      <value string="?0" />
+    </item>
+    <item name="HTTP_ORIGIN">
+      <value string="http://localhost:5989" />
+    </item>
+    <item name="HTTP_SEC_FETCH_SITE">
+      <value string="same-site" />
+    </item>
+    <item name="HTTP_SEC_FETCH_MODE">
+      <value string="cors" />
+    </item>
+    <item name="HTTP_SEC_FETCH_DEST">
+      <value string="empty" />
+    </item>
+  </serverVariables>
+  <queryString>
+    <item name="EventMetaId">
+      <value string="847326" />
+    </item>
+    <item name="OverrideByEventTimeZone">
+      <value string="true" />
+    </item>
+    <item name="OwnerOrganizationId">
+      <value string="0" />
+    </item>
+    <item name="UserId">
+      <value string="0" />
+    </item>
+    <item name="UserTimezone">
+      <value string="345" />
+    </item>
+  </queryString>
+</error>

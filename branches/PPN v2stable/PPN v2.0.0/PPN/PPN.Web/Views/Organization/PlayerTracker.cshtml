@@ -1,0 +1,267 @@
+﻿@{
+    ViewBag.Title = "PlayerTracker";
+    Layout = "~/Views/Shared/_LayoutCoach.cshtml";
+}
+
+<div class="main-content" ng-controller="PlayerTrackerCtrl">
+
+    <div class='r-below-header'>
+        <!-- eo club name -->
+        <div class='col-md-12 r-page-title'>
+            <h1>
+                Player Tracker<br />
+                <div class="GameType">[BASEBALL]</div>
+
+                <div class="pt-select-wrap">
+                    <select class="clearfix pt-select" kendo-drop-down-list
+                            ng-model="_search.SeasonTeamId"
+                            k-options="seasonTeamOptions"
+                            ng-change="OnSeasonTeamChange('clear')"></select>
+                    <div class="show-all">
+                        <input type="checkbox" id="AllTeams" ng-model="showAllSeasonTeams" class="k-checkbox" ng-click="OnSeasonTeamChange('clear')" />
+                        <label for="AllTeams" class="k-checkbox-label">All Teams</label>
+                    </div>
+                </div>
+
+            </h1>
+
+            <br />
+
+            <div class="clearfix"></div>
+
+        </div>
+        <div class="clearfix"></div>
+
+        <div class="col-xs-12 clearfix search-wrap">
+            <div class="search-all input-group pro-info-field">
+                <input class="form-control" type="text" ng-model="_search.PlayerName" placeholder="First Name or Last Name" />
+                <span class="input-group-btn">
+                    <button class="btn btn-submit mero-bttn" type="button" ng-click="OnSeasonTeamChange('search')"><i class="fa fa-search"></i></button>
+                </span>
+            </div>
+        </div>
+
+        <!-- eo list carousel -->
+    </div>
+
+    <div class="clearfix"></div>
+
+    <div class="row paddingAllBig bodyCont">
+
+        <ul class="tabs nav nav-pills">
+            <li><a href="#" class="clickhereTabRoster current">Roster</a></li>
+            <li><a href="#" class="clickhereTabEligibility">Eligibility</a></li>
+        </ul>
+
+        <!--Roster player tracker tab-->
+        <div class="thisTab clickhereTabRosterCont top10" style="display:block;" ng-show="_search.SeasonTeamId">
+            <div class="table-responsive">
+                <div class="gridTable">
+                    <div class="maingrid"
+                         options="playerTrackerGridOptions"
+                         kendo-grid="trackerGrid"
+                         k-ng-delay="playerTrackerGridOptions.dataSource"></div>
+                </div>
+            </div>
+        </div>
+
+        <!--Eligibility tab-->
+        <div class="thisTab clickhereTabEligibilityCont top10" style="display:none;" ng-show="_search.SeasonTeamId">
+            <div class="table-responsive">
+                <div class="gridTable">
+                    <div class="maingrid"
+                         options="eligibilityGridOptions"
+                         kendo-grid="eligibilityGrid"
+                         k-ng-delay="eligibilityGridOptions.dataSource">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!--Modal for Player tracker roster-->
+    <div class="modal fade" id="pTrackerModal" tabindex="-1" role="dialog" aria-labelledby="pTrackerModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog" style="width:600px !important;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="pTrackerModalLabel">Edit Player Information</h4>
+                </div>
+
+                <div class="modal-body pro-info-field">
+                    <div class="row form-group">
+                        <div class="col-md-12">
+                            <h5 style="display: inline;font-size:22px;">{{_newPlayer.PlayerName}}</h5>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label>Jersey number</label><br />
+                            <input kendo-numeric-text-box k-min="00" k-max="99" ng-model="_newPlayer['JerseyNumber']" k-format="'#'" style="width: 100% !important;" />
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Contract status</label>
+                            <select class="form-control" ng-model="_newPlayer['ContractStatusId']" ng-options="d.Id as d.Value for d in _trackerLookup['CONTRACTSTATUS']"></select>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label>Evaluation</label><br />
+                            {{_newPlayer['Evaluation'] | number : 2}}
+                            @*<input kendo-numeric-text-box k-min="0" k-max="10" ng-model="_newPlayer['Evaluation']" k-format="'#.00'" style="width: 100% !important;"/>*@
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Available State</label><br />
+                            <select class="form-control" ng-model="_newPlayer['AvailableId']" ng-options="d.Id as d.Value for d in _trackerLookup['AVAILABLESTATE']"></select>
+
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-md-12 add-new-items-hitter multiselct">
+                            <label>Eligible teams</label>
+                            <select kendo-multi-select="eligibleMultiselect" k-options="selectOptions.EligibleTeamList" k-ng-model="_newPlayer.EligibleTeamIds"></select>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-md-12 add-new-items-hitter multiselct">
+                            <label>Preferred positions</label>
+                            <select kendo-multi-select="positionMultiselect" k-options="selectOptions.PreferredPositionList" k-ng-model="_newPlayer.PreferredPositionIds"></select>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-md-12 add-new-items-hitter multiselct">
+                            <label>Hitter type</label>
+                            <select kendo-multi-select="hitterTypeMultiselect" k-options="selectOptions.HitterTypeList" k-ng-model="_newPlayer.HitterTypeIds"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-close" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-save" ng-click="_savePlayerTracker()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal for Documents-->
+    <div class="modal fade" id="docModal" tabindex="-1" role="dialog" aria-labelledby="docModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog" style="width:600px !important;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="docModalLabel">User Documents</h4>
+                </div>
+
+                <div class="modal-body">
+                    <ul class="display-list">
+                        <li ng-repeat="d in _userDocList track by $index">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="user-badge">
+                                        <div class="square" style="border:none">
+                                            <img ng-src="{{d.ThumbImagePath}}" class="img-max">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <span class="title-label">{{d.DocName}}</span>
+                                    <div class="clearfix"></div>
+                                    <span class="detail-label">{{d.DocumentTypeName}}</span>
+                                    <div class="clearfix"></div>
+                                    <span class="detail-label">
+                                        <a href="" ng-click="_previewImageDoc(d.DocumentPath)" ng-show="d.FileType.indexOf('image') != -1">Preview</a>
+                                    </span>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    @*<button class="btn btn-add" ng-click="_downloadUserDoc(d.OrgPlayerDocId, d.PhysicalDocumentName)"><small>Download</small></button>*@
+                                    <a href="" ng-click="_downloadUserDoc(d.OrgPlayerDocId, d.PhysicalDocumentName)" class="bth btn-save pull-right text-center">Download</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li ng-show="_userDocList.length==0">No Documents Found</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal For Image Preview-->
+    <div class="modal fade" id="previewImgModal" tabindex="-1" role="dialog" aria-labelledby="previewImgModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog" style="width:600px !important;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="previewImgModalLabel">Image preview</h4>
+                </div>
+
+                <div class="modal-body">
+                    <img ng-src="{{_previewImgURL}}" alt="" width="570" style="width:570px;" />
+                    <span ng-show="_previewImgURL == ''">No Preview Available</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @{Html.RenderPartial("PartialPublicProfile", "Organization");}
+
+</div>
+
+<script type="text/javascript">
+
+
+
+
+
+    $(document).ready(function () {
+        var windowheight = $(window).height();
+        if (windowheight > 450) {
+            var calendarHeight = windowheight - 380;
+        } else {
+            var calendarHeight = 300;
+        }
+        setTimeout(function () {
+            $('.k-grid-content').css('height', calendarHeight);
+        }, 800);
+
+    });
+
+
+    $("#user-info").html(localStorage._Username);
+    $(".clickhereTabRoster").click(function () {
+        $(".thisTab").hide();
+        $(".clickhereTabRosterCont").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    $(".clickhereTabEligibility").click(function () {
+        $(".thisTab").hide();
+        $(".clickhereTabEligibilityCont").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+    function setTitle(selector) {
+
+        var x = 'a.' + selector;
+
+        setTimeout(function () {
+
+            var selector = $(x.toString());
+
+            $.each(selector, function () {
+                $(this).attr('title', $(this).text());
+               
+                console.log($(this).text());
+
+            });
+
+        }, 4000);
+    }
+
+    setTitle('k-link');
+
+</script>

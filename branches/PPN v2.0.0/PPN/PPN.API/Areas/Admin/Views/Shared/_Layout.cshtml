@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <link href="~/Content/bootstrap-dtp/bootstrap-datepicker.min.css" rel="stylesheet" />
+    @RenderSection("scripts", required: false)
+
+    @{
+        var isAdmin = false;
+        if (User.Identity.Name == "admin")
+        {
+            isAdmin = true;
+        }
+    }
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Static navbar -->
+        <nav class="navbar navbar-default">
+
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="@Url.Action("Index","Admin")">Admin</a>
+                </div>
+                <div id="navbar" class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+
+
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Manager <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li>@Html.ActionLink("User Manager", "Index", "UserManager", new { area = "admin" }, null)</li>
+                                @if (isAdmin == true)
+                                {
+                                    <li>@Html.ActionLink("Help Manager", "Index", "Helpmanager", new { area = "admin" }, null)</li>
+                                    <li>@Html.ActionLink("Press Release", "PressReleaseList", "Helpmanager", new { area = "admin" }, null)</li>
+                                    <li>@Html.ActionLink("Module", "ModuleListing", "ModulePermission", new { area = "admin" }, null)</li>
+                                }
+                            </ul>
+                        </li>
+
+
+                        @if (isAdmin == true)
+                        {
+                            <li class="dropdown">
+                                @Html.ActionLink("Org Uses", "Index", "OrganizationUses", new { area = "admin" }, null)
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Program Builder <span class="caret"></span></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a href="@Url.Action("ActivityCategoryList", "ProgramBuilder")">Activity Category</a></li>
+                                    <li><a href="@Url.Action("ActivityGroupList", "ProgramBuilder")">Activity Group</a></li>
+                                    <li><a href="@Url.Action("ActivityTypeCategoryList", "ProgramBuilder")">ActivityType Category Mapping</a></li>
+                                    <li><a href="@Url.Action("ActivityTypeList", "ProgramBuilder")">Activity Type</a></li>
+                                    <li><a href="@Url.Action("SkillLevelList", "ProgramBuilder")">Skill Level</a></li>
+                                    <li><a href="@Url.Action("PbTemplateCategoryList", "ProgramBuilder")">Template Category</a></li>
+                                    <li><a href="@Url.Action("PBActivitySystemTypeList", "ProgramBuilder")">PBActivity System Type</a></li>
+                                </ul>
+                            </li>
+                        }
+
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Survey <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="@Url.Action("SurveyList", "Survey")">Add Survey</a></li>
+                            </ul>
+                        </li>
+                        @if (isAdmin == true)
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Activity Area <span class="caret"></span></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a href="@Url.Action("StationTypeList", "Station")">Activity Area Types</a></li>
+                                    <li><a href="@Url.Action("ReservationTypeList", "Reservation")">Reservation Types</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Sales Agent <span class="caret"></span></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a href="@Url.Action("Index", "SalesAgent")">Agent List</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">License <span class="caret"></span></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li>@Html.ActionLink("License", "OrgLicenseList", "License", new { area = "admin" }, null)</li>
+                                    <li>@Html.ActionLink("License Fee Setup", "GetLicenseFee", "License", new { area = "admin" }, null)</li>
+                                    <li>@Html.ActionLink("Org License Pending Bills", "GetLicensePendingBills", "License", new { area = "admin" }, null)</li>
+                                    <li>@Html.ActionLink("Org License Paid Bills", "GetLicensePaidBills", "License", new { area = "admin" }, null)</li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Settings <span class="caret"></span></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a href="@Url.Action("PartnerList", "Admin")">Partners</a></li>
+                                    <li><a href="@Url.Action("MessageTemplateList", "Admin")">Email Message Templates</a></li>
+                                    <li><a href="#">Notification Messages</a></li>
+                                    <li><a href="@Url.Action("CoachTitleList", "Admin")">Coach Title</a></li>
+                                    <li><a href="@Url.Action("CoachSpecialityList", "Admin")">Coach Speciality</a></li>
+                                    <li><a href="@Url.Action("EmailAccountList", "Admin")">Email Accounts</a></li>
+                                    <li><a href="@Url.Action("EthnicityList", "Admin")">Ethnicity</a></li>
+                                    <li><a href="@Url.Action("HitterTypeList", "Admin")">Hitter Types</a></li>
+                                    <li><a href="@Url.Action("ImportPlayerList", "Admin")">Import Player</a></li>
+                                    <li><a href="@Url.Action("SportsPositionList", "Admin")">Sport Positions</a></li>
+                                    <li><a href="@Url.Action("SportsTypeList", "Admin")">Sport Types</a></li>
+                                    <li><a href="@Url.Action("UniformsList", "Admin")">Uniforms</a></li>
+                                    <li><a href="@Url.Action("UserQuestionsList", "Admin")">User Questions</a></li>
+                                    <li><a href="@Url.Action("List", "QueuedEmail")">Queued Email</a></li>
+
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Payment <span class="caret"></span></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a href="@Url.Action("PPNTransactionFeeList", "Admin")">Transaction Fee List</a></li>
+                                    <li><a href="@Url.Action("GetOrgPaymentEnableList", "Admin")">Org PaymentEnable List</a></li>
+                                    <li><a href="@Url.Action("List", "OrgPayment")">Org Payment History</a></li>
+                                    <li><a href="@Url.Action("AccountingReportByMonth", "OrgPayment")">Accounting Report</a></li>
+                                    <li><a href="@Url.Action("PPNIncomeOrganizationwise", "OrgPayment")">PPN Income Organization wise</a></li>
+
+
+                                </ul>
+                            </li>
+                        }
+
+
+                        <li>@Html.ActionLink("Logout", "Logout", "Home", new { area = "" }, null)</li>
+                    </ul>
+
+                </div><!--/.nav-collapse -->
+            </div><!--/.container-fluid -->
+        </nav>
+        @RenderBody()
+    </div>
+    <script src="~/Content/bootstrap-dtp/bootstrap-datepicker.min.js"></script>
+</body>
+</html>

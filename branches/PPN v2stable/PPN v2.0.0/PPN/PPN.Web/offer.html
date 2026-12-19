@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Offer</title>
+    <link href="https://fonts.googleapis.com/css?family=PT+Serif" rel="stylesheet">
+    <link href="./WebContent/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+
+    <style>
+	
+	
+	
+        body {
+            color: #4a4a4a;
+            padding: 10px 0;
+        }
+
+        .container-inject {
+            max-width: 1000px;
+        }
+
+        .gray-background {
+            background: none;
+            background: -webkit-linear-gradient(top, #fff 0, #f6f6f6 150px);
+            background: linear-gradient(to bottom, #fff 0, #f6f6f6 150px);
+            background: -webkit-linear-gradient(to bottom, #fff 0, #f6f6f6 150px);
+        }
+
+        header {
+            background: url(offered-bg.png);
+            height: 500px;
+            background-repeat: no-repeat;
+            background-size: cover;
+            padding: 25px 35px;
+            position: relative;
+        }
+
+        .text-white {
+            color: #fff;
+        }
+
+        .trial-label {
+            font-size: 1em;
+            font-weight: 100;
+            margin-right: 30px;
+            margin-top: 6px;
+            opacity: 0.7;
+        }
+
+        .sign-up-btn {
+            padding: 6px 25px 6px 15px;
+            background: rgb(198,234,119); /* Old browsers */
+            background: -moz-linear-gradient(top, rgba(198,234,119,1) 0%, rgba(210,232,162,1) 12%, rgba(165,201,86,1) 100%); /* FF3.6-15 */
+            background: -webkit-linear-gradient(top, rgba(198,234,119,1) 0%,rgba(210,232,162,1) 12%,rgba(165,201,86,1) 100%); /* Chrome10-25,Safari5.1-6 */
+            background: linear-gradient(to bottom, rgba(198,234,119,1) 0%,rgba(210,232,162,1) 12%,rgba(165,201,86,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#c6ea77', endColorstr='#a5c956',GradientType=0 ); /* IE6-9 */
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none !important;
+            box-shadow: 0px 0px 1px rgba(23, 110, 16, 0.79);
+        }
+
+            .sign-up-btn:hover {
+                box-shadow: 0px 0px 4px 1px rgb(127, 176, 29);
+            }
+
+            .sign-up-btn > span:last-child {
+                color: rgb(95, 157, 68);
+                font-size: 12px;
+            }
+
+        a.sign-up-btn span.glyphicon.glyphicon-ok-sign {
+            box-shadow: 0px 0px 1px 0px #fff;
+            border-radius: 100%;
+            color: #7fb01d;
+            font-size: 15px;
+            margin-right: 15px;
+            position: relative;
+            top: 3px;
+        }
+
+        span.glyphicon.glyphicon-ok-sign:after {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 20px;
+            background: rgba(127, 176, 38, 0.47);
+            right: -9px;
+            top: -4px;
+            box-shadow: 1px 0px 2px rgba(255, 255, 255, 0.62);
+        }
+
+        .info-form-sec {
+            position: absolute;
+            width: 300px;
+            right: 49px;
+            top: 120px;
+            z-index: 9;
+        }
+
+        .ppn-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            position: relative;
+            padding-right: 14px;
+            margin-bottom: 10px;
+        }
+
+            .ppn-title:after {
+                content: 'TM';
+                font-size: 8px;
+                position: absolute;
+                right: 10px;
+                top: -1px;
+                opacity: 0.8;
+            }
+
+        .info-form-sec .text-justify {
+            opacity: 0.8;
+        }
+
+        .inquiry-form-wrapper {
+            margin-top: 20px;
+            position: relative;
+            box-shadow: 0px 0px 3px rgba(38, 68, 102, 0.84);
+        }
+
+        .inquiry-form-header {
+            background: #b8de70;
+            padding: 20px;
+            position: relative;
+        }
+
+        .inquiry-form-header__title {
+            font-size: 1.5em;
+        }
+
+        .inquiry-form-header__contact div:first-child {
+            background: #1093ca;
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            border-radius: 100%;
+            text-align: center;
+            line-height: 38px;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .inquiry-form-header__contact div:last-child {
+            font-size: 1.3em;
+            display: inline-block;
+            line-height: 40px;
+            margin-left: 15px;
+        }
+
+        .inquiry-form-header:after {
+            content: 'or';
+            width: 35px;
+            height: 35px;
+            border-radius: 100%;
+            font-size: 18px;
+            color: #fff;
+            background: #f27f55;
+            display: inline-block;
+            text-align: center;
+            line-height: 35px;
+            position: absolute;
+            left: calc(50% - 20px);
+            bottom: -17px;
+            box-shadow: 0px 0px 5px #b8de70;
+        }
+
+        .inquiry-form__body {
+            background: #e6e6e6;
+            padding: 30px 30px 10px;
+        }
+
+        button.btn.btn-submit {
+            background: #f56531;
+            padding: 8px 28px;
+            opacity: 0.8;
+        }
+
+            button.btn.btn-submit:hover {
+                opacity: 1;
+                color: #fff;
+            }
+
+        .border-radius-0 {
+            border-radius: 0px;
+        }
+
+        .main-body {
+            padding: 25px;
+        }
+
+        .trial-img {
+            height: 300px;
+            background: url(trial.png);
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: 40%;
+            margin-top: 20px;
+        }
+
+        .reasons {
+            padding-top: 40px;
+        }
+
+        .reason__title {
+            font-family: 'PT Serif', serif;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .reason__list {
+            margin-top: 30px;
+        }
+
+            .reason__list > div {
+                font-size: 13px;
+                opacity: 0.9;
+                margin-bottom: 12px;
+            }
+
+                .reason__list > div > span:first-child {
+                    width: 20px;
+                    height: 20px;
+                    background-image: url(right-arrow.png);
+                    background-repeat: no-repeat;
+                    background-size: auto;
+                    background-position: center;
+                    background-color: #a0ce4e;
+                    border-radius: 100%;
+                    margin-right: 5px;
+                    position: relative;
+                }
+
+                .reason__list > div > span:last-child {
+                    width: 89%;
+                }
+
+        .info-form-sec-placeholder .text-white.ppn-title {
+            color: #07273d !important;
+            display: inline-block;
+            padding-right: 23px;
+        }
+
+        .info-form-sec-placeholder .text-white.text-justify {
+            color: #4a4a4a;
+        }
+
+        @media screen and (max-width:768px) {
+            header {
+                height: 377px;
+            }
+        }
+
+        @media screen and (max-width:414px) {
+            body {
+                font-size: 13px;
+            }
+
+            header {
+                height: 208px;
+            }
+        }
+
+        @media screen and (max-width:375px) {
+            header {
+                height: 186px;
+            }
+        }
+
+        @media screen and (max-width:320px) {
+            header {
+                height: 160px;
+            }
+        }
+
+        @media screen and (max-width:359px) {
+            body {
+                font-size: 11px;
+            }
+        }
+
+        @media screen and (max-width:550px) {
+            .sign-up-btn-sec {
+                text-align: center;
+                width: 241px;
+                position: absolute;
+                bottom: 15px;
+                left: calc(50% - 120px);
+            }
+
+            .trial-label {
+                margin-right: 30px;
+            }
+
+            .sign-up-btn-sec > * {
+                float: none !important;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container container-inject">
+        <div class="row">
+            <header class="clearfix">
+                <div class="col-xs-12 sign-up-btn-sec">
+                    <a href="https://ppnsports.com/account/#/register?uType=co" class="pull-right sign-up-btn"><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span><span>SIGN UP TODAY</span></a>
+                    <span class="pull-right trial-label text-white">FOR A FREE 30 DAY TRIAL</span>
+                </div>
+
+                <div class="info-form-sec">
+                    <div class="text-white ppn-title">
+                        PEAK PERFORMANCE NETWORK
+                    </div>
+                    <div class="text-white text-justify">
+                        The Best Player Development Platform on the Market
+                        today. Transform your business and maximize your
+                        Players’ Performance by Managing player Compliance
+                        and Tracking.
+                    </div>
+                    <div class="inquiry-form-wrapper">
+                        <div class="inquiry-form-header">
+                            <div class="text-white inquiry-form-header__title text-center">FOR INFORMATION</div>
+                            <div class="clearfix inquiry-form-header__contact text-center">
+                                <div><span class="glyphicon glyphicon-phone"></span></div>
+                                <div class="text-white">(214) 489 - 7773</div>
+                            </div>
+                        </div>
+                        <div class="inquiry-form__body">
+                            <form action="javascript:void(0);">
+                                <input type="text" name="name" id="name" placeholder="Full Name" class="form-control form-group border-radius-0" />
+                                <input type="text" name="phonenumber" id="phonenumber" placeholder="Phone Number" class="form-control form-group border-radius-0" />
+                                <input type="text" name="email" id="email" placeholder="Email" class="form-control form-group border-radius-0" />
+                                <button class="btn btn-submit text-white border-radius-0" id="SubmitBtnId">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="clearfix main-body gray-background">
+
+                <div class="col-xs-12 col-sm-4  trial-img"></div>
+                <div class="col-xs-12 col-sm-8 visible-xs visible-sm info-form-sec-placeholder">
+
+                </div>
+                <div class="col-xs-12 col-md-8 reasons">
+                    <div class="reason__title">Why Choose Us?</div>
+                    <div class="reason__list">
+                        <div class="clearfix"><span class="pull-left" aria-hidden="true"></span><span class="pull-left">Link all player development, practice and game performance activities in a single environment</span></div>
+                        <div class="clearfix"><span class="pull-left" aria-hidden="true"></span><span class="pull-left">Increase Player Compliance & Accountability by tracking attendance, execution and performance</span></div>
+                        <div class="clearfix"><span class="pull-left" aria-hidden="true"></span><span class="pull-left">Share knowledge by using multimedia for training programs, exercises and drills</span></div>
+                        <div class="clearfix"><span class="pull-left" aria-hidden="true"></span><span class="pull-left">Build custom player evaluation templates for tryouts and performance testing</span></div>
+                        <div class="clearfix"><span class="pull-left" aria-hidden="true"></span><span class="pull-left">Communicate across all devices with  push notifications, Scheduling and Messaging</span></div>
+                        <div class="clearfix"><span class="pull-left" aria-hidden="true"></span><span class="pull-left">Save Time and Money by eliminating the use of spreadsheets</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./WebContent/assets/js/jquery.js"></script>
+
+
+
+    <script>
+        function infoFormSecReplace() {
+            if ($(window).width() < 992 && $('.info-form-sec').children().length > 0) {
+                $($('.info-form-sec').html()).appendTo('.info-form-sec-placeholder');
+                $('.info-form-sec').html('');
+            } else if ($(window).width() >= 992 && $('.info-form-sec-placeholder').children().length > 0) {
+                $($('.info-form-sec-placeholder').html()).appendTo('.info-form-sec');
+                $('.info-form-sec-placeholder').html('');
+                console.log('high');
+            } else { }
+        }
+
+        $(window).load(function () {
+            infoFormSecReplace();
+        })
+        $(window).resize(function () {
+            infoFormSecReplace();
+        })
+
+        $(document).ready(function () {
+            $('#SubmitBtnId').on('click', function () {
+                var apiURL = "http://devapi.ppnsports.com/api";
+                var name = $('#name').val();
+                var phoneNumber = $('#phonenumber').val();
+                var email = $('#email').val();
+                var data = { Name: name, PhoneNumber: phoneNumber, Email: email };
+                console.log(data);
+                $.ajax({
+                    type: "POST",
+                    beforeSend: function (xhr) {
+                        //xhr.setRequestHeader('Authorization', 'bearer ' + localStorage._Token)
+                    },
+                    url: apiURL + "/Values/ForInformationInquiry",
+                    data: data,
+                    complete: function (result, status) {
+                        $('#name').val("");
+                        $('#phonenumber').val("");
+                        $('#email').val("");
+                    }
+                });
+            })
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+﻿@model IEnumerable<PPN.Entities.Models.Sports.SportsPosition>
+
+<table class="table">
+    <tr>
+        @*<th>
+            @Html.DisplayNameFor(model => model.SportsName)
+        </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.PositionName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PositionColor)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PositionIcon)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+        
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model) {
+        <tr>
+            @*<td>
+                @Html.DisplayFor(modelItem => item.SportsName)
+                @Html.HiddenFor(modelItem => item.SportsId)
+            </td>*@
+            <td>
+                @Html.HiddenFor(modelItem => item.SportsId)
+                @Html.HiddenFor(modelItem => item.PositionId)
+                @Html.DisplayFor(modelItem => item.PositionName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PositionColor)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PositionIcon)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td>
+        
+            <td>
+                <input type="button" id="delete_@(item.SportsId)_@(item.PositionId)" value="Delete" class="Button" onclick="DeleteSportsPosition(this)"/>
+                @*@Html.ActionLink("Delete", "DeleteSportPosition", new { id = "delete_" + item.SportsId + "_" + item.PositionId })*@
+                @*@Html.ActionLink("Delete", "DeleteSportPosition", new { sportsId = item.SportsId, positionId = item.PositionId })*@
+            </td>
+        </tr>
+    }
+</table>

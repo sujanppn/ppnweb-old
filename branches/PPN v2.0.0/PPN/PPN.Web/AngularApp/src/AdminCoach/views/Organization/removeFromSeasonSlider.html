@@ -1,0 +1,61 @@
+﻿<div id="RemoveFromSeasonSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="RemoveFromSeasonSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Remove From Season</div>
+                <div class="pull-right">
+                    <span class="expandcompress" id="RemoveFromSeasonSliderCompExp" ng-click="RemoveFromSeasonSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="RemoveFromSeasonSliderCloseBtn" ng-click="RemoveFromSeasonSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="RemoveFromSeasonSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix margin-bottom-15">
+                <div class="block-box">
+                    <div class="content-box">
+                        <div ng-repeat="item in seasonList track by $index" class="clearfix suscribe-list-wrap">
+                            <div class="col-sm-8 namecompany"><label>{{item.SeasonName}}</label></div>
+                            <div class="col-sm-4 optsubun text-right" ng-if="!item.IsUnsubscribed"><a class="btn btn-delete" href="javascript:void(0)" ng-click="_removeOrgPlayerFromSeason(item)">Remove</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-block alert alert-info margin-top-0 margin-bottom-10" ng-if="selectedPlayersShowInSlider">
+                <span><strong>Note: Below is a list of selected players to be removed from the season. To remove a player from this list, select “Remove”.</strong></span><br>
+            </div>
+            <div>
+                <table class="table gridTableMimic  table-bordered">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;"></th>
+                            <th>Player Name</th>
+                            <th>Gender</th>
+                            <th>DOB</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in selectedPlayersShowInSlider">
+                            <td style="width:10%;"><img class='img-thumbnail' ng-src='{{item.UserProfileImage?item.UserProfileImage:defaultUserImage}}' alt='' /></td>
+                            <td>{{item.PlayerName}}</td>
+                            <td>{{item.Gender}}</td>
+                            <td>{{item.BirthDate | date:'MM/dd/yyyy':'UTC' }} ({{item.BirthDate | date:'MM/dd/yyyy':'UTC' | age }} yrs)</td>
+                            <td>
+                                <span class="hover-link" ng-click="_changeUserStatus(item)">{{item.UserStatus}}</span>
+                            </td>
+                            <td>
+                                <span class="hover-link" ng-click="removeFromSelectedList(item)">Remove</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-xs-12 RemoveFromSeasonSliderFoot"></div>
+    </div>
+</div>

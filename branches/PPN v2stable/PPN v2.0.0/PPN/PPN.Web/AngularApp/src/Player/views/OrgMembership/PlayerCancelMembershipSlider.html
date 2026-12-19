@@ -1,0 +1,28 @@
+﻿
+
+<div id="PlayerCancelMembershipSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="PlayerCancelMembershipSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Cancel membership</div>
+                <div class="pull-right">
+                    <span class="callSlide" id="PlayerCancelMembershipSliderCloseBtn" ng-click="PlayerCancelMembershipSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="PlayerCancelMembershipSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="row">
+                <div class="col-xs-6">
+                    Cancel from
+                    <input kendo-date-picker k-format="'MM/dd/yyyy'" ng-model="_currentCancelMemberData.CancelFromDate" />
+                </div>
+                <div class="col-xs-6">
+                    <button class="btn btn-save" ng-click="_saveDataCancelMembership()">Save</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

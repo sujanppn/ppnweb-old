@@ -1,0 +1,259 @@
+﻿<style>
+    .membership-invoice {
+        position: relative;
+        border: 1px solid #ececec;
+        margin-bottom: 25px;
+        box-shadow: rgba(0,0,0,0.5) 0px 14px 10px -7px;
+    }
+
+        .membership-invoice:after {
+            content: "";
+            display: block;
+            position: absolute;
+            z-index: 1;
+            left: 0;
+            bottom: -15px;
+            width: 100%;
+            height: 13px;
+            background-color: #fff;
+            border-radius: 350% 350% 0% 0% / 670% 670% 0% 0%;
+            box-shadow: #fff 0 -2px 5px;
+        }
+
+    .mi-header {
+        background: #ececec;
+        margin-bottom: 1px;
+    }
+
+    @media screen and (max-width:767px) {
+        .mi-header__title {
+            position: relative;
+            left: initial;
+            text-align: center;
+        }
+    }
+
+    .mi-header label {
+        /*min-width: 85px;*/
+        margin-bottom: 0px;
+    }
+
+    .mi-header__left-sec label + span {
+        color: #808080;
+    }
+
+    .mi-items {
+        /*display: -webkit-flex;
+        display: -webkit-box;
+        display: -moz-flex;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-flex-wrap: wrap;
+        flex-wrap: wrap;*/
+        border-bottom: 1px solid rgba(144, 201, 212, 0.44);
+        margin-bottom: 1px;
+    }
+
+
+
+        .mi-items > .mi-items-left-sec {
+            background: #62d9f1;
+            color: #fff;
+            min-height: 86px;
+        }
+
+    .mi-items-right-sec-wrapper > div.row > .mi-items-right-sec:nth-child(even) {
+        background: #f3f3f3;
+    }
+
+    .mi-items-right-sec-wrapper {
+        border-left: 1px solid #f3f3f3;
+    }
+
+    .mi-items-right-sec {
+        padding: 10px;
+        padding-bottom: 3px;
+    }
+
+    .mi-tems-right-sec__membership {
+        color: #969696;
+    }
+
+    .mi-tems-right-sec__due-date {
+        display: inline-block;
+        margin-top: 0px;
+        padding: 1px 10px;
+        background: rgba(230, 82, 87, 0.78);
+        border-radius: 4px;
+        font-size: 11px !important;
+        margin-top: 7px;
+    }
+
+        .mi-tems-right-sec__due-date > span.info {
+            color: #fff;
+        }
+
+    .mi-tems-right-sec__due-date--bold {
+        font-weight: 400;
+    }
+
+    .mi-footer__total-sec {
+        padding: 30px 10px;
+        background: #ececec;
+    }
+</style>
+
+
+
+<div class="main-content" ng-controller="PlayerMembershipPaymentsCtrl">
+
+    <div class='r-below-header'>
+        <div class='col-xs-12 r-page-title'>
+            <h1>Invoices & Payments</h1>
+        </div>
+    </div>
+    <div class="col-xs-12">
+        <div class="clearfix" style="max-width: 850px; margin: 0 auto;" ng-if="_orgNameGroupList.length>0">
+            <div class="membership-invoice">
+                <div class="mi-header clearfix padding-15">
+                    <div class="text-center nTitle mi-header__title">
+                        INVOICES
+                    </div>
+                </div>
+                <div class="mi-body">
+                    <div class="mi-items-wrapper">
+                        <div class="mi-items clearfix" ng-repeat="name in _orgNameGroupList track by $index">
+                            <div class="col-xs-12 col-sm-4 mi-items-left-sec padding-15">
+                                <div class="nTitle">{{name}}</div>
+                                <br />
+                                <br />
+                                <br />
+                                <b>
+                                    <span>Note: </span>
+                                    <!--<span> Transaction and Credit Card fee is charged only if  payment is done through credit card</span>-->
+                                    <span>Payment with Credit Card includes Transaction And Credit Card Fee charges</span>
+                                </b>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-8 mi-items-right-sec-wrapper">
+                                <div class="row">
+                                    <div class="mi-items-right-sec" ng-repeat="item in getCurrentOrganizationData(name)">
+                                        <div class="clearfix">
+                                            <div class="pull-left">
+                                                <div class="mi-tems-right-sec__category-fee fs-15">{{item.MembershipFeeCategory}}</div>
+                                                <div class="mi-tems-right-sec__membership clearfix">
+                                                    <span class="pull-left  info"> {{item.BillFromDate | date:'MM/dd/yyyy':'UTC'}}</span>
+                                                    <span class="pull-left  info margin-left-5 margin-right-5">-</span>
+                                                    <span class="pull-left  info">{{item.BillToDate | date:'MM/dd/yyyy':'UTC' }}</span>
+                                                    <span class="pull-left  info margin-left-10">({{item.MembershipTypeName}})</span>
+                                                </div>
+                                                <div class="mi-tems-right-sec__due-date   clearfix"><span class="pull-left mi-tems-right-sec__due-date--bold info fs-12"> Due Date</span><span class="margin-right-5 margin-left-5 pull-left info fs-12">:</span><span class="pull-left info fs-12">{{item.BillDueDate | date:'MM/dd/yyyy':'UTC'}}</span>  </div>
+                                                <!--<div ng-if="item.PaymentMethodSystemName=='CashCheck'" style="width:378px; color:blue;">You agreed to pay by Cash/Check.If you want to pay by credit card click on "Pay Now". </div>-->
+
+                                            </div>
+                                            <div class="pull-right">
+
+                                                <div class="pull-right btn btn-add margin-top-5" ng-click="_paymentSliderOpen(item);" style="min-width:100px;" ng-if="(item.CreditCardFee + item.TransactionFee + item.BillTotalAmt)>0">
+                                                    PAY NOW
+                                                </div>
+
+                                                <div>Membership Fee  <strong style="float:right;padding-left:10px;"> {{item.MembershipFee | currency }}</strong></div>
+                                                <div ng-show="item.DiscountAmt>0">Discount Amount  <strong style="float:right;padding-left:10px;"> {{item.DiscountAmt | currency }}</strong></div>
+                                                <!--<div ng-show="item.DiscountAmt>0 && !item.IsManualBill">Bill Amount<strong style="float:right;padding-left:10px;"> {{item.BillTotalAmt | currency }} </strong></div>-->
+                                                <!--<div ng-show="item.IsManualBill">Bill Amount<strong style="float:right;padding-left:10px;"> {{item.BillTotalAmt | currency }} </strong></div>-->
+                                                <div ng-if="item.UnverifiedAmount>0"><b> Unverified Amount</b><strong style="float:right;padding-left:10px;"> {{item.UnverifiedAmount| currency}} </strong></div>
+                                                <div ng-if="item.PaidBillAmount>0">Paid Amount<strong style="float:right;padding-left:10px;"> {{item.PaidBillAmount | currency}} </strong></div>
+                                                <div ng-if="item.BillDueAmount>0"><b> Due Amount </b><strong style="float:right;padding-left:10px;"> {{item.BillDueAmount | currency}} </strong></div>
+                                                <!--<div>
+                                                    Transaction Fee <strong style="float:right;">
+                                                        <span ng-if="item.TransactionFee>0"> {{item.TransactionFee | currency }}</span>
+                                                        <span ng-if="!item.TransactionFee"> $0.00</span>
+                                                    </strong>
+                                                </div>
+                                                <div>
+                                                    Credit Card Fee
+                                                    <strong style="float:right;">
+                                                        <span ng-if="item.CreditCardFee>0"> {{item.CreditCardFee | currency }}</span>
+                                                        <span ng-if="!item.CreditCardFee"> $0.00</span>
+                                                    </strong>
+                                                </div>-->
+                                                <hr />
+                                                <!--<div class="pull-right" style="font-size:15px;">Total   <strong style="float:right; padding-left:10px;">{{(item.CreditCardFee + item.TransactionFee + item.BillTotalAmt)| currency }}</strong></div>-->
+                                                <!--<div class="pull-right" style="font-size:15px;">Total Due   <strong style="float:right; padding-left:10px;">{{item.BillDueAmount| currency }}</strong></div>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="mi-footer">
+                    <div class="clearfix">
+                        <div class="col-xs-12 col-sm-8 col-sm-offset-4">
+                            <div class="row">
+                                <div class="mi-footer__total-sec">
+                                    <div class="clearfix">
+                                        <div class="pull-left nTitle">Total Balance</div>
+                                        <div class="pull-right fs-18"><strong>{{_totalPadingAmount|currency}}</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <br /><br />
+    </div>
+
+    <div class="col-xs-12 margin-top-30 margin-bottom-30" ng-show="_paidPaymentList.length>0">
+        <div class="clearfix">
+            <div class="nTitle padding-bottom-5">Payment History</div>
+
+            <div class="table-responsive">
+                <div class="gridTable">
+                    <div class="maingrid" id="rptMemberShipPaymentGrid"
+                         options="rptMemberShipPaymentPaidGridOptions"
+                         kendo-grid="rptMemberShipPaymentPaidGrid"
+                         k-ng-delay="rptMemberShipPaymentPaidGridOptions.dataSource"></div>
+                </div>
+            </div>
+            <script type="text/x-kendo-template" id="rptIrptMemberShipPaymentPaidTemplate">
+                <tr>
+                    <td>{{dataItem.OrganizationName}}</td>
+                    <td>{{dataItem.MembershipFeeCategory}}</td>
+                    <td>
+                        {{dataItem.BillFromDate | date:'MM/dd/yyyy':'UTC'}}-{{dataItem.BillToDate| date:'MM/dd/yyyy':'UTC'}}
+                        ({{dataItem.MembershipTypeName}})
+                    </td>
+                    <td>{{dataItem.MembershipFee | currency}}</td>
+                    <td>{{dataItem.DiscountAmt | currency}}</td>
+                    <td>
+                        {{dataItem.PaidBillAmount|currency}}
+                    </td>
+                    <td>
+                        <b> {{dataItem.BillDueAmount|currency}}</b>
+                    </td>
+                    <td>
+                        <b> {{dataItem.UnverifiedAmount|currency}}</b>
+                    </td>
+                    <td>
+                        {{dataItem.LastPaidDate |  date:'MM/dd/yyyy':'UTC'}}
+                    </td>
+                    <td>
+                        <a href="javascript:void(0);" style="cursor:pointer;" ng-click="getDetailsOfMembershipPaid(dataItem,false)">Details</a>
+                    </td>
+                </tr>
+            </script>
+        </div>
+    </div>
+    <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/creditCardPendingPaymentSlider.html"></ng-include-partial>
+
+    <ng-include-partial src="AngularApp/src/Player/views/OrgMembership/MembershipPaidDetailsSlider.html"></ng-include-partial>
+    
+</div>

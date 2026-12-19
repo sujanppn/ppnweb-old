@@ -1,0 +1,219 @@
+﻿<error errorId="ffb03d71-ae56-46be-839e-c44f8fa69317" application="/LM/W3SVC/2/ROOT" host="DESKTOP-1F7TJ8Q" type="System.Exception" message="Error reading from stored proc dbo.[sp.TryoutPlayer.Get_V2]: Subquery returned more than 1 value. This is not permitted when the subquery follows =, !=, &lt;, &lt;= , &gt;, &gt;= or when the subquery is used as an expression.&#xD;&#xA;The statement has been terminated." source="PPN.Entities" detail="System.AggregateException: One or more errors occurred. ---&gt; System.Exception: Error reading from stored proc dbo.[sp.TryoutPlayer.Get_V2]: Subquery returned more than 1 value. This is not permitted when the subquery follows =, !=, &lt;, &lt;= , &gt;, &gt;= or when the subquery is used as an expression.&#xD;&#xA;The statement has been terminated. ---&gt; System.Data.SqlClient.SqlException: Subquery returned more than 1 value. This is not permitted when the subquery follows =, !=, &lt;, &lt;= , &gt;, &gt;= or when the subquery is used as an expression.&#xD;&#xA;The statement has been terminated.&#xD;&#xA;   at System.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__180_0(Task`1 result)&#xD;&#xA;   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;&#xA;   at System.Threading.Tasks.Task.Execute()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3352&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3396&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)&#xD;&#xA;   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)&#xD;&#xA;   at System.Threading.Tasks.Task`1.get_Result()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.CallStoredProc[T](DbContext context, StoredProc`1 procedure, T data) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3139&#xD;&#xA;   at PPN.Entities.PPNContextSp.ExecSp[T](StoredProc`1 procedure, T data) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\StoredProcedures\PPNContext.cs:line 17&#xD;&#xA;   at PPN.Service.Scheduler.TaskService.GetTryoutPlayer(TryoutPlayerModelGetInput model) in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Service\Scheduler\TaskService.cs:line 664&#xD;&#xA;   at PPN.API.Controllers.SchedulerController.&lt;TryoutPlayerGet&gt;d__72.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\Controllers\SchedulerController.cs:line 2198&#xD;&#xA;---&gt; (Inner Exception #0) System.Exception: Error reading from stored proc dbo.[sp.TryoutPlayer.Get_V2]: Subquery returned more than 1 value. This is not permitted when the subquery follows =, !=, &lt;, &lt;= , &gt;, &gt;= or when the subquery is used as an expression.&#xD;&#xA;The statement has been terminated. ---&gt; System.Data.SqlClient.SqlException: Subquery returned more than 1 value. This is not permitted when the subquery follows =, !=, &lt;, &lt;= , &gt;, &gt;= or when the subquery is used as an expression.&#xD;&#xA;The statement has been terminated.&#xD;&#xA;   at System.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__180_0(Task`1 result)&#xD;&#xA;   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;&#xA;   at System.Threading.Tasks.Task.Execute()&#xD;&#xA;--- End of stack trace from previous location where exception was thrown ---&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)&#xD;&#xA;   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3352&#xD;&#xA;   --- End of inner exception stack trace ---&#xD;&#xA;   at CodeFirstStoredProcs.CodeFirstStoredProcs.&lt;ReadFromStoredProcAsync&gt;d__12.MoveNext() in F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.Entities\CodeFirstStoredProcsV2.cs:line 3396&lt;---&#xD;&#xA;" user="fcdallas" time="2021-07-24T16:20:41.5327406Z">
+  <serverVariables>
+    <item name="ALL_HTTP">
+      <value string="HTTP_CONNECTION:keep-alive&#xD;&#xA;HTTP_ACCEPT:application/json, text/plain, */*&#xD;&#xA;HTTP_ACCEPT_ENCODING:gzip, deflate, br&#xD;&#xA;HTTP_ACCEPT_LANGUAGE:en-US,en;q=0.9&#xD;&#xA;HTTP_AUTHORIZATION:Bearer KOREyfyUHrX8nq-3Gcy_B9SSg8ephG05ilQ0GbqmR8ud_22Zet26guJGLIRYxVSyGXuPn0lxRcXIam_iK99WkmxA3VLsB_R-sKN3ly-Gx05Hci4rFpN3psRAAMn5DYEsNCfcV8Q2JbAi2ZZT-AfCdXVH-8sDSt-GWEJFrDJ_5uCFfgdC1eyrOG_hlM4_AAJbVQ9XClxXjmHf7OQS8yfmJ8KqJJkNqVmBsk8m7uw2XAHXbFKr_wPPBSNr9OOmfRmsxkoZP5sHNNDVs_K_x4l_8KBhZ6V1WLaXT7YZZ4gb6UfQh-dfdAErj0zUOZKWUQI8cDQr4qR9gHTwGTnzjrbTLvsfbcrE_4VrKi5f_C9kF8I0rVixtem1yW551HXXk4BvUo1LOpeRHCwIncTB8aoJTIDWPq455p3tzq3AwwSfKQEguNm5sUwEXaiN_F_hpZcq&#xD;&#xA;HTTP_HOST:localhost:1111&#xD;&#xA;HTTP_REFERER:http://localhost:5989/&#xD;&#xA;HTTP_USER_AGENT:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36&#xD;&#xA;HTTP_SEC_CH_UA:&quot;Chromium&quot;;v=&quot;92&quot;, &quot; Not A;Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;92&quot;&#xD;&#xA;HTTP_DNT:1&#xD;&#xA;HTTP_SEC_CH_UA_MOBILE:?0&#xD;&#xA;HTTP_ORIGIN:http://localhost:5989&#xD;&#xA;HTTP_SEC_FETCH_SITE:same-site&#xD;&#xA;HTTP_SEC_FETCH_MODE:cors&#xD;&#xA;HTTP_SEC_FETCH_DEST:empty&#xD;&#xA;" />
+    </item>
+    <item name="ALL_RAW">
+      <value string="Connection: keep-alive&#xD;&#xA;Accept: application/json, text/plain, */*&#xD;&#xA;Accept-Encoding: gzip, deflate, br&#xD;&#xA;Accept-Language: en-US,en;q=0.9&#xD;&#xA;Authorization: Bearer KOREyfyUHrX8nq-3Gcy_B9SSg8ephG05ilQ0GbqmR8ud_22Zet26guJGLIRYxVSyGXuPn0lxRcXIam_iK99WkmxA3VLsB_R-sKN3ly-Gx05Hci4rFpN3psRAAMn5DYEsNCfcV8Q2JbAi2ZZT-AfCdXVH-8sDSt-GWEJFrDJ_5uCFfgdC1eyrOG_hlM4_AAJbVQ9XClxXjmHf7OQS8yfmJ8KqJJkNqVmBsk8m7uw2XAHXbFKr_wPPBSNr9OOmfRmsxkoZP5sHNNDVs_K_x4l_8KBhZ6V1WLaXT7YZZ4gb6UfQh-dfdAErj0zUOZKWUQI8cDQr4qR9gHTwGTnzjrbTLvsfbcrE_4VrKi5f_C9kF8I0rVixtem1yW551HXXk4BvUo1LOpeRHCwIncTB8aoJTIDWPq455p3tzq3AwwSfKQEguNm5sUwEXaiN_F_hpZcq&#xD;&#xA;Host: localhost:1111&#xD;&#xA;Referer: http://localhost:5989/&#xD;&#xA;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36&#xD;&#xA;sec-ch-ua: &quot;Chromium&quot;;v=&quot;92&quot;, &quot; Not A;Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;92&quot;&#xD;&#xA;DNT: 1&#xD;&#xA;sec-ch-ua-mobile: ?0&#xD;&#xA;Origin: http://localhost:5989&#xD;&#xA;Sec-Fetch-Site: same-site&#xD;&#xA;Sec-Fetch-Mode: cors&#xD;&#xA;Sec-Fetch-Dest: empty&#xD;&#xA;" />
+    </item>
+    <item name="APPL_MD_PATH">
+      <value string="/LM/W3SVC/2/ROOT" />
+    </item>
+    <item name="APPL_PHYSICAL_PATH">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\" />
+    </item>
+    <item name="AUTH_TYPE">
+      <value string="Bearer" />
+    </item>
+    <item name="AUTH_USER">
+      <value string="fcdallas" />
+    </item>
+    <item name="AUTH_PASSWORD">
+      <value string="*****" />
+    </item>
+    <item name="LOGON_USER">
+      <value string="fcdallas" />
+    </item>
+    <item name="REMOTE_USER">
+      <value string="fcdallas" />
+    </item>
+    <item name="CERT_COOKIE">
+      <value string="" />
+    </item>
+    <item name="CERT_FLAGS">
+      <value string="" />
+    </item>
+    <item name="CERT_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="CERT_SERIALNUMBER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CERT_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CONTENT_LENGTH">
+      <value string="0" />
+    </item>
+    <item name="CONTENT_TYPE">
+      <value string="" />
+    </item>
+    <item name="GATEWAY_INTERFACE">
+      <value string="CGI/1.1" />
+    </item>
+    <item name="HTTPS">
+      <value string="off" />
+    </item>
+    <item name="HTTPS_KEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SECRETKEYSIZE">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_ISSUER">
+      <value string="" />
+    </item>
+    <item name="HTTPS_SERVER_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="INSTANCE_ID">
+      <value string="2" />
+    </item>
+    <item name="INSTANCE_META_PATH">
+      <value string="/LM/W3SVC/2" />
+    </item>
+    <item name="LOCAL_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="PATH_INFO">
+      <value string="/api/scheduler/TryoutPlayerGet" />
+    </item>
+    <item name="PATH_TRANSLATED">
+      <value string="F:\Projects\PPNSports\branches\PPN v2.0.0\PPN\PPN.API\api\scheduler\TryoutPlayerGet" />
+    </item>
+    <item name="QUERY_STRING">
+      <value string="AllInvitees=false&amp;Direction=&amp;EventMetaId=847328&amp;Field=&amp;GraduationFrom=&amp;GraduationTo=&amp;OwnerOrganizationId=2&amp;PageNumber=1&amp;PageSize=20&amp;PlayerAgeFrom=&amp;PlayerAgeTo=&amp;PositionIdList=&amp;SearchText=" />
+    </item>
+    <item name="REMOTE_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_HOST">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_PORT">
+      <value string="57688" />
+    </item>
+    <item name="REQUEST_METHOD">
+      <value string="GET" />
+    </item>
+    <item name="SCRIPT_NAME">
+      <value string="/api/scheduler/TryoutPlayerGet" />
+    </item>
+    <item name="SERVER_NAME">
+      <value string="localhost" />
+    </item>
+    <item name="SERVER_PORT">
+      <value string="1111" />
+    </item>
+    <item name="SERVER_PORT_SECURE">
+      <value string="0" />
+    </item>
+    <item name="SERVER_PROTOCOL">
+      <value string="HTTP/1.1" />
+    </item>
+    <item name="SERVER_SOFTWARE">
+      <value string="Microsoft-IIS/10.0" />
+    </item>
+    <item name="URL">
+      <value string="/api/scheduler/TryoutPlayerGet" />
+    </item>
+    <item name="HTTP_CONNECTION">
+      <value string="keep-alive" />
+    </item>
+    <item name="HTTP_ACCEPT">
+      <value string="application/json, text/plain, */*" />
+    </item>
+    <item name="HTTP_ACCEPT_ENCODING">
+      <value string="gzip, deflate, br" />
+    </item>
+    <item name="HTTP_ACCEPT_LANGUAGE">
+      <value string="en-US,en;q=0.9" />
+    </item>
+    <item name="HTTP_AUTHORIZATION">
+      <value string="Bearer KOREyfyUHrX8nq-3Gcy_B9SSg8ephG05ilQ0GbqmR8ud_22Zet26guJGLIRYxVSyGXuPn0lxRcXIam_iK99WkmxA3VLsB_R-sKN3ly-Gx05Hci4rFpN3psRAAMn5DYEsNCfcV8Q2JbAi2ZZT-AfCdXVH-8sDSt-GWEJFrDJ_5uCFfgdC1eyrOG_hlM4_AAJbVQ9XClxXjmHf7OQS8yfmJ8KqJJkNqVmBsk8m7uw2XAHXbFKr_wPPBSNr9OOmfRmsxkoZP5sHNNDVs_K_x4l_8KBhZ6V1WLaXT7YZZ4gb6UfQh-dfdAErj0zUOZKWUQI8cDQr4qR9gHTwGTnzjrbTLvsfbcrE_4VrKi5f_C9kF8I0rVixtem1yW551HXXk4BvUo1LOpeRHCwIncTB8aoJTIDWPq455p3tzq3AwwSfKQEguNm5sUwEXaiN_F_hpZcq" />
+    </item>
+    <item name="HTTP_HOST">
+      <value string="localhost:1111" />
+    </item>
+    <item name="HTTP_REFERER">
+      <value string="http://localhost:5989/" />
+    </item>
+    <item name="HTTP_USER_AGENT">
+      <value string="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36" />
+    </item>
+    <item name="HTTP_SEC_CH_UA">
+      <value string="&quot;Chromium&quot;;v=&quot;92&quot;, &quot; Not A;Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;92&quot;" />
+    </item>
+    <item name="HTTP_DNT">
+      <value string="1" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_MOBILE">
+      <value string="?0" />
+    </item>
+    <item name="HTTP_ORIGIN">
+      <value string="http://localhost:5989" />
+    </item>
+    <item name="HTTP_SEC_FETCH_SITE">
+      <value string="same-site" />
+    </item>
+    <item name="HTTP_SEC_FETCH_MODE">
+      <value string="cors" />
+    </item>
+    <item name="HTTP_SEC_FETCH_DEST">
+      <value string="empty" />
+    </item>
+  </serverVariables>
+  <queryString>
+    <item name="AllInvitees">
+      <value string="false" />
+    </item>
+    <item name="Direction">
+      <value string="" />
+    </item>
+    <item name="EventMetaId">
+      <value string="847328" />
+    </item>
+    <item name="Field">
+      <value string="" />
+    </item>
+    <item name="GraduationFrom">
+      <value string="" />
+    </item>
+    <item name="GraduationTo">
+      <value string="" />
+    </item>
+    <item name="OwnerOrganizationId">
+      <value string="2" />
+    </item>
+    <item name="PageNumber">
+      <value string="1" />
+    </item>
+    <item name="PageSize">
+      <value string="20" />
+    </item>
+    <item name="PlayerAgeFrom">
+      <value string="" />
+    </item>
+    <item name="PlayerAgeTo">
+      <value string="" />
+    </item>
+    <item name="PositionIdList">
+      <value string="" />
+    </item>
+    <item name="SearchText">
+      <value string="" />
+    </item>
+  </queryString>
+</error>

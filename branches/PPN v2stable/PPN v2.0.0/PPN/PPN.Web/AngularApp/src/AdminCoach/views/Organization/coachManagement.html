@@ -1,0 +1,133 @@
+﻿<style>
+    .dd-disabled {
+        background-color: #F1F1F1 !important;
+    }
+    hr {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    canvas {
+        margin-left: 0px !important;
+    }
+    th[data-field='hide'] {
+        display: none;
+    }
+    #orgCoachesAccordian table thead th:last-child {
+        width:0px;
+    }
+</style>
+
+<div class="main-content noPadding" ng-controller="OrgCoachInfoCtrl">
+    <div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>Coach Management</h1>
+        </div>
+    </div>
+
+    <!--Org Coach-->
+    <div class="lesspadding">
+
+        <div class="row orgInfoSetup">
+
+            <div id="orgCoachesAccordian">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-8 col-sm-push-4">
+                            <a class="btn btn-add pull-right  margin-top-5 margin-bottom-5 yes-teacher-student" href="admin-c#/invite">Invite a Coach</a>
+                            <button class="btn btn-add pull-right margin-top-5 margin-bottom-5" ng-click="openCopyOrgCoachSlider()">Copy to another organization</button>
+                        </div>
+                        <div class="col-xs-12 col-sm-4 margin-top-5 col-sm-pull-8 margin-bottom-5">
+                            <div class="search-all input-group pro-info-field pull-left">
+                                <input class="form-control ng-pristine ng-valid ng-touched" type="text" ng-model="coachSearchText" placeholder="Name" ng-enter="orgCoachSearch()">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-submit mero-bttn" type="button" ng-click="orgCoachSearch()"><i class="fa fa-search"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="margin-bottom-15">
+                        <div class="gridTable customfieldsection">
+                            <div options="organizationCoachesGrid" kendo-grid="orgCoachGrid" class="maingrid " k-ng-delay="organizationCoachesGrid.dataSource">
+                                <div k-detail-template>
+                                    <div>
+                                        <div kendo-grid k-options="organizationCoachesSeasonTeamGrid(dataItem)" class="innergrid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!--Edit Coach Information-->
+                    <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/editCoachOrgInfoSlider.html'></ng-include-partial>
+
+                    <!--Notes history list Modal-->
+                    <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/notesHistoryListSlider.html'></ng-include-partial>
+
+                </div>
+
+                <ng-include-partial src='AngularApp/src/CommonUser/views/playerContractSlider.html'></ng-include-partial>
+            </div>
+
+        </div>
+
+    </div>
+
+    <ng-include-partial src='AngularApp/src/AdminCoach/views/organization/copyCoachToAnotherOrg.html'></ng-include-partial>
+    
+    <!-- Row template for Coach list -->
+    <script type="text/x-kendo-template" id="orgCoach_RowTemplate">
+        <tr class="assignment-table-row1 coach-details-tbl k-master-row">
+            <td></td>
+            <td>
+                <input type='checkbox' class='k-checkbox' style="margin-left: 6px;" id="chk_c{{dataItem.UserId}}" />
+                <label class="k-checkbox-label" for="chk_c{{dataItem.UserId}}"></label>
+            </td>
+            <td class="k-hierarchy-cell text-center">
+                <img style="width:50px" ng-src="{{dataItem.UserProfileImage?dataItem.UserProfileImage:dummyPhotoURL}}" />
+                <h4 class="top5 k-iconreplace fs-15">
+                    <span class="k-plus hover-link" ng-hide="dataItem.AssignedTeamCount==0" style="width:60px">Teams ({{dataItem.AssignedTeamCount}})</span>
+                    <span ng-show="dataItem.AssignedTeamCount==0">Teams({{dataItem.AssignedTeamCount}})</span>
+                </h4>
+            </td>
+            <td> <a href="javascript:void(0);" ng-click="getCoachPublicProfile(dataItem.UserId)">{{dataItem.FullName}}</a></td>
+            <td class="coach-details">{{dataItem.CoachTitle}}</td>
+            <td class="coach-details">{{dataItem.UserRoleName}}</td>
+            <td class="coach-details">{{dataItem.Gender}}</td>
+            <td class="coach-details">{{dataItem.UserEmail}}</td>
+            <td class="coach-details">{{dataItem.PhoneNumber}}</td>
+            <td class="coach-details">{{dataItem.UserStatusName}}</td>
+            <td class="coach-details">
+                <span class="hover-link" ng-click="_getCoachInfoForContract(dataItem)">
+                    <u ng-if="dataItem.ContractStatus">{{dataItem.ContractStatus}}</u>
+                    <u ng-if="!dataItem.ContractStatus">None</u>
+                </span>
+            </td>
+            <td class="coach-details">{{dataItem.CoachStatus}}</td>
+            <td><span class="hover-link" ng-click="_viewNotes(dataItem.CoachId)"><u>View</u></span></td>
+            <td> <i class="fa fa-pencil" ng-click="editCoach(dataItem)" title="Edit"> Edit</i></td>
+        </tr>
+    </script>
+
+    <!-- Row template for coach teams -->
+    <script type="text/x-kendo-template" id="orgCoachTeam_RowTemplate">
+        <tr class="assignment-table-row1 coach-details-tbl k-master-row">
+            <td class="k-hierarchy-cell kendo-row-count text-center">
+                <img width="90%" ng-src="{{dataItem.TeamPhoto?dataItem.TeamPhoto:dummyPhotoURL}}" />
+            </td>
+            <td>{{dataItem.TeamName}}</td>
+            <td>{{dataItem.TeamGender}}</td>
+            <td>{{dataItem.PlayingCategoryName}}</td>
+            <td>{{dataItem.UserRoleDisplayName}}</td>
+            <td><span class="evaluation" ng-style="{ 'background-color': dataItem.TeamColor }"></span></td>
+        </tr>
+    </script>
+
+    <!--Coach Public Profile Section-->
+    <ng-include-partial src='AngularApp/src/CommonUser/views/coachPublicProfile.html'></ng-include-partial>
+
+</div>
+
+

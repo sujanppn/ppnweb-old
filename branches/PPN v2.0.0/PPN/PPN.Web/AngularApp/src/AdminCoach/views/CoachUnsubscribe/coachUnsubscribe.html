@@ -1,0 +1,39 @@
+﻿
+
+
+<div class="main-content">
+    <!--<div class='r-below-header'>
+        <div class='col-md-12 r-page-title'>
+            <h1>UNSUBSCRIBE</h1>
+        </div>
+    </div>-->
+    <div class="col-xs-12 unsubscribe player" ng-controller="CoachUnsubscribeCtrl" style="padding-top:10px;">
+
+        <center>
+
+            <div class="alert alert-warning fade in" style="width:53%;" ng-if="IsShow">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close" style="color:skyblue;padding-top:1%;">&times;</a>
+                <strong>{{UnsubscribeMsg}}</strong>
+            </div>
+        </center>
+
+
+        <div class="block-box">
+            <h3>Unsubscribe Me From</h3>
+            <div class="content-box">
+                <div ng-repeat="item in LstOfOrg track by $index" class="clearfix suscribe-list-wrap">
+                    <div class="col-sm-8 namecompany">
+                       
+                        <img class="img-thumbnail" ng-src="{{(item.OrgProfilePhoto=='' || item.OrgProfilePhoto==null)?ppnLogo:item.OrgProfilePhoto}}" id="teamLogo" style="width:10%;" />
+                        <label>{{item.OrganizationName}}</label><span ng-if="!item.IsUnsubscribed"><!--<i class="fa fa-link"></i>--><i class="fa fa-check-circle"></i></span><span ng-if="item.IsUnsubscribed"><i class="fa fa-chain-broken"></i></span>
+                    </div>
+                    <!--<div class="col-sm-2 subscribe-list" ng-if="!item.IsUnsubscribed">Subscribed</div>
+                    <div class="col-sm-2 subscribe-list" ng-if="item.IsUnsubscribed">Unsubscribed</div>-->
+                    <div class="col-sm-4 optsubun text-right" ng-if="!item.IsUnsubscribed"><a class="btn k-scheduler-delete" href="javascript:void(0)" ng-click="getOrgDetails(item)">Unsubscribe</a></div>
+                    <div class="col-sm-4 optsubun text-right" ng-if="item.IsUnsubscribed"><a class="btn btn-add" href="javascript:void(0)" ng-click="subscribeAgain(item)">Subscribe</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

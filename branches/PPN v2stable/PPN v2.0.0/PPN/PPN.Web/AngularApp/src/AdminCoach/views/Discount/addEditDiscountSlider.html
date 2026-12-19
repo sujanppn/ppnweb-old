@@ -1,0 +1,255 @@
+﻿
+<div ng-controller="AddEditDiscountCtrl">
+    <!--<div>-->
+    <div id="AddEditDiscountSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="AddEditDiscountSliderTitleBar">
+                <div class="row">
+                    <div class="pull-left"><span ng-show="addTitle">{{addTitle}}</span><span ng-show="nameOfDiscount">Edit discount</span></div>
+                    <div class="pull-right">
+
+                        <span class="save-edit" ng-click="saveDiscountDetails()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+
+                        <span class="save-edit" ng-click="saveAndContinueDiscountDetails()">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save and Continue Edit</span>
+                        </span>
+
+                        <!--<a href="JavaScript:void(0);" ng-click="saveDiscountDetails()" class="btn btn-add pull-right"><i class="fa fa-plus"></i>Save</a>-->
+                        <span class="expandcompress" id="AddEditDiscountSliderCompExp" ng-click="AddEditDiscountSliderCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="AddEditDiscountSliderCloseBtn" ng-click="AddEditDiscountSliderCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+
+                    </div>
+
+                </div>
+            </div>
+            <div id="AddEditDiscountSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+                <div class="clearfix">
+
+                    <div class="row paddingAllBig bodyCont">
+                        <ul class="tabs nav nav-pills">
+                            <li><a href="" class="clickhereTabDiscountInfo current">Discount Info</a></li>
+                            <!--<li><a href="" class="clickhereTabRequirements">Requirements</a></li>-->
+                            <li ng-hide="isAdd || discount.DiscountTypeName == 'Reservation'" ng-click="callAppliedToEventGrid()"><a href="" class="clickhereTabAppliedToEvent">Applied to Event</a></li>
+                            <li ng-hide="isAdd || discount.DiscountTypeName == 'Reservation'" ng-click="callUsesHistoryGrid()"><a href="" class="clickhereTabUsageHistory">Usage history</a></li>
+                            <!--<li><a href="" class="clickhereTabUsageHistory disabled disabledTab">Usage history</a></li>-->
+                        </ul>
+                        <div class="col-md-12">
+                            <div class="thisTab thisTabDiscountInfo row checkboxalign boxWrapper" style="display:block;">
+                                <div class="col-xs-12">
+                                    <div class="form-horizontal">
+                                        <div class="form-group">
+                                            <label class="top5 col-sm-3" for="CouponCode">Discount code<span style="color:red;">*</span></label>
+                                            <div class="col-sm-5">
+                                                <input type="text" ng-model="discount.CouponCode" class="form-control" id="CouponCode" style="width:115px !important;" maxlength="10" />
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group">
+                                            <label class="top5 col-sm-3" for="DiscountType">Discount type </label>
+                                            <div class="col-sm-5">
+                                                <select ng-model='discount.DiscountTypeId' ng-options="item.Id as item.Value for item in DiscountTypeList" class="form-control" ng-change="setStartDateAndEndDate()" style="max-width:295px;"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="top5 col-sm-3" for="UsePercentage">Use percentage</label>
+                                            <div class="col-sm-8">
+                                                <input type="checkbox" ng-model="discount.UsePercentage" class="form-control k-checkbox" id="UsePercentage" /><label class="k-checkbox-label" for="UsePercentage"></label>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group" ng-show="discount.UsePercentage">
+                                            <label class="top5 col-sm-3" for="DiscountPercentage">Discount percentage</label>
+                                            <div class="col-sm-5">
+                                                <input type="text" ng-model="discount.DiscountPercentage" kendo-numeric-text-box k-min="0" k-format="'##.00 \\%'" style="width:115px;" id="DiscountPercentage" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group" ng-show="discount.UsePercentage">
+                                            <label class="top5 col-sm-3" for="MaximumDiscountAmount">Maximum discount amount</label>
+                                            <div class="col-sm-5">
+                                                <input type="text" ng-model="discount.MaximumDiscountAmount" kendo-numeric-text-box k-format="'c'" k-min="0" style="width:115px;" id="MaximumDiscountAmount" />
+                                               
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group" ng-hide="discount.UsePercentage">
+                                            <label class="top5 col-sm-3" for="DiscountAmount">Discount amount</label>
+                                            <div class="col-sm-5">
+                                                <input type="text" ng-model="discount.DiscountAmount" kendo-numeric-text-box k-format="'c'" k-min="0" style="width:115px;" id="DiscountAmount" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="top5 col-sm-3" for="StartDate">Start date<span style="color:red;">*</span></label>
+                                            <div class="col-sm-5" style="padding-left:26px;">
+                                                <input kendo-date-time-picker class="date-time-wrapper" ng-model="discount.EffectiveDate" id="StartDate" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="top5 col-sm-3" for="EndDate">End date<span style="color:red;">*</span></label>
+                                            <div class="col-sm-5" style="padding-left:26px;">
+                                                <input kendo-date-time-picker class="date-time-wrapper" ng-model="discount.EffectiveToDate" id="EndDate" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="top5 col-sm-3" for="LimitationTimes"> Maximum discounted quantity</label>
+                                            <div class="col-sm-5">
+                                                <!--<input type="text" ng-model="discount.MaximumDiscountedQuantity" class="form-control" id="MaximumDiscountedQuantity" />-->
+                                                <input kendo-numeric-text-box k-min="0" k-max="100" k-ng-model="discount.LimitationTimes" style="width: 115px;" id="LimitationTimes" />
+                                                <span class="info margin-left-15"> <b>Note:</b> Here, zero means unlimited </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="top5 col-sm-3" for="Name">Description<span style="color:red;">*</span></label>
+                                            <div class="col-sm-8">
+                                                <textarea class="form-control" id="Name" placeholder="description" ng-model="discount.DiscountName" rows="3"></textarea>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Requirement Tab-->
+                            <!--<div class="thisTabRequirements thisTab row boxWrapper" style="display:none;">
+                                <div class="col-xs-12">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <h4>
+                                                Requirements
+                                            </h4>
+                                        </div>
+                                    </div>
+                                    <div class="form-horizontal">
+                                        <div class="form-group">
+                                            <label class="top5 col-sm-3" for="DiscountType">Discount requirement type</label>
+                                            <div class="col-sm-8">
+                                                <select ng-model="discount.DiscountRequirementTypeId" class="form-control" id="DiscountType">
+                                                    <option ng-repeat="item in DiscountRequirementTypeList" value="{{item.Id}}">{{item.Name}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group" ng-show="discount.DiscountRequirementTypeId==1">
+                                            <label class="top5 col-sm-3" for="RequiredSpentAmount">Required spent amount</label>
+                                            <div class="col-sm-8">
+                                                <input type="text" ng-model="discount.RequiredSpentAmount" kendo-numeric-text-box k-format="'c'" k-min="0" style="max-width:100%;" id="RequiredSpentAmount" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group" ng-show="discount.DiscountRequirementTypeId==2">
+                                            <label class="top5 col-sm-3" for="RequiredCustomerRole">Required customer role</label>
+                                            <div class="col-sm-8">
+                                                <select ng-model="discount.RequiredCustomerRole" class="form-control" id="DiscountType">
+                                                    <option ng-repeat="item in DiscountRequiredCustomerRoleList" value="{{item.Id}}">{{item.Name}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>-->
+                            <!-- End Requirement Tab-->
+
+
+                            <div class="thisTabAppliedToEvent thisTab row boxWrapper" style="display:none;">
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="table-responsive">
+                                            <div class="gridTable">
+                                                <div class="maingrid" id="appliedToEventGridId"
+                                                        k-options="appliedToEventGridOptions"
+                                                        kendo-grid="appliedToEventGrid"
+                                                        k-ng-delay="appliedToEventGridOptions.dataSource"></div>
+                                            </div>
+                                        </div>
+                                        <!--Row template for event list-->
+                                        <script type="text/x-kendo-template" id="appliedToEventGridOptionsRowTemplate">
+                                            <tr>
+                                                <td><a href="javascript:void(0);" ng-click="showEventInfo(dataItem)"> {{dataItem.EventTitle}}</a></td>
+                                                <td> {{dataItem.Location}}</td>
+                                                <td>{{dataItem.StartDateWithTimeZone|date:'MM/dd/yyyy hh:mm a':'UTC'}}</td>
+                                                <td><span>$</span>{{dataItem.FeeAmount|number:2}}</td>
+                                            </tr>
+                                        </script>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="thisTabUsageHistory thisTab row boxWrapper" style="display:none;">
+                                <div>
+                                    <div>
+                                        <div class="table-responsive">
+                                            <div class="gridTable">
+                                                <div class="maingrid" id="UsageHistoryGridId"
+                                                     options="UsageHistoryGridOptions"
+                                                     kendo-grid="UsageHistoryGrid"
+                                                     k-ng-delay="UsageHistoryGridOptions.dataSource"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--Row template for org players-->
+                                    <script type="text/x-kendo-template" id="UsageHistoryGridTemplate">
+                                        <tr>
+                                            <td>{{dataItem.PaidByName}}</td>
+                                            <td>{{dataItem.EventTitle}}</td>
+                                            <td>{{dataItem.Location}}</td>
+                                            <td>{{dataItem.StartDateWithTimeZone|date:'MM/dd/yyyy hh:mm a':'UTC'}}</td>
+                                            <td>{{dataItem.FeeAmount}}</td>
+                                            <td>{{dataItem.DiscountAmount}}</td>
+                                        </tr>
+                                    </script>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 addProgramFoot"></div>
+        </div>
+    </div>
+
+    <div>
+        <ng-include-partial src='AngularApp/src/CommonUser/views/EventInfoReadOnlySlider.html'></ng-include-partial>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(".clickhereTabDiscountInfo").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabDiscountInfo").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+    $(".clickhereTabRequirements").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabRequirements").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+    $(".clickhereTabAppliedToEvent").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabAppliedToEvent").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+    $(".clickhereTabUsageHistory").click(function () {
+        $(".thisTab").hide();
+        $(".thisTabUsageHistory").show();
+        $('.current').removeClass('current');
+        $(this).addClass('current');
+    });
+
+
+</script>

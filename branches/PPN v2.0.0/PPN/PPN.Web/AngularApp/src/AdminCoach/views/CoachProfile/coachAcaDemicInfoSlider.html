@@ -1,0 +1,177 @@
+﻿
+<div id="CoachAcaDemicInfoSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="CoachAcaDemicInfoSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">{{TitleName}}</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="SummitAademicInformation()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="CoachAcaDemicInfoSliderCompExp" ng-click="CoachAcaDemicInfoSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="CoachAcaDemicInfoSliderCloseBtn" ng-click="CoachAcaDemicInfoSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div id="CoachAcaDemicInfoSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+
+                <div>
+                    <div>
+                        <form name="AcademicForm">
+                            <div class="">                              
+
+                                <div class="modal-body pro-info-field">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="row form-group">
+                                                <div class="col-sm-12">
+                                                    <label for="fname">School Name<span style="color:red" ng-show="AcademicForm.InstitutionName.$error.required">*</span></label>
+                                                    <input type="text" class="form-control" placeholder="School Name" ng-model="CoachAcaDemicInfo.InstitutionName" name="InstitutionName" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="row form-group">
+                                                <div class="col-sm-6">
+                                                    <label for="fname">Graduation Year<span style="color:red" ng-show="AcademicForm.graduationyear.$error.required">*</span></label>
+                                                    <input type="text" ng-model="CoachAcaDemicInfo.CompletedYear" class="form-control intValidation" name="graduationyear" placeholder="Graduation Year ( e.g. 1987 )" required />
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <label for="fname">School Type<span style="color:red" ng-show="AcademicForm.InstitutionType.$error.required">*</span></label>
+                                                    <input type="text" class="form-control" placeholder="School Type" ng-model="CoachAcaDemicInfo.InstitutionType" name="InstitutionType" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                   
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                               <div class="row">
+                                                   <div class="col-xs-12">
+                                                       <label for="fname">Address</label>
+                                                   </div>
+                                                   <div class="col-xs-12 col-sm-6">
+                                                       <input type="text" class="form-control form-group" placeholder="Street Address/P.O Box" ng-model="CoachAcaDemicInfo.Address1" name="Address1" required>
+                                                   </div>
+                                                   <div class="col-xs-12 col-sm-6">
+                                                       <input type="text" class="form-control" placeholder="Suite Apartment number" ng-model="CoachAcaDemicInfo.Address2" name="Address2" required>
+                                                   </div>
+
+                                               </div>
+
+                                            </div>
+
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">City</label>
+                                                <input type="text" class="form-control" placeholder="City" ng-model="CoachAcaDemicInfo.City" name="City" required>
+                                            </div>
+
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Country</label>
+                                                <select class="form-control" ng-model="CoachAcaDemicInfo.CountryId" ng-options="country.Id as country.Value for country in GetCountryList" ng-change="CountrySelectedIndexChange()"></select>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">State</label>
+                                                <select class="form-control" ng-model="CoachAcaDemicInfo.StateId" ng-options="state.Id as state.Value for state in StateListByCountryID" required></select>
+                                            </div>
+
+                                            <div class="col-md-6 form-group">
+                                                <label for="fname">Zip Code</label>
+                                                <input type="text" class="form-control intValidation" placeholder="Zip Code" ng-model="CoachAcaDemicInfo.ZipCode" name="ZipCode" required maxlength="10"><span id="errmsg"></span>
+                                            </div>
+                                        </div>
+                                    <!-- eo academic-popup-address -->
+                                    <div class="row">
+                                        <hr>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Counselor</label>
+                                            <input type="text" class="form-control" placeholder="Counselor" ng-model="CoachAcaDemicInfo.Counselor" name="Counselor" required>
+                                        </div>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Counselor Number</label>
+                                            <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" placeholder="Counselor Number" ng-model="CoachAcaDemicInfo.CounselorPhoneNumber" name="CounselorPhoneNumber" required>
+                                        </div>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Counselor Email</label>
+                                            <input type="text" class="form-control" placeholder="Counselor Email" ng-model="CoachAcaDemicInfo.CounselorEmail" name="CounselorEmail" required>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+                                        <hr>
+                                        <div class="form-group">
+                                            <div class="col-sm-4 form-group">
+                                                <label for="fname">GPA</label>
+                                                <input type="text" class="form-control" placeholder="GPA" ng-model="CoachAcaDemicInfo.GPA" name="GPA" required>
+                                            </div>
+                                            <div class="col-sm-4 form-group">
+                                                <label for="fname">SAT Score</label>
+                                                <input type="text" class="form-control" placeholder="SAT Score" ng-model="CoachAcaDemicInfo.SATScore" name="SATScore" required maxlength="7">
+                                            </div>
+                                            <div class="col-sm-4 form-group">
+                                                <label for="fname">ACT Score</label>
+                                                <input type="text" class="form-control intValidation" placeholder="ACT Score" ng-model="CoachAcaDemicInfo.ACTScore" name="ACTScore" required maxlength="5">
+                                            </div>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <hr>
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Class Rank</label>
+                                            <input type="text" class="form-control" placeholder="Class Rank" ng-model="CoachAcaDemicInfo.ClassRank" name="ClassRank" required>
+                                        </div>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">School Starr Type</label>
+                                            <input type="text" class="form-control" placeholder="Starr" ng-model="CoachAcaDemicInfo.Starr" name="Starr" required>
+                                        </div>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Achievement</label>
+                                            <input type="text" class="form-control" placeholder="Achievement" ng-model="CoachAcaDemicInfo.Acheivement" name="Acheivement">
+                                        </div>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Extra Activity</label>
+                                            <input type="text" class="form-control" placeholder="Extra Activity" ng-model="CoachAcaDemicInfo.ExtraActivity" name="ExtraActivity">
+                                        </div>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Volunteer</label>
+                                            <input type="text" class="form-control" placeholder="Volunteer" ng-model="CoachAcaDemicInfo.Volunteer" name="Volunteer" required>
+                                        </div>
+
+                                        <div class="col-md-6 form-group">
+                                            <label for="fname">Visibility Mode</label>
+                                            <select class="form-control" ng-model="CoachAcaDemicInfo.VisibilityMode" ng-options="visibalmode.Id as visibalmode.Value for visibalmode in GetVisibilityModeList"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div class="modal-footer">
+                                    <button type="button" class="btn btn-close" data-dismiss="modal" ng-click="close()">Cancel</button>
+                                    <button type="button" class="btn btn-save" ng-click="SummitAademicInformation()">Save</button>
+                                </div>-->
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

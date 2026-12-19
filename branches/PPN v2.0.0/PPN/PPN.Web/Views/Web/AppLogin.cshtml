@@ -1,0 +1,206 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_LayoutWebSPA.cshtml";
+    var rootUrl = Url.Content("~/");
+}
+
+<div>
+
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <section id="feature" class="transparent-bg2" ng-app="AppLogin" ng-controller="AppLoginCtrl">
+        <div class="container col-md4">
+            <div class="center wow fadeInDown">
+                <div class=" center login-header">
+                    <h2>Peak Performance Network &trade;  (PPN)</h2>
+                </div>
+                <!--<p class="lead">New Member Sign Up</p>-->
+
+                <div class="signup">
+                    <div class=" center login-header">
+                        <div class=" center login-header">
+
+                            Please wait to continue...
+                            @*<div class="alert alert-info">
+
+                                    Please wait to continue...
+
+                                </div>*@
+                        </div><!--/.row-->
+                    </div><!--/.row-->
+
+                </div>
+            </div>
+        </div><!--/.container-->
+    </section><!--/#feature-->
+
+</div>
+
+
+
+
+<script>
+
+    var dependencies =
+        [
+        'ngRoute',
+        'blockUI',
+		'CommonModule',
+        'ngSanitize',
+        'inform',
+        'showdown',
+        'ngAnimate'
+        ];
+
+    angular.module('AppLogin', dependencies);
+
+    var baseUrl = $("base").first().attr("href");
+    angular.module('AppLogin').constant('baseUrl', baseUrl);
+
+  
+
+    getQueryStringValue = function (key) {
+
+        return unescape(window.location.search.replace(new RegExp("^(?:.*[&\\?]" + escape(key).replace(/[\.\+\*]/g, "\\$&") + "(?:\\=([^&]*))?)?.*$", "i"), "$1"));
+    };
+
+
+    angular.module('AppLogin').controller('AppLoginCtrl', ['$scope', '$http', '$timeout', '$location', 'API', function ($scope, $http, $timeout, $location, API) {
+
+        var userType = getQueryStringValue('type');
+        var token = getQueryStringValue('token');
+        $http.defaults.headers.common.Authorization = 'Bearer ' + token;
+        var url = getQueryStringValue('url');
+        var userName = getQueryStringValue('username');
+        var userId = getQueryStringValue('userId');
+        // var isProfileFilled = getQueryStringValue('isprofilefilled');
+
+        $scope.username = '';
+        $scope.password = '';
+        $scope.rememberMe = false;
+        $scope.modelErrors = [];
+
+
+        $scope.forgotPassword = function () {
+            $location.url('/forgotpassword');
+        }
+
+        $scope.resendVerificationLink = function () {
+            $location.url('/resendverificationLink');
+        }
+
+        $scope.gotoRegister = function () {
+            $location.url('/register');
+        }
+
+        $scope.handleRememberMe = function () {
+            $scope.rememberMe = $('#accPwd').prop('checked');
+        }
+
+        //var cookie = global.docCookies.getItem('_Username');
+
+        //if (cookie !== undefined && cookie !== null && cookie !== '') {
+        //    $scope.username = cookie;
+        //    $scope.rememberMe = true;
+        //    $('.checkbox').addClass('show');
+        //    $('#accPwd').focus();
+        //}
+        //else {
+        //    $('#username').focus();
+        //}
+
+        var params = '';
+
+        var getCoachInfo = function () {
+            API.get("/CoachProfile/GetBasicInitialInfo").then(function (data) {
+
+                if (data != null && data != undefined && data != '') {
+
+                    localStorage._ProfileImage = data.UserProfileImage;
+
+                    API.get('/organization/GetCurrentUserRoles').then(function (result) {
+
+                        var rolelist = result.Data.ROLELIST;
+
+                        // console.log(result);
+                        localStorage['_Roles'] = JSON.stringify(result.Data);
+
+                        var orgList = global.getMatchedListByProperty(rolelist, 'RoleName', 'Org_Admin');
+
+                        if (orgList !== undefined && orgList !== null) {
+
+                            var org = global.getMatchedPropertyByProperty(rolelist, 'IsPrimary', true, null);
+                            if (org !== null) {
+                                //Load primary organization
+                                localStorage['_OrgId'] = org['OrganizationId'];
+                                localStorage['_GoverningOrg'] = org['GoverningOrganization'];
+                                localStorage['_OrgTypeLookupName'] = org['OrgTypeLookupName'];
+                                currentRole = org['RoleName'];
+                            }
+                            else if (orgList.length > 0) {
+                                //Load 1st organizagtion with Org_Admin role
+                                localStorage['_OrgId'] = orgList[0]['OrganizationId'];
+                                localStorage['_GoverningOrg'] = orgList[0]['GoverningOrganization'];
+                                localStorage['_OrgTypeLookupName'] = orgList[0]['OrgTypeLookupName'];
+                                currentRole = orgList[0]['RoleName'];
+                            }
+                        }
+                        else {
+                            //Load 1st associate organization
+                            localStorage['_OrgId'] = rolelist[0]['OrganizationId'];
+                            localStorage['_GoverningOrg'] = rolelist[0]['GoverningOrganization'];
+                            localStorage['_OrgTypeLookupName'] = rolelist[0]['OrgTypeLookupName'];
+                            currentRole = rolelist[0]['RoleName'];
+                        }
+                        window.location = url;
+                    });
+
+
+                }
+
+            });
+        };
+
+        var getPlayerInfo = function () {
+            API.get("/Profile/GetBasicInitialInfo").then(function (data) {
+
+                if (data != null && data != undefined && data != '') {
+
+                    localStorage._ProfileImage = data.UserProfileImage;
+                    $("#navUserPhoto").attr('src', localStorage._ProfileImage);
+                    window.location = url;
+
+                }
+
+            });
+        };
+
+        var setUrlParameter = function () {
+
+            localStorage._Token = token;
+            localStorage._Username = userName;
+            localStorage._UserType = userType;
+            localStorage._UserId = userId;
+            if (userType == "Player") {
+                getPlayerInfo();
+            }
+            else {
+                getCoachInfo();
+            }
+            // localStorage._RefreshToken = data.refresh_token;
+
+        }; setUrlParameter();
+
+
+      
+
+    }]);
+
+
+</script>
+
+

@@ -1,0 +1,581 @@
+﻿<style>
+    .reg-wiz-tab-panel {
+        min-height: 265px;
+    }
+</style>
+<div id="subOrgSetupWizardSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="subOrgSetupWizardSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Set up sub-organization</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-show="showSave" ng-click="saveOrgInfo()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                    </span>
+                    <span class="expandcompress" id="subOrgSetupWizardSliderCompExp" ng-click="subOrgSetupWizardSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="subOrgSetupWizardSliderCloseBtn" ng-click="subOrgSetupWizardSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="subOrgSetupWizardSliderBody" class="col-xs-12 popupSlideBody">
+            <!--<div class="clearfix">
+                <div id="orgInfoContent">
+                    <div class="row">
+                        <div class="err error-msg">
+                            <ul>
+                                <li ng-repeat="err in modelErrors">{{err}}</li>
+                            </ul>
+                        </div>
+                        <div class="alert alert-block alert-success okmsg">
+                            <span class="close" data-dismiss="alert">&times;</span>
+                            <p><strong><i class="ace-icon fa fa-check"></i>{{msgSuccess}}</strong></p>
+                        </div>
+                        <div class="col-xs-12 col-md-4 text-center ">
+                            <div class="row">
+                                <div class="profile-user-box-wrap col-xs-12 col-sm-6 col-md-12">
+                                    <span class="nTitle margin-bottom-15">Organization Logo</span>
+                                    <div class="clearfix  profile-user-box">
+                                        <div class="game-roster-team-pic" ng-style="{'background-color':_orgInfo.PrimaryColor}">
+                                            <div class="user-badge" ng-click="OpenOrgLogoUploadSlider()">
+                                                <img class="img-thumbnail my-cursor" ng-src="{{orgLogo2}}" data-toggle="modal" id="orgLogo" data-target="#orgLogoModal" />
+                                                <div class="hover-mask" data-toggle="modal" data-target="#myModal">
+                                                    <div class="u-disp">
+                                                        <div><img src="Content/assets/images/ppn/camera-icon.png"></div>
+                                                        <span class="upload-text">Edit</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="colorBandPos col-xs-12 col-sm-6 col-md-12" style="margin-top:35px;">
+                                    <span class="nTitle">Organization Brand Colors</span>
+                                    <div class="clearfix"></div>
+                                    <div class="col-xs-6 demo-section k-content">
+                                        <div class="box-col pull-right">
+                                            <input kendo-color-picker ng-model="_orgInfo.PrimaryColor" k-buttons="false" k-preview="false" k-input="false" />
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 demo-section k-content padding-left-0">
+                                        <div class="box-col pull-left">
+                                            <input kendo-color-picker ng-model="_orgInfo.SecondaryColor" k-buttons="false" k-preview="false" k-input="false" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                </div>
+                                <br /><br />
+                                <div class="col-xs-12 col-sm-12">
+                                    <div class="col-xs-12">
+                                        <span class="nTitle">Parent Organization <span style="color:red">*</span></span>
+                                    </div>
+                                    <div class="col-xs-12 info">
+                                        <select class="form-control" ng-options="t.Id as t.Value for t in _organizationSubOrgListModl.ParentablesList" ng-model="_orgInfo.ParentId"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-8 roster-bld-right pro-info-field">
+                            <div class="clearfix">
+                                <div class='col-xs-12'>
+                                    <span class="nTitle">Information</span>
+                                    <hr />
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12 ">
+                                            <label>Organization Name<span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" placeholder="Organization Name" ng-model="_orgInfo.OrganizationName" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Organization Type <span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <select class="form-control" ng-options="t.Id as t.Value for t in _organizationSubOrgListModl.OrgTypes" ng-model="_orgInfo.OrganizationTypeId"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden-xs clearfix"></div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Sport<span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <select class="form-control {{_orgInfo.OrganizationId>0?'dd-disabled':''}}" ng-options="d.Id as d.Value for d in _organizationSubOrgListModl.Sports"
+                                                    ng-model="_orgInfo.SportsId"
+                                                    ng-disabled="true" required></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Tax ID / Tax Code</label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.TaxID">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Governing Organization</label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.GoverningOrganization">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>League</label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.League">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class='col-xs-12'>
+                                    <hr />
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Address<span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.StreetAdderss" placeholder="Street Address/P.O Box" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6  form-group">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>&nbsp;</label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.StreetNumber" placeholder="Suit Apartment number">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden-xs clearfix"></div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>City<span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.City" placeholder="City" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Country<span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <select class="form-control" ng-options="d.Id as d.Value for d in _organizationSubOrgListModl.Countries" ng-model="_orgInfo.CountryId" ng-change="OnCountryChange(true)" required ng-disabled="isCountryDisabled"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden-xs clearfix"></div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>State/Province/Region</label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <select class="form-control" ng-options="d.Id as d.Value for d in _organizationSubOrgListModl.States" ng-model="_orgInfo.StateId"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Zip Code<span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.Zip" placeholder="Zip Code" required maxlength="5">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden-xs clearfix"></div>
+                                <div class="col-xs-12 col-sm-6 form-group ">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Phone Number<span style="color:red"></span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" ng-model="_orgInfo.PhoneNumber" placeholder="PhoneNumber" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 form-group">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Email<span style="color:red">*</span></label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.EmailAddress">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden-xs clearfix"></div>
+                                <div class="col-xs-12 col-sm-6  form-group">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Website</label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <input type="text" class="form-control" ng-model="_orgInfo.Website" placeholder="Website" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6  form-group">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <label>Timezone</label>
+                                        </div>
+                                        <div class="col-xs-12 info">
+                                            <select ng-model="_orgInfo.TimeZone" class="form-control"
+                                                    ng-options="t.Identifier as t.DisplayName for t in _organizationSubOrgListModl.TimezoneList">
+                                                <option value="">Select timezone..</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden-xs clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+
+
+            <!--wizard-->
+
+            <div class="clearfix">
+                <div class="reg-wiz-wrapper">
+                    <section class="reg-wiz-top-nav clearfix text-center" capsuleidattr='rwtTab'>
+                       
+                        <div class="rwtn-capsule text-center" id="rwtTab1">
+                            <div><i class="fa fa-fw fa-pencil notThisClass"></i></div>
+                            <div><span>Org Info </span></div>
+                        </div>
+                       <div class="rwtn-capsule text-center" id="rwtTab2">
+                            <div><i class="fa fa-fw fa-map-marker"></i></div>
+                            <div><span>Org Address</span></div>
+                        </div>
+                        <div class="rwtn-capsule text-center" id="rwtTab3">
+                            <div><i class="fa fa-fw fa-user" aria-hidden="true"></i></div>
+                            <div><span>Org Logo</span></div>
+                        </div>
+                        <!-- <div class="rwtn-capsule text-center" id="rwtTab4">
+                            <div><i class="fa fa-fw  fa-thumbs-up"></i></div>
+                            <div><span>Success</span></div>
+                        </div>-->
+                    </section>
+                    <section class="reg-wiz-body clearfix">
+                        <!--Org setup-->
+
+                       
+
+                        <div class="reg-wiz-tab-panel clearfix" id='rwtp1' style="display:block;">
+                            <div class="row">
+                                <div class="col-xs-12  roster-bld-right pro-info-field">
+                                    <div class="row">
+                                        <div class="err error-msg">
+                                            <ul>
+                                                <li ng-repeat="err in modelErrors">{{err}}</li>
+                                            </ul>
+                                        </div>
+                                        <div class="alert alert-block alert-success okmsg">
+                                            <span class="close" data-dismiss="alert">&times;</span>
+                                            <p><strong><i class="ace-icon fa fa-check"></i>{{msgSuccess}}</strong></p>
+                                        </div>
+
+                                        <div class="col-xs-12 roster-bld-right pro-info-field">
+                                            <div class="clearfix">
+
+
+                                                <div class="col-xs-12 col-sm-6 form-group ">
+                                                    <div class="row">
+                                                        <div class="col-xs-12 ">
+                                                            <label>Organization Name<span style="color:red">*</span></label>
+                                                        </div>
+                                                        <div class="col-xs-12 info">
+                                                            <input type="text" class="form-control" placeholder="Organization Name" ng-model="_orgInfo.OrganizationName" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 form-group">
+                                                    <div class="row">
+                                                        <div class="col-xs-12">
+                                                            <label>Organization Type <span style="color:red">*</span></label>
+                                                        </div>
+                                                        <div class="col-xs-12 info">
+                                                            <select class="form-control" ng-options="t.Id as t.Value for t in _organizationSubOrgListModl.OrgTypes" ng-model="_orgInfo.OrganizationTypeId"></select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="hidden-xs clearfix"></div>
+                                                <div class="col-xs-12 col-sm-6 form-group ">
+                                                    <div class="row">
+                                                        <div class="col-xs-12">
+                                                            <label>Sport<span style="color:red">*</span></label>
+                                                        </div>
+                                                        <div class="col-xs-12 info">
+                                                            <select class="form-control {{_orgInfo.OrganizationId>0?'dd-disabled':''}}" ng-options="d.Id as d.Value for d in _organizationSubOrgListModl.Sports"
+                                                                    ng-model="_orgInfo.SportsId"
+                                                                    ng-disabled="true" required></select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 form-group ">
+                                                    <div class="row">
+                                                        <div class="col-xs-12">
+                                                            <label>Tax ID / Tax Code</label>
+                                                        </div>
+                                                        <div class="col-xs-12 info">
+                                                            <input type="text" class="form-control" ng-model="_orgInfo.TaxID">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 form-group ">
+                                                    <div class="row">
+                                                        <div class="col-xs-12">
+                                                            <label>Governing Organization</label>
+                                                        </div>
+                                                        <div class="col-xs-12 info">
+                                                            <input type="text" class="form-control" ng-model="_orgInfo.GoverningOrganization">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 form-group ">
+                                                    <div class="row">
+                                                        <div class="col-xs-12">
+                                                            <label>League</label>
+                                                        </div>
+                                                        <div class="col-xs-12 info">
+                                                            <input type="text" class="form-control" ng-model="_orgInfo.League">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <section class="reg-wiz-footer">
+                                    <div class="reg-wiz-navigator clearfix">
+                                        <!--<a class="pull-left hover-link" href="javascript:void(0)" style="color:#4a4a4a !important;" ng-click="gotoHome()">skip</a>-->
+                                        <a class="pull-right hover-link" href="javascript:void(0)" id='nxt' ng-click="nextSubOrgWizardForm(1)">next</a>
+                                    </div>
+                                    <div class="reg-wiz-footer-nav"></div>
+                                </section>
+                            </div>
+                        </div>
+
+                        <div class="reg-wiz-tab-panel clearfix" id='rwtp2'>
+                            <div class="row">
+                                <div class="clearfix">
+                                    <div class="col-xs-12 col-sm-6 form-group ">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>Address<span style="color:red">*</span></label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <input type="text" class="form-control" ng-model="_orgInfo.StreetAdderss" placeholder="Street Address/P.O Box" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6  form-group">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>&nbsp;</label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <input type="text" class="form-control" ng-model="_orgInfo.StreetNumber" placeholder="Suit Apartment number">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="hidden-xs clearfix"></div>
+                                    <div class="col-xs-12 col-sm-6 form-group ">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>City<span style="color:red">*</span></label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <input type="text" class="form-control" ng-model="_orgInfo.City" placeholder="City" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 form-group ">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>Country<span style="color:red">*</span></label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <select class="form-control" ng-options="d.Id as d.Value for d in _organizationSubOrgListModl.Countries" ng-model="_orgInfo.CountryId" ng-change="OnCountryChange(true)" required ng-disabled="isCountryDisabled"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="hidden-xs clearfix"></div>
+                                    <div class="col-xs-12 col-sm-6 form-group ">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>State/Province/Region</label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <select class="form-control" ng-options="d.Id as d.Value for d in _organizationSubOrgListModl.States" ng-model="_orgInfo.StateId"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 form-group ">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>Zip Code<span style="color:red">*</span></label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <input type="text" class="form-control" ng-model="_orgInfo.Zip" placeholder="Zip Code" required maxlength="5">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="hidden-xs clearfix"></div>
+                                    <div class="col-xs-12 col-sm-6 form-group ">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>Phone Number<span style="color:red"></span></label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <input type="text" kendo-masked-text-box k-mask="'000-000-0000'" class="form-control" ng-model="_orgInfo.PhoneNumber" placeholder="PhoneNumber" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 form-group">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>Email<span style="color:red">*</span></label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <input type="text" class="form-control" ng-model="_orgInfo.EmailAddress">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="hidden-xs clearfix"></div>
+                                    <div class="col-xs-12 col-sm-6  form-group">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>Website</label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <input type="text" class="form-control" ng-model="_orgInfo.Website" placeholder="Website" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6  form-group">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <label>Timezone</label>
+                                            </div>
+                                            <div class="col-xs-12 info">
+                                                <select ng-model="_orgInfo.TimeZone" class="form-control"
+                                                        ng-options="t.Identifier as t.DisplayName for t in _organizationSubOrgListModl.TimezoneList">
+                                                    <option value="">Select timezone..</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <section class="reg-wiz-footer">
+                                    <div class="reg-wiz-navigator clearfix">
+                                        <!--                                        <a class="pull-left hover-link" href=" javascript:void(0)" style="color:#4a4a4a !important;" id='prv' ng-click="prevSubOrgWizardForm()">back</a>-->
+                                        <!--<a class="pull-left hover-link" href="javascript:void(0)" style="color:#4a4a4a !important;" ng-click="gotoHome()">skip</a>-->
+                                        <a class="pull-left hover-link" href=" javascript:void(0)"  id='prv' ng-click="prevSubOrgWizardForm()">back</a>
+                                        <a class="pull-right hover-link" href="javascript:void(0)" id='nxt' ng-click="nextSubOrgWizardForm(2)">next</a>
+                                    </div>
+                                    <div class="reg-wiz-footer-nav"></div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="reg-wiz-tab-panel clearfix" id='rwtp3'>
+                            <div class="row">
+                                <div class="profile-user-box-wrap col-xs-12 col-sm-6">
+                                    <!--<span class="nTitle margin-bottom-15">Organization Logo</span>-->
+                                    <div class="clearfix  profile-user-box">
+                                        <div class="game-roster-team-pic" ng-style="{'background-color':_orgInfo.PrimaryColor}">
+                                            <div class="user-badge" ng-click="OpenOrgLogoUploadSlider()" style="position: static; padding-top: 25px;">
+                                                <img class="img-thumbnail my-cursor" ng-show="orgLogo2" ng-src="{{orgLogo2}}" data-toggle="modal" id="orgLogo" data-target="#orgLogoModal" style="width:125px;" />
+                                                <div class="hover-mask" data-toggle="modal" data-target="#myModal">
+                                                    <div class="u-disp" style="padding-top:65px">
+                                                        <div><img src="Content/assets/images/ppn/camera-icon.png"></div>
+                                                        <span class="upload-text">Edit</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="colorBandPos col-xs-12 col-sm-6" style="margin-top:35px;">
+                                    <div class="row">
+                                        <div class="col-xs-12 margin-bottom-15">
+                                            <div>
+                                                <label>Parent Organization <span style="color:red">*</span></label>
+                                            </div>
+                                            <div>
+                                                <select class="form-control" ng-options="t.Id as t.Value for t in _organizationSubOrgListModl.ParentablesList" ng-model="_orgInfo.ParentId"></select>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-6 demo-section k-content">
+                                            <div>
+                                                <input kendo-color-picker ng-model="_orgInfo.PrimaryColor" k-buttons="false" k-preview="false" k-input="false" />
+                                            </div>
+                                            <label class="fs-12">Primary color</label>
+                                        </div>
+                                        <div class="col-xs-6 demo-section k-content padding-left-0">
+                                            <div>
+                                                <input kendo-color-picker ng-model="_orgInfo.SecondaryColor" k-buttons="false" k-preview="false" k-input="false" />
+                                            </div>
+                                            <label class="fs-12">Secondary color</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <section class="reg-wiz-footer">
+                                    <div class="reg-wiz-navigator clearfix">
+                                        <a class="pull-left hover-link" href=" javascript:void(0)"  id='prv' ng-click="prevSubOrgWizardForm()">back</a>
+                                        <a class="pull-right hover-link" href=" javascript:void(0)" id='nxt' ng-click="saveOrgInfo()">Save</a>
+                                    </div>
+                                    <div class="reg-wiz-footer-nav"></div>
+                                </section>
+                            </div>
+
+                        </div>
+
+                        
+                    </section>
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+        <div class="col-xs-12 addProgramFoot"></div>
+    </div>
+</div>

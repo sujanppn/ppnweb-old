@@ -1,0 +1,284 @@
+﻿<link href="WebContent/assets/css/login.css" rel="stylesheet">
+<style>
+    html, body, #login-page {
+        height: 100%;
+    }
+
+    body {
+        padding-top: 0px !important;
+    }
+
+    .reg-date-wrapper input {
+        border: none;
+        width: 100%;
+    }
+
+    .errorMsg {
+        display: block;
+        padding: 20px;
+        background: rgb(249, 27, 27);
+        color: #FFF !important;
+        border-radius: 7px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        width: 96%;
+    }
+
+    .no-padding {
+        padding: 0;
+    }
+
+    .front-register {
+        min-height: 588px;
+        background-size: cover;
+        position: relative;
+    }
+
+    .btn .caret {
+        margin-left: 0;
+        float: right;
+        margin-top: 8px;
+    }
+
+    .datepicker.ng-invalid > form > .btn-group {
+        border: 1px solid red;
+        border-radius: 5px;
+    }
+
+    .datepicker .selectedval a {
+        font-weight: 600;
+        font-size: 1.1em;
+    }
+
+    .date-btn-wrapper > .date-btn-group:first-of-type > button {
+        border-radius: 4px 0 0 4px;
+    }
+
+    .date-btn-wrapper > .date-btn-group:last-of-type > button {
+        border-radius: 5px !important;
+        border: 1px solid #505050;
+    }
+
+    .date-btn-wrapper > .date-btn-group:nth-of-type(2) .dropdown-menu, .date-btn-wrapper > .date-btn-group:nth-of-type(3) .dropdown-menu {
+        height: 325px;
+        overflow-y: scroll;
+    }
+
+    .cust-date-controls .btn.btn-default.dropdown-toggle span:first-child {
+        float: left;
+    }
+
+    /*New Style*/
+    #about, .reg-section-wrapper {
+        padding: 60px 0;
+    }
+
+    .reg-wrapper {
+        padding: 20px 0;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.7);
+    }
+
+    .front-register:before {
+        content: "";
+        height: 100%;
+        width: 100%;
+        background: rgba(0,0,0,.62);
+        position: absolute;
+    }
+
+    .reg-div1-register-type {
+        background: rgb(255, 255, 255);
+        border-radius: 10px;
+        padding-top: 50px;
+    }
+
+        .reg-div1-register-type .nTitle {
+            color: #272727;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .reg-div1-register-type span.reg-btn, .btn-save {
+            border-radius: 30px;
+        }
+
+    .best-browser {
+        color: #fff;
+        padding: 10px;
+        border-top: none;
+    }
+
+    .registerpage.form-horizontal .control-label, #DisableDivTwo label {
+        color: #353535 !important;
+    }
+
+    .reg-wrapper .form-control {
+        border: 1px solid #505050;
+    }
+
+    @media screen and (max-width:767px) {
+        .reg-wrapper {
+            height: 231px !important;
+        }
+    }
+
+    @media screen and (max-width:480px) {
+        .reg-div1-register-type span.reg-btn, .btn-save {
+            margin-bottom: 10px;
+        }
+        .registerpage.form-horizontal .control-label {
+            text-align: center;
+        }
+    }
+</style>
+<div>
+    <section class="front-register" ng-cloak>
+        <div class="container">
+            <div class="row">
+                <div id="register2">
+                    <div class="container-wrapper">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <img ng-src="{{_OrgLogo}}" class="img-responsive" style="margin: auto; width: 78px;" />
+
+                                </div>
+                                <div class="col-xs-12">
+                                   
+                                    <div>
+                                        <div class="reg-widget clearfix">
+
+                                            <!-- Form2 -->
+                                            <div class="pull-left reg-div reg-div2 text-left">
+                                                <div>
+                                                    <div class="col-xs-12 col-sm-8 col-sm-offset-2  pro-info-field">
+
+                                                        <div class="row">
+                                                            <div class="col-md-6 form-group">
+                                                                <label class="control-label">User Name <span class="text-danger">*</span></label>
+                                                                <div class="top5"><input type="text" class="form-control" placeholder="User Name" required ng-model="_unverifiedPlayerModel.UserName" readonly></div>
+                                                            </div>
+                                                            <div class="col-md-6 form-group">
+                                                                <label class="control-label">Email <span class="text-danger">*</span></label>
+                                                                <div class="top5"><input type="email" class="form-control" placeholder="andrew@creative-tim.com" required ng-model="_unverifiedPlayerModel.Email"></div>
+                                                            </div>
+                                                            <div class="col-md-6 form-group">
+                                                                <label class="control-label">New Password <span class="text-danger">*</span></label>
+                                                                <div class="top5"><input type="password" class="form-control" placeholder="eg. xlkaf7&" required id="password" ng-model="_unverifiedPlayerModel.Password"></div>
+                                                            </div>
+                                                            <div class="col-md-6 form-group">
+                                                                <label class="control-label">Confirm New Password <span class="text-danger">*</span></label>
+                                                                <div class="top5"><input type="password" class="form-control" placeholder="eg. xlkaf7&" required id="confirm_password" ng-model="_unverifiedPlayerModel.ConfirmPassword"></div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+
+                                                            <div class="col-md-6 form-group">
+                                                                <label for="fname">First Name <span class="text-danger">*</span></label>
+                                                                <input type="text" class="form-control" placeholder="First Name" ng-model="_unverifiedPlayerModel.FirstName" id="FirstName">
+                                                            </div>
+                                                            <div class="col-md-6 form-group">
+                                                                <label for="lname">Last Name <span style="color:red">*</span></label>
+                                                                <input type="text" class="form-control" placeholder="Last Name" ng-model="_unverifiedPlayerModel.LastName" id="LastName">
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6 form-group" id="dob">
+                                                                <label>Date of Birth (MM/DD/YYYY)<span style="color:red">*</span></label>
+                                                                <div class="controls cust-date-controls">
+                                                                    <div customdatepicker ng-model="_unverifiedPlayerModel.DateOfBirth" min-date="-75" max-date="maxDobDate"></div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6 form-group">
+                                                                <div class="row">
+                                                                    <div class="col-xs-4 col-md-3"><label>Gender</label></div>
+                                                                    <div class="col-xs-12">
+                                                                        <input id="ml" type="radio" ng-model="_unverifiedPlayerModel.Gender" value="M" name="gender" /> <label for="ml" style="margin-right:15px;">Male</label>
+                                                                        <input id="fml" type="radio" ng-model="_unverifiedPlayerModel.Gender" value="F" name="gender" /> <label for="fml">Female</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6 form-group">
+                                                                <label>Sport</label>
+                                                                <select ng-model="_unverifiedPlayerModel.SportsId" class="form-control" ng-options="d.Id as d.Value for d in _sportsList"  ng-disabled="sportDisabled"></select>
+                                                            </div>
+                                                            <!--<div class="col-md-6 form-group">
+                                                                <label>Email</label>
+                                                                <input type="text" class="form-control" placeholder="Email" ng-model="_unverifiedPlayerModel.Email" ng-disabled="true" id="Email">
+                                                            </div>-->
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-xs-12 col-md-6">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12">
+                                                                        <div class="row">
+                                                                            <div class="col-xs-12 col-md-6">
+                                                                                <div class="row">
+                                                                                    <div class="col-sm-12">
+                                                                                        <label>Height <span style="color:red">*</span></label>
+                                                                                    </div>
+                                                                                    <div class="col-sm-6 padding-right-0 text-center padding-right-sm-control">
+                                                                                        <input class="form-control" kendo-numeric-text-box k-min="4" k-max="7" ng-model="_unverifiedPlayerModel.HeightFeet" k-format="'#.'" style="width: 100%;" ng-blur="calculateBmi()">
+                                                                                        <label>FT <span style="color:red">*</span></label>
+                                                                                    </div>
+                                                                                    <div class="col-sm-6  padding-right-0 text-center padding-right-sm-control">
+                                                                                        <input class="form-control" kendo-numeric-text-box k-max="11" ng-model="_unverifiedPlayerModel.HeightInch" k-format="'#.'" ng-blur="calculateBmi()" style="width:100%; " />
+                                                                                        <label>IN <span style="color:red">*</span></label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-xs-12 col-md-3 col-md-offset-1 padding-right-0 padding-right-sm-control">
+                                                                                <div class="row">
+                                                                                    <div class="col-xs-12">
+                                                                                        <label>Weight <span style="color:red">*</span></label>
+                                                                                    </div>
+                                                                                    <div class="col-xs-12  text-center">
+                                                                                        <input class="form-control" ng-model="_unverifiedPlayerModel.Weight" ng-blur="calculateBmi()" />
+                                                                                        <label>lbs</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-md-6 form-group" id="HighSchoolGraduationId">
+                                                                <label>Graduation Year</label>
+                                                                <input class="form-control" ng-model="_unverifiedPlayerModel.HighSchoolGraduation" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="clearfix"></div>
+                                                        <div class="">
+                                                            <div class="clearfix"></div>
+                                                            <div>
+                                                                <button class="btn btn-save" ng-click="savePlayerInfo()">Save</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        
+                                        </div>
+                                        <div class="reg-control clearfix">
+                                            <div class="reg-prev" style="display:none;" id="backBtn"><i class="fa fa-step-backward"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                       
+                                <div class="clearfix"></div>
+
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- /.row -->
+        </div> <!-- /.container -->
+    </section>
+</div>

@@ -1,0 +1,70 @@
+﻿<!--User status slider-->
+
+<style>
+    .modal, .modal-backdrop {
+        position: absolute !important;
+    }
+</style>
+
+
+
+<div id="userStatusSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar" id="userStatusSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Edit User Status</div>
+                <div class="pull-right">
+                    <span class="save-edit" ng-click="_updateUserStatus()">
+                        <i class="fa fa-floppy-o pull-left"></i><span>save</span>
+                    </span>
+                    <span class="expandcompress" id="userStatusSliderCompExp" ng-click="userStatusSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>
+                    <span class="callSlide" id="userStatusSliderCloseBtn" ng-click="userStatusSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="userStatusSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+            <div class="clearfix">
+                <div class="col-xs-12 form-group">
+                    <div class="nTitle"> <i class="fa fa-fw fa-user margin-0"></i>{{userStatusModel.PlayerName}}</div>
+                </div>
+                <div class="col-xs-12">
+                    <label>User Status</label>
+                    <select class="form-control" ng-options="s.Id as s.Value for s in userStatusLookup" ng-model="userStatusModel.UserStatusId">
+                        <option value="">Select user status..</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal fade" id="dialog_confirm_map" tabindex="-1" role="dialog" aria-labelledby="dialog_confirm_mapLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="myModalLabel">Confirm !</h4>
+                        </div>
+                        <div class="modal-body">
+                            <p>This will add fee into your monthly invoice.</p>
+                            <p> Do you want to continue?</p>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                            <a class="btn btn-success" ng-click="confirmOk()" style="background: #3E94C9; border-color: #3E94C9;">OK</a>
+                        </div>
+
+                    </div>
+                    <!-- /.modal-content -->
+                </div>
+                <!-- /.modal-dialog -->
+            </div>
+            <!-- /.modal -->
+
+        </div>
+        <div class="col-xs-12 userStatusSliderFoot"></div>
+    </div>
+</div>

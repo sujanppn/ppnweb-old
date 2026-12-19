@@ -1,0 +1,338 @@
+﻿@model string
+@using System.Web.Configuration
+
+@{
+    var weburl = WebConfigurationManager.AppSettings["WebURL"].ToString();
+}
+<link href="@weburl/Content/assets/css/bootstrap.min.css" rel="stylesheet" />
+<link href="@weburl/Content/assets/kendo_new_new/kendo.common-material.min.css" rel="stylesheet" />
+<style>
+    * {
+        padding: 0px;
+        margin: 0px;
+    }
+
+    .margin-top-10 {
+        margin-top: 10px !important;
+    }
+
+    .margin-bottom-10 {
+        margin-bottom: 10px !important;
+    }
+
+    #TryOutDetailsReports #TryOutDetailsReportsTitleBar .info {
+        background: #0b9dda;
+        color: #fff !important;
+        /* height: 25px; */
+        margin: 5px 0;
+        padding: 2px 8px;
+        font-size: 13px;
+        border-radius: 4px;
+    }
+
+        #TryOutDetailsReports #TryOutDetailsReportsTitleBar .info:hover {
+            background: #0c93cc;
+            text-decoration: none !important;
+        }
+
+    #TryOutDetailsReports .popUpTitleBar .info i.fa.fa-file-pdf-o {
+        font-size: 13px !important;
+        line-height: 20px;
+        margin: 0;
+    }
+
+    #TryOutDetailsReportsBody {
+        padding: 15px;
+    }
+
+    .ReportDetailsHeader {
+        /*text-align: center;
+        margin: auto;*/
+        padding-bottom: 10px;
+    }
+
+    .ReportDetailsHeaderRight {
+        text-align: right;
+        padding-top:15px;
+    }
+
+    .ReportEventTitle {
+        display: inherit;
+        font-size: 20px;
+        text-transform: capitalize;
+        letter-spacing: 1px;
+    }
+
+    .ReportEventDate {
+        font-size: 20px;
+    }
+
+    .PlayerInfoLeft {
+        /* float: left;
+        width: 25%;*/
+        text-align: center;
+        padding-top: 30px;
+    }
+
+    .PlayerInfoRight {
+        /*float: left;
+        width: 75%;*/
+    }
+
+        .PlayerInfoRight .profile-general-info ul li {
+            float: left;
+            width: 48%;
+            line-height: 14px;
+            display: inline-block;
+            min-height: 43px;
+        }
+
+            .PlayerInfoRight .profile-general-info ul li:nth-child(2n+1) {
+                /*width: 45%;*/
+                margin-right: 10px;
+            }
+
+    .profile-general-info ul li .labelTagPC {
+        margin-bottom: 3px;
+    }
+
+    .profile-general-info ul li .labelTagPC, .profile-general-info ul li span {
+        width: 100% !important;
+    }
+
+    .PlayerActivitiesSection {
+        float: left;
+        width: 100%;
+    }
+
+        .PlayerActivitiesSection h4 {
+            text-align: center;
+            background: #eaeaea;
+            padding: 10px 0;
+            margin-top: 0;
+        }
+
+        .PlayerActivitiesSection .table tbody td span {
+            display: block;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+            .PlayerActivitiesSection .table tbody td span:last-child {
+                border-bottom: none;
+            }
+
+        .PlayerActivitiesSection .table > tbody > tr > td {
+            padding: 0 !important;
+            text-align: center;
+        }
+
+    .PlayerCoachSummarySection {
+        float: left;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+        .PlayerCoachSummarySection .form-control {
+            background-color: #f7f7f7 !important;
+            border: 1px solid #f7f7f7 !important;
+        }
+
+    #TryoutDetailReportPdf {
+        /*width:210mm;*/
+        margin: auto;
+        font-size: 10pt !important;
+        line-height: 1.2;
+    }
+
+    .PlayerInfoSection {
+        /*display: inline-block;*/
+        background: #f1f1f1;
+        padding: 10px 10px 0 10px;
+        margin-bottom: 10px;
+    }
+
+        .PlayerInfoSection h4 {
+            font-size: 20px;
+            /*text-transform: uppercase;*/
+            /*letter-spacing: 1px;*/
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+    .PlayerInfoLeft img {
+        border-radius: 100% !important;
+    }
+
+    .PlayerCoachSummarySection label {
+        background: #949494;
+        width: 100%;
+        padding: 10px;
+        margin: 0;
+        color: #fff !important;
+    }
+
+    .profile-general-info ul li .labelTagPC {
+        width: 42%;
+        /*font-size: 10px;*/
+    }
+
+    .table > thead > tr > th {
+        text-align: center;
+        background: #f5f5f5;
+    }
+
+    .PlayerActivitiesSection .table th {
+        text-align: center;
+    }
+
+    .PlayerActivitiesSection .table thead tr:last-child {
+        font-size: 11px;
+    }
+
+    .table > thead > tr > th > span {
+        font-weight: normal;
+    }
+
+    .table-bordered > thead > tr > td, .table-bordered > thead > tr > th {
+        border-bottom-width: 1px;
+    }
+
+    .fullForm {
+        float: right;
+        margin-top: 5px;
+    }
+
+        .fullForm li {
+            display: inline-block;
+            margin-left: 8px;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+    .graph-chart {
+        float: left;
+        margin-right: 20px;
+        margin-bottom: 30px;
+    }
+
+    div#evaluationChartWrap {
+        float: left;
+        width: 100%;
+    }
+
+    /* New*/
+    .activitiesTableHeader {
+        text-align: center;
+        border: 1px solid;
+        display: inline-block;
+        width: 100%;
+    }
+
+        .activitiesTableHeader li.col-sm-4 {
+            /* padding: 10px 0; */
+            border: 1px solid;
+            padding: 0;
+        }
+
+            .activitiesTableHeader li.col-sm-4:last-child {
+                /*border-right:none;*/
+            }
+
+    .heading1.col-sm-12 {
+        padding: 10px 0;
+        border-bottom: 1px solid;
+        background: #f5f5f5;
+    }
+
+    .th2.col-sm-3, .th2.col-sm-6 {
+        padding: 0;
+        font-size: 11px;
+        /*width:33.33333333%;*/
+    }
+
+    .activitiesTable {
+        padding: 0;
+        border: 1px solid;
+        text-align: center;
+        width: 33.33333333%;
+        float: left;
+    }
+
+    .main-heading, .sub-heading {
+        background: #f5f5f5;
+    }
+
+    .main-heading {
+        padding: 16px 10px;
+        height: 50px;
+    }
+
+    .sub-heading {
+        border-top: 1px solid;
+        border-bottom: 1px solid;
+        height: 55px;
+        padding: 10px;
+        display: table;
+        width: 100%;
+        vertical-align: middle;
+    }
+
+        .sub-heading b {
+            vertical-align: middle;
+            display: table-cell;
+        }
+
+    .tbody {
+        padding: 0;
+        border: 1px solid;
+        width: 25%;
+        float: left;
+    }
+
+        .tbody.col-sm-6 {
+            width: 50%;
+            float: left;
+        }
+
+    .itemMeasurementType .tbody .td span, .itemMeasurementType2 .tbody .td span, .itemMeasurementType3 .tbody .td span {
+        display: block;
+        padding: 10px 0;
+    }
+    .numberCircle {
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        padding: 3px !important;
+        background: #fff;
+        /* border: 2px solid #ddd; */
+        color: #FFF;
+        text-align: center;
+        font-size: 12px;
+        margin:auto;
+    }
+
+    .organizatoinRatingListColor {
+        display: inline-block;
+        width: 100%;
+        padding: 10px;
+        background: #eaeaea;
+    }
+
+        .organizatoinRatingListColor em {
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .organizatoinRatingListColor ul li strong {
+            display: inline-block;
+            margin-right: 8px;
+            width: 10px;
+            height: 10px;
+        }
+
+
+</style>
+<br/>
+@Html.Raw(Model)
+

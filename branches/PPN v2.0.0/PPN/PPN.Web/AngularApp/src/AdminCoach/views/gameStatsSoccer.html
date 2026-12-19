@@ -1,0 +1,435 @@
+﻿
+<div ng-controller="GameStatsSoccerCtrl">
+
+    <!--SoccerGameStats-->
+    <div id="GameStat" class="popupSlide" style="display:none;margin-right:0px !important">
+        <div class="row">
+            <div class="col-xs-12 popUpTitleBar" id="GameStatTitleBar">
+                <div class="row">
+                    <div class="pull-left">Game Stat (<span>{{GameTitle}}</span>)</div>
+                    <div class="pull-right">
+
+                        <span class="save-edit" ng-click="SavePlayerGameStat()" ng-show="LineUpPlayerList != null && LineUpPlayerList.length>0">
+                            <i class="fa fa-floppy-o pull-left"></i><span>Save</span>
+                        </span>
+
+                        <span class="expandcompress" id="GameStatCompExp" ng-click="GameStatCompExp()">
+                            <i class="fa fa-expand"></i>
+                        </span>
+                        <span class="callSlide" id="GameStatCloseBtn" ng-click="GameStatCloseBtn()">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+            <div id="GameStatBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+                <div class="row">
+
+                    <div class="main-content pro-info-field noPadding" ng-cloak id="game_content">
+
+                        <div class="baseballGameStatControllerClass">
+
+                            <!--<div class="top-bar-game-stat clearfix">
+                                <div class="col-xs-12">
+                                    <div class="row">
+                                        <div class="col-xs-12 form-group">
+                                            <div class="row">
+                                                <div class="col-xs-5 time-location-wrapper">
+                                                    <div class="game-title-mini">{{GameTitle}} </div>
+                                                    <div class="clearfix"><i class="fa fa-globe fa-fw"></i> <span>{{GameStat.EventDate | date: 'MMMM d, y h:mm:ss a'}}</span></div>
+                                                    <div class="addboxpage clearfix">
+                                                        <i class="fa fa-map-marker fa-fw"></i><span> {{GameStat.Location}}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-7">
+                                                    <ul class="game-score">
+                                                        <li class="teamname">{{GameStat.SeasonTeamName}}</li>
+                                                        <li class="score-card"><span class="pull-left margin-left-15">{{GameStat.TeamScore}}</span>-<span class="pull-right margin-right-15">{{GameStat.OpponentScore}}</span></li>
+                                                        <li class="teamname">{{GameStat.OpponentTeamName}}</li>
+                                                        <li class="scoretowin" ng-if="GameStat.ShortNotes">({{GameStat.ShortNotes}})</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-xs-12">
+                                            <div class="row">
+                                                <div class="col-xs-5">
+                                                    <div class="clearfix">
+                                                        <div class="user-badge clearfix">
+                                                            <div class="logoname">
+                                                                <img class="img-thumbnail img-responsive" ng-src="{{GameStat.TeamImage}}" id="teamLogo" />
+                                                            </div>
+                                                            <div class="pull-left game-team-info">
+                                                                <div class="">
+                                                                    {{GameStat.SeasonTeamName}}
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div>
+                                                                    <a href="" ng-click="changeLineUp()" class="hover-link">Change LineUp</a>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4 gameStatTitle-wrapper"><span class="gameStat-title">PLAYER GAME STATISTICS</span></div>
+                                                <div class="col-xs-3 text-right game-stat-btn-wrapper">
+                                                    <button type="button" class="btn btn-save" ng-click="setTeamScoreOpenSlider()">Add / Edit Game Score</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>-->
+
+                            <!--new section-->
+
+                            <div class="col-xs-12 game-stat-top-sec">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4 col-sm-push-4 text-center" style=" top: -20px;">
+                                        <div class="nTitle">PLAYER GAME STATISTICS</div>
+                                        <div><span class="scoretowin info" ng-if="GameStat.ShortNotes">({{GameStat.ShortNotes}})</span></div>
+
+                                        <a href="" ng-click="changeLineUp()" class="hover-link">Change LineUp</a>
+                                    </div>
+                                    <div class="col-xs-6 col-sm-4 col-sm-pull-4">
+                                        <div class="game-stat-team-name"><span title="{{GameStat.SeasonTeamName}}">{{GameStat.SeasonTeamName}}</span>    <span class="game-stat-team-score">{{GameStat.TeamScore}}</span></div>
+                                    </div>
+                                    <div class="col-xs-6 col-sm-4">
+                                        <div class="game-stat-team-name pull-right gstn-second">
+
+                                            <!--<span title="{{GameStat.Opponent}}">{{GameStat.Opponent}}</span>-->
+                                            <span title="{{GameStat.Opponent}}">{{GameStat.OpponentTeamName}}</span>
+
+                                            <span class="game-stat-team-score">{{GameStat.OpponentScore}}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="clearfix"></div>
+
+                                    <div class="col-xs-12 game-stat-top-sec-footer">
+                                        <div class="row">
+                                            <div class="col-xs-6 info">
+                                                <!--<div class="game-title-mini">{{GameTitle}} </div>-->
+                                                <div class="clearfix"><i class="fa fa-globe fa-fw"></i> <span>{{GameStat.EventDate | date: 'MMMM d, y h:mm:ss a'}}</span></div>
+                                                <div class="addboxpage clearfix">
+                                                    <i class="fa fa-map-marker fa-fw"></i><span> {{GameStat.Location}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6 text-right game-stat-btn-wrapper">
+                                                <button type="button" class="btn btn-save" ng-click="setTeamScoreOpenSlider()">Add / Edit Game Score</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="clearfix">
+                                            <div class="checkboxalign">
+                                                <div class="col-xs-12 player-gameStat-wrapper">
+                                                    <div class="row">
+                                                        <div class="col-sm-3 col-xs-4 padding-left-0">
+                                                            <div class="clearfix">
+                                                                <div class="playerEvalPlayerDetail">
+                                                                    <div class="col-xs-12">
+                                                                        <div class="row search-wrap">
+                                                                            <div class="search-all input-group pro-info-field" style="width:100%">
+                                                                                <input class="form-control" type="text" placeholder="Player Name" ng-model="searchPlayers" style="width:100% !important;border-radius:4px 4px 0px 0px !important;" />
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xs-12">
+                                                                        <div class="row">
+                                                                            <ul id="listScroll">
+                                                                                <li class="clearfix no-hover-effect">
+                                                                                    <div class="gameStat-teamImg">
+                                                                                        &nbsp;
+                                                                                    </div>
+                                                                                    <div class="gameStat-playername-title">Player Name</div>
+                                                                                    <div class="gameStat-playerpose-title">Pos.</div>
+                                                                                </li>
+                                                                                <div class="clearfix"></div>
+
+                                                                                <li class="clearfix pl-list" ng-repeat="p in LineUpPlayerList | filter:searchPlayers track by $index" ng-click="getPlayerData(p, $event)" id="gameStat-{{p.PlayerId}}">
+
+                                                                                    <div class="clearfix">
+                                                                                        <div class="gameStat-teamImg">
+                                                                                            <div ng-if="p.UserProfileImage==='' "><img class="img-max" ng-src="{{dummyUserPhotoD}}" /></div>
+                                                                                            <div ng-if="p.UserProfileImage!=='' "><img class="img-max" ng-src="{{p.UserProfileImage}}" /></div>
+                                                                                        </div>
+                                                                                        <!--<div class="gameStat-playername">{{p.UserFullName}}</div>-->
+                                                                                        <div class="gameStat-playername"><span>#</span><span>{{p.JerseyNumber}}</span><span>&nbsp;&nbsp;&nbsp;</span> {{p.UserFullName}}</div>
+                                                                                        <div class="gameStat-playerpose">{{p.PositionName}}</div>
+                                                                                    </div>
+
+                                                                                </li>
+
+                                                                            </ul>
+
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-sm-9 col-xs-8  pro-info-field" ng-show="LineUpPlayerList != null && LineUpPlayerList.length>0">
+                                                            <div class="row">
+                                                                <div class="stat-user clearfix">
+                                                                    <img class="img-max" ng-src="{{UserProfileImageSelected}}" />
+                                                                    <span style="font-weight:300; font-size:16px; padding-top:13px;">
+                                                                        <span ng-if="PlayerInfo.JerseyNumber">  <span>#</span> <span>{{PlayerInfo.JerseyNumber}}</span></span> <span>{{PlayerInfo.PName}}</span> <span ng-if="PlayerInfo.PositionName"><span style="display:inline-block; padding-left:20px;">(</span> <span>{{PlayerInfo.PositionName}}</span><span>)</span></span>
+                                                                    </span>
+                                                                </div>
+
+                                                                <!--Common fields-->
+                                                                <div class="col-xs-12 gameStat-wrapper">
+                                                                    <div class="row">
+                                                                        <div class="col-xs-12 gameStat-Title-label padding-left-right-0">PLAYER</div>
+                                                                        <div class="col-xs-12 thisTab">
+                                                                            <div class="row">
+                                                                                <div class="gameStat-div">
+                                                                                    <label>MINUTES PLAYED</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="120" ng-model="GameStatistic.MinutesPlayed" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>GOALS</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.Goals" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>ASSISTS</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.Assists" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>PENALTY MISSED</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="10" ng-model="GameStatistic.PenaltyMissed" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>YELLOW CARDS</label>
+                                                                                    <div class="modifiedNB" style="display:inline-block;text-align:right">
+                                                                                        <!--<input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="5" ng-model="GameStatistic.YellowCards" />-->
+                                                                                        <button ng-click="toggleYellowCards()" class="soccer-cards" ng-class="{yellow:y.state}" ng-repeat="y in yellowCards"></button>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>RED CARDS</label>
+                                                                                    <div class="modifiedNB" style="display:inline-block;text-align:right">
+                                                                                        <!--<input kendo-numeric-text-box k-min="0" k-max="1" k-format="'#'" ng-model="GameStatistic.RedCards" />-->
+                                                                                        <button ng-click="toggleRedCards()" class="soccer-cards" ng-class="{red:r.state}" ng-repeat="r in redCards"></button>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-xs-12 thisTab" style="margin-top:10px;">
+                                                                            <div class="row">
+                                                                                <div class="gameStat-div">
+                                                                                    <label>TOTAL SHOTS</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.Shots" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>SHOTS ON GOAL</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.ShotsOnGoal" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>TACKLES</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.Tackles" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>FOULS COMMITTED</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.FoulsCommitted" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>FOULS SUFFERED</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.FoulsSuffered" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>OWN GOAL</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.OwnGoal" />
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-xs-12 thisTab" style="margin-top:10px;">
+                                                                            <div class="row">
+                                                                                <div class="gameStat-div">
+                                                                                    <label>GAME STARTED</label>
+                                                                                    <div class="modifiedNB" style="width:122px;display:inline-block;text-align:right">
+                                                                                        <div class="btn-group ng-pristine ng-untouched ng-valid" bs-radio-group data-toggle="buttons">
+                                                                                            <label class="btn btn-default">
+                                                                                                <input type="radio" class="btn btn-default" value="true" bs-radio ng-model="GameStatistic.GameStarted">YES
+                                                                                            </label>
+                                                                                            <label class="btn btn-default">
+                                                                                                <input type="radio" class="btn btn-default" value="false" bs-radio ng-model="GameStatistic.GameStarted">NO
+                                                                                            </label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <!--For GK-->
+                                                                <div class="col-xs-12 gameStat-wrapper" ng-show="_selectedPlayer.PositionName=='Goal Keeper'">
+                                                                    <div class="row">
+                                                                        <div class="col-xs-12 gameStat-Title-label padding-left-right-0">GOAL KEEPING</div>
+                                                                        <div class="col-xs-12 thisTab">
+                                                                            <div class="row">
+                                                                                <div class="gameStat-div">
+                                                                                    <label>GOAL SAVES</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.GoalSaves" ng-change="calculateSavePercentage()" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>PENALTY SAVES</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.PenaltySaves" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div">
+                                                                                    <label>OPPONENT SHOTS ON GOAL</label>
+                                                                                    <div class="modifiedNB" style="width:140px;display:inline-block;text-align:right">
+                                                                                        <input kendo-numeric-text-box k-min="0" k-format="'#'" k-max="100" ng-model="GameStatistic.OpponentShotsOnGoal" ng-change="calculateSavePercentage()" />
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="gameStat-div" style="margin-left:10px;">
+                                                                                    <label>SAVE PERCENT</label>
+                                                                                    <div class="modifiedNB" style="display:inline-block;text-align:right;padding-top:5px;">
+                                                                                        <span>{{GameStatistic.SavePercentage}}</span>
+                                                                                        <span ng-show="GameStatistic.SavePercentage || GameStatistic.SavePercentage == 0">%</span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <!--Stats table-->
+                                                                <div class="col-xs-12 player-game-stat-table-wrapper">
+                                                                    <div class="row">
+                                                                        <div class="table-responsive">
+                                                                            <table id="sample" class="table">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <th style="width:15%;">Player</th>
+                                                                                        <th style="width:5%;">GS</th>
+                                                                                        <th style="width:5%;">MP</th>
+                                                                                        <th style="width:5%;">G</th>
+                                                                                        <th style="width:5%;">A</th>
+                                                                                        <th style="width:5%;">PM</th>
+                                                                                        <th style="width:5%;">YC</th>
+                                                                                        <th style="width:5%;">RC</th>
+                                                                                        <th style="width:5%;">TS</th>
+                                                                                        <th style="width:5%;">SG</th>
+                                                                                        <th style="width:5%;">T</th>
+                                                                                        <th style="width:5%;">FC</th>
+                                                                                        <th style="width:5%;">FS</th>
+                                                                                        <th style="width:5%;">OG</th>
+                                                                                        <th style="width:5%;">GSV</th>
+                                                                                        <th style="width:5%;">PSV</th>
+                                                                                        <th style="width:5%;">S%</th>
+                                                                                        <th style="border-right: none; width:5%;">WIN</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <tr class="myrow">
+                                                                                        <td>{{PlayerInfo.PName}}</td>
+                                                                                        <td>{{GameStatistic.GameStarted}}</td>
+                                                                                        <td>{{GameStatistic.MinutesPlayed}}</td>
+                                                                                        <td>{{GameStatistic.Goals}}</td>
+                                                                                        <td>{{GameStatistic.Assists}}</td>
+                                                                                        <td>{{GameStatistic.PenaltyMissed}}</td>
+                                                                                        <td>{{GameStatistic.YellowCards}}</td>
+                                                                                        <td>{{GameStatistic.RedCards}}</td>
+                                                                                        <td>{{GameStatistic.Shots}}</td>
+                                                                                        <td>{{GameStatistic.ShotsOnGoal}}</td>
+                                                                                        <td>{{GameStatistic.Tackles}}</td>
+                                                                                        <td>{{GameStatistic.FoulsCommitted}}</td>
+                                                                                        <td>{{GameStatistic.FoulsSuffered}}</td>
+                                                                                        <td>{{GameStatistic.OwnGoal}}</td>
+                                                                                        <td>{{GameStatistic.GoalSaves}}</td>
+                                                                                        <td>{{GameStatistic.PenaltySaves}}</td>
+                                                                                        <td>{{GameStatistic.SavePercentage}}</td>
+                                                                                        <td style="border-right:none;">{{GameStatistic.GamewinLoss}}</td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-xs-12">
+                                                                    <div class="row">
+                                                                        <div class="col-xs-12 col-sm-2 padding-left-right-0">
+                                                                            <label>Comment</label>
+                                                                        </div>
+                                                                        <div class="col-xs-12 col-sm-6">
+                                                                            <textarea ng-model="GameStatistic.Comments" class="form-control"></textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="clearfix"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="col-xs-12 GameStatFoot"></div>
+        </div>
+    </div>
+
+    <!--GameStatTeamScore-->
+    <ng-include src="'AngularApp/src/AdminCoach/views/gameStatTeamScore.html'"></ng-include>
+
+</div>

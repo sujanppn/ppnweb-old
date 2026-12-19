@@ -1,0 +1,240 @@
+﻿<style>
+    .form-control-in-inside-elem > input:not([type='submit']):not([type='checkbox']) {
+        display: block;
+        width: 100%;
+        height: 34px;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.428571429;
+        color: #555;
+        vertical-align: middle;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+        box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+        -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    }
+</style>
+@using System.Activities.Statements
+@model IEnumerable<PPN.Entities.StoredProcedures.Models.Org.PPNTransctionFeeModel>
+
+@{
+    ViewBag.Title = "PPN Transaction Fee";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int orgid = 0;
+    if(Request.QueryString["OrgId"]!=null)
+    {
+        try
+        {
+            orgid = Convert.ToInt32(Request.QueryString["OrgId"]);
+        }
+        catch (Exception)
+        {
+            
+            throw;
+        }
+    }
+}
+
+<h2>PPN Transaction Fee </h2>
+
+<p>
+    @Html.ActionLink("Create New", "AddPPNTransactionFee", "Admin", new { }, new { @class = "btn btn-primary" })
+</p>
+<form method="POST" action="/Admin/Admin/PPNTranOrgCommissionUpdate">
+    <div class="row form-group">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-sm-4">
+                    @Html.Label("labelOrgName", "Organization")
+                </div>
+                <div class="col-sm-4">
+                    @*@Html.DropDownList("OrganizationId", "Default")*@
+                    @Html.DropDownList("OrganizationId", null, "", new { @class = "form-control" })
+                </div>
+                <div class="col-sm-4">
+                    <input type="button" class="btn btn-default" id="SearchButton" value="Search">
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-sm-5">
+                    @Html.Label("labelOrgName", "Organization Commission %")
+                </div>
+                <div class="col-sm-5">
+                    <input type="text" class="form-control" id="OrgCommissionPercent" name="OrgCommissionPercent">
+                </div>
+                <div class="col-sm-2">
+                    <input type="submit" class="btn btn-default" id="UpdateOrgCommissionPercent" value="Update" onclick="return confirm('Are you sure?')">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</form>
+<table class="table">
+    <tr>
+        <th>
+            Organization
+        </th>
+        <th>
+            Up to Cost
+        </th>
+        <th>
+            Transaction Fee
+        </th>
+        <th>
+            Organization Commission Percent
+        </th>
+
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td class="form-control-in-inside-elem">
+                @if (string.IsNullOrEmpty(item.OrganizationName))
+                {
+                    <text>Default</text>
+                }
+                else
+                {
+                    <text>
+                        @Html.DisplayFor(modelItem => item.OrganizationName)
+                    </text>
+
+                }
+
+            </td>
+            <td class="form-control-in-inside-elem">
+                @Html.DisplayFor(modelItem => item.UptoCost)
+            </td>
+            <td class="form-control-in-inside-elem">
+                @Html.DisplayFor(modelItem => item.TransactionFee)
+            </td>
+            <td class="form-control-in-inside-elem">
+                @Html.DisplayFor(modelItem => item.OrgCommissionPercent)
+            </td>
+
+            <td>
+
+                @if (item.OrganizationId == null || item.OrganizationId == 0)
+                {
+                    <text>
+                        @Html.ActionLink("Edit", "EditPPNTransactionFee", new { id = item.PPNTransactionFeeId }) |
+                        @Html.ActionLink("Delete", "DeleteTransactionFee", new { id = item.PPNTransactionFeeId, orgId = item.PPNTransactionFeeId }, new { onclick = "return confirm('Are you sure you want to delete?');" })
+                    </text>
+
+                }
+
+            </td>
+        </tr>
+    }
+
+</table>
+
+<br />
+
+
+@if (orgid>0)
+{
+    Html.RenderAction("GetSalesAgentListPartial", "SalesAgent", new { orgId = orgid });
+}
+
+@*<table class="table" id="tblSaleAgent">
+    <thead>
+        <tr>
+
+            <th>
+                Name
+            </th>
+
+            <th>
+                Organization Name
+            </th>
+
+            <th>
+                CommissionPercent
+            </th>
+
+        </tr>
+    </thead>
+    <tbody id="SalesAgentsId">
+
+
+    </tbody>
+</table>*@
+
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+
+        $('#tblSaleAgent').hide();
+        $("#SearchButton").click(function () {
+            selectedOrganizationId = $("#OrganizationId").val();
+            if (selectedOrganizationId) {
+                window.location.href = '@Url.Action("PPNTransactionFeeList", "Admin")?orgId=' + selectedOrganizationId;
+            }
+
+            else {
+                window.location.href = '@Url.Action("PPNTransactionFeeList", "Admin")';
+            }
+        });
+
+
+        var getListFromData = function (data) {
+            $('#SalesAgentsId').html("");
+
+            $(data).each(function (index, item) {
+                console.log(item);
+                $('#SalesAgentsId').append('<tr>'
+                    + '<td>' + item.UserFullName + '</td>'
+                     + '<td>' + item.OrganizationName + '</td>'
+                    + '<td> ' + item.CommissionPercent + ' </td>' +
+                    '</tr>');
+            })
+        }
+
+        var getSalesAgentList = function (orgId) {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetSalesAgentList", "Admin", new { area = "Admin" })',
+                data: { orgId: orgId },
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (result) {
+                    //debugger;
+                    // alert(JSON.stringify(result));
+                    getListFromData(result.AgentList);
+                },
+                error: function (response) {
+                   // debugger;
+                    //alert('eror');
+                }
+            });
+        };
+
+        $('#OrganizationId').change(function () {
+            var selectedOrgId = $(this).val();
+            if (selectedOrgId && selectedOrgId != '0') {
+                getSalesAgentList(selectedOrgId);
+                $('#tblSaleAgent').show();
+            } else {
+                $('#tblSaleAgent').hide();
+            }
+        });
+
+
+
+
+
+
+    });
+</script>

@@ -1,0 +1,110 @@
+﻿
+
+<div id="playerPastDueBillDetailSlider" class="popupSlide" style="display:none;margin-right:0px !important">
+    <div class="row">
+        <div class="col-xs-12 popUpTitleBar noPrint" id="playerPastDueBillDetailSliderTitleBar">
+            <div class="row">
+                <div class="pull-left">Past Due Details</div>
+                <div class="pull-right">
+                    <!--<span class="expandcompress" id="playerPastDueBillDetailSliderCompExp" ng-click="playerPastDueBillDetailSliderCompExp()">
+                        <i class="fa fa-expand"></i>
+                    </span>-->
+                    <span class="callSlide" id="playerPastDueBillDetailSliderCloseBtn" ng-click="playerPastDueBillDetailSliderCloseBtn()">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="playerPastDueBillDetailSliderBody" class="col-xs-12 popupSlideBody" style="min-height:500px;">
+
+                <div class="clearfix">
+                    <div class="col-xs-12 org-license-wrapper">
+                        <div class="row">
+                            <div class="col-xs-12 license-org-body yesPrint">
+                                <div class="row">
+                                    <div class="col-xs-12 noPrint summary-info-sec">
+                                        <div class="clearfix">
+                                            <!--<span class="pull-left info top5"><i class="fa fa-warning margin-0 margin-right-5"></i>View a breakdown of your bill's detail, navigate your subscriptions and much more..</span>-->
+                                            <span class="pull-right"><button class="btn btn-delete" ng-click="payNow()">PAY NOW</button></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 license-org-name-sec margin-top-15">
+                                        <div class="clearfix">
+                                            <span class="pull-left"><b>BILLING INVOICE</b></span>
+                                            <span class="pull-right info"><b>{{_orgName}}</b></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 license-org-date-sec">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-6">
+                                                <!--<div><label>Invoice Date : </label> <span class="info"><b></b></span></div>
+                                                <div><label>Invoice Number : </label> <span class="info"><b></b></span></div>-->
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 text-right noPrint">
+                                                <div ng-click="invoiceDetailPrint()" class="cursorPointer"><span><i class="fa fa-print margin-0 margin-right-5"></i>Print</span></div>
+                                                <div ng-click="downloadPdf()" class="cursorPointer"><span><i class="fa fa-download margin-0 margin-right-5"></i>Download PDF</span></div>
+                                                <div class="info hover-link">Terms & Conditions</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 license-org-main-sec">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-3 padding-right-0">
+                                                <div class="nTitle title-th">Billing Summary</div>
+                                                <!--<div class="license-item-div" style="padding-left:0px;padding-right:0px;">
+                                                    
+                                                </div>-->
+                                            </div>
+                                            <div class="col-xs-12 col-sm-9">
+                                                <div class="clearfix">
+                                                    <div class="col-xs-6 nTitle title-th">Item Description</div>
+                                                    <div class="col-xs-3 nTitle title-th">Amount</div>
+                                                    <div class="col-xs-3 nTitle title-th">Due</div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="col-xs-12 license-item-div">
+                                                        <div class="row">
+                                                            <div class="col-xs-12 title-tr">Your Past Bill</div>
+                                                            <div ng-repeat="b in pastDueBillDetail track by $index">
+                                                                <div class="col-xs-6">
+                                                                    <span>{{b.BillOf}}</span>
+                                                                    <span ng-show="b.EffectiveFromDate"> ({{b.EffectiveFromDate | date: 'MMM dd, yyyy'}} - {{b.EffectiveToDate | date: 'MMM dd, yyyy'}})</span>
+                                                                </div>
+                                                                <div class="col-xs-3">{{b.WithTaxAmount | currency}}</div>
+                                                                <div class="col-xs-3">{{b.RemainingAmount | currency}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-12 license-price-adj-div">
+                                                        <div class="row">
+                                                            <div class="col-xs-6">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 info title-tr-sub"><b>Total Amount</b></div>
+                                                                    <div class="col-xs-12 info title-tr-sub"><b>Due date</b></div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-3"></div>
+                                                            <div class="col-xs-3">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 info text-left title-tr-sub"><b></b></div>
+                                                                    <div class="col-xs-12 info text-left title-tr-sub"><b></b></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+        </div>
+    </div>
+</div>
+
